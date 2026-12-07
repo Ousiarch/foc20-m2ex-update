@@ -1,0 +1,4 @@
+farm = round(max(0, squalor pips at start (SPF_SQUALOUR 7.0) - wall and market growth bonus) / 0.75 + rural households / 8000), min 1
+region, old farm -> new farm, starting squalor pips, rural households, wall+market bonus
+
+Perugia_Region                  7 -> 5    sq   16.8  rural    8180  bonus  14

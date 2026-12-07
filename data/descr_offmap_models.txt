@@ -1,0 +1,857 @@
+navy
+{
+	faction hungary
+	{
+		large 	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		medium	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		small	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+	}
+
+	faction poland
+	{
+		large 	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		medium	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		small	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+	}
+
+	faction croatia
+	{
+		large 	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		medium	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		small	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+	}
+	
+	faction bratrici
+	{
+		large 	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		medium	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		small	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+	}
+
+	faction bosnia
+	{
+		large 	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		medium	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		small	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+	}
+
+	faction ragusa
+	{
+		large 	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		medium	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		small	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+	}
+
+	faction serbia
+	{
+		large 	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		medium	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		small	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+	}
+
+	faction albania
+	{
+		large 	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		medium	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		small	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+	}
+
+	faction wallachia
+	{
+		large 	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		medium	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		small	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+	}
+
+	faction moldova
+	{
+		large 	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		medium	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		small	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+	}
+
+	faction byzantium
+	{
+		large 	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		medium	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		small	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+	}
+
+		faction trebizond
+	{
+		large 	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		medium	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		small	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+	}
+	
+		faction georgia
+	{
+		large 	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		medium	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		small	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+	}
+	
+		faction samtskhe
+	{
+		large 	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		medium	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		small	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+	}
+	
+		faction circassia
+	{
+		large 	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		medium	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		small	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+	}
+
+		faction alaiye
+	{
+		large 	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		medium	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		small	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+	}
+	
+		faction archipelago
+	{
+		large 	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		medium	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		small	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+	}
+
+		faction frankopans
+	{
+		large 	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		medium	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		small	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+	}
+
+		faction sava
+	{
+		large 	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		medium	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		small	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+	}
+	
+		faction epirus
+	{
+		large 	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		medium	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		small	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+	}
+
+	faction horde
+	{
+		large 	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		medium	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		small	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+	}
+
+
+	faction acciaiuoli
+	{
+		large 	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		medium	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		small	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+	}
+
+	faction rhodes
+	{
+		large 	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		medium	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		small	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+	}
+
+	faction ottoman
+	{
+		large 	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		medium	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		small	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+	}
+
+	faction aydin
+	{
+		large 	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		medium	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		small	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+	}
+
+	faction karaman
+	{
+		large 	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		medium	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		small	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+	}
+	
+	faction dulkadirs
+	{
+		large 	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		medium	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		small	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+	}
+
+	faction ramadanids
+	{
+		large 	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		medium	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		small	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+	}
+
+	faction aq_qoyunlu
+	{
+		large 	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		medium	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		small	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+	}
+
+	faction qara_qoyunlu
+	{
+		large 	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		medium	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		small	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+	}
+
+	faction cyprus
+	{
+		large 	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		medium	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		small	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+	}
+
+	faction siena
+	{
+		large 	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		medium	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		small	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+	}
+
+	faction hafsids
+	{
+		large 	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		medium	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		small	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+	}
+
+	faction bejaia
+	{
+		large 	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		medium	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		small	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+	}
+
+	faction touggourt
+	{
+		large 	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		medium	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		small	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+	}
+
+	faction dabbab
+	{
+		large 	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		medium	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		small	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+	}
+
+	faction al_fadl
+	{
+		large 	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		medium	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		small	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+	}
+	
+	faction banu_uqba
+	{
+		large 	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		medium	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		small	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+	}
+
+	faction awlad_sulaym
+	{
+		large 	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		medium	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		small	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+	}
+
+	faction hawwara
+	{
+		large 	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		medium	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		small	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+	}
+
+	faction al_mughamis
+	{
+		large 	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		medium	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		small	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+	}
+
+	faction mamluks
+	{
+		large 	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		medium	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		small	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+	}
+
+	faction tatars
+	{
+		large 	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		medium	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		small	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+	}
+
+	faction venice
+	{
+		large 	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		medium	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		small	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+	}
+
+	faction milan
+	{
+		large 	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		medium	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		small	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+	}
+
+	faction ferrara
+	{
+		large 	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		medium	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		small	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+	}
+
+	faction genoa
+	{
+		large 	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		medium	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		small	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+	}
+	
+	faction gattilusi
+	{
+		large 	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		medium	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		small	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+	}
+	
+	faction tyrol
+	{
+		large 	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		medium	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		small	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+	}
+	
+	faction freiburg
+	{
+		large 	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		medium	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		small	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+	}
+	
+	faction savoy
+	{
+		large 	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		medium	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		small	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+	}
+	
+faction anjou
+	{
+		large 	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		medium	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		small	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+	}
+	
+	faction landshut
+	{
+		large 	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		medium	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		small	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+	}
+	
+	faction bitlis
+	{
+		large 	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		medium	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		small	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+	}
+
+	faction burgundy
+	{
+		large 	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		medium	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		small	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+	}
+
+	faction florence
+	{
+		large 	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		medium	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		small	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+	}
+
+	faction papal_states
+	{
+		large 	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		medium	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		small	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+	}
+
+	faction trinacria
+	{
+		large 	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		medium	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		small	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+	}
+
+	faction austria
+	{
+		large 	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		medium	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		small	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+	}
+
+	faction bavaria
+	{
+		large 	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		medium	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		small	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+	}
+
+	faction switzerland
+	{
+		large 	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		medium	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		small	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+	}
+
+	faction wurttemberg
+	{
+		large 	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		medium	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		small	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+	}
+
+	faction france
+	{
+		large 	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		medium	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		small	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+	}
+
+	faction slave
+	{
+		large 	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		medium	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		small	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+	}
+
+	faction kiev
+	{
+		large 	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		medium	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+		small	data/models_off_map/bireme_OFF_MAP.CAS	100 0
+	}
+
+}
+
+settlement
+{
+	culture slavic
+	{        
+		level village		    
+        {
+            data/models_building/offmap_village_dummy.cas	        200         0
+        }
+
+		level town		    
+        {
+            data/models_building/offmap_town_roman.cas	        200         0
+		}
+
+		level large_town	    
+        {
+            data/models_building/offmap_town_roman.cas	        200         0
+        }
+
+		level city		    
+        {
+            data/models_building/offmap_city_roman.cas 	        200         0
+        }
+
+		level large_city		
+        {
+            data/models_building/offmap_city_roman.cas 	        200         0
+        }
+
+		level huge_city		
+        {
+            data/models_building/offmap_city_roman.cas	        200         0
+        }
+	}
+
+	culture southern_european
+	{        
+		level village		    
+        {
+            data/models_building/offmap_village_dummy.cas	        200         0
+        }
+
+		level town		    
+        {
+            data/models_building/offmap_town_roman.cas	        200         0
+		}
+
+		level large_town	    
+        {
+            data/models_building/offmap_town_roman.cas	        200         0
+        }
+
+		level city		    
+        {
+            data/models_building/offmap_city_roman.cas 	        200         0
+        }
+
+		level large_city		
+        {
+            data/models_building/offmap_city_roman.cas 	        200         0
+        }
+
+		level huge_city		
+        {
+            data/models_building/offmap_city_roman.cas	        200         0
+        }
+	}
+
+	culture northern_european
+	{
+		level village		    
+        {
+            data/models_building/offmap_village_dummy.cas	        200         0
+        }
+
+		level town		    
+        {
+            data/models_building/offmap_town_barb.cas	        200         0
+        }
+
+		level large_town	    
+        {
+            data/models_building/offmap_town_barb.cas	        200         0
+        }
+
+		level city		    
+        {
+            data/models_building/offmap_town_barb.cas 	        200         0
+        }
+
+		level large_city		
+        {
+            data/models_building/offmap_town_barb.cas	        200         0
+        }
+
+		level huge_city		
+        {
+            data/models_building/offmap_town_barb.cas	        200         0
+        }
+	}
+
+	culture mediterranean
+	{
+		level village		    
+        {
+            data/models_building/offmap_village_dummy.cas	        200         0
+        }
+
+		level town		    
+        {
+            data/models_building/offmap_town_east.cas	        200         0
+        }
+
+		level large_town	    
+        {
+            data/models_building/offmap_town_east.cas	        200         0
+        }
+
+		level city		    
+        {
+            data/models_building/offmap_city_east.cas 	        200         0
+        }
+
+		level large_city		
+        {
+            data/models_building/offmap_city_east.cas  	        200         0
+        }
+
+		level huge_city		
+        {
+            data/models_building/offmap_city_east.cas 	        200         0
+        }
+	}
+
+	culture greek
+	{
+		level village		    
+        {
+            data/models_building/offmap_village_dummy.cas	    200         0
+        }
+
+		level town		    
+        {
+            data/models_building/offmap_town_roman.cas	        200         0
+        }
+
+		level large_town	    
+        {
+            data/models_building/offmap_town_roman.cas	        200         0
+        }
+
+		level city		    
+        {
+            data/models_building/offmap_city_roman.cas 	        200         0
+        }
+
+		level large_city		
+        {
+            data/models_building/offmap_city_roman.cas 	        200         0
+        }
+
+		level huge_city		
+        {
+            data/models_building/offmap_city_roman.cas	        200         0
+        }
+	}
+
+	culture eastern_european
+	{
+		level village		    
+        {
+            data/models_building/offmap_village_dummy.cas	        200         0
+        }
+
+		level town		    
+        {
+            data/models_building/offmap_town_east.cas	        200         0
+        }
+
+		level large_town	    
+        {
+            data/models_building/offmap_town_east.cas	        200         0
+        }
+
+		level city		    
+        {
+            data/models_building/offmap_city_east.cas 	        200         0
+        }
+
+		level large_city		
+        {
+            data/models_building/offmap_city_east.cas	        200         0
+        }
+
+		level huge_city		
+        {
+            data/models_building/offmap_city_east.cas	        200         0
+        }
+	}
+
+	culture middle_eastern
+	{
+		level village		    
+        {
+            data/models_building/offmap_town_east.cas	        200         0
+        }
+
+		level town		    
+        {
+            data/models_building/offmap_town_east.cas	        200         0
+        }
+
+		level large_town	    
+        {
+            data/models_building/offmap_town_east.cas	        200         0
+        }
+
+		level city		    
+        {
+            data/models_building/offmap_city_east.cas	        200         0
+        }
+
+		level large_city		
+        {
+            data/models_building/offmap_city_east.cas 	        200         0
+        }
+
+		level huge_city		
+        {
+            data/models_building/offmap_city_east.cas	        200         0
+        }
+	}
+}
+
+port
+{
+	culture slavic
+	{        
+		level fishing_village
+		{
+			data/models_building/offmap_fishing_village_roman.CAS	        200         0
+		}
+
+		level sea_port
+		{
+            data/models_building/offmap_port_roman.cas	        200         0
+		}
+
+		level shipwright
+		{
+            data/models_building/offmap_port_roman.cas	        200         0
+		}
+
+		level dockyard
+		{
+            data/models_building/offmap_port_roman.cas	        200         0
+		}
+	}
+
+	culture southern_european
+	{        
+		level fishing_village
+		{
+			data/models_building/offmap_fishing_village_roman.CAS	        200         0
+		}
+
+		level sea_port
+		{
+            data/models_building/offmap_port_roman.cas	        200         0
+		}
+
+		level shipwright
+		{
+            data/models_building/offmap_port_roman.cas	        200         0
+		}
+
+		level dockyard
+		{
+            data/models_building/offmap_port_roman.cas	        200         0
+		}
+	}
+
+	culture northern_european
+	{        
+		level fishing_village
+		{
+			data/models_building/offmap_fishing_village_barb.CAS	        200         0
+		}
+
+		level sea_port
+		{
+            data/models_building/offmap_port_barb.cas	        200         0
+		}
+
+		level shipwright
+		{
+            data/models_building/offmap_port_barb.cas	        200         0
+		}
+
+		level dockyard
+		{
+            data/models_building/offmap_port_barb.cas	        200         0
+		}
+	}
+
+	culture mediterranean
+	{        
+		level fishing_village
+		{
+			data/models_building/offmap_fishing_village_east.CAS	        200         0
+		}
+
+		level sea_port
+		{
+            data/models_building/offmap_port_east.cas	        200         0
+		}
+
+		level shipwright
+		{
+            data/models_building/offmap_port_east.cas	        200         0
+		}
+
+		level dockyard
+		{
+            data/models_building/offmap_port_east.cas	        200         0
+		}
+	}
+
+	culture greek
+	{        
+		level fishing_village
+		{
+			data/models_building/offmap_fishing_village_roman.CAS	        200         0
+		}
+
+		level sea_port
+		{
+            data/models_building/offmap_port_roman.cas	        200         0
+		}
+
+		level shipwright
+		{
+            data/models_building/offmap_port_roman.cas	        200         0
+		}
+
+		level dockyard
+		{
+            data/models_building/offmap_port_roman.cas	        200         0
+		}
+	}
+
+	culture eastern_european
+	{        
+		level fishing_village
+		{
+			data/models_building/offmap_fishing_village_east.CAS	        200         0
+		}
+
+		level sea_port
+		{
+            data/models_building/offmap_port_east.cas	        200         0
+		}
+
+		level shipwright
+		{
+            data/models_building/offmap_port_east.cas	        200         0
+		}
+
+		level dockyard
+		{
+            data/models_building/offmap_port_east.cas	        200         0
+		}
+	}
+
+	culture middle_eastern
+	{        
+		level fishing_village
+		{
+			data/models_building/offmap_fishing_village_east.CAS	        200         0
+		}
+
+		level sea_port
+		{
+            data/models_building/offmap_port_east.cas	        200         0
+		}
+
+		level shipwright
+		{
+            data/models_building/offmap_port_east.cas	        200         0
+		}
+
+		level dockyard
+		{
+            data/models_building/offmap_port_east.cas	        200         0
+		}
+	}
+}

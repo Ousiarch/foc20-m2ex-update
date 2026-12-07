@@ -1,0 +1,5 @@
+<Bones>
+   <Bone Index="0">bone_body</Bone>
+   <Bone Index="1">bone_leg_front</Bone>
+   <Bone Index="2">bone_leg_rear</Bone>
+</Bones>

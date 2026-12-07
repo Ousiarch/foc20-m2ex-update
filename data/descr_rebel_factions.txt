@@ -1,0 +1,2399 @@
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;non region based
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+rebel_type			gladiator_uprising
+category			gladiator_revolt
+chance				100
+description			gladiator_uprising
+unit				Bosnian Axemen
+
+;======================================================================================
+
+rebel_type			brigands
+category			brigands
+chance				50
+description			brigands
+unit				Bosnian Axemen
+
+rebel_type			pirates
+category			pirates
+chance				50
+description			pirates
+unit				galley
+
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;region based
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+
+rebel_type			Slavonian_Rebels
+category			peasant_revolt
+chance				3
+description			Slavonian_Rebels
+unit				Late Royal Banderium
+unit				Croatian Banderium
+unit				Croatian Pavise Spearmen
+unit				Croatian Familiares
+unit				Croatian Crossbow Militia
+unit				Croatian Crossbow Militia
+unit				Croatian Spear Militia
+unit				Croatian Spear Militia
+
+rebel_type			Croatian_Rebels
+category			peasant_revolt
+chance				3
+description			Croatian_Rebels
+unit				Late Royal Banderium
+unit				Croatian Banderium
+unit				Croatian Familiares
+unit				Croatian Pavise Spearmen
+unit				Dinaric Archers
+unit				Dinaric Archers
+unit				Hajduks
+unit				Balkan Peasant Spearmen
+
+rebel_type			Dalmatian_Rebels
+category			peasant_revolt
+chance				3
+description			Dalmatian_Rebels
+unit				Late Royal Banderium
+unit				Croatian Banderium
+unit				Croatian Castle Spearmen
+unit				Dalmatian Halberdiers
+unit				Croatian Crossbow Militia
+unit				Uskok Arquebusiers
+unit				Uskok Arquebusiers
+unit				Balkan Peasant Spearmen
+
+rebel_type			Ragusan_Rebels
+category			peasant_revolt
+chance				3
+description			Ragusan_Rebels
+unit				Ragusan Bodyguard
+unit				Ragusan Patricians
+unit				Dalmatian Halberdiers
+unit				Ragusan City Militia
+unit				Ragusan Crossbowmen
+unit				Croatian Crossbow Militia
+unit				Uskok Arquebusiers
+unit				Balkan Peasant Spearmen
+
+rebel_type			Bosnian_Rebels
+category			peasant_revolt
+chance				3
+description			Bosnian_Rebels
+unit				Bosnian Bodyguard
+unit				Bosnian Vlastella
+unit				Pavise Spearmen
+unit				Hajduks
+unit				Hajduks
+unit				Bosnian Archers
+unit				Balkan Peasant Spearmen
+unit				Balkan Peasant Spearmen
+
+rebel_type			Serbian_Rebels
+category			peasant_revolt
+chance				3
+description			Serbian_Rebels
+unit				Serbian Vlastella
+unit				Serbian Gusars
+unit				Serbian Gusars
+unit				Serbian Halberdiers
+unit				Serbian Spearmen
+unit				Hajduks
+unit				Serbian Bowmen
+unit				Krajisnici
+unit				Krajisnici
+
+rebel_type			Bulgarian_Rebels
+category			peasant_revolt
+chance				3
+description			Bulgarian_Rebels
+unit				Bolyars
+unit				Bulgarian Retainers
+unit				Voynuk Auxiliaries
+unit				Hajduks
+unit				Bulgarian Bowmen
+unit				Streltsi
+unit				Bulgarian Javelinmen
+unit				Bulgarian Town Watch
+
+rebel_type			Greek_Rebels
+category			peasant_revolt
+chance				3
+description			Greek_Rebels
+unit				Oikeioi
+unit				Dynatoi Nobles
+unit				Tsakones Guards
+unit				Kontaratoi
+unit				Kontaratoi
+unit				Peltastai Javelinmen
+unit				Peltastai Javelinmen
+unit				Toxotai
+unit				Toxotai
+
+rebel_type			Principality_of_Theodoro_Rebels
+category			peasant_revolt
+chance				3
+description			Principality_of_Theodoro_Rebels
+unit				Oikeioi
+unit				Dynatoi Nobles
+unit				Tsakones Guards
+unit				Kontaratoi
+unit				Kontaratoi
+unit				Peltastai Javelinmen
+unit				Peltastai Javelinmen
+unit				Toxotai
+unit				Toxotai
+
+rebel_type			Albanian_Rebels
+category			peasant_revolt
+chance				3
+description			Albanian_Rebels
+unit				Albanian Bodyguards
+unit				Stradiots
+unit				Stradiots
+unit				Albanian Cavalry
+unit				Albanian Halberdiers
+unit				Merc Italian Spear Militia
+unit				Albanian Spearmen
+unit				Albanian Heavy Archers
+unit				Albanian Archers
+unit				Albanian Skirmishers
+
+rebel_type			Hungarian_Rebels
+category			peasant_revolt
+chance				3
+description			Hungarian_Rebels
+unit				Late Royal Banderium
+unit				Baronial Banderium
+unit				Clipeati Pavisers
+unit				Hungarian Mercenary Halberdiers
+unit				Hungarian Crossbow Militia
+unit				Hungarian Crossbow Militia
+unit				Hungarian Spear Militia
+unit				Hungarian Spear Militia
+
+rebel_type			Slovak_Rebels
+category			peasant_revolt
+chance				3
+description			Slovak_Rebels
+unit				Late Royal Banderium
+unit				Baronial Banderium
+unit				Hungarian Mercenary Spearmen
+unit				Hussite Brigands
+unit				Hussite Pavise Handgunners
+unit				Zipser Saxon Militia
+unit				Hungarian Crossbow Militia
+unit				Bohemian Flailmen
+
+rebel_type			Syrmian_Rebels
+category			peasant_revolt
+chance				3
+description			Syrmian_Rebels
+unit				Late Royal Banderium
+unit				Baronial Banderium
+unit				Serbian Gusars
+unit				Castle Spearmen
+unit				Saxon Halberdiers
+unit				Hajduks
+unit				Hungarian Crossbow Militia
+unit				Hungarian Spear Militia
+
+rebel_type			Banat_Rebels
+category			peasant_revolt
+chance				3
+description			Banat_Rebels
+unit				Late Royal Banderium
+unit				Baronial Banderium
+unit				Serbian Gusars
+unit				Castle Spearmen
+unit				Saxon Halberdiers
+unit				Hajduks
+unit				Hungarian Crossbow Militia
+unit				Hungarian Spear Militia
+
+rebel_type			Transylvanian_Rebels
+category			peasant_revolt
+chance				3
+description			Transylvanian_Rebels
+unit				Late Royal Banderium
+unit				Baronial Banderium
+unit				Hungarian Mercenary Spearmen
+unit				Saxon Halberdiers
+unit				Szekely Archers
+unit				Szekely Archers
+unit				Saxon Gunners
+unit				hungary Vlach Spearmen
+
+rebel_type			Saxon_Rebels
+category			peasant_revolt
+chance				3
+description			Saxon_Rebels
+unit				Late Royal Banderium
+unit				Baronial Banderium
+unit				Hungarian Mercenary Spearmen
+unit				Castle Spearmen
+unit				Hungarian Crossbowmen
+unit				Saxon Gunners
+unit				Saxon Halberdiers
+unit				Saxon Halberdiers
+
+rebel_type			Oltenian_Rebels
+category			peasant_revolt
+chance				3
+description			Oltenian_Rebels
+unit				Garda Domneasca
+unit				Boieri
+unit				Mosneni Warband
+unit				Maciucari Macemen
+unit				Mosneni Archers
+unit				Mosneni Archers
+unit				Strajeri Watchmen
+unit				Strajeri Watchmen
+
+rebel_type			Muntenian_Rebels
+category			peasant_revolt
+chance				3
+description			Muntenian_Rebels
+unit				Garda Domneasca
+unit				Boieri
+unit				Mosneni Warband
+unit				Maciucari Macemen
+unit				Mosneni Archers
+unit				Mosneni Archers
+unit				Strajeri Watchmen
+unit				Strajeri Watchmen
+
+rebel_type			Bessarabian_Rebels
+category			peasant_revolt
+chance				3
+description			Bessarabian_Rebels
+unit				Garda Domneasca
+unit				Boieri
+unit				Voinici Spearmen
+unit				Maciucari Macemen
+unit				Razesi Archers
+unit				Razesi Archers
+unit				Strajeri Watchmen
+unit				Strajeri Watchmen
+
+rebel_type			Moldavian_Rebels
+category			peasant_revolt
+chance				3
+description			Moldavian_Rebels
+unit				Garda Domneasca
+unit				Boieri
+unit				Voinici Spearmen
+unit				Maciucari Macemen
+unit				Razesi Archers
+unit				Razesi Archers
+unit				Strajeri Watchmen
+unit				Strajeri Watchmen
+
+rebel_type			Duchy_of_Lithuania_Rebels
+category			peasant_revolt
+chance				3
+description			Duchy_of_Lithuania_Rebels
+unit				Lithuanian Boyars
+unit				Russian Vityaz Cavalry
+unit				Dismounted Druzhina
+unit				Dismounted Druzhina
+unit				Lithuanian Spearmen
+unit				Lithuanian Spearmen
+unit				Lithuanian Archers
+unit				Lithuanian Archers
+unit				Rus Javelinmen
+unit				Ruthenian Peasants
+
+rebel_type			Ruthenian_Rebels
+category			peasant_revolt
+chance				3
+description			Ruthenian_Rebels
+unit				Russian Vityaz Cavalry
+unit				Russian Vityaz Cavalry
+unit				Rus Guard Axemen
+unit				Rus Axemen
+unit				Ruthenian Spearmen
+unit				Ruthenian Spearmen
+unit				Dismounted Dvor
+unit				Luchniki Militia
+unit				Rus Javelinmen
+unit				Ruthenian Peasants
+
+rebel_type			Podolian_Rebels
+category			peasant_revolt
+chance				3
+description			Podolian_Rebels
+unit				Lithuanian Boyars
+unit				Russian Vityaz Cavalry
+unit				Dismounted Druzhina
+unit				Rus Axemen
+unit				Ruthenian Spearmen
+unit				Ruthenian Spearmen
+unit				Dismounted Dvor
+unit				Luchniki Militia
+unit				Rus Javelinmen
+unit				Ruthenian Peasants
+
+rebel_type			Tatar_Rebels
+category			peasant_revolt
+chance				3
+description			Tatar_Rebels
+unit				Khans Guard
+unit				Mirza Lancers
+unit				Tatar Light Lancers
+unit				Tatar Horse Archers
+unit				Tatar Horse Archers
+unit				Tribal Skirmishers
+unit				Tatar Light Spearmen
+unit				Tatar Light Spearmen
+
+rebel_type			Crimean_Rebels
+category			peasant_revolt
+chance				3
+description			Crimean_Rebels
+unit				Khans Guard
+unit				Mirza Lancers
+unit				Tatar Light Lancers
+unit				Tatar Horse Archers
+unit				Tatar Horse Archers
+unit				Tribal Skirmishers
+unit				Tatar Light Spearmen
+unit				Tatar Light Spearmen
+
+rebel_type			Istrian_Rebels
+category			peasant_revolt
+chance				3
+description			Istrian_Rebels
+unit				Excusati Guard
+unit				Signori Noble Cavalry
+unit				Italian Pavise Spearmen
+unit				Ronconieri Militia
+unit				Italian Crossbow Militia
+unit				Italian Crossbow Militia
+unit				Italian Spear Militia
+unit				Italian Spear Militia
+
+rebel_type			Venetian_Rebels
+category			peasant_revolt
+chance				3
+description			Venetian_Rebels
+unit				Excusati Guard
+unit				Condottieri Heavy Cavalry
+unit				Italian Pavise Spearmen
+unit				Ronconieri Militia
+unit				Italian Crossbow Militia
+unit				Condotta Handgunners
+unit				Italian Spear Militia
+unit				Italian Spear Militia
+
+rebel_type			Lombard_Rebels
+category			peasant_revolt
+chance				3
+description			Lombard_Rebels
+unit				Late Famiglia Ducale
+unit				Condottieri Heavy Cavalry
+unit				Italian Pavise Spearmen
+unit				Ronconieri Milanesi
+unit				Italian Crossbow Militia
+unit				Condotta Handgunners
+unit				Italian Spear Militia
+unit				Italian Spear Militia
+
+rebel_type			Piedmontese_Rebels
+category			peasant_revolt
+chance				3
+description			Piedmontese_Rebels
+unit				Late Famiglia Ducale
+unit				Condottieri Heavy Cavalry
+unit				Italian Pavise Spearmen
+unit				Dismounted Armigeri
+unit				Italian Crossbow Militia
+unit				Condotta Handgunners
+unit				Italian Spear Militia
+unit				Italian Spear Militia
+
+rebel_type			Ligurian_Rebels
+category			peasant_revolt
+chance				3
+description			Ligurian_Rebels
+unit				Genoese Ducal Guard
+unit				Condottieri Heavy Cavalry
+unit				Italian Pavise Spearmen
+unit				Dismounted Armigeri
+unit				Italian Crossbow Militia
+unit				Condotta Handgunners
+unit				Italian Spear Militia
+unit				Italian Spear Militia
+
+rebel_type			Romagnan_Rebels
+category			peasant_revolt
+chance				3
+description			Romagnan_Rebels
+unit				Late Italian Bodyguard
+unit				Condottieri Heavy Cavalry
+unit				Italian Pavise Spearmen
+unit				Dismounted Armigeri
+unit				Italian Crossbow Militia
+unit				Condotta Handgunners
+unit				Sforzeschi Targonieri Spearmen
+unit				Sforzeschi Targonieri Spearmen
+
+rebel_type			Tuscan_Rebels
+category			peasant_revolt
+chance				3
+description			Tuscan_Rebels
+unit				Late Italian Bodyguard
+unit				Condottieri Heavy Cavalry
+unit				Italian Pavise Spearmen
+unit				Dismounted Armigeri
+unit				Italian Crossbow Militia
+unit				Condotta Handgunners
+unit				Italian Spear Militia
+unit				Italian Spear Militia
+
+rebel_type			Duchy_of_Piombino_Rebels
+category			peasant_revolt
+chance				3
+description			Duchy_of_Piombino_Rebels
+unit				Late Italian Bodyguard
+unit				Condottieri Heavy Cavalry
+unit				Italian Pavise Spearmen
+unit				Dismounted Armigeri
+unit				Italian Crossbow Militia
+unit				Condotta Handgunners
+unit				Italian Spear Militia
+unit				Italian Spear Militia
+
+rebel_type			Roman_Rebels
+category			peasant_revolt
+chance				3
+description			Roman_Rebels
+unit				Late Italian Bodyguard
+unit				Condottieri Heavy Cavalry
+unit				Italian Pavise Spearmen
+unit				Dismounted Armigeri
+unit				Italian Crossbow Militia
+unit				Condotta Handgunners
+unit				Italian Spear Militia
+unit				Italian Spear Militia
+
+rebel_type			Neapolitan_Rebels
+category			peasant_revolt
+chance				3
+description			Neapolitan_Rebels
+unit				Late Italian Bodyguard
+unit				Condottieri Heavy Cavalry
+unit				Italian Pavise Spearmen
+unit				Dismounted Armigeri
+unit				Italian Crossbow Militia
+unit				Condotta Handgunners
+unit				Italian Spear Militia
+unit				Italian Spear Militia
+
+rebel_type			Apulian_Rebels
+category			peasant_revolt
+chance				3
+description			Apulian_Rebels
+unit				Late Italian Bodyguard
+unit				Condottieri Heavy Cavalry
+unit				Italian Pavise Spearmen
+unit				Dismounted Armigeri
+unit				Italian Crossbow Militia
+unit				Condotta Handgunners
+unit				Italian Spear Militia
+unit				Italian Spear Militia
+
+rebel_type			Calabrian_Rebels
+category			peasant_revolt
+chance				3
+description			Calabrian_Rebels
+unit				Late Italian Bodyguard
+unit				Condottieri Heavy Cavalry
+unit				Italian Pavise Spearmen
+unit				Dismounted Armigeri
+unit				Italian Crossbow Militia
+unit				Condotta Handgunners
+unit				Italian Spear Militia
+unit				Italian Spear Militia
+
+rebel_type			Austrian_Rebels
+category			peasant_revolt
+chance				3
+description			Austrian_Rebels
+unit				Austrian Late Bodyguard
+unit				German Knights
+unit				Dienstleute Infantry
+unit				Burg Crossbowmen
+unit				Pavise Hookgunners
+unit				Burg Halberdiers
+unit				Pavise Spearmen
+unit				Burg Spearmen
+
+rebel_type			Swiss_Rebels
+category			peasant_revolt
+chance				3
+description			Swiss_Rebels
+unit				Bannerwacht Bodyguard
+unit				Landwehr Pikemen
+unit				Landwehr Pikemen
+unit				Fussstreithammer Infantry
+unit				Landwehr Halberdiers
+unit				Landwehr Halberdiers
+unit				Swiss Crossbowmen
+unit				Swiss Crossbowmen
+
+rebel_type			Swabian_Rebels
+category			peasant_revolt
+chance				3
+description			Swabian_Rebels
+unit				Austrian Late Bodyguard
+unit				Saint George Banner
+unit				Dienstleute Infantry
+unit				Burg Crossbowmen
+unit				Pavise Hookgunners
+unit				Burg Halberdiers
+unit				Pavise Spearmen
+unit				Burg Spearmen
+
+rebel_type			Osmanli_Rebels
+category			peasant_revolt
+chance				3
+description			Osmanli_Rebels
+unit				Silahdar Corps
+unit				Sipahi Lancers
+unit				Yayas
+unit				Sipahi Horse Archers
+unit				Turkmen Tribal Horsemen
+unit				Turkmen Tribal Horsemen
+unit				Piyade Halberdiers
+unit				Piyade Halberdiers
+
+rebel_type			Aydinid_Rebels
+category			peasant_revolt
+chance				3
+description			Aydinid_Rebels
+unit				Aydinid Candar
+unit				Faris Lancers
+unit				Askari Horse Archers
+unit				Askari Horse Archers
+unit				Chapulchu Horse Archers
+unit				Chapulchu Horse Archers
+unit				Tirpanlu Guardsmen
+unit				Tirpanlu Guardsmen
+
+rebel_type			Karamanid_Rebels
+category			peasant_revolt
+chance				3
+description			Karamanid_Rebels
+unit				Karamanid Candar
+unit				Arab Cavalry
+unit				Kul Horse Archers
+unit				Kul Horse Archers
+unit				Fityan Braves
+unit				Fityan Braves
+unit				Yaya Spearmen
+unit				Igdish Spearmen
+
+rebel_type			Cretan_Rebels
+category			peasant_revolt
+chance				3
+description			Cretan_Rebels
+unit				Excusati Guard
+unit				Kavallairoi Lancers
+unit				Italian Pavise Spearmen
+unit				Oikonomiai Javelin Cavalry
+unit				Cretan Archers
+unit				Cretan Archers
+unit				Kontaratoi
+unit				Italian Spear Militia
+
+rebel_type			Sicilian_Rebels
+category			peasant_revolt
+chance				3
+description			Sicilian_Rebels
+unit				Late Aragonese Bodyguard
+unit				Condottieri Heavy Cavalry
+unit				Italian Pavise Spearmen
+unit				Italian Pavise Spearmen
+unit				Italian Crossbow Militia
+unit				Italian Crossbow Militia
+unit				Sicilian Javelineers
+unit				Sicilian Javelineers
+
+rebel_type			Maltese_Rebels
+category			peasant_revolt
+chance				3
+description			Maltese_Rebels
+unit				Late Aragonese Bodyguard
+unit				Condottieri Heavy Cavalry
+unit				Italian Pavise Spearmen
+unit				Dismounted Armigeri
+unit				Italian Crossbow Militia
+unit				Italian Crossbow Militia
+unit				Italian Spear Militia
+unit				Italian Spear Militia
+
+rebel_type			Corsican_Rebels
+category			peasant_revolt
+chance				3
+description			Corsican_Rebels
+unit				Genoese Ducal Guard
+unit				Condottieri Heavy Cavalry
+unit				Italian Pavise Spearmen
+unit				Dismounted Armigeri
+unit				Italian Crossbow Militia
+unit				Italian Crossbow Militia
+unit				Italian Spear Militia
+unit				Italian Spear Militia
+
+rebel_type			Kurdish_Rebels
+category			peasant_revolt
+chance				3
+description			Kurdish_Rebels
+unit				Clan Lancers
+unit				Clan Lancers
+unit				Kurdish Javelinmen
+unit				Kurdish Javelinmen
+unit				Kurdish Javelinmen
+unit				Turkmen Axemen
+unit				Armenian Archers
+unit				Armenian Spearmen
+
+rebel_type			Arab_Rebels
+category			peasant_revolt
+chance				3
+description			Arab_Rebels
+unit				Shaykh Kinsmen
+unit				Bedouin Cavalry
+unit				Bedouin Cavalry
+unit				Hajjan Camel Riders
+unit				Hajjan Camel Riders
+unit				Arab Cavalry
+unit				Arab Auxiliaries
+unit				Arab Auxiliaries
+
+rebel_type			Pontic_Rebels
+category			peasant_revolt
+chance				3
+description			Pontic_Rebels
+unit				Chaldian Akritai
+unit				Viglai Hippeis
+unit				Laz Irregulars
+unit				Laz Irregulars
+unit				Kontaratoi
+unit				Kontaratoi
+unit				Toxotai
+unit				Tzangratores
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;political entities
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+
+rebel_type			Duchy_of_Split_Rebels
+category			peasant_revolt
+chance				3
+description			Duchy_of_Split_Rebels
+unit				Late Royal Banderium
+unit				Croatian Banderium
+unit				Croatian Familiares
+unit				Croatian Crossbow Militia
+unit				Dinaric Archers
+unit				Uskok Arquebusiers
+unit				Balkan Peasant Spearmen
+unit				Balkan Peasant Spearmen
+
+rebel_type			Duchy_of_Zachlumia_Rebels
+category			peasant_revolt
+chance				3
+description			Duchy_of_Zachlumia_Rebels
+unit				Bosnian Bodyguard
+unit				Bosnian Light Lancers
+unit				Bosnian Light Lancers
+unit				Bosnian Crossbowmen
+unit				Bosnian Archers
+unit				Bosnian Archers
+unit				Balkan Peasant Spearmen
+unit				Balkan Peasant Spearmen
+
+rebel_type			Principality_of_Zeta_Rebels
+category			peasant_revolt
+chance				3
+description			Principality_of_Zeta_Rebels
+unit				Serbian Bodyguard
+unit				Serbian Gusars
+unit				Serbian Gusars
+unit				Serbian Halberdiers
+unit				Serbian Spearmen
+unit				Serbian Crossbowmen
+unit				Serbian Bowmen
+unit				Krajisnici
+unit				Krajisnici
+
+rebel_type			Lordship_of_Prilep_Rebels
+category			peasant_revolt
+chance				3
+description			Lordship_of_Prilep_Rebels
+unit				Serbian Bodyguard
+unit				Serbian Gusars
+unit				Serbian Gusars
+unit				Serbian Halberdiers
+unit				Serbian Spearmen
+unit				Serbian Crossbowmen
+unit				Serbian Bowmen
+unit				Krajisnici
+unit				Krajisnici
+
+rebel_type			Principality_of_Velbazd_Rebels
+category			peasant_revolt
+chance				3
+description			Principality_of_Velbazd_Rebels
+unit				Serbian Bodyguard
+unit				Serbian Gusars
+unit				Serbian Gusars
+unit				Serbian Halberdiers
+unit				Serbian Spearmen
+unit				Serbian Crossbowmen
+unit				Serbian Bowmen
+unit				Krajisnici
+unit				Krajisnici
+
+rebel_type			Kingdom_of_Lower_Syrmia_Rebels
+category			peasant_revolt
+chance				3
+description			Kingdom_of_Lower_Syrmia_Rebels
+unit				Late Royal Banderium
+unit				Baronial Banderium
+unit				Castle Spearmen
+unit				Saxon Halberdiers
+unit				Hungarian Crossbow Militia
+unit				Hungarian Crossbow Militia
+unit				Hungarian Spear Militia
+unit				Hungarian Spear Militia
+
+rebel_type			Tsardom_of_Bdin_Rebels
+category			peasant_revolt
+chance				3
+description			Tsardom_of_Bdin_Rebels
+unit				Bolyars
+unit				Bulgarian Retainers
+unit				Voynuk Auxiliaries
+unit				Hajduks
+unit				Bulgarian Bowmen
+unit				Streltsi
+unit				Bulgarian Javelinmen
+unit				Bulgarian Town Watch
+
+rebel_type			Lordship_of_Lovets_Rebels
+category			peasant_revolt
+chance				3
+description			Lordship_of_Lovets_Rebels
+unit				Bolyars
+unit				Bulgarian Retainers
+unit				Voynuk Auxiliaries
+unit				Hajduks
+unit				Bulgarian Bowmen
+unit				Streltsi
+unit				Bulgarian Javelinmen
+unit				Bulgarian Town Watch
+
+rebel_type			Despotate_of_Dobrudzha_Rebels
+category			peasant_revolt
+chance				3
+description			Despotate_of_Dobrudzha_Rebels
+unit				Bolyars
+unit				Bulgarian Retainers
+unit				Voynuk Auxiliaries
+unit				Hajduks
+unit				Bulgarian Bowmen
+unit				Streltsi
+unit				Bulgarian Javelinmen
+unit				Bulgarian Town Watch
+
+rebel_type			Zealots_of_Thessalonica_Rebels
+category			peasant_revolt
+chance				3
+description			Zealots_of_Thessalonica_Rebels
+unit				Oikeioi
+unit				Dynatoi Nobles
+unit				Spathatoi Swordsmen
+unit				Spathatoi Swordsmen
+unit				Tzangratores
+unit				Tzangratores
+unit				Kontaratoi
+unit				Kontaratoi
+
+rebel_type			Despotate_of_Valona_Rebels
+category			peasant_revolt
+chance				3
+description			Despotate_of_Valona_Rebels
+unit				Oikeioi
+unit				Dynatoi Nobles
+unit				Tsakones Guards
+unit				Kontaratoi
+unit				Kontaratoi
+unit				Peltastai Javelinmen
+unit				Peltastai Javelinmen
+unit				Toxotai
+unit				Tzangratores
+
+rebel_type			Despotate_of_Epirus_Rebels
+category			peasant_revolt
+chance				3
+description			Despotate_of_Epirus_Rebels
+unit				Oikeioi
+unit				Frankish Knights
+unit				Tsakones Guards
+unit				Kontaratoi
+unit				Kontaratoi
+unit				Peltastai Javelinmen
+unit				Peltastai Javelinmen
+unit				Toxotai
+unit				Latin Crossbowmen
+
+rebel_type			Archbishopric_of_Patras
+category			peasant_revolt
+chance				3
+description			Archbishopric_of_Patras
+unit				Oikeioi
+unit				Frankish Knights
+unit				Tsakones Guards
+unit				Kontaratoi
+unit				Kontaratoi
+unit				Peltastai Javelinmen
+unit				Peltastai Javelinmen
+unit				Toxotai
+unit				Latin Crossbowmen
+
+rebel_type			Principality_of_Achaia
+category			peasant_revolt
+chance				3
+description			Principality_of_Achaia
+unit				Oikeioi
+unit				Frankish Knights
+unit				Tsakones Guards
+unit				Kontaratoi
+unit				Kontaratoi
+unit				Peltastai Javelinmen
+unit				Peltastai Javelinmen
+unit				Toxotai
+unit				Latin Crossbowmen
+
+rebel_type			Despotate_of_Morea
+category			peasant_revolt
+chance				3
+description			Despotate_of_Morea
+unit				Oikeioi
+unit				Dynatoi Nobles
+unit				Tsakones Guards
+unit				Kontaratoi
+unit				Kontaratoi
+unit				Peltastai Javelinmen
+unit				Peltastai Javelinmen
+unit				Toxotai
+unit				Tzangratores
+
+rebel_type			Duchy_of_Fagaras_Rebels
+category			peasant_revolt
+chance				3
+description			Duchy_of_Fagaras_Rebels
+unit				Garda Domneasca
+unit				Boieri
+unit				Mosneni Warband
+unit				Maciucari Macemen
+unit				Mosneni Archers
+unit				Mosneni Archers
+unit				Strajeri Watchmen
+unit				Strajeri Watchmen
+
+rebel_type			Banate_of_Severin_Rebels
+category			peasant_revolt
+chance				3
+description			Banate_of_Severin_Rebels
+unit				Garda Domneasca
+unit				Boieri
+unit				Mosneni Warband
+unit				Maciucari Macemen
+unit				Mosneni Archers
+unit				Mosneni Archers
+unit				Strajeri Watchmen
+unit				Strajeri Watchmen
+
+rebel_type			Principality_of_Galicia-Volhynia_Rebels
+category			peasant_revolt
+chance				3
+description			Principality_of_Galicia-Volhynia_Rebels
+unit				Lithuanian Boyars
+unit				Russian Vityaz Cavalry
+unit				Lithuanian Spearmen
+unit				Dismounted Druzhina
+unit				Razesi Archers
+unit				Razesi Archers
+unit				Ruthenian Spearmen
+unit				Ruthenian Spearmen
+
+rebel_type			Patriarchate_of_Aquileia_Rebels
+category			peasant_revolt
+chance				3
+description			Patriarchate_of_Aquileia_Rebels
+unit				Excusati Guard
+unit				Condottieri Heavy Cavalry
+unit				Italian Pavise Spearmen
+unit				Dismounted Armigeri
+unit				Italian Crossbow Militia
+unit				Condotta Handgunners
+unit				Italian Spear Militia
+unit				Italian Spear Militia
+
+rebel_type			Signoria_of_Treviso_Rebels
+category			peasant_revolt
+chance				3
+description			Signoria_of_Treviso_Rebels
+unit				Excusati Guard
+unit				Condottieri Heavy Cavalry
+unit				Italian Pavise Spearmen
+unit				Ronconieri Militia
+unit				Italian Crossbow Militia
+unit				Condotta Handgunners
+unit				Italian Spear Militia
+unit				Italian Spear Militia
+
+rebel_type			Commune_of_Padua_Rebels
+category			peasant_revolt
+chance				3
+description			Commune_of_Padua_Rebels
+unit				Excusati Guard
+unit				Condottieri Heavy Cavalry
+unit				Italian Pavise Spearmen
+unit				Ronconieri Militia
+unit				Italian Crossbow Militia
+unit				Condotta Handgunners
+unit				Italian Spear Militia
+unit				Italian Spear Militia
+
+rebel_type			Signoria_of_Vicenza_Rebels
+category			peasant_revolt
+chance				3
+description			Signoria_of_Vicenza_Rebels
+unit				Excusati Guard
+unit				Condottieri Heavy Cavalry
+unit				Italian Pavise Spearmen
+unit				Ronconieri Militia
+unit				Italian Crossbow Militia
+unit				Condotta Handgunners
+unit				Italian Spear Militia
+unit				Italian Spear Militia
+
+rebel_type			Commune_of_Verona_Rebels
+category			peasant_revolt
+chance				3
+description			Commune_of_Verona_Rebels
+unit				Excusati Guard
+unit				Condottieri Heavy Cavalry
+unit				Italian Pavise Spearmen
+unit				Ronconieri Militia
+unit				Italian Crossbow Militia
+unit				Condotta Handgunners
+unit				Italian Spear Militia
+unit				Italian Spear Militia
+
+rebel_type			Signoria_of_Brescia_Rebels
+category			peasant_revolt
+chance				3
+description			Signoria_of_Brescia_Rebels
+unit				Late Famiglia Ducale
+unit				Condottieri Heavy Cavalry
+unit				Italian Pavise Spearmen
+unit				Ronconieri Milanesi
+unit				Italian Crossbow Militia
+unit				Condotta Handgunners
+unit				Italian Spear Militia
+unit				Italian Spear Militia
+
+rebel_type			Signoria_of_Piacenza_Rebels
+category			peasant_revolt
+chance				3
+description			Signoria_of_Piacenza_Rebels
+unit				Late Famiglia Ducale
+unit				Condottieri Heavy Cavalry
+unit				Italian Pavise Spearmen
+unit				Ronconieri Milanesi
+unit				Italian Crossbow Militia
+unit				Condotta Handgunners
+unit				Italian Spear Militia
+unit				Italian Spear Militia
+
+rebel_type			County_of_Como_Rebels
+category			peasant_revolt
+chance				3
+description			County_of_Como_Rebels
+unit				Late Famiglia Ducale
+unit				Condottieri Heavy Cavalry
+unit				Italian Pavise Spearmen
+unit				Ronconieri Milanesi
+unit				Italian Crossbow Militia
+unit				Condotta Handgunners
+unit				Italian Spear Militia
+unit				Italian Spear Militia
+
+rebel_type			County_of_Asti_Rebels
+category			peasant_revolt
+chance				3
+description			County_of_Asti_Rebels
+unit				Late Famiglia Ducale
+unit				Condottieri Heavy Cavalry
+unit				Italian Pavise Spearmen
+unit				Ronconieri Militia
+unit				Italian Crossbow Militia
+unit				Condotta Handgunners
+unit				French Spearmen
+unit				French Spearmen
+
+rebel_type			Commune_of_Parma_Rebels
+category			peasant_revolt
+chance				3
+description			Commune_of_Parma_Rebels
+unit				Late Famiglia Ducale
+unit				Condottieri Heavy Cavalry
+unit				Italian Pavise Spearmen
+unit				Ronconieri Militia
+unit				Italian Crossbow Militia
+unit				Condotta Handgunners
+unit				Italian Spear Militia
+unit				Italian Spear Militia
+
+rebel_type			Duchy_of_Modena_Rebels
+category			peasant_revolt
+chance				3
+description			Duchy_of_Modena_Rebels
+unit				Late Italian Bodyguard
+unit				Condottieri Heavy Cavalry
+unit				Italian Pavise Spearmen
+unit				Ronconieri Militia
+unit				Italian Crossbow Militia
+unit				Condotta Handgunners
+unit				Italian Spear Militia
+unit				Italian Spear Militia
+
+rebel_type			Duchy_of_Ferrara_Rebels
+category			peasant_revolt
+chance				3
+description			Duchy_of_Ferrara_Rebels
+unit				Late Italian Bodyguard
+unit				Condottieri Heavy Cavalry
+unit				Italian Pavise Spearmen
+unit				Dismounted Armigeri
+unit				Italian Crossbow Militia
+unit				Condotta Handgunners
+unit				Italian Spear Militia
+unit				Italian Spear Militia
+
+rebel_type			Signoria_of_Bologna_Rebels
+category			peasant_revolt
+chance				3
+description			Signoria_of_Bologna_Rebels
+unit				Late Italian Bodyguard
+unit				Condottieri Heavy Cavalry
+unit				Italian Pavise Spearmen
+unit				Dismounted Armigeri
+unit				Italian Crossbow Militia
+unit				Condotta Handgunners
+unit				Italian Spear Militia
+unit				Italian Spear Militia
+
+rebel_type			Republic_of_Lucca_Rebels
+category			peasant_revolt
+chance				3
+description			Republic_of_Lucca_Rebels
+unit				Late Italian Bodyguard
+unit				Condottieri Heavy Cavalry
+unit				Italian Pavise Spearmen
+unit				Dismounted Armigeri
+unit				Italian Crossbow Militia
+unit				Condotta Handgunners
+unit				Italian Spear Militia
+unit				Italian Spear Militia
+
+rebel_type			Republic_of_Pisa_Rebels
+category			peasant_revolt
+chance				3
+description			Republic_of_Pisa_Rebels
+unit				Late Italian Bodyguard
+unit				Signori Noble Cavalry
+unit				Italian Pavise Spearmen
+unit				Dismounted Armigeri
+unit				Pisan Archers
+unit				Pisan Archers
+unit				Italian Spear Militia
+unit				Italian Spear Militia
+
+rebel_type			Republic_of_Siena_Rebels
+category			peasant_revolt
+chance				3
+description			Republic_of_Siena_Rebels
+unit				Late Italian Bodyguard
+unit				Signori Noble Cavalry
+unit				Italian Pavise Spearmen
+unit				Dismounted Armigeri
+unit				Sienese Pavise Crossbowmen
+unit				Sienese Pavise Crossbowmen
+unit				Sienese Handgunners
+unit				Italian Spear Militia
+
+rebel_type			Duchy_of_Urbino_Rebels
+category			peasant_revolt
+chance				3
+description			Duchy_of_Urbino_Rebels
+unit				Late Italian Bodyguard
+unit				Condottieri Heavy Cavalry
+unit				Italian Pavise Spearmen
+unit				Dismounted Armigeri
+unit				Italian Crossbow Militia
+unit				Condotta Handgunners
+unit				Italian Spear Militia
+unit				Italian Spear Militia
+
+rebel_type			March_of_Ancona_Rebels
+category			peasant_revolt
+chance				3
+description			March_of_Ancona_Rebels
+unit				Late Italian Bodyguard
+unit				Condottieri Heavy Cavalry
+unit				Italian Pavise Spearmen
+unit				Dismounted Armigeri
+unit				Italian Crossbow Militia
+unit				Condotta Handgunners
+unit				Italian Spear Militia
+unit				Italian Spear Militia
+
+rebel_type			Signoria_of_Perugia_Rebels
+category			peasant_revolt
+chance				3
+description			Signoria_of_Perugia_Rebels
+unit				Late Italian Bodyguard
+unit				Condottieri Heavy Cavalry
+unit				Italian Pavise Spearmen
+unit				Dismounted Armigeri
+unit				Italian Crossbow Militia
+unit				Condotta Handgunners
+unit				Italian Spear Militia
+unit				Italian Spear Militia
+
+rebel_type			Duchy_of_Spoleto_Rebels
+category			peasant_revolt
+chance				3
+description			Duchy_of_Spoleto_Rebels
+unit				Late Italian Bodyguard
+unit				Condottieri Heavy Cavalry
+unit				Italian Pavise Spearmen
+unit				Dismounted Armigeri
+unit				Italian Crossbow Militia
+unit				Condotta Handgunners
+unit				Italian Spear Militia
+unit				Italian Spear Militia
+
+rebel_type			Principality_of_Salerno_Rebels
+category			peasant_revolt
+chance				3
+description			Principality_of_Salerno_Rebels
+unit				Late Italian Bodyguard
+unit				Condottieri Heavy Cavalry
+unit				Italian Pavise Spearmen
+unit				Dismounted Armigeri
+unit				Italian Crossbow Militia
+unit				Condotta Handgunners
+unit				Italian Spear Militia
+unit				Italian Spear Militia
+
+rebel_type			Principality_of_Taranto_Rebels
+category			peasant_revolt
+chance				3
+description			Principality_of_Taranto_Rebels
+unit				Late Italian Bodyguard
+unit				Condottieri Heavy Cavalry
+unit				Italian Pavise Spearmen
+unit				Dismounted Armigeri
+unit				Italian Crossbow Militia
+unit				Condotta Handgunners
+unit				Italian Spear Militia
+unit				Italian Spear Militia
+
+rebel_type			Duchy_of_Carniola_Rebels
+category			peasant_revolt
+chance				3
+description			Duchy_of_Carniola_Rebels
+unit				Austrian Late Bodyguard
+unit				Ritters
+unit				Dienstleute Infantry
+unit				Burg Crossbowmen
+unit				Burg Crossbowmen
+unit				Burg Halberdiers
+unit				Burg Spearmen
+unit				Burg Spearmen
+
+rebel_type			Duchy_of_Carinthia_Rebels
+category			peasant_revolt
+chance				3
+description			Duchy_of_Carinthia_Rebels
+unit				Austrian Late Bodyguard
+unit				Ritters
+unit				Dienstleute Infantry
+unit				Burg Crossbowmen
+unit				Burg Crossbowmen
+unit				Burg Halberdiers
+unit				Burg Spearmen
+unit				Burg Spearmen
+
+rebel_type			Duchy_of_Styria_Rebels
+category			peasant_revolt
+chance				3
+description			Duchy_of_Styria_Rebels
+unit				Austrian Late Bodyguard
+unit				Ritters
+unit				Dienstleute Infantry
+unit				Burg Crossbowmen
+unit				Burg Crossbowmen
+unit				Burg Halberdiers
+unit				Burg Spearmen
+unit				Burg Spearmen
+
+rebel_type			Archbishopric_of_Salzburg_Rebels
+category			peasant_revolt
+chance				3
+description			Archbishopric_of_Salzburg_Rebels
+unit				Austrian Late Bodyguard
+unit				Ritters
+unit				Dienstleute Infantry
+unit				Burg Crossbowmen
+unit				Burg Crossbowmen
+unit				Burg Halberdiers
+unit				Burg Spearmen
+unit				Burg Spearmen
+
+rebel_type			County_of_Tyrol_Rebels
+category			peasant_revolt
+chance				3
+description			County_of_Tyrol_Rebels
+unit				Austrian Late Bodyguard
+unit				Ritters
+unit				Dienstleute Infantry
+unit				Burg Crossbowmen
+unit				Burg Crossbowmen
+unit				Burg Halberdiers
+unit				Burg Spearmen
+unit				Burg Spearmen
+
+rebel_type			Bishopric_of_Chur_Rebels
+category			peasant_revolt
+chance				3
+description			Bishopric_of_Chur_Rebels
+unit				Bannerwacht Bodyguard
+unit				Landwehr Pikemen
+unit				Fussstreithammer Infantry
+unit				Fussstreithammer Infantry
+unit				Landwehr Halberdiers
+unit				Landwehr Halberdiers
+unit				Swiss Crossbowmen
+unit				Swiss Crossbowmen
+
+rebel_type			Bohemian_Rebels
+category			peasant_revolt
+chance				3
+description			Bohemian_Rebels
+unit				Bohemian Bodyguard
+unit				Ritters
+unit				Castle Spearmen
+unit				Hussite Halberdiers
+unit				Hussite Pavise Handgunners
+unit				Burg Crossbowmen
+unit				Burg Spearmen
+unit				Bohemian Flailmen
+
+rebel_type			Polish_Rebels
+category			peasant_revolt
+chance				3
+description			Polish_Rebels
+unit				Bohemian Bodyguard
+unit				Polish Knights
+unit				Dienstleute Infantry
+unit				Austrian Heavy Crossbowmen
+unit				Burg Crossbowmen
+unit				Burg Halberdiers
+unit				Pavise Spearmen
+unit				Burg Spearmen
+
+rebel_type			Margravate_of_Moravia_Rebels
+category			peasant_revolt
+chance				3
+description			Margravate_of_Moravia_Rebels
+unit				Bohemian Bodyguard
+unit				Ritters
+unit				Castle Spearmen
+unit				Hussite Halberdiers
+unit				Hussite Pavise Handgunners
+unit				Burg Crossbowmen
+unit				Burg Spearmen
+unit				Bohemian Flailmen
+
+rebel_type			Duchy_of_Silesia_Rebels
+category			peasant_revolt
+chance				3
+description			Duchy_of_Silesia_Rebels
+unit				Bohemian Bodyguard
+unit				Silesian Retainers
+unit				Silesian Retainers
+unit				Castle Spearmen
+unit				Burg Crossbowmen
+unit				Burg Crossbowmen
+unit				Burg Spearmen
+unit				Burg Halberdiers
+
+rebel_type			Duchy_of_Bavaria_Rebels
+category			peasant_revolt
+chance				3
+description			Duchy_of_Bavaria_Rebels
+unit				Austrian Late Bodyguard
+unit				Ritters
+unit				Dienstleute Infantry
+unit				Burg Crossbowmen
+unit				Burg Crossbowmen
+unit				Burg Halberdiers
+unit				Burg Spearmen
+unit				Burg Spearmen
+
+rebel_type			Prince-Bishopric_of_Constance_Rebels
+category			peasant_revolt
+chance				3
+description			Prince-Bishopric_of_Constance_Rebels
+unit				Bannerwacht Bodyguard
+unit				Landwehr Pikemen
+unit				Landwehr Pikemen
+unit				Fussstreithammer Infantry
+unit				Landwehr Halberdiers
+unit				Landwehr Halberdiers
+unit				Swiss Crossbowmen
+unit				Swiss Crossbowmen
+
+rebel_type			Duchy_of_Wurttemberg_Rebels
+category			peasant_revolt
+chance				3
+description			Duchy_of_Wurttemberg_Rebels
+unit				Austrian Late Bodyguard
+unit				Ritters
+unit				Dienstleute Infantry
+unit				Burg Crossbowmen
+unit				Burg Crossbowmen
+unit				Burg Halberdiers
+unit				Burg Spearmen
+unit				Burg Spearmen
+
+rebel_type			Beylik_of_Karesi_Rebels
+category			peasant_revolt
+chance				3
+description			Beylik_of_Karesi_Rebels
+unit				Silahdar Corps
+unit				Sipahi Lancers
+unit				Yayas
+unit				Sipahi Horse Archers
+unit				Turkmen Tribal Horsemen
+unit				Turkmen Tribal Horsemen
+unit				Piyade Halberdiers
+unit				Piyade Halberdiers
+
+rebel_type			Beylik_of_Saruhan_Rebels
+category			peasant_revolt
+chance				3
+description			Beylik_of_Saruhan_Rebels
+unit				Aydinid Candar
+unit				Faris Lancers
+unit				Askari Horse Archers
+unit				Askari Horse Archers
+unit				Chapulchu Horse Archers
+unit				Chapulchu Horse Archers
+unit				Tirpanlu Guardsmen
+unit				Tirpanlu Guardsmen
+
+rebel_type			Beylik_of_Mentese_Rebels
+category			peasant_revolt
+chance				3
+description			Beylik_of_Mentese_Rebels
+unit				Aydinid Candar
+unit				Faris Lancers
+unit				Askari Horse Archers
+unit				Askari Horse Archers
+unit				Chapulchu Horse Archers
+unit				Chapulchu Horse Archers
+unit				Tirpanlu Guardsmen
+unit				Tirpanlu Guardsmen
+
+rebel_type			Beylik_of_Teke_Rebels
+category			peasant_revolt
+chance				3
+description			Beylik_of_Teke_Rebels
+unit				Aydinid Candar
+unit				Faris Lancers
+unit				Askari Horse Archers
+unit				Askari Horse Archers
+unit				Chapulchu Horse Archers
+unit				Chapulchu Horse Archers
+unit				Tirpanlu Guardsmen
+unit				Tirpanlu Guardsmen
+
+rebel_type			Beylik_of_Ladik_Rebels
+category			peasant_revolt
+chance				3
+description			Beylik_of_Ladik_Rebels
+unit				Aydinid Candar
+unit				Faris Lancers
+unit				Askari Horse Archers
+unit				Askari Horse Archers
+unit				Chapulchu Horse Archers
+unit				Chapulchu Horse Archers
+unit				Tirpanlu Guardsmen
+unit				Tirpanlu Guardsmen
+
+rebel_type			Beylik_of_Hamid_Rebels
+category			peasant_revolt
+chance				3
+description			Beylik_of_Hamid_Rebels
+unit				Karamanid Candar
+unit				Mamluk Cavalry
+unit				Kul Horse Archers
+unit				Kul Horse Archers
+unit				Fityan Braves
+unit				Fityan Braves
+unit				Yaya Spearmen
+unit				Igdish Spearmen
+
+rebel_type			Beylik_of_Sahib_Ata_Rebels
+category			peasant_revolt
+chance				3
+description			Beylik_of_Sahib_Ata_Rebels
+unit				Karamanid Candar
+unit				Mamluk Cavalry
+unit				Kul Horse Archers
+unit				Kul Horse Archers
+unit				Fityan Braves
+unit				Fityan Braves
+unit				Yaya Spearmen
+unit				Igdish Spearmen
+
+rebel_type			Beylik_of_Eshref_Rebels
+category			peasant_revolt
+chance				3
+description			Beylik_of_Eshref_Rebels
+unit				Karamanid Candar
+unit				Mamluk Cavalry
+unit				Kul Horse Archers
+unit				Kul Horse Archers
+unit				Fityan Braves
+unit				Fityan Braves
+unit				Yaya Spearmen
+unit				Igdish Spearmen
+
+rebel_type			Beylik_of_Germiyan_Rebels
+category			peasant_revolt
+chance				3
+description			Beylik_of_Germiyan_Rebels
+unit				Silahdar Corps
+unit				Sipahi Lancers
+unit				Yayas
+unit				Sipahi Horse Archers
+unit				Turkmen Tribal Horsemen
+unit				Turkmen Tribal Horsemen
+unit				Piyade Halberdiers
+unit				Piyade Halberdiers
+
+rebel_type			Beylik_of_Ahi_Rebels
+category			peasant_revolt
+chance				3
+description			Beylik_of_Ahi_Rebels
+unit				Silahdar Corps
+unit				Sipahi Lancers
+unit				Yayas
+unit				Sipahi Horse Archers
+unit				Turkmen Tribal Horsemen
+unit				Turkmen Tribal Horsemen
+unit				Ahi Brotherhood Warriors
+unit				Ahi Brotherhood Warriors
+
+rebel_type			Beylik_of_Candar_Rebels
+category			peasant_revolt
+chance				3
+description			Beylik_of_Candar_Rebels
+unit				Silahdar Corps
+unit				Sipahi Lancers
+unit				Yayas
+unit				Sipahi Horse Archers
+unit				Turkmen Tribal Horsemen
+unit				Turkmen Tribal Horsemen
+unit				Piyade Halberdiers
+unit				Piyade Halberdiers
+
+rebel_type			Duchy_of_Naxos_Rebels
+category			peasant_revolt
+chance				3
+description			Duchy_of_Naxos_Rebels
+unit				Excusati Guard
+unit				Kavallairoi Lancers
+unit				Italian Pavise Spearmen
+unit				Oikonomiai Javelin Cavalry
+unit				Toxotai
+unit				Toxotai
+unit				Kontaratoi
+unit				Italian Spear Militia
+
+rebel_type			Triarchy_of_Negroponte_Rebels
+category			peasant_revolt
+chance				3
+description			Triarchy_of_Negroponte_Rebels
+unit				Excusati Guard
+unit				Kavallairoi Lancers
+unit				Italian Pavise Spearmen
+unit				Oikonomiai Javelin Cavalry
+unit				Toxotai
+unit				Toxotai
+unit				Kontaratoi
+unit				Italian Spear Militia
+
+rebel_type			Lordship_of_Chios_Rebels
+category			peasant_revolt
+chance				3
+description			Lordship_of_Chios_Rebels
+unit				Genoese Ducal Guard
+unit				Kavallairoi Lancers
+unit				Italian Pavise Spearmen
+unit				Oikonomiai Javelin Cavalry
+unit				Toxotai
+unit				Toxotai
+unit				Kontaratoi
+unit				Italian Spear Militia
+
+rebel_type			Lordship_of_Lesbos_Rebels
+category			peasant_revolt
+chance				3
+description			Lordship_of_Lesbos_Rebels
+unit				Oikeioi
+unit				Kavallairoi Lancers
+unit				Tsakones Guards
+unit				Kontaratoi
+unit				Kontaratoi
+unit				Peltastai Javelinmen
+unit				Peltastai Javelinmen
+unit				Toxotai
+unit				Tzangratores
+
+rebel_type			Kingdom_of_Cyprus_Rebels
+category			peasant_revolt
+chance				3
+description			Kingdom_of_Cyprus_Rebels
+unit				French Knights
+unit				Frankish Knights
+unit				Dismounted Frankish Knights
+unit				Dismounted Frankish Knights
+unit				Latin Crossbowmen
+unit				Latin Crossbowmen
+unit				French Spearmen
+unit				French Spearmen
+
+rebel_type			Giudicato_of_Cagliari_Rebels
+category			peasant_revolt
+chance				3
+description			Giudicato_of_Cagliari_Rebels
+unit				Late Aragonese Bodyguard
+unit				Signori Noble Cavalry
+unit				Italian Pavise Spearmen
+unit				Dismounted Armigeri
+unit				Italian Crossbow Militia
+unit				Italian Crossbow Militia
+unit				Italian Spear Militia
+unit				Italian Spear Militia
+
+rebel_type			County_of_Gorizia_Rebels
+category			peasant_revolt
+chance				3
+description			County_of_Gorizia_Rebels
+unit				Austrian Late Bodyguard
+unit				Ritters
+unit				Dienstleute Infantry
+unit				Burg Crossbowmen
+unit				Burg Crossbowmen
+unit				Burg Halberdiers
+unit				Burg Spearmen
+unit				Burg Spearmen
+
+rebel_type			County_of_Cilli_Rebels
+category			peasant_revolt
+chance				3
+description			County_of_Cilli_Rebels
+unit				Austrian Late Bodyguard
+unit				Cillian Knights
+unit				Dienstleute Infantry
+unit				Burg Crossbowmen
+unit				Burg Crossbowmen
+unit				Burg Halberdiers
+unit				Burg Spearmen
+unit				Burg Spearmen
+
+rebel_type			County_of_Freiburg_Rebels
+category			peasant_revolt
+chance				3
+description			County_of_Freiburg_Rebels
+unit				Austrian Late Bodyguard
+unit				Ritters
+unit				Dienstleute Infantry
+unit				Burg Crossbowmen
+unit				Burg Crossbowmen
+unit				Burg Halberdiers
+unit				Burg Spearmen
+unit				Burg Spearmen
+
+rebel_type			Burgraviate_of_Nuremberg_Rebels
+category			peasant_revolt
+chance				3
+description			Burgraviate_of_Nuremberg_Rebels
+unit				Austrian Late Bodyguard
+unit				Ritters
+unit				Dienstleute Infantry
+unit				Burg Crossbowmen
+unit				Burg Crossbowmen
+unit				Burg Halberdiers
+unit				Burg Spearmen
+unit				Burg Spearmen
+
+rebel_type			Bishopric_of_Strassburg_Rebels
+category			peasant_revolt
+chance				3
+description			Bishopric_of_Strassburg_Rebels
+unit				Austrian Late Bodyguard
+unit				Ritters
+unit				Dienstleute Infantry
+unit				Burg Crossbowmen
+unit				Burg Crossbowmen
+unit				Burg Halberdiers
+unit				Burg Spearmen
+unit				Burg Spearmen
+
+rebel_type			Duchy_of_Milan_Rebels
+category			peasant_revolt
+chance				3
+description			Duchy_of_Milan_Rebels
+unit				Late Famiglia Ducale
+unit				Condottieri Heavy Cavalry
+unit				Italian Pavise Spearmen
+unit				Ronconieri Milanesi
+unit				Italian Crossbow Militia
+unit				Condotta Handgunners
+unit				Italian Spear Militia
+unit				Italian Spear Militia
+
+rebel_type			Signoria_of_Vicenza_Rebels
+category			peasant_revolt
+chance				3
+description			Signoria_of_Vicenza_Rebels
+unit				Late Famiglia Ducale
+unit				Condottieri Heavy Cavalry
+unit				Italian Pavise Spearmen
+unit				Ronconieri Milanesi
+unit				Italian Crossbow Militia
+unit				Condotta Handgunners
+unit				Italian Spear Militia
+unit				Italian Spear Militia
+
+rebel_type			Signoria_of_Rovigo_Rebels
+category			peasant_revolt
+chance				3
+description			Signoria_of_Rovigo_Rebels
+unit				Late Famiglia Ducale
+unit				Condottieri Heavy Cavalry
+unit				Italian Pavise Spearmen
+unit				Ronconieri Milanesi
+unit				Italian Crossbow Militia
+unit				Condotta Handgunners
+unit				Italian Spear Militia
+unit				Italian Spear Militia
+
+rebel_type			Lordship_of_Pontremoli_Rebels
+category			peasant_revolt
+chance				3
+description			Lordship_of_Pontremoli_Rebels
+unit				Late Famiglia Ducale
+unit				Condottieri Heavy Cavalry
+unit				Italian Pavise Spearmen
+unit				Ronconieri Milanesi
+unit				Italian Crossbow Militia
+unit				Condotta Handgunners
+unit				Italian Spear Militia
+unit				Italian Spear Militia
+
+rebel_type			March_of_Montferrat_Rebels
+category			peasant_revolt
+chance				3
+description			March_of_Montferrat_Rebels
+unit				Late Famiglia Ducale
+unit				Condottieri Heavy Cavalry
+unit				Italian Pavise Spearmen
+unit				Ronconieri Milanesi
+unit				Italian Crossbow Militia
+unit				Condotta Handgunners
+unit				Italian Spear Militia
+unit				Italian Spear Militia
+
+rebel_type			Republic_of_Genoa_Rebels
+category			peasant_revolt
+chance				3
+description			Republic_of_Genoa_Rebels
+unit				Genoese Ducal Guard
+unit				Condottieri Heavy Cavalry
+unit				Italian Pavise Spearmen
+unit				Dismounted Armigeri
+unit				Genoese Pavise Crossbowmen
+unit				Genoese Pavise Crossbowmen
+unit				Italian Spear Militia
+unit				Italian Spear Militia
+
+rebel_type			Signoria_of_Mantova_Rebels
+category			peasant_revolt
+chance				3
+description			Signoria_of_Mantova_Rebels
+unit				Late Italian Bodyguard
+unit				Condottieri Heavy Cavalry
+unit				Italian Pavise Spearmen
+unit				Dismounted Armigeri
+unit				Italian Crossbow Militia
+unit				Condotta Handgunners
+unit				Italian Spear Militia
+unit				Italian Spear Militia
+
+rebel_type			Signoria_of_Forli_Rebels
+category			peasant_revolt
+chance				3
+description			Signoria_of_Forli_Rebels
+unit				Late Italian Bodyguard
+unit				Condottieri Heavy Cavalry
+unit				Italian Pavise Spearmen
+unit				Dismounted Armigeri
+unit				Italian Crossbow Militia
+unit				Condotta Handgunners
+unit				Italian Spear Militia
+unit				Italian Spear Militia
+
+rebel_type			Signoria_of_Rimini_Rebels
+category			peasant_revolt
+chance				3
+description			Signoria_of_Rimini_Rebels
+unit				Late Italian Bodyguard
+unit				Condottieri Heavy Cavalry
+unit				Italian Pavise Spearmen
+unit				Dismounted Armigeri
+unit				Italian Crossbow Militia
+unit				Condotta Handgunners
+unit				Italian Spear Militia
+unit				Italian Spear Militia
+
+rebel_type			Signoria_of_Ascoli_Rebels
+category			peasant_revolt
+chance				3
+description			Signoria_of_Ascoli_Rebels
+unit				Late Italian Bodyguard
+unit				Condottieri Heavy Cavalry
+unit				Italian Pavise Spearmen
+unit				Dismounted Armigeri
+unit				Italian Crossbow Militia
+unit				Condotta Handgunners
+unit				Italian Spear Militia
+unit				Italian Spear Militia
+
+rebel_type			Signoria_of_Ravenna_Rebels
+category			peasant_revolt
+chance				3
+description			Signoria_of_Ravenna_Rebels
+unit				Late Italian Bodyguard
+unit				Condottieri Heavy Cavalry
+unit				Italian Pavise Spearmen
+unit				Dismounted Armigeri
+unit				Italian Crossbow Militia
+unit				Condotta Handgunners
+unit				Italian Spear Militia
+unit				Italian Spear Militia
+
+rebel_type			Republic_of_Florence_Rebels
+category			peasant_revolt
+chance				3
+description			Republic_of_Florence_Rebels
+unit				Late Italian Bodyguard
+unit				Condottieri Heavy Cavalry
+unit				Italian Pavise Spearmen
+unit				Dismounted Armigeri
+unit				Pisan Archers
+unit				Condotta Handgunners
+unit				Italian Spear Militia
+unit				Italian Spear Militia
+
+rebel_type			Duchy_of_Camerino_Rebels
+category			peasant_revolt
+chance				3
+description			Duchy_of_Camerino_Rebels
+unit				Late Italian Bodyguard
+unit				Condottieri Heavy Cavalry
+unit				Italian Pavise Spearmen
+unit				Dismounted Armigeri
+unit				Italian Crossbow Militia
+unit				Condotta Handgunners
+unit				Italian Spear Militia
+unit				Italian Spear Militia
+
+rebel_type			County_of_Terni_Rebels
+category			peasant_revolt
+chance				3
+description			County_of_Terni_Rebels
+unit				Late Italian Bodyguard
+unit				Condottieri Heavy Cavalry
+unit				Italian Pavise Spearmen
+unit				Dismounted Armigeri
+unit				Italian Crossbow Militia
+unit				Condotta Handgunners
+unit				Italian Spear Militia
+unit				Italian Spear Militia
+
+rebel_type			Signoria_of_Viterbo_Rebels
+category			peasant_revolt
+chance				3
+description			Signoria_of_Viterbo_Rebels
+unit				Late Italian Bodyguard
+unit				Condottieri Heavy Cavalry
+unit				Italian Pavise Spearmen
+unit				Dismounted Armigeri
+unit				Italian Crossbow Militia
+unit				Condotta Handgunners
+unit				Italian Spear Militia
+unit				Italian Spear Militia
+
+rebel_type			Signoria_of_Volterra_Rebels
+category			peasant_revolt
+chance				3
+description			Signoria_of_Volterra_Rebels
+unit				Late Italian Bodyguard
+unit				Condottieri Heavy Cavalry
+unit				Italian Pavise Spearmen
+unit				Dismounted Armigeri
+unit				Italian Crossbow Militia
+unit				Condotta Handgunners
+unit				Italian Spear Militia
+unit				Italian Spear Militia
+
+rebel_type			County_of_Fondi_Rebels
+category			peasant_revolt
+chance				3
+description			County_of_Fondi_Rebels
+unit				Late Italian Bodyguard
+unit				Condottieri Heavy Cavalry
+unit				Italian Pavise Spearmen
+unit				Dismounted Armigeri
+unit				Italian Crossbow Militia
+unit				Condotta Handgunners
+unit				Italian Spear Militia
+unit				Italian Spear Militia
+
+rebel_type			Principality_of_Naples_Rebels
+category			peasant_revolt
+chance				3
+description			Principality_of_Naples_Rebels
+unit				Late Italian Bodyguard
+unit				Condottieri Heavy Cavalry
+unit				Italian Pavise Spearmen
+unit				Dismounted Armigeri
+unit				Italian Crossbow Militia
+unit				Condotta Handgunners
+unit				Italian Spear Militia
+unit				Italian Spear Militia
+
+rebel_type			County_of_Aquila_Rebels
+category			peasant_revolt
+chance				3
+description			County_of_Aquila_Rebels
+unit				Late Italian Bodyguard
+unit				Condottieri Heavy Cavalry
+unit				Italian Pavise Spearmen
+unit				Dismounted Armigeri
+unit				Italian Crossbow Militia
+unit				Condotta Handgunners
+unit				Italian Spear Militia
+unit				Italian Spear Militia
+
+rebel_type			County_of_San_Severo_Rebels
+category			peasant_revolt
+chance				3
+description			County_of_San_Severo_Rebels
+unit				Late Italian Bodyguard
+unit				Condottieri Heavy Cavalry
+unit				Italian Pavise Spearmen
+unit				Dismounted Armigeri
+unit				Italian Crossbow Militia
+unit				Condotta Handgunners
+unit				Italian Spear Militia
+unit				Italian Spear Militia
+
+rebel_type			Principality_of_Basilicata_Rebels
+category			peasant_revolt
+chance				3
+description			Principality_of_Basilicata_Rebels
+unit				Late Italian Bodyguard
+unit				Condottieri Heavy Cavalry
+unit				Italian Pavise Spearmen
+unit				Dismounted Armigeri
+unit				Italian Crossbow Militia
+unit				Condotta Handgunners
+unit				Italian Spear Militia
+unit				Italian Spear Militia
+
+rebel_type			Principality_of_Benevento_Rebels
+category			peasant_revolt
+chance				3
+description			Principality_of_Benevento_Rebels
+unit				Late Italian Bodyguard
+unit				Condottieri Heavy Cavalry
+unit				Italian Pavise Spearmen
+unit				Dismounted Armigeri
+unit				Italian Crossbow Militia
+unit				Condotta Handgunners
+unit				Italian Spear Militia
+unit				Italian Spear Militia
+
+rebel_type			Duchy_of_Gaeta_Rebels
+category			peasant_revolt
+chance				3
+description			Duchy_of_Gaeta_Rebels
+unit				Late Italian Bodyguard
+unit				Condottieri Heavy Cavalry
+unit				Italian Pavise Spearmen
+unit				Dismounted Armigeri
+unit				Italian Crossbow Militia
+unit				Condotta Handgunners
+unit				Italian Spear Militia
+unit				Italian Spear Militia
+
+rebel_type			County_of_Pescara_Rebels
+category			peasant_revolt
+chance				3
+description			County_of_Pescara_Rebels
+unit				Late Italian Bodyguard
+unit				Condottieri Heavy Cavalry
+unit				Italian Pavise Spearmen
+unit				Dismounted Armigeri
+unit				Italian Crossbow Militia
+unit				Condotta Handgunners
+unit				Italian Spear Militia
+unit				Italian Spear Militia
+
+rebel_type			County_of_Molise_Rebels
+category			peasant_revolt
+chance				3
+description			County_of_Molise_Rebels
+unit				Late Italian Bodyguard
+unit				Condottieri Heavy Cavalry
+unit				Italian Pavise Spearmen
+unit				Dismounted Armigeri
+unit				Italian Crossbow Militia
+unit				Condotta Handgunners
+unit				Italian Spear Militia
+unit				Italian Spear Militia
+
+rebel_type			Duchy_of_Bari_Rebels
+category			peasant_revolt
+chance				3
+description			Duchy_of_Bari_Rebels
+unit				Late Italian Bodyguard
+unit				Condottieri Heavy Cavalry
+unit				Italian Pavise Spearmen
+unit				Dismounted Armigeri
+unit				Italian Crossbow Militia
+unit				Condotta Handgunners
+unit				Italian Spear Militia
+unit				Italian Spear Militia
+
+rebel_type			County_of_Otranto_Rebels
+category			peasant_revolt
+chance				3
+description			County_of_Otranto_Rebels
+unit				Late Italian Bodyguard
+unit				Condottieri Heavy Cavalry
+unit				Italian Pavise Spearmen
+unit				Dismounted Armigeri
+unit				Italian Crossbow Militia
+unit				Condotta Handgunners
+unit				Italian Spear Militia
+unit				Italian Spear Militia
+
+rebel_type			County_of_Cosenza_Rebels
+category			peasant_revolt
+chance				3
+description			County_of_Cosenza_Rebels
+unit				Late Italian Bodyguard
+unit				Condottieri Heavy Cavalry
+unit				Italian Pavise Spearmen
+unit				Dismounted Armigeri
+unit				Italian Crossbow Militia
+unit				Condotta Handgunners
+unit				Italian Spear Militia
+unit				Italian Spear Militia
+
+rebel_type			County_of_Crotone_Rebels
+category			peasant_revolt
+chance				3
+description			County_of_Crotone_Rebels
+unit				Late Italian Bodyguard
+unit				Condottieri Heavy Cavalry
+unit				Italian Pavise Spearmen
+unit				Dismounted Armigeri
+unit				Italian Crossbow Militia
+unit				Condotta Handgunners
+unit				Italian Spear Militia
+unit				Italian Spear Militia
+
+rebel_type			County_of_Palermo_Rebels
+category			peasant_revolt
+chance				3
+description			County_of_Palermo_Rebels
+unit				Late Aragonese Bodyguard
+unit				Condottieri Heavy Cavalry
+unit				Italian Pavise Spearmen
+unit				Italian Pavise Spearmen
+unit				Italian Crossbow Militia
+unit				Italian Crossbow Militia
+unit				Sicilian Javelineers
+unit				Sicilian Javelineers
+
+rebel_type			County_of_Messina_Rebels
+category			peasant_revolt
+chance				3
+description			County_of_Messina_Rebels
+unit				Late Aragonese Bodyguard
+unit				Condottieri Heavy Cavalry
+unit				Italian Pavise Spearmen
+unit				Italian Pavise Spearmen
+unit				Italian Crossbow Militia
+unit				Italian Crossbow Militia
+unit				Sicilian Javelineers
+unit				Sicilian Javelineers
+
+rebel_type			County_of_Catania_Rebels
+category			peasant_revolt
+chance				3
+description			County_of_Catania_Rebels
+unit				Late Aragonese Bodyguard
+unit				Condottieri Heavy Cavalry
+unit				Italian Pavise Spearmen
+unit				Italian Pavise Spearmen
+unit				Italian Crossbow Militia
+unit				Italian Crossbow Militia
+unit				Sicilian Javelineers
+unit				Sicilian Javelineers
+
+rebel_type			County_of_Caltanissetta_Rebels
+category			peasant_revolt
+chance				3
+description			County_of_Caltanissetta_Rebels
+unit				Late Aragonese Bodyguard
+unit				Condottieri Heavy Cavalry
+unit				Italian Pavise Spearmen
+unit				Italian Pavise Spearmen
+unit				Italian Crossbow Militia
+unit				Italian Crossbow Militia
+unit				Sicilian Javelineers
+unit				Sicilian Javelineers
+
+rebel_type			County_of_Reggio_Rebels
+category			peasant_revolt
+chance				3
+description			County_of_Reggio_Rebels
+unit				Late Aragonese Bodyguard
+unit				Condottieri Heavy Cavalry
+unit				Italian Pavise Spearmen
+unit				Italian Pavise Spearmen
+unit				Italian Crossbow Militia
+unit				Italian Crossbow Militia
+unit				Sicilian Javelineers
+unit				Sicilian Javelineers
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;AoR rev3 rebel types (5 Dec 2026)
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+rebel_type			Burgundian_Rebels
+category			peasant_revolt
+chance				3
+description			Burgundian_Rebels
+unit				French Knights
+unit				Mounted Sergeants
+unit				Ecorcheurs
+unit				Ecorcheurs
+unit				Pavise Crossbowmen
+unit				Burgundian Archers
+unit				French Spearmen
+unit				Pavise Spearmen
+
+rebel_type			Walloon_Rebels
+category			peasant_revolt
+chance				3
+description			Walloon_Rebels
+unit				Ritters
+unit				Mounted Sergeants
+unit				Walloon Halberdiers
+unit				Walloon Halberdiers
+unit				Flemish Pikemen
+unit				Pavise Crossbowmen
+unit				Burgundian Archers
+unit				Burg Spearmen
+
+rebel_type			Champagne_Rebels
+category			peasant_revolt
+chance				3
+description			Champagne_Rebels
+unit				French Knights
+unit				Mounted Sergeants
+unit				Ecorcheurs
+unit				Francs-Archers
+unit				Francs-Archers
+unit				Pavise Crossbowmen
+unit				French Spearmen
+unit				French Spearmen
+
+rebel_type			Languedoc_Rebels
+category			peasant_revolt
+chance				3
+description			Languedoc_Rebels
+unit				French Knights
+unit				Mounted Sergeants
+unit				Mounted Crossbowmen
+unit				Pavise Crossbowmen
+unit				Pavise Crossbowmen
+unit				French Spearmen
+unit				French Spearmen
+unit				Pavise Spearmen
+
+rebel_type			Provencal_Rebels
+category			peasant_revolt
+chance				3
+description			Provencal_Rebels
+unit				Lesser Knights
+unit				Mounted Sergeants
+unit				Arbaletriers de Provence
+unit				Arbaletriers de Provence
+unit				Vaudois Mountaineers
+unit				Provencal Marines
+unit				French Spearmen
+unit				Pavise Spearmen
+
+rebel_type			Savoyard_Rebels
+category			peasant_revolt
+chance				3
+description			Savoyard_Rebels
+unit				Piedmontese Castellans
+unit				Mounted Sergeants
+unit				Communal Pikemen of Savoy
+unit				Communal Pikemen of Savoy
+unit				Valley Crossbowmen
+unit				Valley Crossbowmen
+unit				French Spearmen
+unit				Pavise Spearmen
+
+rebel_type			Rhenish_Rebels
+category			peasant_revolt
+chance				3
+description			Rhenish_Rebels
+unit				Ritters
+unit				Raubritter Retainers
+unit				Burg Halberdiers
+unit				Burg Crossbowmen
+unit				Vosges Waldschutzen
+unit				Vosges Waldschutzen
+unit				Burg Spearmen
+unit				Pavise Spearmen
+
+rebel_type			Circassian_Rebels
+category			peasant_revolt
+chance				3
+description			Circassian_Rebels
+unit				Werq Nobles
+unit				Kabardian Nobles
+unit				Tatar Horse Archers
+unit				Adyghe Bowmen
+unit				Adyghe Bowmen
+unit				Akontistai Javelinmen
+unit				Akontistai Javelinmen
+
+rebel_type			Georgian_Rebels
+category			peasant_revolt
+chance				3
+description			Georgian_Rebels
+unit				Aznauri Lancers
+unit				Dynatoi Nobles
+unit				Khevsur Infantry
+unit				Khevsur Infantry
+unit				Tush Javelinmen
+unit				Tush Javelinmen
+unit				Kontaratoi
+unit				Toxotai
+
+rebel_type			Armenian_Highland_Rebels
+category			peasant_revolt
+chance				3
+description			Armenian_Highland_Rebels
+unit				Musellem Cavalry
+unit				Turkmen Tribal Horsemen
+unit				Turkmen Tribal Horsemen
+unit				Armenian Spearmen
+unit				Armenian Spearmen
+unit				Armenian Archers
+unit				Armenian Archers
+unit				Kurdish Javelinmen
+
+rebel_type			Azerbaijan_Rebels
+category			peasant_revolt
+chance				3
+description			Azerbaijan_Rebels
+unit				Karamanlu Lancers
+unit				Turkmen Tribal Horsemen
+unit				Turkmen Tribal Horsemen
+unit				Armenian Melik Retainers
+unit				Tat Bowmen
+unit				Tat Bowmen
+unit				Turkmen Axemen
+unit				Kurdish Javelinmen
+
+rebel_type			Iraqi_Rebels
+category			peasant_revolt
+chance				3
+description			Iraqi_Rebels
+unit				Musellem Cavalry
+unit				Turkmen Tribal Horsemen
+unit				Bedouin Cavalry
+unit				Bedouin Cavalry
+unit				Turkmen Axemen
+unit				Arab Auxiliaries
+unit				Arab Auxiliaries
+unit				Kurdish Javelinmen
+
+rebel_type			Mushasha_Rebels
+category			peasant_revolt
+chance				6
+description			Mushasha_Rebels
+unit				Bedouin Cavalry
+unit				Bedouin Cavalry
+unit				Mushasha Marsh Fighters
+unit				Mushasha Marsh Fighters
+unit				Mushasha Marsh Fighters
+unit				Mushasha Marsh Fighters
+unit				Arab Auxiliaries
+unit				Arab Auxiliaries
+
+rebel_type			Syrian_Rebels
+category			peasant_revolt
+chance				3
+description			Syrian_Rebels
+unit				Mamluk Cavalry
+unit				Faris Lancers
+unit				Turkmen Tribal Horsemen
+unit				Bedouin Cavalry
+unit				Zuar
+unit				Zuar
+unit				Ansariyya Highlanders
+unit				Foot Askari
+
+rebel_type			Levantine_Rebels
+category			peasant_revolt
+chance				3
+description			Levantine_Rebels
+unit				Mamluk Cavalry
+unit				Bedouin Cavalry
+unit				Druze Soldiers
+unit				Druze Soldiers
+unit				Maronite Archers
+unit				Maronite Archers
+unit				Arab Auxiliaries
+unit				Foot Askari
+
+rebel_type			Egyptian_Rebels
+category			peasant_revolt
+chance				3
+description			Egyptian_Rebels
+unit				Mamluk Cavalry
+unit				Faris Lancers
+unit				Bedouin Cavalry
+unit				Bedouin Cavalry
+unit				Zuar
+unit				Zuar
+unit				Arab Auxiliaries
+unit				Arab Auxiliaries
+
+rebel_type			Sinai_Rebels
+category			peasant_revolt
+chance				3
+description			Sinai_Rebels
+unit				Shaykh Kinsmen
+unit				Bedouin Cavalry
+unit				Hajjan Camel Riders
+unit				Hajjan Camel Riders
+unit				Sinai Trackers
+unit				Sinai Trackers
+unit				Arab Auxiliaries
+
+rebel_type			Saharan_Rebels
+category			peasant_revolt
+chance				3
+description			Saharan_Rebels
+unit				Shaykh Kinsmen
+unit				Hajjan Camel Riders
+unit				Hajjan Camel Riders
+unit				Bedouin Cavalry
+unit				Mzabite Spearmen
+unit				Mzabite Spearmen
+unit				Arab Auxiliaries
+unit				Arab Auxiliaries
+
+rebel_type			Ifriqiyan_Rebels
+category			peasant_revolt
+chance				3
+description			Ifriqiyan_Rebels
+unit				Faris Lancers
+unit				Arab Cavalry
+unit				Arab Cavalry
+unit				Andalusi Crossbowmen
+unit				Ribat Volunteers
+unit				Ribat Volunteers
+unit				Foot Askari
+unit				Fityan Braves
+
+rebel_type			Djerban_Rebels
+category			peasant_revolt
+chance				3
+description			Djerban_Rebels
+unit				Arab Cavalry
+unit				Djerba Corsairs
+unit				Djerba Corsairs
+unit				Djerba Corsairs
+unit				Mzabite Spearmen
+unit				Mzabite Spearmen
+unit				Arab Auxiliaries
+
+rebel_type			Berber_Rebels
+category			peasant_revolt
+chance				3
+description			Berber_Rebels
+unit				Zenata Horsemen
+unit				Zenata Horsemen
+unit				Arab Cavalry
+unit				Zwawa Highlanders
+unit				Zwawa Highlanders
+unit				Fityan Braves
+unit				Foot Askari
+unit				Arab Auxiliaries
+

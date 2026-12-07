@@ -1,0 +1,11 @@
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;
+;; Animation event file
+;;
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+event SOUND ANIM_Basilisk_Fire 55 55
+event SOUND ANIM_cannon_large_distant 55 55
+event SHOCKWAVE  55 55
+event SOUND ANIM_cannon_wheel_bounce 62 62
+event SOUND ANIM_cannon_creaks 72 72

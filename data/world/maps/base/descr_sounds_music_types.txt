@@ -1,0 +1,159 @@
+music_type slavonic
+
+	regions Krupa_Region Knin_Region Ston_Region Blagaj_Region Jajce_Region
+	regions Doboj_Region Srebrenik_Region Bobovac_Region Skadar_Region
+	regions Uzice_Region Ras_Region Prizren_Region Novo_Brdo_Region Nis_Region
+	regions Skopje_Region Ohrid_Region
+	regions Smederovo_Region Bdin_Region Sredets_Region Plovdiv_Region
+	regions Nikopol_Region Tarnovo_Region Drastar_Region
+	regions Varna_Region Nesebar_Region Cetinje_Region
+	regions Konstanta_Region Kalliakra_Region Shumen_Region
+	regions Velbazhd_Region Harsova_Region Ormenio_Region Monastir_Region Stip_Region 
+	regions Giannitsa_Region Komotini_Region Ruse_Region Nevrokop_Region Dyrama_Region Pirot_Region 
+	regions Yambol_Region Pleven_Region Beogradchik_Region Milesevac_Region
+	regions Rudnik_Region Krusevac_Region Zvecan_Region Sabac_Region Srebrenica_Region Pavlovac_Region Pozega_Region 
+
+	factions bosnia serbia sava
+
+music_type greek
+
+	regions Galata_Region Constantinople_Region Raidestos_Region Didymoteichon_Region
+	regions Adrianople_Region Kallipolis_Region Serrai_Region Salonica_Region
+	regions Kastoria_Region Kruje_Region Durazzo_Region Valona_Region Arta_Region Berat_Region
+	regions Cephalonia_Region Larissa_Region Neopatria_Region Athens_Region Corinth_Region
+	regions Patras_Region Andreville_Region Modon_Region Mystras_Region Caffa_Region
+	regions Corfu_Region Candia_Region Rhodes_Region Kos_Region
+	regions Nasso_Region Negroponte_Region Chio_Region Mytilene_Region Palaiokastro_Region
+	regions Nicosie_Region Angelokastro_Region Petronium_Region Theodoro_Region 
+	regions Thiva_Region Livadeia_Region Kalamata_Region Zakynthos_Region Imbros_Region Samos_Region
+	regions Famagusta_Region Kolossi Region Paphos_Region Milos_Region
+	regions Smyrna_Region Marmaris_Region Milas_Region Ephesus_Region Phocea_Region
+	regions Ainos_Region Pontoheraklea_Region Iznikmid_Region Selymbria_Region Vizyon_Region 
+	regions Santorini_Region Thasos_Region Samothrace_Region Andros_Region Skyros_Region Sitia_Region Lindos_Region Monemvasia_Region
+	regions Carpathos_Region Kythira_Region Paros_Region Ikaria_Region Leros_Region
+
+	factions albania byzantium epirus rhodes trebizond georgia samtskhe cyprus gattilusi circassia acciaiuoli
+
+music_type hungarian
+
+	regions Cremnicia_Region Zagreb_Region Nandorfehervar_Region Buda_Region Pest_Region
+	regions Pozsony_Region Sopron_Region Pecs_Region Ujlak_Region Temesvar_Region Szeged_Region
+	regions Varad_Region Debrecen_Region Kassa_Region Beszterce_Region Gyulafehervar_Region
+	regions Krakow_Region Lwow_Region Krzemieniec_Region Kyiv_Region Cherkasy_Region Pilzno_Region
+	regions Duvno_Region Trebinje_Region Trsat_Region Mitterburg_Region Gorz_Region Bihac_Region
+	regions Ratibor_Region Oswiecim_Region Cieszyn_Region Przemysl_Region Sandomierz_Region Nysa_Region Hradec_Kralove_Region Kutna_Hora_Region
+	regions Nowy_Targ_Region Biecz_Region Platamon_Region Trentsen_Region Lepanto_Region 
+	regions Spis_Region Huszt_Region Trikkala_Region Eger_Region Nagybanya_Region Munkacs_Region
+	regions Bacs_Region Varasd_Region Kovin_Region Hunyavarad_Region Schasbrich_Region 
+	regions Balvanyosvar_Region Gyula_Region Udvarhely_Region Severin_Region Golubac_Region Orsova_Region
+	regions Veszprem_Region Lefkada_Region Sisak_Region Nitra_Region Lucenec_Region Modrus_Region
+	
+	
+
+	factions hungary croatia poland kiev
+
+music_type romanian
+
+	regions Fagaras_Region Kronstadt_Region Targu_Jiu_Region Craiova_Region Arges_Region
+	regions Targoviste_Region Bucuresti_Region Braila_Region Chilia_Region Cetatea_Alba_Region
+	regions Iasi_Region Targu_Neamt_Region Suceava_Region Hotin_Region
+	regions Halicz_Region Kamianets_Region Bacau_Region Bratzlav_Region Giurgiu_Region Turnu_Region
+
+	factions wallachia moldova
+
+music_type italian
+
+	regions Zadar_Region Split_Region Ragusa_Region Pola_Region Udine_Region Senj_Region
+	regions Treviso_Region Venezia_Region Padova_Region Verona_Region Brescia_Region
+	regions Como_Region Milan_Region Asti_Region Genova_Region Parma_Region Sarzano_Region
+	regions Modena_Region Ferrara_Region Ravenna_Region Bologna_Region Firenze_Region
+	regions Lucca_Region Pisa_Region Siena_Region Arezzo_Region Urbino_Region
+	regions Ancona_Region Perugia_Region Spoleto_Region Rome_Province Aquila_Region
+	regions Napoli_Region Salerno_Region San_Severo_Region Bari_Region Taranto_Region
+	regions Piacenza_Region Potenza_Region Cosenza_Region Messina_Region Palermo_Region
+	regions Cagliari_Region Bonifacio_Region Sassari_Region Piombino_Region Oristano_Region Grosetto_Region Elba_Region
+	regions Reggio_Region Ascoli_Region Forli_Region
+	regions Bastia_Region Corte_Region Gallura_Region Catania_Region Malta_Region Caltanissetta_Region Menorca_Region
+	regions Krk_Region Hvar_Region Korcula_Region Makarska_Region Cres_Region Trieste_Region
+	regions Viterbo_Region Volterra_Region Gaeta_Region Lecce_Region Crotone_Region 
+	regions Benevento_Region Pescara_Region Termoli_Region Campobasso_Region Camerino_Region
+	regions Castello_Caetani_Region Otranto_Region Terni_Region
+	regions Pavia_Region Cremona_Region Novara_Region Casale_Region Alessandria_Region Tortona_Region 
+	regions Mirandola_Region Vicenza_Region Bergamo_Region Savona_Region Reggio_di_Lombardia_Region Pontremoli_Region
+	regions Monferrato_Region Vercelli_Region 
+	regions Arles_Region Aix_en_Provence_Region Marseille_Region Nice_Region Digne_Region Draguignan_Region 
+	regions Avignon_Region Nimes_Region Lyon_Region Sisteron_Region Gap_Region Valence_Region Vienne_Region 
+	regions Grenoble_Region St_Etienne_Region Viviers_Region Chambery_Region Geneva_Region Torino_Region 
+	regions Saluzzo_Region Suza_Region Pinerolo_Region Ivrea_Region Cuneo_Region Macon_Region Autun_Region
+	regions Beaune_Region Dijon_Region Chatillon_Region Gray_Region Dole_Region Vesoul_Region Pontarlier_Region 
+	regions Besancon_Region Troyes_Region Reims_Region Nancy_Region Metz_Region Verdun_Region Mulhouse_Region 
+	regions Trier_Region Luxembourg_Region Bastogne_Region Cambrai_Region Belfort_Region Neuchatel_Region 
+	regions Basel_Region Vaud_Region Colmar_Region Laon_Region Epinal_Region Bar_le_Duc_Region Chalons_Region 
+	regions Saarbrucken_Region Aosta_Region
+	
+	factions ragusa venice milan ferrara genoa florence papal_states trinacria siena archipelago burgundy savoy anjou slave
+
+music_type german
+
+	regions Laibach_Region Cilli_Region Sankt_Veit_Region Gratz_Region
+	regions Wien_Region Linz_Region Salzburg_Region Innsbruck_Region Trient_Region
+	regions Chur_Region Zurich_Region Luzern_Region Bern_Region Brunn_Region Prague_Region Ceske_Budejovice_Region Opava_Region
+	regions Straubing_Region Munchen_Region Ingolstadt_Region Augsburg_Region Konstanz_Region
+	regions Freiburg_Region Stuttgart_Region Strassburg_Region Nurnberg_Region Urach_Region
+	regions Plzen_Region Cheb_Region Chomutov_Region Weiden_Region Ravensburg_Region Wurzburg_Region 
+	regions Bamberg_Region Chemnitz_Region Landsberg_Region Ansbach_Region Baden_Region 
+	regions Zweibrucken_Region Simmern_Region Hohenzollern_Region Ulm_Region 
+	regions Goppingen_Region Landshut_Region Feldkirch_Region Ensisheim_Region 
+	regions Wiener_Neustadt_Region Sankt_Polten_Region Kreuzenstein_Region Marburg_Region 
+	regions Judenburg_Region Bolzano_Region Sterzing_Region Passau_Region Muhldorf_Region Schwaz_Region Belinzona_Region
+	regions Forcalquier_Region Montelimar_Region Orange_Region Carpentras_Region Montpellier_Region Sion_Region Mustair_Region Chiavenna_Region Annecy_Region
+
+	factions austria bavaria switzerland bohemia wurttemberg bratrici frankopans tyrol freiburg landshut
+
+music_type turkish
+
+	regions Ozu-Cale_Region Oleski_Region Qirim_Region
+	regions Iznik_Region Bursa_Region
+	regions Balik_Hisar_Region Pegai_Region Manisa_Region Sinop_Region
+	regions Guzelhisar_Region Beskaza_Region Adalia_Region Alaiye_Region
+	regions Karaman_Region Ladik_Region Isparta_Region
+	regions Aksehir_Region Konya_Region Kutahya_Region Kara_Hissar_Region
+	regions Angora_Region Kangri_Region Bolu_Region Amastri_Region Kastamonu_Region
+	regions Perekop_Region Tunis_Region Sousse_Region Mahdiyyah_Region
+	regions Kairouan_Region El_Kef_Region
+	regions Samsun_Region Amasya_Region Siwas_Region Trebizond_Region Kerausos_Region Rize_Region Erzincan_Region
+	regions Kayseri_Region Aksaray_Region Kisehir_Region Elbistan_Region
+	regions Tarsus_Region Adana_Region Sis_Region Corycos_Region Gulek_Region Baghras_Region
+	regions Erzurum_Region Malatya_Region Amida_Region Mardin_Region
+	regions Latakia_Region Aleppo_Region Hama_Region Homs_Region Tripolis_Region
+	regions Urfa_Region Ayntab_Region Al_Bira_Region Raqqa_Region Tadmur_Region Qasr_Rahba_Region
+	regions Mosul_Region Cizre_Region Sinjar_Region Tikrit_Region Baghdad_Region Anah_Region
+	regions Tabriz_Region Van_Region Saray_Region
+	regions Sokhumi_Region Azov_Region Kalmius_Region Tavan_Region Shanjir_Region
+	regions Desert_waste_Region Steppe_waste_Region
+	regions Damascus_Region Rumkale_Region Beirut_Region Krak_Des_Chevaliers_Region Baalbek_Region Maarat_al_Numan_Region Margat_Castle_Region
+	regions Devregi_Region Daranda_Region Nusaybin_Region Harput_Region Bitlis_Region Marash_Region Ceyanpinar_Region
+	regions Bayburt_Region Torul_Region Kars_Region Akhaltsike_Region Erzurum_Region
+	regions Poti_Region Batumi_Region Kutaisi_Region Gori_Region Tbilisi_Region Roustavi_Region Mtskheta_Region Telavi_Region
+	regions Dariali_Region Kabardia_Region Karachay_Region
+	regions Matrega_Region Kopa_Region Anapa_Region Tuapse_Region regions Vosporo_Region Cembalo_Region
+	regions Ganja_Region Nakhichivan_Region Erevan_Region Kapan_Region Khoy_Region Salmas_Region Urmia_Region Maragha_Region Ercis_Region
+	regions Hit_Region Samarra_Region Kirkuk_Region Erbil_Region Amedi_Region Hakkari_Region Badiyat_al_Iraq_Region
+	regions Kigi_Region Sebinkarahisar_Region Boyabat_Region Silfike_Region Finike_Region Mangavat_Region
+	regions Manych_Region Khopyor_Region Tylihul_Region Molochnaya_Region Inhul_Region Aidar_Region Yegorlyk_Region Sal_Region Sarai_Berke_Region
+	regions Molyvos_Region Tokat_Region Eskisehir_Region Nigde_Region Corum_Region
+	regions Sarkisla_Region Qirq_Yer_Region Yozgat_Region
+	regions Bergama_Region Edremit_Region Edincik_Region Elmali_Region Usak_Region Alasehir_Region Seydisehir_Region 
+	regions Uluborlu_Region Sivrihisar_Region Mugla_Region Ermenak_Region Merzifon_Region Beysehir_Region Ergani_Region Siverek_Region
+	regions Cairo_Region Jerusalem_Region Al_Karak_Region Aqaba_Region Gaza_Region Alexandria_Region Dumyat_Region Rashid_Region Wadi_al_Natrun_Region
+	regions At_Tur_Region Tiberias_Region Nablus_Region Bosra_Region Safad_Region Damanhur_Region Fawwah_Region El_Mahallah_Region 
+	regions Bilbeis_Region Manuf_Region Al_Salt_Region Qatya_Region Atfih_Region Al_Fayyum_Region Al_Bahnasa_Region 
+	regions Siwa_Oasis_Region Barqa_Region Tobruk_Region Surte_Region Tarabulis_Region Derna_Region Constantine_Region Setif_Region Adjabiya_Region
+	regions Bejaia_Region Annaba_Region Bizerte_Region Jirba_Region Gabes_Region Tozeur_Region Biskra_Region Sfax_Region Zarzis_Region
+	regions Misrata_Region Ghadamis_Region Ouargala_Region Zalla_Region Awjilah_Region Mus_Region Siirt_Region Waddan_Region Taourirt_Region
+	regions Astrakhan_Region Kut_Region Hillah_Region Majdal_Region Maan_Region Ramla_Region Ajloun_Region Kizlyar_Region Kerkenah_Region Al_Taff_Region Al_Bataih_Region Shithatha_Region
+	regions Gafsa_Region Msila_Region El_Kantara_Region Tebessa_Region Souf_Region Touggourt_Region Gammouda_Plain_Region
+	regions Bahariya_Oasis_Region Jabal_al_Halal_Region Azraq_Region Jawf_Region Hail_Region Tiffeh_Region Hauran_Region Chott_el_Jerid_Region Chott_Melrhir_Region Chott_el_Hodna_Region Jefara_Pastures_Region Jebel_Akhdar_Region Dirj_Region Al_Farafra_Oasis_Region Wadi_Feiran_Region Al_Muwaileh_Region Tabuk_Region Ula_Region Nalout_Region Gharyan_Region Qasr_Ibn_Maymun_Region Tayyma_Region Linah_Region
+	
+	factions ottoman aydin karaman tatars dulkadirs ramadanids aq_qoyunlu qara_qoyunlu hafsids bejaia touggourt dabbab al_fadl banu_uqba awlad_sulaym dhawwawuda hawwara al_mughamis mamluks alaiye horde bitlis
+	

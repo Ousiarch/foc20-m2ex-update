@@ -1,0 +1,103 @@
+religions
+{
+	catholic
+	hussite
+	taborite
+	krstjani
+	orthodox
+	georgian
+	armenian
+	melkite
+	maronite
+	jacobite
+	coptic
+	oriental
+	islam
+	shia
+	sufi
+	druze
+	judaism
+	old_faith
+	heretic
+	ibadi
+}
+religion catholic
+{
+	pip_path	ui/pips/pip_catholic.tga
+}
+religion hussite
+{
+	pip_path	ui/pips/pip_hussite.tga
+}
+religion taborite
+{
+	pip_path	ui/pips/pip_taborite.tga
+}
+religion krstjani
+{
+	pip_path	ui/pips/pip_kristjani.tga
+}
+religion orthodox
+{
+	pip_path	ui/pips/pip_orthodox.tga
+}
+religion armenian
+{
+	pip_path	ui\pips\pip_armenian.tga
+}
+religion georgian
+{
+	pip_path	ui\pips\pip_gorthodox.tga
+}
+religion melkite
+{
+	pip_path	ui\pips\pip_melkite.tga
+}
+religion maronite
+{
+	pip_path	ui\pips\pip_maronite.tga
+}
+religion jacobite
+{
+	pip_path	ui\pips\pip_jacobite.tga
+}
+religion coptic
+{
+	pip_path	ui\pips\pip_coptic.tga
+}
+religion oriental
+{
+	pip_path	ui\pips\pip_oriental.tga
+}
+religion islam
+{
+	pip_path	ui/pips/pip_sunni.tga
+}
+religion shia
+{
+	pip_path	ui/pips/pip_shia.tga
+}
+religion sufi
+{
+	pip_path	ui\pips\pip_sufi.tga
+}
+religion druze
+{
+	pip_path	ui\pips\pip_druze.tga
+}
+religion judaism
+{
+	pip_path	ui/pips/pip_judaism.tga
+}
+religion old_faith
+{
+	pip_path	ui/pips/pip_old_faith.tga
+}
+religion heretic
+{
+	pip_path	ui/pips/pip_heretic.tga
+}
+religion ibadi
+{
+	pip_path	ui/pips/pip_ibadi.tga
+}

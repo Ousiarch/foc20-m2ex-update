@@ -1,0 +1,37 @@
+ID,Priority,Action,Line,Resource,FromX,FromY,ToX,ToY,TargetRegion,Rationale
+P0-M1,P0,MOVE,574,silk,135,348,135,349,Venezia_Region,Water pixel; move 1 px onto Venezia. Shares pixel with glass 573 (unavoidable: region is 3 px).
+P0-M2,P0,MOVE,898,fish,249,195,247,224,Corfu_Region,Water pixel; nearest valid Corfu pixel.
+P0-M4,P0,MOVE,1163,wool,76,278,388,435,Kyiv_Region,"Copy of Bonifacio wool, 343 px from Kyiv; move to Kyiv."
+P1-M3,P1,MOVE,987,carpets,444,193,362,186,Milas_Region,Header says Milas but pixel is Konya (76.5 px). Milas carpets are the better-known source; Konya keeps line 279.
+P1-M5,P1,MOVE,1486,natron,421,238,599,224,Van_Region,Beypazari trona is a 20th-c discovery; Lake Van natron is period-correct.
+P1-M6,P1,MOVE,1162,glass,399,446,78,334,Genova_Region,Kyiv has no glass industry; Altare (Liguria) does.
+P1-M7,P1,MOVE,1920,saffron,477,207,432,261,Kastamonu_Region,Comment says Safranbolu but pixel is Kayseri; Safranbolu is in Kastamonu.
+P1-M8,P1,MOVE,2413,saffron,101,71,97,432,Wurzburg_Region,"Header Wurzburg, pixel Nalout (361 px). Wurzburg saffron is documented."
+P1-M9,P1,MOVE,1623,tin,72,228,144,443,Chemnitz_Region,"Sardinia has lead/zinc/silver, not tin; Erzgebirge does."
+P1-M10,P1,MOVE,2123,tin,71,235,160,441,Chomutov_Region,Same: move Sardinian tin to the Erzgebirge.
+P1-M11,P1,MOVE,165,salt,172,332,176,322,Zadar_Region,"Label says Zadar, pixel is Senj (2.2 px drift). Zadar salt pans are historical."
+P1-M12,P1,MOVE,425,grain,454,401,431,368,Oleski_Region,40 px gross error; snap into Oleski. Low confidence: Oleshky is steppe; consider livestock instead.
+P0-R1,P0,DELETE,176,silver,254,298,,,,Duplicate of line 175 at the same pixel (triple-stacked Novo Brdo silver).
+P0-R2,P0,DELETE,177,silver,254,298,,,,Duplicate of line 175 at the same pixel.
+P0-R3,P0,DELETE,609,silk,79,333,,,,Duplicate of line 252 (Genoa silk).
+P0-R4,P0,DELETE,610,copper,87,331,,,,Duplicate of line 253 (Genoa copper).
+P0-R5,P0,DELETE,611,wine,74,333,,,,Duplicate of line 254 (Genoa wine).
+P0-R6,P0,DELETE,891,livestock,81,274,,,,Duplicate of line 257 (Bonifacio livestock).
+P0-R7,P0,DELETE,892,wool,76,278,,,,Duplicate of line 258 (Bonifacio wool).
+P0-R8,P0,DELETE,949,grain,425,227,,,,Duplicate of line 953 (Angora grain) at the same pixel; stale 'Kangri' header.
+P0-R9,P0,DELETE,904,wine,249,195,,,,"Invalid water pixel and duplicate of line 903 wine at (299,149)."
+P0-R10,P0,DELETE,1973,tin,176,429,,,,Kutna Hora is a silver district; Kutna Hora already has lines 1145/1152 silver.
+P2-A1,P2,ADD,,sugar,,,443,134,Kolossi_Region,Cyprus sugar (Kolossi).
+P2-A2,P2,ADD,,sugar,,,315,143,Candia_Region,Crete sugar (Candia).
+P2-A3,P2,ADD,,sugar,,,420,66,Dumyat_Region,Egypt sugar (Dumyat).
+P2-A4,P2,ADD,,sugar,,,438,138,Paphos_Region,Cyprus sugar (Paphos). Optional tier.
+P2-A5,P2,ADD,,sugar,,,455,141,Famagusta_Region,Cyprus sugar (Famagusta). Optional tier.
+P2-A6,P2,ADD,,sugar,,,411,61,El_Mahallah_Region,Nile Delta sugar. Optional tier.
+P2-A7,P2,ADD,,paper,,,144,314,Ancona_Region,"Fabriano paper, exported via Ancona."
+P2-A8,P2,ADD,,silk,,,371,262,Constantinople_Region,Constantinople silk workshops; fills a zero-node capital.
+P2-A9,P2,ADD,,wine,,,207,418,Pozsony_Region,Bratislava/Pozsony wine; fills a zero-node capital.
+P2-A10,P2,ADD,,weapons,,,80,363,Milan_Region,Milanese armour/arms; fills a zero-node capital.
+P2-A11,P2,ADD,,textiles,,,105,344,Mantova_Region,Mantua wool/silk; fills a zero-node capital.
+P2-A12,P2,ADD,,caviar,,,259,335,Smederovo_Region,Danube sturgeon; fills a zero-node capital. Alternative: fish.
+P2-A13,P2,ADD,,wine,,,87,434,Stuttgart_Region,Wurttemberg wine; fills a zero-node capital.
+P2-A14,P2,ADD,,mastic,,,330,211,Chio_Region,Second Chios mastic node; optional.

@@ -1,0 +1,33 @@
+FALL OF CONSTANTINOPLE 2.0 - UPDATE CLEANUP LIST (2026-12-07)
+
+These 24 obsolete engine files are part of the 2.0 m2ex base package
+but were removed from the mod in this update. They must be deleted
+from the mod folder after extracting the update, otherwise they will
+override the fixed vanilla versions.
+
+The file _cleanup_update.bat does this automatically.
+
+data/animations/engine/siege_mortar_commence.cas
+data/animations/engine/siege_mortar_default.cas
+data/animations/engine/siege_mortar_idle.cas
+data/animations/engine/siege_mortar_moving.cas
+data/animations/engine/siege_mortar_recover.cas
+data/animations/engine/siege_serpentine_attack_commence.cas
+data/animations/engine/siege_serpentine_attack_idle.cas
+data/animations/engine/siege_serpentine_attack_recover.cas
+data/animations/engine/siege_serpentine_crank1.cas
+data/animations/engine/siege_serpentine_crank2.cas
+data/animations/engine/siege_serpentine_crank3.cas
+data/animations/engine/siege_serpentine_default.cas
+data/animations/engine/siege_serpentine_idle.cas
+data/animations/engine/siege_serpentine_idle2moving.cas
+data/animations/engine/siege_serpentine_moving2idle.cas
+data/animations/engine/sml_ribault_commence.cas
+data/animations/engine/sml_ribault_idle_to_moving.cas
+data/animations/engine/sml_ribault_idle.cas
+data/animations/engine/sml_ribault_moving_to_idle.cas
+data/animations/engine/sml_ribault_recover.cas
+data/siege_engines/bonemaps/mortar.xml
+data/siege_engines/siege_mortar.mesh
+data/siege_engines/siege_serpentine.mesh
+data/siege_engines/small_ribault.mesh

@@ -1,0 +1,972 @@
+﻿Line,Section,Resource,X,Y,Label,TrueRegion,Status,DistancePx,Note
+101,OLD,wine,210,348,Pozega_Region,Pozega_Region,OK,0,
+102,OLD,grain,220,351,Pozega_Region,Pozega_Region,OK,0,
+105,OLD,wine,177,348,Zagreb_Region,Modrus_Region,DRIFT,5.0,
+106,OLD,furs,201,352,Zagreb_Region,Pozega_Region,DRIFT,5.8,
+107,OLD,timber,181,355,Zagreb_Region,Zagreb_Region,OK,0,
+108,OLD,livestock,183,363,Zagreb_Region,Varasd_Region,DRIFT,3.2,;livestock
+111,OLD,grain,184,320,Knin_Region,Knin_Region,OK,0,
+112,OLD,furs,176,332,Knin_Region,Bihac_Region,DRIFT,2.2,
+113,OLD,livestock,182,324,Knin_Region,Knin_Region,OK,0,;livestock
+116,OLD,wine,178,320,Zadar_Region,Zadar_Region,OK,0,
+117,OLD,livestock,181,319,Zadar_Region,Sibenik_Region,DRIFT,1.0,;livestock
+118,OLD,fish,172,326,Zadar_Region,Zadar_Region,OK,0,
+122,OLD,marble,194,308,Split_Region,Split_Region,OK,0,";Pucisca, Brac Island"
+123,OLD,wool,191,314,Split_Region,Split_Region,OK,0,
+127,OLD,salt,204,299,Ston_Region,Ston_Region,OK,0,";salt,	Ston"
+128,OLD,livestock,206,300,Ston_Region,Ston_Region,OK,0,;livestock
+133,OLD,luxury_goods,215,294,Ragusa_Region,Ragusa_Region,OK,0,;luxury_goods
+134,OLD,wine,210,296,Ragusa_Region,Ragusa_Region,OK,0,
+135,OLD,textiles,213,296,Ragusa_Region,Ragusa_Region,OK,0,
+136,OLD,weapons,212,297,Ragusa_Region,Ragusa_Region,OK,0,;weapons
+139,OLD,livestock,211,302,Blagaj_Region,Blagaj_Region,OK,0,;livestock
+140,OLD,wool,200,309,Blagaj_Region,Makarska_Region,DRIFT,5.4,
+141,OLD,slaves,202,304,Blagaj_Region,Makarska_Region,DRIFT,2.2,
+144,OLD,timber,198,327,Jajce_Region,Jajce_Region,OK,0,
+145,OLD,wool,199,335,Jajce_Region,Jajce_Region,OK,0,
+148,OLD,grain,213,341,Doboj_Region,Doboj_Region,OK,0,
+149,OLD,livestock,212,333,Doboj_Region,Doboj_Region,OK,0,;livestock
+152,OLD,silver,220,337,Srebrenik_Region,Srebrenik_Region,OK,0,
+153,OLD,salt,224,330,Srebrenik_Region,Srebrenik_Region,OK,0,";salt,	Tuzla"
+154,OLD,grain,226,337,Srebrenik_Region,Srebrenik_Region,OK,0,
+157,OLD,silver,228,323,Bobovac_Region,Srebrenica_Region,DRIFT,2.8,; Srebrenica
+158,OLD,lead,221,323,Bobovac_Region,Bobovac_Region,OK,0,";lead,	Olovo"
+159,OLD,livestock,213,320,Bobovac_Region,Bobovac_Region,OK,0,;livestock
+162,OLD,salt,219,291,Kotor_Region,Trebinje_Region,DRIFT,1.4,";salt,	Herceg Novi"
+165,OLD,salt,172,332,Zadar,Senj_Region,DRIFT,2.2,";salt,	Pag"
+168,OLD,fish,231,281,Skadar_Region,Skadar_Region,OK,0,
+171,OLD,iron,231,311,Uzice_Region,Milesevac_Region,DRIFT,1.4,
+174,OLD,gold,264,293,Novo_Brdo_Region,Novo_Brdo_Region,OK,0,
+175,OLD,silver,254,298,Novo_Brdo_Region,Zvecan_Region,DRIFT,5.0,
+176,OLD,silver,254,298,Novo_Brdo_Region,Zvecan_Region,DRIFT,5.0,
+177,OLD,silver,254,298,Novo_Brdo_Region,Zvecan_Region,DRIFT,5.0,
+180,OLD,silver,271,283,Skopje_Region,Skopje_Region,OK,0,
+183,OLD,silver,242,320,Rudnik_Region,Rudnik_Region,OK,0,
+184,OLD,copper,244,315,Rudnik_Region,Ras_Region,DRIFT,4.2,;copper
+187,OLD,copper,267,329,Branicevo_Region,Golubac_Region,STALE_LABEL,,";copper,	Majdanpek"
+190,OLD,wax,240,328,Nandorfehervar_Region,Sabac_Region,DRIFT,7.8,;honey & wax
+191,OLD,grain,243,332,Nandorfehervar_Region,Sabac_Region,DRIFT,2.8,
+192,OLD,furs,250,332,Nandorfehervar_Region,Nandorfehervar_Region,OK,0,
+193,OLD,wool,232,330,Nandorfehervar_Region,Sabac_Region,DRIFT,13.6,
+196,OLD,wine,226,346,Ujlak_Region,Ujlak_Region,OK,0,
+197,OLD,grain,239,341,Ujlak_Region,Ujlak_Region,OK,0,
+200,OLD,luxury_goods,287,296,Sredets_Region,Sredets_Region,OK,0,;luxury_goods
+201,OLD,iron,285,300,Sredets_Region,Pirot_Region,DRIFT,3.2,
+202,OLD,furs,284,289,Sredets_Region,Velbazhd_Region,DRIFT,2.2,
+203,OLD,wax,303,286,Sredets_Region,Sredets_Region,OK,0,;honey & wax
+206,OLD,timber,296,274,Tsepina_Region,Nevrokop_Region,STALE_LABEL,,
+207,OLD,wool,295,281,Tsepina_Region,Nevrokop_Region,STALE_LABEL,,
+210,OLD,grain,328,287,Plovdiv_Region,Yambol_Region,DRIFT,7.3,
+211,OLD,wax,316,286,Plovdiv_Region,Plovdiv_Region,OK,0,;honey & wax
+214,OLD,grain,311,308,Lovets_Region,Nikopol_Region,STALE_LABEL,,
+215,OLD,timber,312,300,Lovets_Region,Pleven_Region,STALE_LABEL,,
+216,OLD,wool,299,300,Lovets_Region,Pleven_Region,STALE_LABEL,,
+219,OLD,textiles,317,312,Nikopol_Region,Tarnovo_Region,DRIFT,1.0,
+220,OLD,furs,326,310,Nikopol_Region,Tarnovo_Region,DRIFT,10.0,
+221,OLD,livestock,321,312,Nikopol_Region,Tarnovo_Region,DRIFT,5.0,;livestock
+224,OLD,silk,326,303,Tarnovo_Region,Tarnovo_Region,OK,0,
+225,OLD,luxury_goods,322,304,Tarnovo_Region,Tarnovo_Region,OK,0,;luxury_goods
+226,OLD,furs,331,304,Tarnovo_Region,Tarnovo_Region,OK,0,
+227,OLD,weapons,317,302,Tarnovo_Region,Tarnovo_Region,OK,0,;weapons
+230,OLD,furs,350,307,Drastar_Region,Shumen_Region,DRIFT,5.0,;Provadia
+231,OLD,timber,336,311,Drastar_Region,Ruse_Region,DRIFT,7.3,
+232,OLD,livestock,346,322,Drastar_Region,Drastar_Region,OK,0,;livestock
+233,OLD,wax,349,311,Drastar_Region,Shumen_Region,DRIFT,1.0,;honey & wax
+237,OLD,grain,361,320,Karvuna_Region,Kalliakra_Region,STALE_LABEL,,
+240,OLD,luxury_goods,355,309,Varna_Region,Varna_Region,OK,0,;luxury_goods
+241,OLD,furs,354,316,Varna_Region,Drastar_Region,DRIFT,4.0,
+242,OLD,grain,354,305,Varna_Region,Varna_Region,OK,0,
+245,OLD,salt,351,294,Nesebar_Region,Nesebar_Region,OK,0,";salt,	Pomorie"
+246,OLD,weapons,348,293,Nesebar_Region,Nesebar_Region,OK,0,;weapons
+249,OLD,gold,228,416,Pozsony_Region,Cremnicia_Region,MISPLACED,15.1,";Kremnica [checked: 228, 416]"
+252,OLD,silk,79,333,Genova_Region,Genova_Region,OK,0,
+253,OLD,copper,87,331,Genova_Region,Sarzano_Region,DRIFT,1.4,;copper
+254,OLD,wine,74,333,Genova_Region,Savona_Region,DRIFT,1.0,
+257,OLD,livestock,81,274,Bonifacio_Region,Bonifacio_Region,OK,0,;livestock
+258,OLD,wool,76,278,Bonifacio_Region,Corte_Region,DRIFT,1.0,
+261,OLD,grain,383,254,Iznik_Region,Iznik_Region,OK,0,
+264,OLD,grain,406,237,Eskisehir_Region,Eskisehir_Region,OK,0,
+268,OLD,silk,373,247,Bursa_Region,Bursa_Region,OK,0,
+271,OLD,grain,357,197,Guzelhisar_Region,Guzelhisar_Region,OK,0,
+272,OLD,carpets,366,198,Guzelhisar_Region,Guzelhisar_Region,OK,0,;carpets
+273,OLD,livestock,363,191,Guzelhisar_Region,Milas_Region,DRIFT,2.0,;livestock
+276,OLD,carpets,408,181,Adalia_Region,Adalia_Region,OK,0,;carpets
+279,OLD,carpets,431,210,Konya_Region,Konya_Region,OK,0,;carpets
+280,OLD,grain,438,195,Konya_Region,Konya_Region,OK,0,
+283,OLD,grain,374,207,Philadelphia_Region,Alasehir_Region,STALE_LABEL,,
+284,OLD,wine,371,209,Philadelphia_Region,Alasehir_Region,STALE_LABEL,,
+287,OLD,livestock,394,200,Ladik_Region,Ladik_Region,OK,0,;livestock
+290,OLD,livestock,411,203,Uluborlu_Region,Aksehir_Region,DRIFT,2.0,;livestock
+291,OLD,carpets,405,204,Uluborlu_Region,Uluborlu_Region,OK,0,;carpets
+294,OLD,marble,319,192,Nasso_Region,Andros_Region,DRIFT,10.0,
+295,OLD,grain,324,182,Nasso_Region,Nasso_Region,OK,0,
+296,OLD,timber,314,198,Nasso_Region,Andros_Region,MISPLACED,17.8,
+303,OLD,iron,270,344,Temesvar_Region,Orsova_Region,DRIFT,1.0,
+304,OLD,livestock,240,357,Temesvar_Region,Bacs_Region,DRIFT,5.0,
+307,OLD,wool,288,403,Beszterce_Region,Nagybanya_Region,MISPLACED,22.0,
+308,OLD,silver,292,373,Beszterce_Region,Gyulafehervar_Region,DRIFT,8.5,
+309,OLD,lead,297,404,Beszterce_Region,Huszt_Region,MISPLACED,18.6,
+310,OLD,gold,291,396,Beszterce_Region,Nagybanya_Region,DRIFT,14.4,
+311,OLD,salt,280,401,Beszterce_Region,Debrecen_Region,MISPLACED,25.5,
+314,OLD,gold,284,366,Gyulafehervar_Region,Gyulafehervar_Region,OK,0,
+315,OLD,gold,294,357,Gyulafehervar_Region,Fagaras_Region,DRIFT,5.0,
+316,OLD,copper,280,357,Gyulafehervar_Region,Hunyavarad_Region,DRIFT,4.1,
+317,OLD,marble,306,369,Gyulafehervar_Region,Schasbrich_Region,DRIFT,1.0,
+320,OLD,livestock,310,356,Fagaras_Region,Fagaras_Region,OK,0,
+321,OLD,wool,313,355,Fagaras_Region,Fagaras_Region,OK,0,
+322,OLD,furs,316,354,Fagaras_Region,Fagaras_Region,OK,0,
+325,OLD,weapons,319,354,Kronstadt_Region,Kronstadt_Region,OK,0,
+326,OLD,timber,319,366,Kronstadt_Region,Udvarhely_Region,DRIFT,3.2,
+327,OLD,textiles,323,358,Kronstadt_Region,Kronstadt_Region,OK,0,
+328,OLD,iron,327,363,Kronstadt_Region,Balvanyosvar_Region,DRIFT,3.0,
+329,OLD,luxury_goods,330,362,Kronstadt_Region,Balvanyosvar_Region,DRIFT,6.1,
+330,OLD,salt,329,356,Kronstadt_Region,Balvanyosvar_Region,DRIFT,4.1,
+333,OLD,iron,284,344,Targu_Jiu_Region,Targu_Jiu_Region,OK,0,
+334,OLD,copper,279,340,Targu_Jiu_Region,Orsova_Region,DRIFT,2.8,
+335,OLD,salt,299,341,Targu_Jiu_Region,Targu_Jiu_Region,OK,0,
+336,OLD,wool,292,342,Targu_Jiu_Region,Targu_Jiu_Region,OK,0,
+339,OLD,livestock,298,324,Craiova_Region,Craiova_Region,OK,0,
+340,OLD,grain,293,326,Craiova_Region,Craiova_Region,OK,0,
+341,OLD,timber,304,319,Craiova_Region,Turnu_Region,DRIFT,2.0,
+344,OLD,livestock,314,346,Arges_Region,Arges_Region,OK,0,
+345,OLD,grain,313,335,Arges_Region,Arges_Region,OK,0,
+348,OLD,wool,332,343,Targoviste_Region,Targoviste_Region,OK,0,
+349,OLD,livestock,334,333,Targoviste_Region,Bucuresti_Region,DRIFT,1.0,
+350,OLD,salt,321,345,Targoviste_Region,Targoviste_Region,OK,0,
+351,OLD,salt,334,351,Targoviste_Region,Targoviste_Region,OK,0,
+352,OLD,textiles,331,337,Targoviste_Region,Targoviste_Region,OK,0,
+355,OLD,timber,322,325,Giurgiu_Region,Giurgiu_Region,OK,0,
+356,OLD,grain,330,321,Giurgiu_Region,Giurgiu_Region,OK,0,
+357,OLD,fish,318,316,Giurgiu_Region,Turnu_Region,DRIFT,2.8,
+360,OLD,grain,345,349,Braila_Region,Braila_Region,OK,0,
+361,OLD,livestock,348,349,Braila_Region,Braila_Region,OK,0,
+362,OLD,slaves,354,346,Braila_Region,Braila_Region,OK,0,
+363,OLD,wine,345,341,Braila_Region,Braila_Region,OK,0,
+364,OLD,wax,345,335,Braila_Region,Braila_Region,OK,0,
+367,OLD,grain,370,366,Chilia_Region,Cetatea_Alba_Region,DRIFT,1.0,
+368,OLD,carpets,375,354,Chilia_Region,Chilia_Region,OK,0,
+369,OLD,grain,363,360,Chilia_Region,Chilia_Region,OK,0,
+370,OLD,fish,370,353,Chilia_Region,Chilia_Region,OK,0,
+373,OLD,slaves,377,372,Cetatea_Alba_Region,Cetatea_Alba_Region,OK,0,
+374,OLD,fish,387,362,Cetatea_Alba_Region,Cetatea_Alba_Region,OK,0,
+375,OLD,wine,379,355,Cetatea_Alba_Region,Cetatea_Alba_Region,OK,0,
+376,OLD,luxury_goods,381,363,Cetatea_Alba_Region,Cetatea_Alba_Region,OK,0,
+379,OLD,grain,351,381,Iasi_Region,Iasi_Region,OK,0,
+380,OLD,wine,354,370,Iasi_Region,Iasi_Region,OK,0,
+381,OLD,wax,359,394,Iasi_Region,Iasi_Region,OK,0,
+384,OLD,timber,331,370,Targu_Neamt_Region,Bacau_Region,DRIFT,3.0,
+385,OLD,wool,346,360,Targu_Neamt_Region,Bacau_Region,DRIFT,10.0,
+386,OLD,grain,342,370,Targu_Neamt_Region,Bacau_Region,DRIFT,1.0,
+387,OLD,salt,336,361,Targu_Neamt_Region,Bacau_Region,DRIFT,10.8,
+388,OLD,iron,328,384,Targu_Neamt_Region,Targu_Neamt_Region,OK,0,
+391,OLD,copper,319,391,Suceava_Region,Suceava_Region,OK,0,
+392,OLD,silver,316,399,Suceava_Region,Suceava_Region,OK,0,
+393,OLD,livestock,337,389,Suceava_Region,Suceava_Region,OK,0,
+394,OLD,furs,334,396,Suceava_Region,Suceava_Region,OK,0,
+395,OLD,wine,328,401,Suceava_Region,Suceava_Region,OK,0,
+398,OLD,wool,339,398,Hotin_Region,Suceava_Region,DRIFT,5.1,
+399,OLD,grain,344,412,Hotin_Region,Hotin_Region,OK,0,
+400,OLD,timber,349,407,Hotin_Region,Hotin_Region,OK,0,
+405,OLD,salt,309,409,Halicz_Region,Suceava_Region,DRIFT,3.6,
+406,OLD,weapons,307,423,Halicz_Region,Halicz_Region,OK,0,
+407,OLD,iron,291,426,Halicz_Region,Przemysl_Region,DRIFT,3.0,
+410,OLD,wool,384,424,Bratzlav_Region,Bratzlav_Region,OK,0,
+411,OLD,furs,384,424,Bratzlav_Region,Bratzlav_Region,OK,0,
+414,OLD,wool,424,419,Cherkasy_Region,Cherkasy_Region,OK,0,
+415,OLD,grain,405,431,Cherkasy_Region,Cherkasy_Region,OK,0,
+416,OLD,grain,442,436,Cherkasy_Region,Poltava_Region,MISPLACED,24.2,
+419,OLD,livestock,400,386,Ozu-Cale_Region,Tylihul_Region,DRIFT,3.6,
+420,OLD,livestock,380,394,Ozu-Cale_Region,Tylihul_Region,MISPLACED,23.3,
+421,OLD,carpets,398,375,Ozu-Cale_Region,Odesa_Region,DRIFT,2.0,
+424,OLD,slaves,423,377,Oleski_Region,Ozu-Cale_Region,DRIFT,6.0,
+425,OLD,grain,454,401,Oleski_Region,Chortyca_Region,GROSS,40.2,
+428,OLD,wine,435,340,Qirim_Region,Qirq_Yer_Region,DRIFT,11.3,
+429,OLD,silk,452,347,Qirim_Region,Qirim_Region,OK,0,
+430,OLD,wax,433,356,Qirim_Region,Perekop_Region,DRIFT,8.9,
+433,OLD,luxury_goods,457,341,Caffa_Region,Caffa_Region,OK,0,
+434,OLD,iron,432,332,Caffa_Region,Theodoro_Region,MISPLACED,18.7,
+435,OLD,livestock,452,338,Caffa_Region,Caffa_Region,OK,0,
+436,OLD,slaves,435,329,Caffa_Region,Cembalo_Region,MISPLACED,17.0,
+437,OLD,slaves,459,343,Caffa_Region,Caffa_Region,OK,0,
+438,OLD,timber,438,335,Caffa_Region,Theodoro_Region,DRIFT,12.2,
+439,OLD,salt,434,334,Caffa_Region,Theodoro_Region,MISPLACED,16.3,
+443,OLD,wine,239,275,Kruje_Region,Kruje_Region,OK,0,
+444,OLD,fish,235,278,Kruje_Region,Kruje_Region,OK,0,
+449,OLD,livestock,366,265,Constantinople_Region,Selymbria_Region,DRIFT,5.0,
+450,OLD,textiles,369,263,Constantinople_Region,Selymbria_Region,DRIFT,1.4,
+451,OLD,wine,364,264,Constantinople_Region,Selymbria_Region,DRIFT,6.3,
+454,OLD,grain,351,262,Raidestos_Region,Raidestos_Region,OK,0,
+455,OLD,wine,356,267,Raidestos_Region,Raidestos_Region,OK,0,
+456,OLD,livestock,353,274,Raidestos_Region,Vizyon_Region,DRIFT,1.0,
+459,OLD,textiles,345,254,Kallipolis_Region,Kallipolis_Region,OK,0,
+462,OLD,grain,336,262,Didymoteichon_Region,Didymoteichon_Region,OK,0,
+463,OLD,wine,332,261,Didymoteichon_Region,Didymoteichon_Region,OK,0,
+466,OLD,grain,340,277,Adrianople_Region,Adrianople_Region,OK,0,
+467,OLD,wine,336,277,Adrianople_Region,Adrianople_Region,OK,0,
+468,OLD,salt,333,256,Adrianople_Region,Ainos_Region,MISPLACED,16.6,";salt,	Pomorie"
+473,OLD,grain,322,263,Christoupolis_Region,Komotini_Region,STALE_LABEL,,
+474,OLD,livestock,305,264,Christoupolis_Region,Dyrama_Region,STALE_LABEL,,
+475,OLD,grain,309,261,Christoupolis_Region,Komotini_Region,STALE_LABEL,,
+476,OLD,gold,317,269,Christoupolis_Region,Dyrama_Region,STALE_LABEL,,
+479,OLD,livestock,293,261,Serrai_Region,Serrai_Region,OK,0,
+480,OLD,wine,289,259,Serrai_Region,Serrai_Region,OK,0,
+483,OLD,silk,283,250,Salonica_Region,Salonica_Region,OK,0,
+484,OLD,textiles,287,247,Salonica_Region,Salonica_Region,OK,0,
+485,OLD,wine,292,250,Salonica_Region,Salonica_Region,OK,0,
+488,OLD,fish,278,248,Berroia_Region,Platamon_Region,STALE_LABEL,,
+489,OLD,wine,276,254,Berroia_Region,Giannitsa_Region,STALE_LABEL,,
+492,OLD,iron,256,248,Kastoria_Region,Kastoria_Region,OK,0,
+495,OLD,salt,235,265,Durazzo_Region,Durazzo_Region,OK,0,
+496,OLD,wine,233,263,Durazzo_Region,Durazzo_Region,OK,0,
+499,OLD,wine,235,246,Valona_Region,Valona_Region,OK,0,
+502,OLD,wine,246,230,Arta_Region,Ioaninna_Region,DRIFT,5.8,
+503,OLD,olive_oil,244,237,Arta_Region,Argyrokastron_Region,DRIFT,13.0,
+506,OLD,wine,259,212,Angelokastro_Region,Angelokastro_Region,OK,0,
+507,OLD,grain,256,211,Angelokastro_Region,Angelokastro_Region,OK,0,
+508,OLD,olive_oil,264,212,Angelokastro_Region,Neopatria_Region,DRIFT,2.2,
+511,OLD,wine,271,229,Larissa_Region,Trikkala_Region,DRIFT,1.0,
+512,OLD,grain,267,232,Larissa_Region,Trikkala_Region,DRIFT,4.0,
+513,OLD,wax,276,235,Larissa_Region,Larissa_Region,OK,0,
+514,OLD,silk,276,231,Larissa_Region,Larissa_Region,OK,0,
+515,OLD,olive_oil,277,226,Larissa_Region,Larissa_Region,OK,0,
+518,OLD,olive_oil,275,217,Neopatria_Region,Neopatria_Region,OK,0,
+519,OLD,fish,276,209,Neopatria_Region,Neopatria_Region,OK,0,
+522,OLD,olive_oil,295,205,Athens_Region,Athens_Region,OK,0,
+523,OLD,wine,289,207,Athens_Region,Thiva_Region,DRIFT,5.0,
+524,OLD,grain,288,211,Athens_Region,Livadeia_Region,DRIFT,8.5,
+525,OLD,fish,297,197,Athens_Region,Athens_Region,OK,0,
+526,OLD,wool,284,211,Athens_Region,Livadeia_Region,DRIFT,10.0,
+527,OLD,olive_oil,298,200,Athens_Region,Athens_Region,OK,0,
+530,OLD,wine,281,194,Corinth_Region,Napflio_Region,DRIFT,1.0,
+531,OLD,olive_oil,286,192,Corinth_Region,Corinth_Region,OK,0,
+534,OLD,olive_oil,270,201,Patras_Region,Patras_Region,OK,0,
+535,OLD,fish,272,204,Patras_Region,Patras_Region,OK,0,
+536,OLD,timber,278,200,Patras_Region,Patras_Region,OK,0,
+539,OLD,olive_oil,267,184,Andreville_Region,Kalamata_Region,DRIFT,8.5,
+540,OLD,wine,261,196,Andreville_Region,Andreville_Region,OK,0,
+541,OLD,grain,266,193,Andreville_Region,Andreville_Region,OK,0,
+542,OLD,wine,263,202,Andreville_Region,Andreville_Region,OK,0,
+545,OLD,silk,266,178,Modon_Region,Modon_Region,OK,0,
+546,OLD,wine,264,178,Modon_Region,Modon_Region,OK,0,
+549,OLD,wine,279,179,Mystras_Region,Monemvasia_Region,DRIFT,1.0,
+550,OLD,timber,276,184,Mystras_Region,Mystras_Region,OK,0,
+551,OLD,silk,275,190,Mystras_Region,Mystras_Region,OK,0,
+552,OLD,olive_oil,272,189,Mystras_Region,Mystras_Region,OK,0,
+557,OLD,textiles,152,344,Pola_Region,Pola_Region,OK,0,
+558,OLD,wine,152,349,Pola_Region,Pola_Region,OK,0,
+559,OLD,grain,154,342,Pola_Region,Pola_Region,OK,0,
+562,OLD,wine,140,359,Udine_Region,Udine_Region,OK,0,
+564,OLD,iron,149,368,Udine_Region,Udine_Region,OK,0,
+565,OLD,livestock,144,364,Udine_Region,Udine_Region,OK,0,
+568,OLD,wine,136,357,Treviso_Region,Treviso_Region,OK,0,
+571,OLD,wine,132,352,Venezia_Region,Treviso_Region,DRIFT,3.2,
+572,OLD,livestock,131,347,Venezia_Region,Treviso_Region,DRIFT,2.8,
+573,OLD,glass,135,349,Venezia_Region,Venezia_Region,OK,0,
+574,OLD,silk,135,348,Venezia_Region,?,INVALID_PIXEL,,
+575,OLD,luxury_goods,133,349,Venezia_Region,Venezia_Region,OK,0,
+578,OLD,textiles,124,348,Padova_Region,Padova_Region,OK,0,
+579,OLD,wool,120,357,Padova_Region,Vicenza_Region,DRIFT,7.1,
+582,OLD,grain,114,353,Verona_Region,Verona_Region,OK,0,
+584,OLD,wool,112,348,Verona_Region,Verona_Region,OK,0,
+585,OLD,wine,116,347,Verona_Region,Verona_Region,OK,0,
+591,OLD,livestock,100,348,Brescia_Region,Cremona_Region,DRIFT,2.0,
+592,OLD,textiles,103,356,Brescia_Region,Brescia_Region,OK,0,
+596,OLD,timber,85,365,Como_Region,Belinzona_Region,DRIFT,1.0,
+597,OLD,livestock,84,362,Como_Region,Como_Region,OK,0,
+598,OLD,silk,85,359,Como_Region,Como_Region,OK,0,
+603,OLD,silver,72,359,Milan_Region,Ivrea_Region,DRIFT,7.0,
+604,OLD,textiles,77,352,Milan_Region,Novara_Region,DRIFT,3.6,
+605,OLD,iron,73,346,Milan_Region,Casale_Region,DRIFT,10.0,
+606,OLD,weapons,84,351,Milan_Region,Pavia_Region,DRIFT,1.0,
+609,OLD,silk,79,333,Genova_Region,Genova_Region,OK,0,
+610,OLD,copper,87,331,Genova_Region,Sarzano_Region,DRIFT,1.4,
+611,OLD,wine,74,333,Genova_Region,Savona_Region,DRIFT,1.0,
+614,OLD,textiles,100,337,Parma_Region,Parma_Region,OK,0,
+615,OLD,grain,91,342,Parma_Region,Piacenza_Region,DRIFT,7.2,
+618,OLD,silk,107,332,Modena_Region,Modena_Region,OK,0,
+619,OLD,textiles,104,334,Modena_Region,Reggio_di_Lombardia_Region,DRIFT,3.0,
+622,OLD,grain,126,338,Ferrara_Region,Ferrara_Region,OK,0,
+623,OLD,fish,134,339,Ferrara_Region,Ferrara_Region,OK,0,
+626,OLD,marble,127,327,Ravenna_Region,Forli_Region,DRIFT,1.0,
+629,OLD,silk,119,328,Bologna_Region,Forli_Region,DRIFT,1.0,
+630,OLD,grain,117,336,Bologna_Region,Bologna_Region,OK,0,
+631,OLD,textiles,113,333,Bologna_Region,Bologna_Region,OK,0,
+634,OLD,textiles,116,321,Firenze_Region,Firenze_Region,OK,0,
+636,OLD,marble,111,323,Firenze_Region,Firenze_Region,OK,0,
+637,OLD,wine,108,316,Firenze_Region,Volterra_Region,DRIFT,1.4,
+641,OLD,iron,119,315,Arezzo_Region,Arezzo_Region,OK,0,
+646,OLD,silk,103,320,Lucca_Region,Lucca_Region,OK,0,
+647,OLD,marble,97,325,Lucca_Region,Lucca_Region,OK,0,
+650,OLD,silk,101,317,Pisa_Region,Pisa_Region,OK,0,
+652,OLD,marble,98,320,Pisa_Region,Pisa_Region,OK,0,
+653,OLD,iron,97,300,Pisa_Region,Piombino_Region,DRIFT,8.5,
+656,OLD,copper,113,295,Siena_Region,Grosetto_Region,DRIFT,1.0,
+658,OLD,fish,104,300,Siena_Region,Grosetto_Region,DRIFT,6.4,
+659,OLD,glass,114,307,Siena_Region,Siena_Region,OK,0,
+666,OLD,wine,136,312,Urbino_Region,Urbino_Region,OK,0,
+667,OLD,grain,130,319,Urbino_Region,Rimini_Region,DRIFT,1.4,
+670,OLD,fish,141,315,Ancona_Region,Urbino_Region,DRIFT,3.2,
+671,OLD,fish,149,305,Ancona_Region,Ascoli_Region,DRIFT,1.0,
+672,OLD,livestock,144,305,Ancona_Region,Camerino_Region,DRIFT,2.8,
+675,OLD,iron,134,300,Spoleto_Region,Spoleto_Region,OK,0,
+676,OLD,livestock,128,296,Spoleto_Region,Spoleto_Region,OK,0,
+679,OLD,marble,132,279,Roma_Region,Rome_Province,STALE_LABEL,,
+680,OLD,livestock,124,292,Roma_Region,Viterbo_Region,STALE_LABEL,,
+681,OLD,fish,115,288,Roma_Region,Viterbo_Region,STALE_LABEL,,
+682,OLD,timber,140,274,Roma_Region,Castello_Caetani_Region,STALE_LABEL,,
+683,OLD,fish,134,267,Roma_Region,Gaeta_Region,STALE_LABEL,,
+688,OLD,olive_oil,156,279,Aquila_Region,Termoli_Region,DRIFT,8.5,
+689,OLD,fish,160,283,Aquila_Region,Termoli_Region,DRIFT,10.2,
+690,OLD,grain,148,295,Aquila_Region,Pescara_Region,DRIFT,6.7,
+691,OLD,timber,141,282,Aquila_Region,Aquila_Region,OK,0,
+692,OLD,wine,153,287,Aquila_Region,Pescara_Region,DRIFT,3.6,
+695,OLD,olive_oil,151,267,Napoli_Region,Napoli_Region,OK,0,
+696,OLD,livestock,147,267,Napoli_Region,Gaeta_Region,DRIFT,1.4,
+697,OLD,grain,150,259,Napoli_Region,Napoli_Region,OK,0,
+698,OLD,iron,155,260,Napoli_Region,Napoli_Region,OK,0,
+701,OLD,olive_oil,164,250,Salerno_Region,Salerno_Region,OK,0,
+702,OLD,grain,163,261,Salerno_Region,Salerno_Region,OK,0,
+703,OLD,livestock,166,246,Salerno_Region,Salerno_Region,OK,0,
+704,OLD,wine,161,257,Salerno_Region,Salerno_Region,OK,0,
+707,OLD,olive_oil,170,269,San_Severo_Region,San_Severo_Region,OK,0,
+708,OLD,fish,181,277,San_Severo_Region,San_Severo_Region,OK,0,
+709,OLD,wine,175,268,San_Severo_Region,San_Severo_Region,OK,0,
+710,OLD,grain,166,274,San_Severo_Region,San_Severo_Region,OK,0,
+713,OLD,fish,197,259,Bari_Region,Bari_Region,OK,0,
+714,OLD,wine,189,259,Bari_Region,Bari_Region,OK,0,
+715,OLD,wine,179,260,Bari_Region,Bari_Region,OK,0,
+716,OLD,olive_oil,184,263,Bari_Region,Bari_Region,OK,0,
+719,OLD,wool,197,254,Taranto_Region,Taranto_Region,OK,0,
+720,OLD,fish,202,254,Taranto_Region,Taranto_Region,OK,0,
+721,OLD,wine,202,250,Taranto_Region,Taranto_Region,OK,0,
+724,OLD,livestock,210,242,Lecce_Region,Lecce_Region,OK,0,
+725,OLD,fish,213,238,Lecce_Region,Lecce_Region,OK,0,
+726,OLD,wool,208,249,Lecce_Region,Lecce_Region,OK,0,
+727,OLD,olive_oil,213,245,Lecce_Region,Lecce_Region,OK,0,
+730,OLD,wine,184,249,Potenza_Region,Potenza_Region,OK,0,
+731,OLD,grain,187,246,Potenza_Region,Potenza_Region,OK,0,
+732,OLD,olive_oil,178,252,Potenza_Region,Potenza_Region,OK,0,
+735,OLD,silk,179,226,Cosenza_Region,Cosenza_Region,OK,0,
+736,OLD,wine,181,233,Cosenza_Region,Cosenza_Region,OK,0,
+737,OLD,wine,190,221,Cosenza_Region,Crotone_Region,DRIFT,6.3,
+738,OLD,grain,175,209,Cosenza_Region,Reggio_Region,DRIFT,11.4,
+739,OLD,olive_oil,191,228,Cosenza_Region,Crotone_Region,DRIFT,6.0,
+740,OLD,silver,178,234,Cosenza_Region,Cosenza_Region,OK,0,
+745,OLD,timber,155,363,Gorz_Region,Laibach_Region,DRIFT,1.4,
+748,OLD,iron,168,355,Laibach_Region,Laibach_Region,OK,0,
+749,OLD,livestock,166,365,Laibach_Region,Laibach_Region,OK,0,
+752,OLD,timber,173,366,Cilli_Region,Cilli_Region,OK,0,
+753,OLD,livestock,177,362,Cilli_Region,Cilli_Region,OK,0,
+756,OLD,timber,149,373,Sankt_Veit_Region,Sankt_Veit_Region,OK,0,
+757,OLD,iron,169,374,Sankt_Veit_Region,Sankt_Veit_Region,OK,0,
+758,OLD,copper,165,379,Sankt_Veit_Region,Sankt_Veit_Region,OK,0,
+761,OLD,timber,180,378,Gratz_Region,Gratz_Region,OK,0,
+762,OLD,iron,183,389,Gratz_Region,Gratz_Region,OK,0,
+763,OLD,copper,172,392,Gratz_Region,Judenburg_Region,DRIFT,3.0,
+764,OLD,livestock,181,369,Gratz_Region,Marburg_Region,DRIFT,8.0,
+767,OLD,lead,186,399,Wien_Region,Wiener_Neustadt_Region,DRIFT,1.4,
+768,OLD,luxury_goods,190,399,Wien_Region,Wien_Region,OK,0,
+769,OLD,livestock,198,405,Wien_Region,Kreuzenstein_Region,DRIFT,2.0,
+770,OLD,salt,176,396,Wien_Region,Wiener_Neustadt_Region,DRIFT,11.7,
+773,OLD,timber,168,399,Linz_Region,Linz_Region,OK,0,
+774,OLD,silver,157,393,Linz_Region,Linz_Region,OK,0,
+775,OLD,salt,167,396,Linz_Region,Linz_Region,OK,0,
+776,OLD,livestock,159,398,Linz_Region,Linz_Region,OK,0,
+779,OLD,copper,152,395,Salzburg_Region,Salzburg_Region,OK,0,
+780,OLD,silver,147,396,Salzburg_Region,Salzburg_Region,OK,0,
+781,OLD,salt,152,392,Salzburg_Region,Salzburg_Region,OK,0,
+784,OLD,weapons,123,385,Innsbruck_Region,Innsbruck_Region,OK,0,
+785,OLD,silver,126,378,Innsbruck_Region,Sterzing_Region,DRIFT,5.8,
+786,OLD,timber,108,385,Innsbruck_Region,Innsbruck_Region,OK,0,
+787,OLD,silver,129,389,Innsbruck_Region,Schwaz_Region,DRIFT,2.0,
+790,OLD,silver,116,367,Trient_Region,Bolzano_Region,DRIFT,1.0,
+791,OLD,livestock,112,362,Trient_Region,Trient_Region,OK,0,
+796,OLD,timber,97,383,Chur_Region,Chur_Region,OK,0,
+799,OLD,textiles,95,394,Zurich_Region,Zurich_Region,OK,0,
+800,OLD,livestock,91,389,Zurich_Region,Zurich_Region,OK,0,
+801,OLD,timber,86,393,Zurich_Region,Zurich_Region,OK,0,
+804,OLD,grain,78,391,Luzern_Region,Luzern_Region,OK,0,
+805,OLD,wool,81,387,Luzern_Region,Luzern_Region,OK,0,
+806,OLD,iron,83,384,Luzern_Region,Luzern_Region,OK,0,
+809,OLD,timber,64,378,Bern_Region,Vaud_Region,DRIFT,1.0,
+810,OLD,livestock,68,383,Bern_Region,Bern_Region,OK,0,
+811,OLD,wool,66,389,Bern_Region,Basel_Region,DRIFT,1.0,
+812,OLD,iron,67,392,Bern_Region,Basel_Region,DRIFT,3.0,
+815,OLD,timber,140,420,Straubing_Region Lower Bavaria,Straubing_Region,OK,0,
+816,OLD,livestock,136,406,Straubing_Region Lower Bavaria,Landshut_Region,DRIFT,6.7,
+817,OLD,grain,143,412,Straubing_Region Lower Bavaria,Straubing_Region,OK,0,
+818,OLD,salt,143,396,Straubing_Region Lower Bavaria,Muhldorf_Region,DRIFT,13.0,
+821,OLD,timber,121,397,Munchen_Region Upper Bavaria,Munchen_Region,OK,0,
+822,OLD,grain,125,411,Munchen_Region Upper Bavaria,Ingolstadt_Region,DRIFT,5.0,
+823,OLD,iron,126,395,Munchen_Region Upper Bavaria,Munchen_Region,OK,0,
+826,OLD,timber,109,399,Augsburg_Region Eastern Swabia,Landsberg_Region,DRIFT,6.4,
+827,OLD,textiles,113,408,Augsburg_Region Eastern Swabia,Augsburg_Region,OK,0,
+828,OLD,fish,98,396,Augsburg_Region Eastern Swabia,Ravensburg_Region,MISPLACED,17.0,
+831,OLD,timber,86,410,Konstanz_Region Western Swabia,Hohenzollern_Region,DRIFT,7.1,
+832,OLD,textiles,90,399,Konstanz_Region Western Swabia,Konstanz_Region,OK,0,
+835,OLD,livestock,74,406,Freiburg_Region Further Austria,Freiburg_Region,OK,0,
+836,OLD,textiles,66,403,Freiburg_Region Further Austria,Ensisheim_Region,DRIFT,3.0,
+837,OLD,silver,77,401,Freiburg_Region Further Austria,Freiburg_Region,OK,0,
+838,OLD,weapons,76,395,Freiburg_Region Further Austria,Freiburg_Region,OK,0,
+841,OLD,timber,103,414,Stuttgart_Region Wurtemberg,Goppingen_Region,DRIFT,4.0,
+842,OLD,livestock,113,417,Stuttgart_Region Wurtemberg,Goppingen_Region,DRIFT,14.0,
+843,OLD,weapons,127,424,Stuttgart_Region Wurtemberg,Ingolstadt_Region,MISPLACED,29.1,
+844,OLD,wine,81,423,Stuttgart_Region Wurtemberg,Baden_Region,DRIFT,3.6,
+847,OLD,wine,72,423,Strassburg_Region Alsace,Zweibrucken_Region,DRIFT,3.0,
+850,OLD,timber,143,434,Nurnberg_Region Franconia,Weiden_Region,DRIFT,9.0,
+851,OLD,textiles,100,435,Nurnberg_Region Franconia,Ansbach_Region,MISPLACED,16.0,
+852,OLD,iron,109,436,Nurnberg_Region Franconia,Ansbach_Region,DRIFT,7.0,
+853,OLD,weapons,128,432,Nurnberg_Region Franconia,Nurnberg_Region,OK,0,
+858,OLD,iron,149,194,Messina_Region,Messina_Region,OK,0,
+859,OLD,grain,160,193,Messina_Region,Catania_Region,DRIFT,2.0,
+860,OLD,olive_oil,162,199,Messina_Region,Messina_Region,OK,0,
+863,OLD,grain,121,194,Palermo_Region,Palermo_Region,OK,0,
+864,OLD,wine,135,190,Palermo_Region,Caltanissetta_Region,DRIFT,5.7,
+865,OLD,olive_oil,123,198,Palermo_Region,Palermo_Region,OK,0,
+866,OLD,silk,128,196,Palermo_Region,Palermo_Region,OK,0,
+867,OLD,grain,130,190,Palermo_Region,Caltanissetta_Region,DRIFT,3.0,
+868,OLD,fish,132,204,Palermo_Region,Palermo_Region,OK,0,
+869,OLD,salt,136,199,Palermo_Region,Palermo_Region,OK,0,
+872,OLD,wine,155,189,Siracusa_Region,Catania_Region,STALE_LABEL,,
+873,OLD,olive_oil,153,178,Siracusa_Region,Catania_Region,STALE_LABEL,,
+874,OLD,fish,158,174,Siracusa_Region,Catania_Region,STALE_LABEL,,
+875,OLD,grain,144,184,Siracusa_Region,Caltanissetta_Region,STALE_LABEL,,
+878,OLD,fish,142,161,Mdina_Region,Malta_Region,STALE_LABEL,,
+883,OLD,copper,72,232,Cagliari_Region,Oristano_Region,DRIFT,1.4,
+884,OLD,timber,78,258,Cagliari_Region,Gallura_Region,DRIFT,13.9,
+885,OLD,silver,79,247,Cagliari_Region,Oristano_Region,DRIFT,5.0,
+886,OLD,fish,82,263,Cagliari_Region,Gallura_Region,MISPLACED,17.3,
+889,OLD,olive_oil,84,294,Bonifacio_Region,Bastia_Region,DRIFT,11.0,
+890,OLD,fish,82,280,Bonifacio_Region,Bonifacio_Region,OK,0,
+891,OLD,livestock,81,274,Bonifacio_Region,Bonifacio_Region,OK,0,
+892,OLD,wool,76,278,Bonifacio_Region,Corte_Region,DRIFT,1.0,
+897,OLD,fish,248,204,Corfu_Region,Cephalonia_Region,MISPLACED,20.0,
+898,OLD,fish,249,195,Corfu_Region,?,INVALID_PIXEL,,
+901,OLD,olive_oil,314,145,La_Canea_Region,Candia_Region,DRIFT,9.2,
+902,OLD,fish,296,147,La_Canea_Region,La_Canea_Region,OK,0,
+903,OLD,wine,299,149,La_Canea_Region,La_Canea_Region,OK,0,
+904,OLD,wine,249,195,La_Canea_Region,?,INVALID_PIXEL,,
+907,OLD,olive_oil,323,143,Candia_Region,Candia_Region,OK,0,
+908,OLD,fish,337,143,Candia_Region,Sitia_Region,DRIFT,8.5,
+911,OLD,fish,364,161,Rhodes_Region,Lindos_Region,DRIFT,3.0,
+912,OLD,wine,366,163,Rhodes_Region,Lindos_Region,DRIFT,1.4,
+915,OLD,wine,348,180,Kos_Region,Kos_Region,OK,0,
+918,OLD,olive_oil,300,211,Negroponte_Region,Negroponte_Region,OK,0,
+919,OLD,iron,294,214,Negroponte_Region,Negroponte_Region,OK,0,
+920,OLD,wine,291,218,Negroponte_Region,Negroponte_Region,OK,0,
+923,OLD,fish,332,204,Chio_Region,Chio_Region,OK,0,
+924,OLD,olive_oil,345,195,Chio_Region,Samos_Region,MISPLACED,15.6,
+927,OLD,olive_oil,337,222,Mytilene_Region,Mytilene_Region,OK,0,
+928,OLD,wine,336,226,Mytilene_Region,Molyvos_Region,DRIFT,1.0,
+929,OLD,fish,334,221,Mytilene_Region,Mytilene_Region,OK,0,
+932,OLD,wine,318,239,Palaiokastro_Region,Palaiokastro_Region,OK,0,
+933,OLD,fish,308,219,Palaiokastro_Region,Skyros_Region,MISPLACED,19.7,
+937,OLD,grain,451,142,Cyprus,Nicosie_Region,STALE_LABEL,,
+938,OLD,olive_oil,449,145,Cyprus,Nicosie_Region,STALE_LABEL,,
+939,OLD,copper,453,142,Cyprus,Nicosie_Region,STALE_LABEL,,
+944,OLD,carpets,384,176,Beskaza,Beskaza_Region,OK,0,
+945,OLD,fish,396,168,Beskaza,Finike_Region,DRIFT,8.1,
+946,OLD,timber,393,180,Beskaza,Elmali_Region,DRIFT,8.6,
+949,OLD,grain,425,227,Kangri,Angora_Region,MISPLACED,24.8,
+950,OLD,livestock,456,242,Kangri,Corum_Region,DRIFT,6.7,
+953,OLD,grain,425,227,Angora,Angora_Region,OK,0,
+954,OLD,textiles,433,237,Angora,Angora_Region,OK,0,
+955,OLD,iron,425,249,Angora,Bolu_Region,DRIFT,7.2,
+958,OLD,fish,433,276,Amastri,Kastamonu_Region,DRIFT,2.2,
+959,OLD,timber,425,269,Amastri,Amastri_Region,OK,0,
+960,OLD,grain,429,272,Amastri,Amastri_Region,OK,0,
+963,OLD,iron,409,254,Bolu,Bolu_Region,OK,0,
+964,OLD,timber,417,267,Bolu,Pontoheraklea_Region,DRIFT,5.4,
+967,OLD,lead,380,227,Kutahya,Kutahya_Region,OK,0,
+968,OLD,marble,389,230,Kutahya,Kutahya_Region,OK,0,
+971,OLD,lead,368,231,Balik Hisar,Balik_Hisar_Region,OK,0,
+974,OLD,olive_oil,352,203,Smyrna,Ephesus_Region,DRIFT,3.0,
+975,OLD,fish,339,207,Smyrna,Smyrna_Region,OK,0,
+976,OLD,salt,354,205,Smyrna,Guzelhisar_Region,DRIFT,1.4,
+977,OLD,wine,348,211,Smyrna,Phocea_Region,DRIFT,2.8,
+980,OLD,fish,335,231,Pegai,Edremit_Region,DRIFT,9.4,
+981,OLD,grain,348,241,Pegai,Pegai_Region,OK,0,
+984,OLD,grain,361,214,Manisa,Manisa_Region,OK,0,
+987,OLD,carpets,444,193,Milas,Konya_Region,GROSS,76.5,
+988,OLD,timber,364,183,Milas,Milas_Region,OK,0,
+989,OLD,wine,359,188,Milas,Milas_Region,OK,0,
+992,OLD,fish,379,263,Uskudar,Iznikmid_Region,STALE_LABEL,,
+995,OLD,copper,441,268,Kastamonu,Kastamonu_Region,OK,0,
+996,OLD,timber,434,266,Kastamonu,Kastamonu_Region,OK,0,
+997,OLD,fish,442,279,Kastamonu,Kastamonu_Region,OK,0,
+1000,OLD,grain,453,184,Karaman,Karaman_Region,OK,0,
+1001,OLD,textiles,443,185,Karaman,Karaman_Region,OK,0,
+1002,OLD,carpets,437,187,Karaman,Karaman_Region,OK,0,
+1005,OLD,iron,426,177,Alaiye,Mangavat_Region,DRIFT,2.8,
+1008,OLD,carpets,383,214,Usak,Usak_Region,OK,0,
+1009,OLD,livestock,394,217,Usak,Usak_Region,OK,0,
+1012,OLD,carpets,403,211,Kara hissar,Kara_Hissar_Region,OK,0,
+1013,OLD,marble,411,222,Kara hissar,Kara_Hissar_Region,OK,0,
+1016,OLD,iron,348,226,Bergama,Bergama_Region,OK,0,
+1017,OLD,carpets,352,224,Bergama,Balik_Hisar_Region,DRIFT,2.0,
+1024,OLD,luxury_goods,378,253,Iznik_Region,Iznik_Region,OK,0,; luxury goods
+1027,OLD,grain,388,260,Iznikmid_Region,Iznikmid_Region,OK,0,
+1028,OLD,grain,395,260,Iznikmid_Region,Iznikmid_Region,OK,0,
+1034,OLD,textiles,394,241,Eskisehir_Region,Bursa_Region,DRIFT,4.5,
+1037,OLD,grain,363,231,Balic_Hisar_Region,Balik_Hisar_Region,STALE_LABEL,,
+1040,OLD,copper,354,243,Pegai_Region,Edincik_Region,DRIFT,1.0,
+1045,OLD,grain,213,386,Veszprem_Region,Veszprem_Region,OK,0,
+1046,OLD,grain,203,380,Veszprem_Region,Veszprem_Region,OK,0,
+1047,OLD,wine,197,389,Veszprem_Region,Sopron_Region,DRIFT,5.0,
+1050,OLD,silver,226,407,Pozsony_Region,Lucenec_Region,DRIFT,11.2,
+1051,OLD,iron,235,413,Pozsony_Region,Cremnicia_Region,MISPLACED,22.0,
+1054,OLD,copper,217,381,Buda_Region,Buda_Region,OK,0,
+1055,OLD,grain,224,380,Buda_Region,Buda_Region,OK,0,
+1056,OLD,livestock,220,384,Buda_Region,Buda_Region,OK,0,
+1057,OLD,luxury_goods,223,393,Buda_Region,Buda_Region,OK,0,
+1060,OLD,copper,249,393,Pest_Region,Eger_Region,DRIFT,11.4,
+1061,OLD,livestock,240,381,Pest_Region,Pest_Region,OK,0,
+1062,OLD,grain,228,371,Pest_Region,Szeged_Region,DRIFT,4.2,
+1065,OLD,livestock,210,370,Pecs_Region,Pecs_Region,OK,0,
+1066,OLD,timber,216,364,Pecs_Region,Pecs_Region,OK,0,
+1069,OLD,furs,279,419,Kassa_Region,Munkacs_Region,DRIFT,8.1,
+1070,OLD,iron,247,415,Kassa_Region,Lucenec_Region,DRIFT,9.4,
+1071,OLD,lead,257,408,Kassa_Region,Kassa_Region,OK,0,
+1072,OLD,wine,254,401,Kassa_Region,Eger_Region,DRIFT,2.0,
+1075,OLD,grain,273,393,Debrezun_Region,Debrecen_Region,STALE_LABEL,,
+1076,OLD,livestock,261,391,Debrezun_Region,Debrecen_Region,STALE_LABEL,,
+1079,OLD,timber,277,373,Varad_Region,Gyula_Region,DRIFT,4.0,
+1080,OLD,livestock,252,373,Varad_Region,Gyula_Region,DRIFT,6.4,
+1081,OLD,grain,251,378,Varad_Region,Gyula_Region,DRIFT,6.0,
+1088,OLD,grain,290,314,Bdin_Region,Beogradchik_Region,DRIFT,9.8,
+1089,OLD,iron,292,305,Bdin_Region,Pleven_Region,MISPLACED,17.0,
+1092,OLD,livestock,264,306,Nis_Region,Nis_Region,OK,0,
+1093,OLD,livestock,267,299,Nis_Region,Nis_Region,OK,0,
+1096,OLD,livestock,246,304,Ras_Region,Ras_Region,OK,0,
+1097,OLD,grain,236,301,Ras_Region,Ras_Region,OK,0,
+1100,OLD,gold,247,296,Prizen_Region,Zvecan_Region,STALE_LABEL,,
+1103,OLD,copper,276,289,Skopje_Region,Pirot_Region,DRIFT,1.0,
+1106,OLD,iron,281,277,Stip_Region,Stip_Region,OK,0,
+1109,OLD,iron,266,267,Prilep_Region,Monastir_Region,STALE_LABEL,,
+1110,OLD,grain,267,272,Prilep_Region,Monastir_Region,STALE_LABEL,,
+1113,OLD,salt,248,262,Ohrid_Region,Pogradec_Region,DRIFT,2.2,
+1116,OLD,grain,222,312,Uzice_Region,Milesevac_Region,DRIFT,7.3,
+1119,OLD,wine,263,254,Kastoria_Region,Kastoria_Region,OK,0,
+1125,OLD,salt,248,434,Krakow_Region,Krakow_Region,OK,0,";salt,	Wieliczka"
+1126,OLD,salt,253,433,Krakow_Region,Biecz_Region,DRIFT,1.0,";salt,	Bochnia"
+1127,OLD,livestock,262,432,Krakow_Region,Biecz_Region,DRIFT,3.6,
+1128,OLD,textiles,268,438,Krakow_Region,Pilzno_Region,DRIFT,9.8,
+1129,OLD,silver,239,441,Krakow_Region,Krakow_Region,OK,0,";silver,	Olkusz"
+1130,OLD,glass,245,439,Krakow_Region,Krakow_Region,OK,0,;glass
+1133,OLD,iron,211,437,Opava_Region,Opava_Region,OK,0,
+1134,OLD,gold,202,440,Opava_Region,Hradec_Kralove_Region,DRIFT,8.1,
+1135,OLD,copper,198,448,Opava_Region,Hradec_Kralove_Region,MISPLACED,16.3,
+1138,OLD,salt,308,427,Lwow_Region,Lwow_Region,OK,0,";salt,	Kalush"
+1139,OLD,timber,313,437,Lwow_Region,Lwow_Region,OK,0,
+1140,OLD,grain,336,434,Lwow_Region,Krzemieniec_Region,MISPLACED,17.1,
+1143,OLD,gold,172,431,Prague_Region Bohemia,Prague_Region,OK,0,
+1144,OLD,silver,175,418,Prague_Region Bohemia,Ceske_Budejovice_Region,DRIFT,10.0,
+1145,OLD,silver,181,435,Prague_Region Bohemia,Kutna_Hora_Region,DRIFT,2.8,
+1146,OLD,timber,158,424,Prague_Region Bohemia,Plzen_Region,DRIFT,8.5,
+1147,OLD,wine,171,422,Prague_Region Bohemia,Ceske_Budejovice_Region,DRIFT,6.3,
+1148,OLD,glass,160,440,Prague_Region Bohemia,Chomutov_Region,DRIFT,5.0,
+1151,OLD,livestock,174,419,Brunn_Region Moravia,Ceske_Budejovice_Region,DRIFT,7.6,
+1152,OLD,silver,185,424,Brunn_Region Moravia,Kutna_Hora_Region,DRIFT,1.0,
+1153,OLD,wine,205,426,Brunn_Region Moravia,Brunn_Region,OK,0,
+1158,OLD,grain,320,438,Kyiv_Region,Krzemieniec_Region,GROSS,56.4,
+1159,OLD,grain,392,440,Kyiv_Region,Kyiv_Region,OK,0,
+1160,OLD,slaves,428,422,Kyiv_Region,Kyiv_Region,OK,0,
+1161,OLD,furs,413,396,Kyiv_Region,Inhul_Region,MISPLACED,28.3,
+1162,OLD,glass,399,446,Kyiv_Region,Kyiv_Region,OK,0,;glass
+1163,OLD,wool,76,278,Kyiv_Region,Corte_Region,GROSS,342.6,
+1442,NEW,salt,410,184,Adalia_Region,Adalia_Region,OK,0,;Anatolian coast salt
+1443,NEW,sulfur,400,183,Adalia_Region,Adalia_Region,OK,0,;Southern Anatolian volcanic sulfur
+1444,NEW,olive_oil,403,183,Adalia_Region,Adalia_Region,OK,0,;Antalya olives
+1447,NEW,cotton,476,172,Adana_Region,Adana_Region,OK,0,;Cilician cotton plain
+1448,NEW,horses,479,172,Adana_Region,Adana_Region,OK,0,;Cilician plain horses
+1451,NEW,horses,327,280,Adrianople_Region,Adrianople_Region,OK,0,;Thracian plain â€” Byzantine stud farms
+1454,NEW,livestock,481,86,Ajloun_Region,Ajloun_Region,OK,0,;Gilead highland livestock
+1457,NEW,furs,575,267,Akhaltsike_Region,Akhaltsike_Region,OK,0,;Meskheti highland furs
+1460,NEW,salt,466,205,Aksaray_Region,Aksaray_Region,OK,0,;Tuz GĂ¶lĂĽ salt
+1463,NEW,dates,394,36,Al_Fayyum_Region,Al_Fayyum_Region,OK,0,;Fayyum oasis dates
+1466,NEW,wool,463,62,Al_Karak_Region,Al_Karak_Region,OK,0,;Moab plateau sheep
+1469,NEW,wool,479,83,Al_Salt_Region,Al_Salt_Region,OK,0,;Transjordan pastoral wool
+1472,NEW,saltpeter,498,165,Aleppo_Region,Aleppo_Region,OK,0,;Syrian saltpeter â€” desert deposits
+1473,NEW,naphtha,495,166,Aleppo_Region,Aleppo_Region,OK,0,;Syrian naphtha
+1474,NEW,cotton,497,169,Aleppo_Region,Aleppo_Region,OK,0,;Aleppo cotton
+1477,NEW,salt,379,61,Alexandria_Region,Wadi_al_Natrun_Region,DRIFT,2.2,;Egyptian salt â€” Lake Mariout
+1480,NEW,horses,480,259,Amasya_Region,Amasya_Region,OK,0,;Pontic foothills horses
+1483,NEW,salt,558,202,Amida_Region,Amida_Region,OK,0,;Upper Tigris salt
+1486,NEW,natron,421,238,Angora_Region,Angora_Region,OK,0,;BeypazarÄ± natron â€” Ottoman glassmakers
+1487,NEW,cheese,423,220,Angora_Region,Angora_Region,OK,0,;Anatolian white brine cheese
+1488,NEW,horses,423,223,Angora_Region,Angora_Region,OK,0,;Anatolian Turcoman horses
+1491,NEW,cork,42,168,Annaba_Region,Annaba_Region,OK,0,;Algerian cork forests
+1492,NEW,coral,38,172,Annaba_Region,Constantine_Region,DRIFT,3.0,;Algerian coral coast
+1495,NEW,wine,50,365,Annecy_Region,Annecy_Region,OK,0,;Savoyard lakeside wine
+1498,NEW,iron,56,364,Aosta_Region,Aosta_Region,OK,0,;Aosta valley iron
+1501,NEW,dates,461,1,Aqaba_Region,Al_Muwaileh_Region,MISPLACED,23.5,;Red Sea coast dates
+1504,NEW,saffron,139,293,Aquila_Region,Aquila_Region,OK,0,;Abruzzo saffron â€” Zafferano dell'Aquila
+1507,NEW,horses,302,337,Arges_Region,Arges_Region,OK,0,;Wallachian horses
+1510,NEW,grain,22,313,Arles_Region,Arles_Region,OK,0,;Crau plain grain
+1511,NEW,wool,20,309,Arles_Region,Arles_Region,OK,0,;Camargue sheep
+1514,NEW,olive_oil,140,296,Ascoli_Region,Ascoli_Region,OK,0,;Marche olives
+1517,NEW,caviar,632,358,Astrakhan_Region,Saray_Region,DRIFT,5.0,;Volga-Caspian caviar
+1520,NEW,olive_oil,286,200,Athens_Region,Athens_Region,OK,0,;Attica olives
+1523,NEW,timber,13,388,Autun_Region,Autun_Region,OK,0,;Morvan forests
+1524,NEW,potash,8,384,Autun_Region,Autun_Region,OK,0,;Morvan forest potash
+1527,NEW,cotton,499,175,Ayntab_Region,Ayntab_Region,OK,0,;Gaziantep cotton
+1530,NEW,caviar,501,378,Azov_Region,Azov_Region,OK,0,;Don estuary sturgeon
+1533,NEW,wine,493,130,Baalbek_Region,Baalbek_Region,OK,0,;Beqaa valley wine â€” ancient viticulture
+1536,NEW,salt,343,361,Bacau_Region,Bacau_Region,OK,0,;BacÄu salt mines
+1537,NEW,potash,327,373,Bacau_Region,Bacau_Region,OK,0,;Carpathian forest potash
+1540,NEW,saltpeter,615,115,Baghdad_Region,Baghdad_Region,OK,0,;Mesopotamian saltpeter
+1541,NEW,naphtha,615,124,Baghdad_Region,Baghdad_Region,OK,0,;Baghdad naphtha trade
+1542,NEW,dates,615,127,Baghdad_Region,Baghdad_Region,OK,0,;Baghdad palm groves
+1543,NEW,rice,617,130,Baghdad_Region,Baghdad_Region,OK,0,;Iraqi rice â€” historic Mesopotamian staple
+1546,NEW,olive_oil,489,171,Baghras_Region,Baghras_Region,OK,0,;Amanus coast olives â€” Belen Pass
+1549,NEW,potash,115,446,Bamberg_Region,Bamberg_Region,OK,0,;Franconian forest potash
+1552,NEW,iron,39,419,Bar_le_Duc_Region,Bar_le_Duc_Region,OK,0,;Lorraine iron
+1555,NEW,olive_oil,189,255,Bari_Region,Bari_Region,OK,0,;Apulia olive oil
+1556,NEW,horses,176,259,Bari_Region,Bari_Region,OK,0,;Apulian horses â€” Tavoliere
+1559,NEW,horses,235,81,Barqa_Region,Barqa_Region,OK,0,;Libyan Barb horses
+1562,NEW,cork,78,294,Bastia_Region,Bastia_Region,OK,0,;North Corsican cork
+1565,NEW,hemp,35,444,Bastogne_Region,Bastogne_Region,OK,0,;Ardennes hemp/flax
+1568,NEW,silk,561,264,Batumi_Region,Batumi_Region,OK,0,;Adjaran silk â€” Black Sea coast
+1571,NEW,lead,267,317,Bdin_Region,Bdin_Region,OK,0,;Bulgarian lead
+1574,NEW,wine,30,379,Beaune_Region,Beaune_Region,OK,0,;Beaune â€” heart of Burgundy wine country
+1577,NEW,silk,485,118,Beirut_Region,Beirut_Region,OK,0,;Mount Lebanon silk â€” Beirut export
+1580,NEW,cork,13,167,Bejaia_Region,Setif_Region,DRIFT,4.0,;Kabyle cork
+1581,NEW,coral,17,170,Bejaia_Region,Setif_Region,DRIFT,8.5,;Kabyle coast coral
+1584,NEW,pitch,238,251,Berat_Region,Berat_Region,OK,0,;Epirus pine
+1587,NEW,cheese,43,385,Besancon_Region,Besancon_Region,OK,0,;ComtĂ© region cheese tradition â€” Franche-ComtĂ©
+1590,NEW,dates,12,146,Biskra_Region,Biskra_Region,OK,0,;Biskra palms
+1593,NEW,livestock,577,228,Bitlis_Region,Bitlis_Region,OK,0,;Bitlis highland livestock
+1596,NEW,cork,72,174,Bizerte_Region,Bizerte_Region,OK,0,;Tunisian cork â€” Ain Draham
+1597,NEW,coral,67,175,Bizerte_Region,El_Kef_Region,DRIFT,1.0,;Tabarka coast coral â€” Tunisian coral capital
+1600,NEW,potash,393,248,Bolu_Region,Bolu_Region,OK,0,;Bithynian forest potash
+1603,NEW,coral,75,275,Bonifacio_Region,Bonifacio_Region,OK,0,;Corsican coral
+1606,NEW,horses,487,67,Bosra_Region,Bosra_Region,OK,0,;Hauran horses
+1609,NEW,potash,356,412,Bratzlav_Region,Bratzlav_Region,OK,0,;Podolian forest potash
+1610,NEW,wax,358,417,Bratzlav_Region,Bratzlav_Region,OK,0,;Podolian wax
+1613,NEW,saltpeter,182,420,Brunn_Region,Brunn_Region,OK,0,;Moravian saltpeter â€” Moravian Karst
+1614,NEW,horses,182,423,Brunn_Region,Brunn_Region,OK,0,;Moravian horses
+1617,NEW,saltpeter,216,376,Buda_Region,Buda_Region,OK,0,;Hungarian saltpeter â€” Great Plain natural deposits
+1620,NEW,salt,80,235,Cagliari_Region,Cagliari_Region,OK,0,;Sardinian salt pans
+1621,NEW,cork,85,229,Cagliari_Region,Cagliari_Region,OK,0,;Sardinian cork
+1622,NEW,coral,86,227,Cagliari_Region,Cagliari_Region,OK,0,;Sardinian coral coast
+1623,NEW,tin,72,228,Cagliari_Region,Cagliari_Region,OK,0,;Sardinian metals
+1624,NEW,lead,81,235,Cagliari_Region,Cagliari_Region,OK,0,;Sardinian lead â€” Iglesias
+1625,NEW,cheese,77,234,Cagliari_Region,Cagliari_Region,OK,0,;Pecorino Sardo
+1628,NEW,paper,414,37,Cairo_Region,Cairo_Region,OK,0,;Egyptian paper trade
+1629,NEW,saltpeter,403,47,Cairo_Region,Cairo_Region,OK,0,;Egyptian saltpeter â€” desert caves
+1632,NEW,salt,137,187,Caltanissetta_Region,Caltanissetta_Region,OK,0,;Sicilian salt â€” Trapani pans
+1633,NEW,coral,138,184,Caltanissetta_Region,Caltanissetta_Region,OK,0,;Western Sicily coral coast
+1634,NEW,sulfur,126,191,Caltanissetta_Region,Caltanissetta_Region,OK,0,;Sicilian volcanic sulfur â€” Agrigento belt
+1635,NEW,horses,131,193,Caltanissetta_Region,Caltanissetta_Region,OK,0,;Sicilian interior horses
+1638,NEW,textiles,15,442,Cambrai_Region,Cambrai_Region,OK,0,;Cambric linen â€” literally named after Cambrai
+1639,NEW,horses,7,447,Cambrai_Region,Cambrai_Region,OK,0,;Flemish heavy horse
+1642,NEW,horses,147,280,Campobasso_Region,Campobasso_Region,OK,0,;Samnite highland horses
+1645,NEW,olive_oil,306,145,Candia_Region,Candia_Region,OK,0,;Cretan olive oil
+1646,NEW,cheese,309,146,Candia_Region,Candia_Region,OK,0,;Cretan kefalotiri
+1649,NEW,coral,153,175,Catania_Region,Catania_Region,OK,0,;Ionian coast coral
+1650,NEW,sulfur,146,181,Catania_Region,Catania_Region,OK,0,;Etna volcanic sulfur
+1653,NEW,amber,365,366,Cetatea_Alba_Region,Cetatea_Alba_Region,OK,0,;Black Sea coast amber
+1656,NEW,pitch,226,296,Cetinje_Region,Cetinje_Region,OK,0,;Montenegrin pine
+1659,NEW,dates,547,165,Ceyanpinar_Region,Ceyanpinar_Region,OK,0,";Khabur oasis date groves, Ras al-Ayn"
+1662,NEW,grain,31,409,Chalons_Region,Chalons_Region,OK,0,;Champagne grain
+1665,NEW,timber,38,364,Chambery_Region,Chambery_Region,OK,0,;Savoyard Alpine forests
+1666,NEW,iron,40,361,Chambery_Region,Chambery_Region,OK,0,;Savoyard iron
+1669,NEW,grain,23,394,Chatillon_Region,Chatillon_Region,OK,0,;Champagne grain
+1672,NEW,silver,144,442,Chemnitz_Region,Chemnitz_Region,OK,0,;Erzgebirge silver â€” Saxon 'Ore Mountains'
+1675,NEW,timber,92,365,Chiavenna_Region,Chiavenna_Region,OK,0,;Valtellina Alpine forests â€” key pass
+1678,NEW,caviar,367,355,Chilia_Region,Chilia_Region,OK,0,;Danube delta sturgeon
+1681,NEW,mastic,324,211,Chio_Region,Chio_Region,OK,0,;Chios mastic â€” Genoese monopoly
+1684,NEW,silver,65,413,Colmar_Region,Colmar_Region,OK,0,;Vosges silver â€” Val d'Argent mines
+1685,NEW,wine,72,411,Colmar_Region,Colmar_Region,OK,0,;Alsatian wine
+1688,NEW,cheese,14,162,Constantine_Region,Setif_Region,DRIFT,7.2,;Algerian sheep cheese
+1689,NEW,horses,16,159,Constantine_Region,Setif_Region,DRIFT,4.1,;Algerian Barb horses
+1692,NEW,coral,244,227,Corfu_Region,Corfu_Region,OK,0,;Ionian coral
+1693,NEW,olive_oil,248,226,Corfu_Region,Corfu_Region,OK,0,;Corfu olives
+1696,NEW,cork,74,286,Corte_Region,Corte_Region,OK,0,;Corsican cork
+1699,NEW,fish,464,172,Corycos_Region,Corycos_Region,OK,0,;Corycos coastal fisheries
+1702,NEW,pitch,178,221,Cosenza_Region,Cosenza_Region,OK,0,;Calabrian Sila forests
+1703,NEW,olive_oil,181,220,Cosenza_Region,Cosenza_Region,OK,0,;Calabrian olives
+1706,NEW,potash,287,320,Craiova_Region,Craiova_Region,OK,0,;Wallachian forest potash
+1707,NEW,hemp,292,319,Craiova_Region,Craiova_Region,OK,0,;Wallachian hemp
+1708,NEW,horses,292,331,Craiova_Region,Craiova_Region,OK,0,;Wallachian horses
+1711,NEW,cheese,92,352,Cremona_Region,Cremona_Region,OK,0,;Lombard hard cheese
+1714,NEW,wool,161,343,Cres_Region,Cres_Region,OK,0,;Cres lamb â€” famous Adriatic breed
+1717,NEW,wool,60,329,Cuneo_Region,Cuneo_Region,OK,0,;Cuneo Alpine sheep
+1720,NEW,natron,387,57,Damanhur_Region,Wadi_al_Natrun_Region,DRIFT,3.6,;Wadi Natrun â€” definitive natron source
+1723,NEW,paper,502,117,Damascus_Region,Damascus_Region,OK,0,;Damascus paper tradition
+1724,NEW,cotton,491,114,Damascus_Region,Damascus_Region,OK,0,;Syrian cotton
+1725,NEW,horses,489,120,Damascus_Region,Damascus_Region,OK,0,;Syrian Arabian horse trade
+1728,NEW,furs,591,297,Dariali_Region,Dariali_Region,OK,0,;Caucasus passes â€” mountain furs (Darial Gorge)
+1731,NEW,saltpeter,243,377,Debrecen_Region,Debrecen_Region,OK,0,;Hungarian plain saltpeter
+1732,NEW,horses,245,381,Debrecen_Region,Debrecen_Region,OK,0,;Hungarian Great Plain
+1735,NEW,timber,45,327,Digne_Region,Digne_Region,OK,0,;Haute Provence Alpine forests
+1738,NEW,wine,26,394,Dijon_Region,Dijon_Region,OK,0,;CĂ´te d'Or â€” most prestigious Burgundy wine
+1739,NEW,horses,24,389,Dijon_Region,Dijon_Region,OK,0,;Burgundian destriers
+1742,NEW,grain,39,378,Dole_Region,Dole_Region,OK,0,;Franche-ComtĂ© grain
+1745,NEW,wine,41,315,Draguignan_Region,Draguignan_Region,OK,0,;Var hill-country wine
+1748,NEW,caviar,350,315,Drastar_Region,Drastar_Region,OK,0,;Lower Danube sturgeon
+1751,NEW,cotton,414,69,Dumyat_Region,Dumyat_Region,OK,0,;Damietta cotton
+1754,NEW,cotton,405,65,El_Mahallah_Region,El_Mahallah_Region,OK,0,;Nile delta cotton
+1755,NEW,rice,408,67,El_Mahallah_Region,El_Mahallah_Region,OK,0,;Nile delta rice â€” Islamic-era irrigation
+1758,NEW,horses,484,193,Elbistan_Region,Elbistan_Region,OK,0,;Elbistan plateau horses
+1761,NEW,textiles,57,408,Epinal_Region,Epinal_Region,OK,0,;Vosges linen
+1764,NEW,livestock,578,244,Ercis_Region,Ercis_Region,OK,0,;Lake Van pastoral livestock
+1767,NEW,saffron,586,247,Erevan_Region,Erevan_Region,OK,0,;Armenian saffron
+1768,NEW,horses,586,250,Erevan_Region,Erevan_Region,OK,0,;Armenian Ararat valley horses
+1769,NEW,carpets,585,253,Erevan_Region,Erevan_Region,OK,0,;Armenian carpets â€” Ararat valley weaving
+1772,NEW,copper,534,199,Ergani_Region,Ergani_Region,OK,0,";Ergani Maden copper, oldest mines in Anatolia"
+1775,NEW,horses,521,230,Erzincan_Region,Erzincan_Region,OK,0,;Euphrates headwaters horses
+1778,NEW,sulfur,552,236,Erzurum_Region,Erzurum_Region,OK,0,;Armenian volcanic zone
+1779,NEW,cheese,554,243,Erzurum_Region,Erzurum_Region,OK,0,;Eastern Anatolian highland cheese
+1780,NEW,horses,555,235,Erzurum_Region,Erzurum_Region,OK,0,;Armenian plateau horses
+1783,NEW,cotton,455,142,Famagusta_Region,Famagusta_Region,OK,0,;Cypriot cotton â€” rich Famagusta export economy
+1786,NEW,salt,131,333,Ferrara_Region,Ferrara_Region,OK,0,;Comacchio salt â€” Po delta lagoon
+1787,NEW,horses,123,334,Ferrara_Region,Ferrara_Region,OK,0,;Este stud farms
+1790,NEW,paper,106,321,Firenze_Region,Firenze_Region,OK,0,;Florentine paper
+1793,NEW,wine,28,320,Forcalquier_Region,Forcalquier_Region,OK,0,;Haute Provence wine
+1796,NEW,paper,79,404,Freiburg_Region,Freiburg_Region,OK,0,;Upper Rhine paper mills
+1799,NEW,salt,84,110,Gabes_Region,Gabes_Region,OK,0,;Gabes salt pans
+1800,NEW,natron,80,110,Gabes_Region,Gabes_Region,OK,0,;Tunisian chott natron
+1801,NEW,dates,75,116,Gabes_Region,Gabes_Region,OK,0,;Gabes oasis dates
+1804,NEW,salt,58,128,Gafsa_Region,Gammouda_Plain_Region,DRIFT,3.6,;Chott el-Fedjaj salt
+1807,NEW,cork,83,256,Gallura_Region,Gallura_Region,OK,0,;Gallura cork
+1810,NEW,naphtha,610,265,Ganja_Region,Ganja_Region,OK,0,;Ganja â€” gateway to Baku naphtha
+1811,NEW,horses,605,261,Ganja_Region,Ganja_Region,OK,0,;Caucasian horse breeding
+1812,NEW,silk,608,260,Ganja_Region,Ganja_Region,OK,0,;Shirvan-Aran silk â€” major Caucasian silk source
+1815,NEW,timber,37,336,Gap_Region,Gap_Region,OK,0,;DauphinĂ© Alpine forests
+1818,NEW,cotton,449,64,Gaza_Region,Gaza_Region,OK,0,;Gaza cotton
+1821,NEW,paper,80,336,Genova_Region,Genova_Region,OK,0,;Ligurian paper â€” Voltri mills
+1822,NEW,coral,78,336,Genova_Region,Genova_Region,OK,0,;Ligurian coral
+1825,NEW,dates,75,35,Ghadamis_Region,Ghadamis_Region,OK,0,;Ghadames oasis dates
+1828,NEW,horses,272,248,Giannitsa_Region,Giannitsa_Region,OK,0,;Macedonian plain horses
+1831,NEW,horses,583,279,Gori_Region,Gori_Region,OK,0,;Kartli horse pastures
+1834,NEW,wine,40,399,Gray_Region,Gray_Region,OK,0,;Franche-ComtĂ© wine
+1837,NEW,timber,43,347,Grenoble_Region,Grenoble_Region,OK,0,;DauphinĂ© Alpine forests
+1840,NEW,timber,463,184,Gulek_Region,Gulek_Region,OK,0,;GĂĽlek Pass â€” Taurus forest gateway
+1843,NEW,horses,245,372,Gyula_Region,Gyula_Region,OK,0,;AlfĂ¶ld horse herds
+1846,NEW,furs,588,204,Hakkari_Region,Hakkari_Region,OK,0,;Hakkari mountain furs
+1849,NEW,potash,291,421,Halicz_Region,Halicz_Region,OK,0,;Galician forest potash
+1850,NEW,hemp,294,424,Halicz_Region,Halicz_Region,OK,0,;Galician hemp
+1851,NEW,amber,294,421,Halicz_Region,Halicz_Region,OK,0,;Galician amber
+1854,NEW,cotton,506,144,Hama_Region,Hama_Region,OK,0,;Orontes valley cotton
+1855,NEW,rice,506,147,Hama_Region,Hama_Region,OK,0,;Orontes valley rice
+1858,NEW,rice,606,112,Hillah_Region,Shithatha_Region,DRIFT,8.1,;Babylonian rice
+1861,NEW,naphtha,586,118,Hit_Region,Badiyat_al_Iraq_Region,DRIFT,6.7,;Hit bitumen seeps â€” Euphrates
+1862,NEW,dates,586,121,Hit_Region,Badiyat_al_Iraq_Region,DRIFT,5.0,;Euphrates mid-river dates
+1865,NEW,saffron,498,135,Homs_Region,Homs_Region,OK,0,;Syrian saffron
+1868,NEW,amber,319,410,Hotin_Region,Hotin_Region,OK,0,;Dniester valley amber
+1871,NEW,wine,186,302,Hvar_Region,Hvar_Region,OK,0,;Hvar wine and lavender
+1874,NEW,salt,356,385,Iasi_Region,Iasi_Region,OK,0,;Moldavian salt mines
+1875,NEW,horses,339,402,Iasi_Region,Iasi_Region,OK,0,;Moldavian horses
+1878,NEW,sulfur,393,185,Isparta_Region,Isparta_Region,OK,0,;Anatolian sulfur springs
+1881,NEW,olive_oil,469,68,Jerusalem_Region,Jerusalem_Region,OK,0,;Judean Hills olive oil â€” pilgrim trade
+1884,NEW,wax,541,310,Kabardia_Region,Kabardia_Region,OK,0,;Caucasian highland honey
+1887,NEW,horses,70,140,Kairouan_Region,Gammouda_Plain_Region,DRIFT,9.2,;Barb horses â€” Tunisia
+1890,NEW,olive_oil,263,190,Kalamata_Region,Kalamata_Region,OK,0,;Kalamata olives
+1893,NEW,hemp,318,430,Kamianets_Region,Kamianets_Region,OK,0,;Podolian hemp
+1896,NEW,potash,431,256,Kangri_Region,Kangri_Region,OK,0,;Kastamonu highland potash
+1899,NEW,copper,623,233,Kapan_Region,Kapan_Region,OK,0,;Syunik copper â€” Armenian highland mining
+1902,NEW,furs,524,322,Karachay_Region,Karachay_Region,OK,0,;high Caucasus furs
+1905,NEW,sulfur,562,250,Kars_Region,Kars_Region,OK,0,;Caucasian volcanic sulfur
+1908,NEW,lead,259,423,Kassa_Region,Kassa_Region,OK,0,;Slovak lead â€” BanskĂˇ Bystrica
+1911,NEW,shipbuilding,428,265,Kastamonu_Region,Kastamonu_Region,OK,0,;Pontic oak â€” Ottoman fleet
+1912,NEW,wax,431,260,Kastamonu_Region,Kastamonu_Region,OK,0,;Pontic highlands wax
+1915,NEW,saffron,251,246,Kastoria_Region,Kastoria_Region,OK,0,;Kozani saffron
+1916,NEW,cheese,252,249,Kastoria_Region,Kastoria_Region,OK,0,;Macedonian mountain cheese
+1919,NEW,cotton,477,202,Kayseri_Region,Kayseri_Region,OK,0,;Cappadocia cotton
+1920,NEW,saffron,477,207,Kayseri_Region,Kayseri_Region,OK,0,;Safranbolu saffron
+1921,NEW,horses,478,193,Kayseri_Region,Kayseri_Region,OK,0,;Cappadocian horses
+1924,NEW,furs,598,218,Khoy_Region,Khoy_Region,OK,0,;northwest Persian highland goods
+1927,NEW,naphtha,606,152,Kirkuk_Region,Kirkuk_Region,OK,0,;Kirkuk petroleum seeps
+1930,NEW,livestock,574,351,Kizlyar_Region,Kizlyar_Region,OK,0,;Terek lowland livestock
+1933,NEW,salt,442,134,Kolossi_Region,Kolossi_Region,OK,0,;Larnaca salt lakes â€” Hospitaller Kolossi
+1936,NEW,salt,364,329,Konstanta_Region,Konstanta_Region,OK,0,;Black Sea salt â€” Tuzla lakes
+1939,NEW,salt,440,203,Konya_Region,Konya_Region,OK,0,;Tuz GĂ¶lĂĽ Salt Lake
+1940,NEW,cotton,436,191,Konya_Region,Konya_Region,OK,0,;Konya plain cotton
+1941,NEW,horses,424,204,Konya_Region,Konya_Region,OK,0,;Karamani/Seljuk horse tradition
+1944,NEW,shipbuilding,192,300,Korcula_Region,Korcula_Region,OK,0,;KorÄŤula oak â€” legendary Venetian shipbuilding timber
+1947,NEW,wool,486,135,Krak_Des_Chevaliers_Region,Krak_Des_Chevaliers_Region,OK,0,;Homs Gap pastoral wool
+1950,NEW,potash,226,449,Krakow_Region,Krakow_Region,OK,0,;Polish potash â€” major export
+1951,NEW,wax,229,448,Krakow_Region,Krakow_Region,OK,0,;Polish beeswax
+1954,NEW,wool,165,344,Krk_Region,Krk_Region,OK,0,;Krk island sheep
+1957,NEW,salt,320,360,Kronstadt_Region,Kronstadt_Region,OK,0,;Transylvanian salt trade
+1960,NEW,fish,182,341,Krupa_Region,Krupa_Region,OK,0,;Una river fisheries
+1963,NEW,dates,626,114,Kut_Region,Kut_Region,OK,0,;Lower Mesopotamia date palms
+1964,NEW,rice,627,110,Kut_Region,Kut_Region,OK,0,;Lower Tigris rice
+1967,NEW,alum,374,223,Kutahya_Region,Kutahya_Region,OK,0,;Anatolian alum deposits â€” KĂĽtahya
+1970,NEW,wine,566,291,Kutaisi_Region,Kutaisi_Region,OK,0,";Imeretian wine â€” Georgia, cradle of viticulture"
+1973,NEW,tin,176,429,Kutna_Hora_Region,Kutna_Hora_Region,OK,0,;Bohemian tin â€” KruĹˇnĂ© Hory
+1976,NEW,potash,379,446,Kyiv_Region,Kyiv_Region,OK,0,;Ukrainian forest potash
+1977,NEW,horses,384,430,Kyiv_Region,Kyiv_Region,OK,0,;Ukrainian steppe horses
+1980,NEW,mercury,165,355,Laibach_Region,Laibach_Region,OK,0,;Idria mercury mine â€” near Ljubljana
+1983,NEW,grain,14,439,Laon_Region,Laon_Region,OK,0,;Picardy grain
+1986,NEW,horses,273,225,Larissa_Region,Larissa_Region,OK,0,;Thessaly â€” ancient horse-breeding plain
+1989,NEW,shipbuilding,486,162,Latakia_Region,Latakia_Region,OK,0,;Lebanese cedar transit
+1990,NEW,olive_oil,488,159,Latakia_Region,Latakia_Region,OK,0,;Syrian coast olives
+1993,NEW,coral,209,239,Lecce_Region,Lecce_Region,OK,0,;Adriatic coral â€” Apulia coast
+1994,NEW,olive_oil,205,248,Lecce_Region,Lecce_Region,OK,0,;Salento olive oil
+1995,NEW,horses,210,239,Lecce_Region,Lecce_Region,OK,0,;Apulian horses
+1998,NEW,horses,33,432,Luxembourg_Region,Luxembourg_Region,OK,0,;Ardennais horses
+2001,NEW,wax,290,446,Lwow_Region,Lwow_Region,OK,0,;Ruthenian/Polish wax
+2002,NEW,amber,286,446,Lwow_Region,Lwow_Region,OK,0,;Galician/Ukrainian amber belt
+2005,NEW,silk,25,363,Lyon_Region,Lyon_Region,OK,0,;Lyon silk â€” premier European centre by 1470
+2006,NEW,textiles,22,363,Lyon_Region,Lyon_Region,OK,0,;Lyonnais textiles
+2007,NEW,fish,25,366,Lyon_Region,Lyon_Region,OK,0,;SaĂ´ne-RhĂ´ne confluence fish
+2010,NEW,livestock,483,42,Maan_Region,Maan_Region,OK,0,;desert-edge pastoral livestock
+2013,NEW,olive_oil,492,152,Maarat_al_Numan_Region,Maarat_al_Numan_Region,OK,0,;northern Syria olives
+2016,NEW,wine,15,375,Macon_Region,Macon_Region,OK,0,;MĂ˘connais wine
+2019,NEW,salt,90,139,Mahdiyyah_Region,Mahdiyyah_Region,OK,0,;Mahdiya salt pans
+2022,NEW,grain,482,97,Majdal_Region,Majdal_Region,OK,0,;Philistine coastal-plain grain
+2025,NEW,cotton,526,192,Malatya_Region,Malatya_Region,OK,0,;Malatya cotton
+2026,NEW,horses,528,200,Malatya_Region,Malatya_Region,OK,0,;Eastern Taurus horses
+2029,NEW,silk,620,208,Maragha_Region,Maragha_Region,OK,0,;Maragha silk â€” Lake Urmia basin
+2032,NEW,wine,497,188,Marash_Region,Marash_Region,OK,0,;MaraĹź foothill wine
+2035,NEW,horses,559,189,Mardin_Region,Mardin_Region,OK,0,;Syrian-Mesopotamian horse country
+2038,NEW,livestock,485,138,Margat_Castle_Region,Margat_Castle_Region,OK,0,;coastal hinterland livestock
+2041,NEW,fish,23,306,Marseille_Region,Marseille_Region,OK,0,;Mediterranean fisheries â€” Marseille
+2042,NEW,olive_oil,23,306,Marseille_Region,Marseille_Region,OK,0,;ProvenĂ§al olive oil
+2045,NEW,caviar,485,344,Matrega_Region,Matrega_Region,OK,0,;Kuban estuary
+2046,NEW,horses,484,343,Matrega_Region,Matrega_Region,OK,0,;Kuban steppe horses
+2049,NEW,coral,151,201,Messina_Region,Messina_Region,OK,0,;Sicilian straits coral
+2052,NEW,iron,53,423,Metz_Region,Metz_Region,OK,0,;Lorraine iron basin â€” one of Europe's great ore belts
+2055,NEW,wine,157,343,Mitterburg_Region,Mitterburg_Region,OK,0,;Istrian hill wine â€” Pazin
+2058,NEW,hemp,116,339,Modena_Region,Modena_Region,OK,0,;Modena hemp
+2061,NEW,horses,452,378,Molochnaya_Region,Molochnaya_Region,OK,0,;Milky Waters steppe horses
+2064,NEW,wine,26,335,Montelimar_Region,Montelimar_Region,OK,0,;RhĂ´ne valley wine
+2067,NEW,wool,2,319,Montpellier_Region,Montpellier_Region,OK,0,;Languedoc sheep
+2068,NEW,dyes,5,319,Montpellier_Region,Montpellier_Region,OK,0,;Montpellier dye/spice trade gateway
+2071,NEW,salt,596,164,Mosul_Region,Mosul_Region,OK,0,;Tigris valley salt
+2072,NEW,horses,589,161,Mosul_Region,Mosul_Region,OK,0,;Upper Tigris Arabian breeds
+2075,NEW,silver,599,285,Mtskheta_Region,Mtskheta_Region,OK,0,;Georgian highland silver
+2078,NEW,textiles,62,397,Mulhouse_Region,Mulhouse_Region,OK,0,;Alsatian textiles
+2081,NEW,potash,271,416,Munkacs_Region,Munkacs_Region,OK,0,;Subcarpathian potash
+2084,NEW,wool,558,214,Mus_Region,Mus_Region,OK,0,;Mush plain wool
+2087,NEW,timber,101,374,Mustair_Region,Mustair_Region,OK,0,;Engadin Alpine forests
+2090,NEW,olive_oil,269,188,Mystras_Region,Mystras_Region,OK,0,;Laconian olives
+2091,NEW,cheese,273,195,Mystras_Region,Mystras_Region,OK,0,;Peloponnesian cheese â€” feta precursor
+2094,NEW,olive_oil,468,90,Nablus_Region,Nablus_Region,OK,0,;Palestinian olive oil
+2097,NEW,carpets,604,239,Nakhichivan_Region,Nakhichivan_Region,OK,0,;Nakhichivan carpets â€” Caucasian weaving
+2100,NEW,iron,47,409,Nancy_Region,Nancy_Region,OK,0,;Lorraine iron
+2103,NEW,coral,288,189,Napflio_Region,Napflio_Region,OK,0,;Aegean coral
+2106,NEW,wine,56,323,Nice_Region,Nice_Region,OK,0,;CĂ´te d'Azur wine
+2109,NEW,wine,441,143,Nicosie_Region,Nicosie_Region,OK,0,";Commandaria wine â€” Cyprus, oldest named wine in the world"
+2112,NEW,grain,11,314,Nimes_Region,Nimes_Region,OK,0,;Languedoc grain
+2115,NEW,lead,253,291,Novo_Brdo_Region,Novo_Brdo_Region,OK,0,;Novo Brdo lead/silver
+2118,NEW,grain,560,173,Nusaybin_Region,Nusaybin_Region,OK,0,;Khabur plain grain
+2121,NEW,cork,77,238,Oristano_Region,Oristano_Region,OK,0,;Sardinian cork
+2122,NEW,coral,69,233,Oristano_Region,Oristano_Region,OK,0,;Western Sardinia coral
+2123,NEW,tin,71,235,Oristano_Region,Oristano_Region,OK,0,;Sardinian tin â€” Sulcis
+2126,NEW,coral,121,201,Palermo_Region,Palermo_Region,OK,0,;Trapani coast coral â€” western Sicily
+2127,NEW,horses,115,199,Palermo_Region,Palermo_Region,OK,0,;Sicilian horses â€” Norman-Hohenstaufen
+2130,NEW,olive_oil,438,136,Paphos_Region,Paphos_Region,OK,0,;western Cyprus olives
+2133,NEW,hemp,99,333,Parma_Region,Parma_Region,OK,0,;Po valley hemp
+2136,NEW,olive_oil,127,299,Perugia_Region,Perugia_Region,OK,0,;Umbrian olive oil
+2139,NEW,horses,225,397,Pest_Region,Pest_Region,OK,0,;Pannonian horse breeding
+2142,NEW,grain,57,344,Pinerolo_Region,Pinerolo_Region,OK,0,;Piedmont grain
+2145,NEW,horses,432,418,Poltava_Region,Poltava_Region,OK,0,;Ukrainian steppe horses
+2148,NEW,timber,47,381,Pontarlier_Region,Pontarlier_Region,OK,0,;Jura forests
+2149,NEW,potash,43,381,Pontarlier_Region,Pontarlier_Region,OK,0,;Jura forest potash
+2152,NEW,fish,565,276,Poti_Region,Poti_Region,OK,0,;Rioni/Black Sea fisheries â€” Colchis coast
+2155,NEW,saltpeter,162,433,Prague_Region,Prague_Region,OK,0,;Bohemian saltpeter â€” karst caves
+2156,NEW,horses,166,431,Prague_Region,Prague_Region,OK,0,;Bohemian horses
+2159,NEW,lead,238,288,Prizren_Region,Prizren_Region,OK,0,;Kosovo lead
+2162,NEW,grain,554,148,Qasr_Rahba_Region,Qasr_Rahba_Region,OK,0,;middle Euphrates grain
+2165,NEW,saltpeter,443,348,Qirim_Region,Qirim_Region,OK,0,;Crimean saltpeter â€” steppe deposits
+2166,NEW,amber,442,351,Qirim_Region,Qirim_Region,OK,0,;Crimean amber deposits
+2167,NEW,horses,446,346,Qirim_Region,Qirim_Region,OK,0,;Crimean Tatar horses
+2170,NEW,grain,464,76,Ramla_Region,Ramla_Region,OK,0,;Palestinian coastal-plain grain
+2173,NEW,rice,527,156,Raqqa_Region,Raqqa_Region,OK,0,;Euphrates rice â€” Sassanid-era cultivation
+2176,NEW,natron,402,68,Rashid_Region,Rashid_Region,OK,0,;Nile delta natron
+2177,NEW,rice,405,69,Rashid_Region,Rashid_Region,OK,0,;Rosetta rice â€” Nile delta
+2180,NEW,textiles,17,423,Reims_Region,Reims_Region,OK,0,;Reims wool cloth
+2183,NEW,coral,359,165,Rhodes_Region,Rhodes_Region,OK,0,;Rhodian coral
+2186,NEW,wax,552,249,Rize_Region,Rize_Region,OK,0,;Rize highland honey
+2189,NEW,livestock,593,265,Roustavi_Region,Roustavi_Region,OK,0,;Kura valley livestock
+2192,NEW,iron,63,433,Saarbrucken_Region,Saarbrucken_Region,OK,0,;Saar-Lorraine iron basin
+2195,NEW,grain,474,106,Safad_Region,Safad_Region,OK,0,;Galilee grain
+2198,NEW,horses,529,391,Sal_Region,Sal_Region,OK,0,;Don steppe horses
+2201,NEW,grain,601,216,Salmas_Region,Salmas_Region,OK,0,;Urmia plain grain
+2204,NEW,wool,50,333,Saluzzo_Region,Saluzzo_Region,OK,0,;Piedmont transhumance sheep
+2207,NEW,pitch,481,266,Samsun_Region,Samsun_Region,OK,0,;Pontic coast tar
+2210,NEW,mercury,141,374,Sankt_Veit_Region,Sankt_Veit_Region,OK,0,;Carinthian mercury
+2213,NEW,sulfur,329,167,Santorini_Region,Santorini_Region,OK,0,;Santorini volcanic sulfur
+2216,NEW,caviar,600,384,Sarai_Berke_Region,Sarai_Berke_Region,OK,0,;Lower Volga sturgeon
+2217,NEW,horses,576,374,Sarai_Berke_Region,Sarai_Berke_Region,OK,0,;Golden Horde horse herds
+2220,NEW,lead,69,251,Sassari_Region,Sassari_Region,OK,0,;North Sardinia lead
+2223,NEW,pitch,172,331,Senj_Region,Senj_Region,OK,0,;Velebit forests pitch
+2224,NEW,shipbuilding,172,335,Senj_Region,Senj_Region,OK,0,;Velebit oak â€” Arsenal supply
+2227,NEW,horses,278,264,Serrai_Region,Serrai_Region,OK,0,;Macedonian horses
+2230,NEW,salt,79,128,Sfax_Region,Gafsa_Region,DRIFT,1.0,;Sfax salt
+2231,NEW,olive_oil,72,125,Sfax_Region,Gafsa_Region,DRIFT,7.0,;Sfax olive groves
+2234,NEW,wool,572,207,Siirt_Region,Siirt_Region,OK,0,;Siirt mohair wool â€” famous Anatolian goat hair
+2237,NEW,salt,443,161,Silfike_Region,Silfike_Region,OK,0,;Cilician coast salt pans
+2240,NEW,wine,75,442,Simmern_Region,Simmern_Region,OK,0,;Rhine valley wine
+2243,NEW,pitch,463,275,Sinop_Region,Sinop_Region,OK,0,;Pontic pine tar
+2246,NEW,silver,71,370,Sion_Region,Sion_Region,OK,0,;Valais silver mines
+2247,NEW,wine,74,370,Sion_Region,Sion_Region,OK,0,;Valais wine â€” excellent
+2250,NEW,grain,481,191,Sis_Region,Sis_Region,OK,0,;Cilician plain grain â€” Kozan
+2253,NEW,grain,181,349,Sisak_Region,Sisak_Region,OK,0,;Sava valley grain
+2256,NEW,wine,35,329,Sisteron_Region,Sisteron_Region,OK,0,;Durance valley wine
+2259,NEW,livestock,548,189,Siverek_Region,Siverek_Region,OK,0,;Siverek plateau sheep
+2262,NEW,dates,308,37,Siwa_Oasis_Region,Siwa_Oasis_Region,OK,0,;Siwa oasis dates
+2265,NEW,cotton,496,236,Siwas_Region,Siwas_Region,OK,0,;Sivas cotton belt
+2268,NEW,salt,341,204,Smyrna_Region,Smyrna_Region,OK,0,;Aegean salt pans
+2269,NEW,olive_oil,343,207,Smyrna_Region,Smyrna_Region,OK,0,;Aegean Turkey olives
+2270,NEW,alum,339,210,Smyrna_Region,Smyrna_Region,OK,0,";Phocea alum â€” the great medieval alum source, Genoese-controlled"
+2273,NEW,pitch,534,308,Sokhumi_Region,Sokhumi_Region,OK,0,;Colchis forests
+2274,NEW,shipbuilding,537,307,Sokhumi_Region,Sokhumi_Region,OK,0,;Colchis coastal timber
+2277,NEW,olive_oil,84,155,Sousse_Region,Sousse_Region,OK,0,;Sahel olive oil
+2280,NEW,lead,225,324,Srebrenica_Region,Srebrenica_Region,OK,0,;Srebrenica lead
+2283,NEW,iron,9,358,St_Etienne_Region,St_Etienne_Region,OK,0,;Saint-Ă‰tienne iron â€” future arms city
+2286,NEW,paper,65,417,Strassburg_Region,Strassburg_Region,OK,0,;Strasbourg â€” Gutenberg's city
+2287,NEW,textiles,62,417,Strassburg_Region,Strassburg_Region,OK,0,";Alsatian linen â€” Strasbourg, Gutenberg's city"
+2290,NEW,salt,324,400,Suceava_Region,Suceava_Region,OK,0,;Moldavian rock salt
+2291,NEW,potash,305,408,Suceava_Region,Suceava_Region,OK,0,;Moldavian forest potash
+2292,NEW,wax,307,412,Suceava_Region,Suceava_Region,OK,0,;Moldavian beeswax
+2293,NEW,horses,309,404,Suceava_Region,Suceava_Region,OK,0,;Moldavian horses â€” Stephen the Great
+2296,NEW,timber,52,355,Suza_Region,Suza_Region,OK,0,;Susa Alpine forests
+2299,NEW,naphtha,628,224,Tabriz_Region,Tabriz_Region,OK,0,;Tabriz naphtha trade
+2300,NEW,saffron,622,211,Tabriz_Region,Tabriz_Region,OK,0,;Persian saffron via Tabriz
+2301,NEW,horses,628,218,Tabriz_Region,Tabriz_Region,OK,0,;Azerbaijani horses
+2302,NEW,carpets,631,225,Tabriz_Region,Tabriz_Region,OK,0,;Tabriz carpets â€” world-renowned weaving centre
+2305,NEW,dates,513,123,Tadmur_Region,Tadmur_Region,OK,0,;Palmyra oasis dates
+2308,NEW,horses,143,90,Tarabulis_Region,Jefara_Pastures_Region,DRIFT,1.4,;Tripolitanian Barb horses
+2311,NEW,salt,194,255,Taranto_Region,Taranto_Region,OK,0,;Apulian salt â€” Margherita di Savoia
+2312,NEW,horses,189,250,Taranto_Region,Taranto_Region,OK,0,;Neapolitan breed
+2315,NEW,hemp,321,335,Targoviste_Region,Targoviste_Region,OK,0,;Wallachian flax
+2318,NEW,horses,461,176,Tarsus_Region,Tarsus_Region,OK,0,;Cilician horses
+2321,NEW,horses,426,371,Tavan_Region,Tavan_Region,OK,0,;Lower Don/Tavan steppe horse herds
+2324,NEW,horses,597,281,Tbilisi_Region,Tbilisi_Region,OK,0,;Georgian cavalry horses
+2327,NEW,wine,614,276,Telavi_Region,Telavi_Region,OK,0,;Kakheti wine â€” Georgia's premier wine region
+2330,NEW,saltpeter,245,358,Temesvar_Region,Temesvar_Region,OK,0,;Banat saltpeter
+2333,NEW,wine,442,335,Theodoro_Region,Theodoro_Region,OK,0,;Crimean Gothic principality wine â€” Mangup
+2336,NEW,fish,469,96,Tiberias_Region,Tiberias_Region,OK,0,;Sea of Galilee fisheries
+2339,NEW,cotton,480,238,Tokat_Region,Tokat_Region,OK,0,;Tokat cotton
+2342,NEW,salt,62,108,Tozeur_Region,Chott_el_Jerid_Region,DRIFT,11.7,;Chott el-Jerid salt
+2343,NEW,dates,42,111,Tozeur_Region,Souf_Region,DRIFT,5.0,;Tozeur palm oasis
+2346,NEW,wine,220,296,Trebinje_Region,Trebinje_Region,OK,0,;Trebinje wine â€” Herzegovina vineyard country
+2349,NEW,shipbuilding,534,258,Trebizond_Region,Trebizond_Region,OK,0,;Pontic shipbuilding
+2352,NEW,iron,60,442,Trier_Region,Trier_Region,OK,0,;Moselle valley iron
+2353,NEW,wine,60,439,Trier_Region,Trier_Region,OK,0,;Mosel wine
+2356,NEW,fish,158,355,Trieste_Region,Trieste_Region,OK,0,;Triestine Gulf fisheries
+2359,NEW,horses,263,223,Trikkala_Region,Trikkala_Region,OK,0,;Thessaly â€” Thessalian cavalry
+2362,NEW,silk,482,126,Tripolis_Region,Tripolis_Region,OK,0,";Tripoli silk â€” famed Levantine production, Mamluk export port"
+2363,NEW,olive_oil,486,126,Tripolis_Region,Tripolis_Region,OK,0,;Mount Lebanon olives
+2366,NEW,textiles,8,402,Troyes_Region,Troyes_Region,OK,0,;Troyes â€” Champagne fair textiles
+2369,NEW,shipbuilding,167,346,Trsat_Region,Trsat_Region,OK,0,;Fiume/Trsat shipyards â€” Habsburg Adriatic outlet
+2372,NEW,olive_oil,78,170,Tunis_Region,Tunis_Region,OK,0,;Cap Bon olive oil
+2375,NEW,pitch,130,365,Udine_Region,Udine_Region,OK,0,;Friulian forests
+2378,NEW,cotton,528,188,Urfa_Region,Urfa_Region,OK,0,;Edessa/Urfa cotton
+2381,NEW,salt,611,191,Urmia_Region,Urmia_Region,OK,0,;Lake Urmia salt
+2384,NEW,grain,27,340,Valence_Region,Valence_Region,OK,0,;DrĂ´me valley grain
+2387,NEW,salt,598,215,Van_Region,Van_Region,OK,0,;Lake Van salt
+2388,NEW,sulfur,585,215,Van_Region,Van_Region,OK,0,;Lake Van volcanic zone
+2391,NEW,iron,38,431,Verdun_Region,Verdun_Region,OK,0,;Meuse valley iron
+2394,NEW,wine,51,400,Vesoul_Region,Vesoul_Region,OK,0,;Franche-ComtĂ© wine â€” CĂ´tes de Toul adjacent
+2397,NEW,horses,196,376,Veszprem_Region,Veszprem_Region,OK,0,;Transdanubian horse pastures
+2400,NEW,wine,30,351,Vienne_Region,Vienne_Region,OK,0,;CĂ´te RĂ´tie wine â€” RhĂ´ne terraces
+2403,NEW,alum,115,291,Viterbo_Region,Viterbo_Region,OK,0,";Tolfa alum â€” 1461 discovery, broke Ottoman monopoly"
+2406,NEW,wine,8,332,Viviers_Region,Viviers_Region,OK,0,;ArdĂ¨che RhĂ´ne wine
+2409,NEW,caviar,466,345,Vosporo_Region,Vosporo_Region,OK,0,;Kerch strait sturgeon
+2412,NEW,wine,84,436,Wurzburg_Region,Wurzburg_Region,OK,0,;WĂĽrzburg â€” heart of Franconian wine country
+2413,NEW,saffron,101,71,Wurzburg_Region,Nalout_Region,GROSS,361.0,;Nalout saffron (Jebel Nafusa hills)

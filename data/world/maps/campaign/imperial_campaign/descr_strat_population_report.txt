@@ -1,0 +1,1079 @@
+Buda_Region: citadel (unique slot) - level, core and buildings untouched; pop 15000 -> 2400
+Pest_Region: city -> city (city), pop 10000 -> 2000
+Pozsony_Region: city -> large_town (castle), pop 11000 -> 1600
+    core core_castle_building fortress -> core_castle_building castle
+Nitra_Region: city -> large_town (city), pop 5000 -> 1000
+    core core_building stone_wall -> core_building wooden_wall
+Pecs_Region: city -> city (city), pop 7000 -> 1600
+Ujlak_Region: town -> town (city), pop 2500 -> 400
+    sea_trade merchants_wharf removed (needs large_town)
+Knin_Region: large_town -> large_town (castle), pop 2500 -> 400
+Nandorfehervar_Region: citadel (unique slot) - level, core and buildings untouched; pop 20000 -> 1600
+Temesvar_Region: large_town -> large_town (castle), pop 5500 -> 1200
+Szeged_Region: large_town -> large_town (castle), pop 5000 -> 1200
+Varad_Region: large_town -> large_town (city), pop 4500 -> 1200
+Debrecen_Region: large_town -> large_town (city), pop 8000 -> 1200
+Beszterce_Region: large_town -> large_town (city), pop 4000 -> 1000
+Gyulafehervar_Region: large_town -> large_town (castle), pop 4000 -> 1000
+Fagaras_Region: city -> large_town (city), pop 10000 -> 800
+    core core_building stone_wall -> core_building wooden_wall
+Kronstadt_Region: citadel (unique slot) - level, core and buildings untouched; pop 7500 -> 1600
+Chilia_Region: city -> city (city), pop 10000 -> 1400
+Trentsen_Region: castle -> wooden_castle (castle), pop 2000 -> 400
+    core core_castle_building castle -> core_castle_building wooden_castle
+Huszt_Region: castle -> castle (castle), pop 1500 -> 400
+Eger_Region: city -> city (city), pop 4500 -> 1200
+Nagybanya_Region: large_town -> large_town (city), pop 3500 -> 800
+Munkacs_Region: castle -> castle (castle), pop 2000 -> 400
+Bacs_Region: castle -> wooden_castle (castle), pop 2500 -> 400
+    core core_castle_building castle -> core_castle_building wooden_castle
+Kovin_Region: wooden_castle -> wooden_castle (castle), pop 1200 -> 200
+Hunyavarad_Region: castle -> wooden_castle (castle), pop 2500 -> 400
+    core core_castle_building castle -> core_castle_building wooden_castle
+Schasbrich_Region: large_town -> large_town (city), pop 4000 -> 800
+Balvanyosvar_Region: wooden_castle -> wooden_castle (castle), pop 1200 -> 200
+Gyula_Region: castle -> wooden_castle (castle), pop 2000 -> 400
+    core core_castle_building castle -> core_castle_building wooden_castle
+Udvarhely_Region: large_town -> town (city), pop 2500 -> 600
+    core core_building wooden_wall -> core_building wooden_pallisade
+Severin_Region: castle -> wooden_castle (castle), pop 1800 -> 400
+    core core_castle_building castle -> core_castle_building wooden_castle
+Orsova_Region: wooden_castle -> wooden_castle (castle), pop 1000 -> 200
+Pozega_Region: large_town -> town (city), pop 2500 -> 400
+    core core_building wooden_wall -> core_building wooden_pallisade
+Veszprem_Region: large_town -> large_town (city), pop 4000 -> 1000
+Krakow_Region: huge_city -> huge_city (city), pop 22000 -> 4400
+Pilzno_Region: town -> town (city), pop 3500 -> 400
+Lwow_Region: city -> city (city), pop 12000 -> 3000
+Halicz_Region: city -> large_town (castle), pop 10000 -> 1000
+    core core_castle_building fortress -> core_castle_building castle
+Kamianets_Region: large_town -> large_town (castle), pop 6000 -> 1000
+Hotin_Region: large_town -> large_town (castle), pop 4000 -> 600
+Przemysl_Region: large_town -> town (city), pop 2500 -> 600
+    core core_building wooden_wall -> core_building wooden_pallisade
+Sandomierz_Region: large_town -> town (city), pop 2500 -> 600
+    core core_building wooden_wall -> core_building wooden_pallisade
+Biecz_Region: large_town -> town (city), pop 2500 -> 400
+    core core_building wooden_wall -> core_building wooden_pallisade
+Nowy_Targ_Region: large_town -> town (city), pop 2500 -> 400
+    core core_building wooden_wall -> core_building wooden_pallisade
+Modrus_Region: castle -> castle (castle), pop 2500 -> 400
+Krk_Region: wooden_castle -> castle (castle), pop 3500 -> 600
+    core core_castle_building wooden_castle -> core_castle_building castle
+Bihac_Region: large_town -> town (city), pop 2500 -> 400
+    core core_building wooden_wall -> core_building wooden_pallisade
+Senj_Region: large_town -> large_town (castle), pop 4000 -> 600
+Trsat_Region: large_town -> town (city), pop 2500 -> 400
+    core core_building wooden_wall -> core_building wooden_pallisade
+Cilli_Region: large_town -> large_town (castle), pop 4000 -> 800
+Zagreb_Region: large_town -> large_town (city), pop 4500 -> 1000
+Krupa_Region: town -> large_town (castle), pop 2500 -> 400
+    core core_castle_building wooden_castle -> core_castle_building castle
+Sisak_Region: wooden_castle -> castle (castle), pop 1500 -> 400
+    core core_castle_building wooden_castle -> core_castle_building castle
+Varasd_Region: large_town -> town (city), pop 3500 -> 600
+    core core_building wooden_wall -> core_building wooden_pallisade
+Blagaj_Region: large_town -> large_town (castle), pop 3500 -> 600
+Milesevac_Region: castle -> castle (castle), pop 2500 -> 200
+Makarska_Region: large_town -> town (city), pop 2500 -> 400
+    core core_building wooden_wall -> core_building wooden_pallisade
+Bobovac_Region: large_town -> large_town (castle), pop 3500 -> 600
+Duvno_Region: large_town -> large_town (city), pop 2500 -> 400
+Jajce_Region: city -> city (city), pop 7000 -> 800
+Doboj_Region: town -> large_town (castle), pop 1500 -> 400
+    core core_castle_building wooden_castle -> core_castle_building castle
+Srebrenik_Region: town -> large_town (castle), pop 2000 -> 400
+    core core_castle_building wooden_castle -> core_castle_building castle
+Pavlovac_Region: large_town -> large_town (city), pop 2500 -> 400
+Ragusa_Region: huge_city -> huge_city (city), pop 9000 -> 1200
+Ston_Region: large_town -> large_town (castle), pop 3000 -> 400
+Smederovo_Region: city -> city (castle), pop 9000 -> 600
+Uzice_Region: town -> town (city), pop 3000 -> 400
+Golubac_Region: castle -> castle (castle), pop 1500 -> 200
+Ras_Region: large_town -> large_town (castle), pop 4000 -> 200
+Prizren_Region: large_town -> large_town (city), pop 6000 -> 500
+Novo_Brdo_Region: large_city -> large_city (city), pop 30000 -> 900
+Nis_Region: large_town -> large_town (city), pop 8000 -> 300
+Cetinje_Region: town -> town (castle), pop 3500 -> 200
+Rudnik_Region: large_town -> large_town (city), pop 2500 -> 200
+Krusevac_Region: large_town -> large_town (castle), pop 2500 -> 600
+Zvecan_Region: large_town -> large_town (castle), pop 2500 -> 200
+Sabac_Region: town -> town (city), pop 1000 -> 200
+Srebrenica_Region: large_town -> large_town (city), pop 4500 -> 400
+Kruje_Region: large_town -> large_town (castle), pop 3500 -> 400
+Berat_Region: large_town -> large_town (castle), pop 3500 -> 240
+Targoviste_Region: city -> city (city), pop 12000 -> 900
+Arges_Region: large_town -> large_town (city), pop 5200 -> 600
+    barracks militia_drill_square -> city_watch
+    market fairground -> market
+Targu_Jiu_Region: large_town -> large_town (castle), pop 3900 -> 400
+    missiles marksmans_range -> archery_range
+Braila_Region: town -> town (city), pop 3400 -> 400
+Craiova_Region: town -> town (city), pop 3800 -> 400
+Bucuresti_Region: town -> large_town (castle), pop 3800 -> 400
+    core core_castle_building wooden_castle -> core_castle_building castle
+Suceava_Region: city -> city (city), pop 9000 -> 2400
+Cetatea_Alba_Region: citadel (unique slot) - level, core and buildings untouched; pop 10000 -> 1600
+Iasi_Region: town -> town (city), pop 2000 -> 600
+Targu_Neamt_Region: large_town -> large_town (castle), pop 3500 -> 600
+    missiles marksmans_range -> archery_range
+Bacau_Region: town -> town (city), pop 2500 -> 600
+Kyiv_Region: large_city -> city (city), pop 18000 -> 1200
+    core core_building large_stone_wall -> core_building stone_wall
+    tower golden_gate_kiev -> ballista_towers
+Cherkasy_Region: large_town -> large_town (castle), pop 3500 -> 400
+Poltava_Region: large_town -> large_town (castle), pop 3500 -> 400
+Sarai_Berke_Region: city -> village (city), pop 7000 -> 600
+    core core_building stone_wall removed (village)
+    hinterland_farms farms+1 -> farms
+    KEPT hinterland_roads roads (lowest level, needs town)
+    barracks town_guard removed (needs town)
+    market corn_exchange removed (needs town)
+Astrakhan_Region: city -> city (city), pop 9200 -> 2000
+Saray_Region: large_town -> village (city), pop 3500 -> 600
+    core core_building wooden_wall removed (village)
+    hinterland_farms farms+1 -> farms
+    KEPT hinterland_roads roads (lowest level, needs town)
+    barracks town_guard removed (needs town)
+    market corn_exchange removed (needs town)
+    port port removed (needs town)
+    sea_trade merchants_wharf removed (needs large_town)
+Qirim_Region: city -> city (city), pop 11000 -> 2000
+Oleski_Region: town -> village (city), pop 2500 -> 200
+    core core_building wooden_pallisade removed (village)
+    feudal_economy feudal_estates removed (needs town)
+    feudal_barracks feudal_muster_field removed (needs town)
+    KEPT hinterland_roads roads (lowest level, needs town)
+    barracks town_guard removed (needs town)
+Perekop_Region: town -> town (city), pop 2500 -> 400
+Qirq_Yer_Region: large_town -> village (city), pop 2500 -> 400
+    core core_building wooden_wall removed (village)
+    KEPT hinterland_roads roads (lowest level, needs town)
+Constantinople_Region: huge_city -> huge_city (city), pop 50000 -> 8000
+Nesebar_Region: large_town -> large_town (city), pop 7000 -> 600
+Palaiokastro_Region: large_town -> large_town (castle), pop 3500 -> 200
+Mystras_Region: city -> city (castle), pop 15000 -> 1200
+Corinth_Region: large_town -> large_town (castle), pop 8000 -> 800
+Patras_Region: large_town -> large_town (city), pop 5000 -> 600
+Andreville_Region: large_town -> large_town (castle), pop 7000 -> 200
+Kalamata_Region: large_town -> large_town (castle), pop 7000 -> 400
+Monemvasia_Region: large_town -> large_town (castle), pop 7000 -> 600
+Selymbria_Region: large_town -> large_town (city), pop 2500 -> 400
+Skyros_Region: town -> town (castle), pop 1500 -> 200
+Shanjir_Region: town -> town (city), pop 1200 -> 200
+Tuapse_Region: town -> town (city), pop 1500 -> 200
+Kabardia_Region: wooden_castle -> wooden_castle (castle), pop 1500 -> 200
+Karachay_Region: wooden_castle -> wooden_castle (castle), pop 1200 -> 200
+Tbilisi_Region: large_city -> city (city), pop 14000 -> 1600
+    core core_building large_stone_wall -> core_building stone_wall
+Kutaisi_Region: city -> city (city), pop 7000 -> 1200
+Roustavi_Region: town -> town (city), pop 2000 -> 200
+Gori_Region: castle -> castle (castle), pop 2200 -> 400
+Telavi_Region: city -> town (city), pop 5500 -> 400
+    core core_building stone_wall -> core_building wooden_pallisade
+Dariali_Region: wooden_castle -> wooden_castle (castle), pop 800 -> 200
+Mtskheta_Region: large_town -> town (city), pop 3500 -> 400
+    core core_building wooden_wall -> core_building wooden_pallisade
+Trebizond_Region: large_city -> city (city), pop 18000 -> 1200
+    core core_building large_stone_wall -> core_building stone_wall
+    barracks militia_barracks -> militia_drill_square
+Kerausos_Region: castle -> wooden_castle (castle), pop 3200 -> 400
+    core core_castle_building castle -> core_castle_building wooden_castle
+Rize_Region: city -> large_town (city), pop 6000 -> 800
+    core core_building stone_wall -> core_building wooden_wall
+Torul_Region: castle -> wooden_castle (castle), pop 1800 -> 200
+    core core_castle_building castle -> core_castle_building wooden_castle
+Arta_Region: city -> city (city), pop 9000 -> 600
+Angelokastro_Region: large_town -> large_town (castle), pop 3500 -> 200
+Cephalonia_Region: large_town -> large_town (castle), pop 6000 -> 400
+Lefkada_Region: large_town -> large_town (city), pop 2500 -> 200
+Zakynthos_Region: large_town -> large_town (castle), pop 6000 -> 400
+Rhodes_Region: citadel (unique slot) - level, core and buildings untouched; pop 10000 -> 1600
+Petronium_Region: city -> town (castle), pop 4000 -> 400
+    core core_castle_building fortress -> core_castle_building wooden_castle
+    castle_tower c_ballista_towers removed (needs large_town)
+    castle_barracks drill_square -> garrison_quarters
+Kos_Region: castle -> wooden_castle (castle), pop 2500 -> 400
+    core core_castle_building castle -> core_castle_building wooden_castle
+    KEPT mil_order st_johns_major_ch (needs large_town)
+Leros_Region: fortress -> wooden_castle (castle), pop 3500 -> 200
+    core core_castle_building fortress -> core_castle_building wooden_castle
+Kolossi_Region: wooden_castle -> castle (castle), pop 1500 -> 600
+    core core_castle_building wooden_castle -> core_castle_building castle
+Lindos_Region: castle -> wooden_castle (castle), pop 2000 -> 200
+    core core_castle_building castle -> core_castle_building wooden_castle
+Adrianople_Region: large_city -> large_city (city), pop 60000 -> 5000
+Bursa_Region: large_city -> large_city (city), pop 38500 -> 6000
+Iznik_Region: large_town -> large_town (city), pop 5800 -> 1200
+Balik_Hisar_Region: large_town -> large_town (castle), pop 5500 -> 600
+Bolu_Region: town -> town (city), pop 1600 -> 400
+Skopje_Region: city -> city (city), pop 12000 -> 1600
+Ohrid_Region: large_town -> large_town (castle), pop 3300 -> 500
+Kastoria_Region: large_town -> large_town (castle), pop 4500 -> 760
+Valona_Region: large_town -> large_town (city), pop 7000 -> 500
+Tarnovo_Region: citadel (unique slot) - level, core and buildings untouched; pop 23000 -> 460
+Bdin_Region: city -> city (castle), pop 10000 -> 340
+Sredets_Region: city -> city (castle), pop 10000 -> 800
+Plovdiv_Region: city -> city (city), pop 7000 -> 700
+Nikopol_Region: large_town -> large_town (castle), pop 7000 -> 1000
+Drastar_Region: large_town -> large_town (castle), pop 7000 -> 360
+Varna_Region: large_town -> large_town (city), pop 9500 -> 400
+Kalliakra_Region: large_town -> large_town (city), pop 9500 -> 600
+Shumen_Region: large_town -> large_town (city), pop 9500 -> 100
+Konstanta_Region: large_town -> large_town (city), pop 9500 -> 600
+Salonica_Region: huge_city -> huge_city (city), pop 30000 -> 1200
+Pegai_Region: town -> town (city), pop 2000 -> 400
+    sea_trade merchants_wharf removed (needs large_town)
+Didymoteichon_Region: city -> city (castle), pop 12000 -> 800
+Kallipolis_Region: large_town -> large_town (castle), pop 5000 -> 1100
+    castle_port c_dockyard -> c_shipwright
+Serrai_Region: large_town -> large_town (city), pop 8000 -> 1100
+Larissa_Region: large_town -> large_town (city), pop 5000 -> 400
+Trikkala_Region: large_town -> large_town (city), pop 2500 -> 500
+Raidestos_Region: city -> city (city), pop 6000 -> 1100
+Neopatria_Region: large_town -> large_town (castle), pop 4000 -> 400
+Manisa_Region: city -> city (city), pop 12000 -> 1200
+Guzelhisar_Region: city -> city (city), pop 8000 -> 1200
+Beskaza_Region: town -> town (castle), pop 1500 -> 200
+Adalia_Region: city -> city (city), pop 6000 -> 1200
+Ladik_Region: large_town -> town (city), pop 5500 -> 600
+    core core_building wooden_wall -> core_building wooden_pallisade
+Smyrna_Region: large_town -> town (city), pop 5500 -> 600
+    core core_building wooden_wall -> core_building wooden_pallisade
+Marmaris_Region: town -> town (castle), pop 2000 -> 400
+Milas_Region: large_town -> large_town (city), pop 5500 -> 800
+Ephesus_Region: town -> large_town (castle), pop 2500 -> 600
+    core core_castle_building wooden_castle -> core_castle_building castle
+Isparta_Region: city -> large_town (city), pop 7500 -> 1000
+    core core_building stone_wall -> core_building wooden_wall
+Kutahya_Region: city -> large_town (castle), pop 8000 -> 1600
+    core core_castle_building fortress -> core_castle_building castle
+Kara_Hissar_Region: large_town -> large_town (castle), pop 3200 -> 600
+Angora_Region: city -> city (city), pop 12000 -> 2400
+Pontoheraklea_Region: large_town -> town (city), pop 2500 -> 600
+    core core_building wooden_wall -> core_building wooden_pallisade
+Iznikmid_Region: large_town -> town (city), pop 5500 -> 600
+    core core_building wooden_wall -> core_building wooden_pallisade
+Finike_Region: town -> town (city), pop 2000 -> 400
+Siwas_Region: city -> large_town (city), pop 7500 -> 1000
+    core core_building stone_wall -> core_building wooden_wall
+Mangavat_Region: town -> town (city), pop 1500 -> 200
+Samsun_Region: large_town -> large_town (city), pop 3000 -> 1200
+Amasya_Region: city -> city (castle), pop 8000 -> 3000
+Tokat_Region: large_town -> city (city), pop 5500 -> 2400
+    core core_building wooden_wall -> core_building stone_wall
+Eskisehir_Region: large_town -> large_town (city), pop 5500 -> 800
+Corum_Region: large_town -> town (castle), pop 3000 -> 400
+    core core_castle_building castle -> core_castle_building wooden_castle
+Sarkisla_Region: large_town -> town (castle), pop 2000 -> 200
+    core core_castle_building castle -> core_castle_building wooden_castle
+Velbazhd_Region: large_town -> large_town (city), pop 3500 -> 300
+Harsova_Region: castle -> castle (castle), pop 1500 -> 400
+    header -> settlement castle (had castle core)
+Ormenio_Region: town -> town (city), pop 1800 -> 200
+Monastir_Region: city -> city (city), pop 6000 -> 500
+Stip_Region: large_town -> large_town (city), pop 2200 -> 400
+Giannitsa_Region: large_town -> large_town (city), pop 4000 -> 400
+Komotini_Region: large_town -> large_town (city), pop 3000 -> 200
+Ruse_Region: castle -> castle (castle), pop 2500 -> 240
+    header -> settlement castle (had castle core)
+Nevrokop_Region: town -> town (city), pop 1800 -> 240
+Dyrama_Region: large_town -> large_town (city), pop 3200 -> 200
+Pirot_Region: large_town -> large_town (city), pop 2500 -> 400
+Yambol_Region: large_town -> large_town (city), pop 3500 -> 800
+Pleven_Region: large_town -> large_town (city), pop 2000 -> 100
+Beogradchik_Region: castle -> castle (castle), pop 1200 -> 400
+    header -> settlement castle (had castle core)
+Giurgiu_Region: castle -> castle (castle), pop 2500 -> 200
+Turnu_Region: wooden_castle -> wooden_castle (castle), pop 2500 -> 200
+Bergama_Region: large_town -> large_town (city), pop 4500 -> 1200
+Edremit_Region: large_town -> town (city), pop 2500 -> 600
+    core core_building wooden_wall -> core_building wooden_pallisade
+Beysehir_Region: large_town -> town (city), pop 2500 -> 400
+    core core_building wooden_wall -> core_building wooden_pallisade
+Edincik_Region: large_town -> town (city), pop 2500 -> 400
+    core core_building wooden_wall -> core_building wooden_pallisade
+Elmali_Region: large_town -> town (city), pop 4500 -> 600
+    core core_building wooden_wall -> core_building wooden_pallisade
+Platamon_Region: castle -> castle (castle), pop 1200 -> 200
+Vizyon_Region: large_town -> large_town (city), pop 3000 -> 400
+Argyrokastron_Region: castle -> castle (castle), pop 2500 -> 160
+Ioaninna_Region: city -> city (city), pop 7500 -> 600
+Pogradec_Region: wooden_castle -> wooden_castle (castle), pop 1200 -> 200
+    castle_barracks drill_square -> garrison_quarters
+    missiles archery_range -> practice_range
+Usak_Region: large_town -> town (city), pop 2500 -> 400
+    core core_building wooden_wall -> core_building wooden_pallisade
+Alasehir_Region: city -> city (city), pop 7500 -> 1200
+Seydisehir_Region: large_town -> town (city), pop 2500 -> 400
+    core core_building wooden_wall -> core_building wooden_pallisade
+Uluborlu_Region: large_town -> town (city), pop 2500 -> 400
+    core core_building wooden_wall -> core_building wooden_pallisade
+Sivrihisar_Region: large_town -> town (city), pop 2500 -> 400
+    core core_building wooden_wall -> core_building wooden_pallisade
+Mugla_Region: city -> large_town (city), pop 6500 -> 800
+    core core_building stone_wall -> core_building wooden_wall
+Merzifon_Region: large_town -> town (city), pop 2500 -> 600
+    core core_building wooden_wall -> core_building wooden_pallisade
+Kisehir_Region: large_town -> town (city), pop 4500 -> 600
+    core core_building wooden_wall -> core_building wooden_pallisade
+Sinop_Region: city -> large_town (castle), pop 14000 -> 1200
+    core core_castle_building fortress -> core_castle_building castle
+Kastamonu_Region: city -> city (city), pop 11000 -> 1600
+Kangri_Region: town -> town (city), pop 2000 -> 200
+Boyabat_Region: large_town -> town (castle), pop 2000 -> 400
+    core core_castle_building castle -> core_castle_building wooden_castle
+Konya_Region: huge_city -> huge_city (city), pop 28000 -> 2000
+Karaman_Region: large_town -> large_town (castle), pop 3200 -> 1400
+Aksehir_Region: large_town -> town (city), pop 5200 -> 400
+    core core_building wooden_wall -> core_building wooden_pallisade
+Aksaray_Region: city -> large_town (city), pop 7500 -> 800
+    core core_building stone_wall -> core_building wooden_wall
+Silfike_Region: large_town -> town (city), pop 5500 -> 400
+    core core_building wooden_wall -> core_building wooden_pallisade
+Ermenak_Region: castle -> wooden_castle (castle), pop 2500 -> 200
+    core core_castle_building castle -> core_castle_building wooden_castle
+Nigde_Region: castle -> castle (castle), pop 5500 -> 400
+Elbistan_Region: city -> large_town (city), pop 8500 -> 800
+    core core_building stone_wall -> core_building wooden_wall
+Marash_Region: city -> city (city), pop 7500 -> 2000
+Harput_Region: fortress -> castle (castle), pop 3500 -> 1000
+    core core_castle_building fortress -> core_castle_building castle
+Yozgat_Region: large_town -> town (city), pop 2500 -> 200
+    core core_building wooden_wall -> core_building wooden_pallisade
+Daranda_Region: castle -> wooden_castle (castle), pop 1800 -> 200
+    core core_castle_building castle -> core_castle_building wooden_castle
+Kayseri_Region: city -> city (city), pop 10000 -> 1600
+Bitlis_Region: fortress -> castle (castle), pop 8000 -> 1000
+    core core_castle_building fortress -> core_castle_building castle
+Mus_Region: large_town -> town (city), pop 2500 -> 500
+    core core_building wooden_wall -> core_building wooden_pallisade
+Adana_Region: city -> city (city), pop 9500 -> 2400
+Tarsus_Region: city -> city (city), pop 8500 -> 1600
+Gulek_Region: castle -> wooden_castle (castle), pop 1800 -> 400
+    core core_castle_building castle -> core_castle_building wooden_castle
+Alaiye_Region: fortress -> castle (castle), pop 4000 -> 800
+    core core_castle_building fortress -> core_castle_building castle
+Amida_Region: fortress -> fortress (castle), pop 13500 -> 3000
+Mardin_Region: fortress -> castle (castle), pop 4500 -> 1600
+    core core_castle_building fortress -> core_castle_building castle
+Urfa_Region: city -> city (city), pop 8500 -> 1200
+Ceyanpinar_Region: castle -> wooden_castle (castle), pop 1800 -> 200
+    core core_castle_building castle -> core_castle_building wooden_castle
+Nusaybin_Region: large_town -> town (city), pop 3500 -> 600
+    core core_building wooden_wall -> core_building wooden_pallisade
+Ergani_Region: castle -> wooden_castle (castle), pop 2500 -> 400
+    core core_castle_building castle -> core_castle_building wooden_castle
+Siverek_Region: large_town -> town (city), pop 3500 -> 400
+    core core_building wooden_wall -> core_building wooden_pallisade
+Tabriz_Region: huge_city -> huge_city (city), pop 90000 -> 12000
+Erevan_Region: city -> large_town (city), pop 6500 -> 1000
+    core core_building stone_wall -> core_building wooden_wall
+Nakhichivan_Region: large_town -> large_town (city), pop 4500 -> 1000
+Salmas_Region: large_town -> large_town (city), pop 4000 -> 800
+Khoy_Region: city -> city (city), pop 6000 -> 1200
+Ganja_Region: city -> city (city), pop 8000 -> 1600
+Urmia_Region: city -> city (city), pop 7000 -> 1200
+Maragha_Region: city -> city (city), pop 7500 -> 2000
+Kapan_Region: castle -> wooden_castle (castle), pop 1800 -> 400
+    core core_castle_building castle -> core_castle_building wooden_castle
+Mosul_Region: large_city -> city (city), pop 15000 -> 1600
+    core core_building large_stone_wall -> core_building stone_wall
+Hit_Region: town -> town (city), pop 1500 -> 400
+Samarra_Region: large_town -> town (city), pop 3500 -> 600
+    core core_building wooden_wall -> core_building wooden_pallisade
+Kirkuk_Region: castle -> castle (castle), pop 4000 -> 1000
+Erbil_Region: fortress -> fortress (castle), pop 4500 -> 2000
+Tikrit_Region: castle -> castle (castle), pop 3000 -> 400
+Kars_Region: fortress -> castle (castle), pop 3500 -> 600
+    core core_castle_building fortress -> core_castle_building castle
+Baghdad_Region: large_city -> city (city), pop 22000 -> 3000
+    core core_building large_stone_wall -> core_building stone_wall
+Hillah_Region: city -> city (city), pop 7000 -> 1600
+Erzurum_Region: city -> city (city), pop 9000 -> 2400
+Van_Region: fortress -> castle (castle), pop 5000 -> 1600
+    core core_castle_building fortress -> core_castle_building castle
+Ercis_Region: city -> large_town (city), pop 6500 -> 1000
+    core core_building stone_wall -> core_building wooden_wall
+Nasso_Region: large_town -> large_town (castle), pop 5000 -> 600
+Santorini_Region: town -> town (castle), pop 3500 -> 200
+Milos_Region: large_town -> town (city), pop 3500 -> 400
+    core core_building wooden_wall -> core_building wooden_pallisade
+Paros_Region: large_town -> town (city), pop 2500 -> 400
+    core core_building wooden_wall -> core_building wooden_pallisade
+Andros_Region: large_town -> town (city), pop 2500 -> 400
+    core core_building wooden_wall -> core_building wooden_pallisade
+    barracks city_watch -> town_guard
+    sea_trade merchants_wharf removed (needs large_town)
+Venezia_Region: huge_city -> huge_city (city), pop 70000 -> 20000
+Brescia_Region: large_city -> large_city (city), pop 28000 -> 9000
+Udine_Region: large_town -> city (city), pop 7000 -> 1600
+    core core_building wooden_wall -> core_building stone_wall
+Padova_Region: large_city -> large_city (city), pop 22000 -> 6400
+Verona_Region: large_city -> large_city (city), pop 30000 -> 7600
+Ravenna_Region: city -> city (city), pop 7000 -> 1400
+Modon_Region: large_town -> large_town (castle), pop 3500 -> 400
+Napflio_Region: large_town -> large_town (castle), pop 3500 -> 400
+Pola_Region: city -> large_town (city), pop 8000 -> 1000
+    core core_building stone_wall -> core_building wooden_wall
+Treviso_Region: city -> large_town (castle), pop 9000 -> 1600
+    core core_castle_building fortress -> core_castle_building castle
+    missiles marksmans_range -> archery_range
+Zadar_Region: city -> city (city), pop 8000 -> 1200
+Split_Region: large_town -> large_town (city), pop 4500 -> 800
+Kotor_Region: large_town -> large_town (city), pop 4500 -> 800
+Skadar_Region: large_town -> large_town (castle), pop 5000 -> 400
+Durazzo_Region: city -> city (city), pop 18000 -> 600
+Corfu_Region: large_town -> large_town (castle), pop 8000 -> 800
+Candia_Region: large_city -> large_city (city), pop 15000 -> 4000
+La_Canea_Region: large_city -> city (city), pop 15000 -> 1600
+    core core_building large_stone_wall -> core_building stone_wall
+    KEPT tower koules_fortress (needs large_city)
+Negroponte_Region: city -> large_town (city), pop 7000 -> 1000
+    core core_building stone_wall -> core_building wooden_wall
+Sitia_Region: castle -> castle (castle), pop 5500 -> 600
+Carpathos_Region: large_town -> town (castle), pop 1500 -> 200
+Sibenik_Region: large_town -> large_town (city), pop 4500 -> 800
+Lepanto_Region: large_town -> large_town (castle), pop 2500 -> 400
+Vicenza_Region: city -> large_city (city), pop 18000 -> 4400
+    core core_building stone_wall -> core_building large_stone_wall
+Bergamo_Region: city -> city (city), pop 13000 -> 3000
+Hvar_Region: town -> large_town (castle), pop 3500 -> 600
+    core core_castle_building wooden_castle -> core_castle_building castle
+Korcula_Region: town -> large_town (castle), pop 3500 -> 600
+    core core_castle_building wooden_castle -> core_castle_building castle
+Cres_Region: large_town -> town (city), pop 2500 -> 400
+    core core_building wooden_wall -> core_building wooden_pallisade
+Kythira_Region: castle -> wooden_castle (castle), pop 2500 -> 200
+    header -> settlement castle (had castle core)
+    core core_castle_building castle -> core_castle_building wooden_castle
+Milan_Region: huge_city -> huge_city (city), pop 80000 -> 20000
+Parma_Region: city -> city (castle), pop 15000 -> 3200
+Cremona_Region: large_city -> large_city (city), pop 30000 -> 5000
+Como_Region: large_town -> city (castle), pop 7800 -> 2000
+    core core_castle_building castle -> core_castle_building fortress
+Belinzona_Region: town -> town (city), pop 1800 -> 400
+Alessandria_Region: city -> city (city), pop 11000 -> 2000
+Tortona_Region: castle -> castle (castle), pop 3500 -> 600
+Chiavenna_Region: castle -> wooden_castle (castle), pop 2500 -> 400
+    core core_castle_building castle -> core_castle_building wooden_castle
+Piacenza_Region: city -> large_city (city), pop 2500 -> 3200
+    core core_building stone_wall -> core_building large_stone_wall
+Novara_Region: city -> city (city), pop 7500 -> 1600
+Pavia_Region: city -> large_city (city), pop 13000 -> 4000
+    core core_building stone_wall -> core_building large_stone_wall
+Ferrara_Region: city -> city (castle), pop 9000 -> 5600
+Rovigo_Region: large_town -> town (city), pop 2500 -> 400
+    core core_building wooden_wall -> core_building wooden_pallisade
+Modena_Region: city -> large_city (city), pop 19000 -> 3600
+    core core_building stone_wall -> core_building large_stone_wall
+Reggio_di_Lombardia_Region: city -> city (city), pop 7500 -> 1600
+Genova_Region: huge_city -> huge_city (city), pop 50000 -> 12000
+Sarzano_Region: city -> large_town (castle), pop 8000 -> 800
+    core core_castle_building fortress -> core_castle_building castle
+Galata_Region: citadel (unique slot) - level, core and buildings untouched; pop 20000 -> 1200
+Caffa_Region: city -> city (city), pop 12000 -> 3000
+Matrega_Region: large_town -> town (city), pop 5500 -> 600
+    core core_building wooden_wall -> core_building wooden_pallisade
+Vosporo_Region: large_town -> town (city), pop 5500 -> 600
+    core core_building wooden_wall -> core_building wooden_pallisade
+Cembalo_Region: large_town -> large_town (castle), pop 5000 -> 600
+Anapa_Region: large_town -> town (city), pop 5500 -> 200
+    core core_building wooden_wall -> core_building wooden_pallisade
+Azov_Region: city -> large_town (city), pop 5500 -> 1000
+    core core_building stone_wall -> core_building wooden_wall
+Chio_Region: city -> large_town (castle), pop 7000 -> 1200
+    core core_castle_building fortress -> core_castle_building castle
+Amastri_Region: large_town -> large_town (castle), pop 3500 -> 600
+Samos_Region: large_town -> large_town (castle), pop 7000 -> 600
+Famagusta_Region: city -> city (city), pop 12000 -> 2000
+Bonifacio_Region: large_town -> large_town (castle), pop 4500 -> 600
+Savona_Region: large_town -> large_town (city), pop 4500 -> 1000
+Ikaria_Region: wooden_castle -> wooden_castle (castle), pop 1100 -> 200
+Bastia_Region: large_town -> large_town (castle), pop 4500 -> 600
+Mytilene_Region: large_city -> city (city), pop 20000 -> 1200
+    core core_building large_stone_wall -> core_building stone_wall
+Imbros_Region: large_town -> town (castle), pop 7000 -> 400
+    core core_castle_building castle -> core_castle_building wooden_castle
+    castle_barracks drill_square -> garrison_quarters
+Molyvos_Region: large_town -> town (castle), pop 3000 -> 200
+    core core_castle_building castle -> core_castle_building wooden_castle
+    castle_barracks drill_square -> garrison_quarters
+Samothrace_Region: large_town -> town (castle), pop 500 -> 200
+    core core_castle_building castle -> core_castle_building wooden_castle
+Ainos_Region: city -> city (city), pop 3000 -> 600
+Thasos_Region: town -> town (city), pop 1500 -> 200
+Phocea_Region: large_town -> large_town (castle), pop 7000 -> 1100
+Athens_Region: huge_city -> huge_city (city), pop 10000 -> 1000
+Livadeia_Region: city -> city (castle), pop 1800 -> 400
+Thiva_Region: city -> city (castle), pop 1800 -> 600
+Firenze_Region: huge_city -> huge_city (city), pop 60000 -> 9000
+Arezzo_Region: city -> large_town (castle), pop 18000 -> 1600
+    core core_castle_building fortress -> core_castle_building castle
+Pisa_Region: large_city -> city (city), pop 13000 -> 2000
+    core core_building large_stone_wall -> core_building stone_wall
+    market great_market -> fairground
+Volterra_Region: large_town -> town (city), pop 2500 -> 400
+    core core_building wooden_wall -> core_building wooden_pallisade
+Sansepolcro_Region: large_town -> town (city), pop 3500 -> 500
+    core core_building wooden_wall -> core_building wooden_pallisade
+Nicosie_Region: city -> large_town (castle), pop 15000 -> 1600
+    core core_castle_building fortress -> core_castle_building castle
+    KEPT mil_order st_johns_hq (needs city)
+Paphos_Region: city -> large_town (castle), pop 15000 -> 1000
+    core core_castle_building fortress -> core_castle_building castle
+Corycos_Region: castle -> wooden_castle (castle), pop 1500 -> 200
+    core core_castle_building castle -> core_castle_building wooden_castle
+    KEPT mil_order st_johns_major_ch (needs large_town)
+Siena_Region: large_city -> city (city), pop 50000 -> 3000
+    core core_building large_stone_wall -> core_building stone_wall
+Grosetto_Region: large_city -> town (city), pop 50000 -> 600
+    core core_building large_stone_wall -> core_building wooden_pallisade
+    hinterland_farms farms+3 -> farms+1
+    hinterland_farm_system crop_rotation -> communal_farming
+    KEPT education_university university (needs city)
+    barracks city_watch -> town_guard
+    market market -> corn_exchange
+    port shipwright -> port
+    sea_trade merchants_wharf removed (needs large_town)
+Tunis_Region: huge_city -> huge_city (city), pop 45000 -> 10000
+Tozeur_Region: city -> large_town (city), pop 7500 -> 800
+    core core_building stone_wall -> core_building wooden_wall
+Biskra_Region: large_town -> large_town (city), pop 4500 -> 800
+Misrata_Region: large_town -> town (city), pop 3500 -> 600
+    core core_building wooden_wall -> core_building wooden_pallisade
+Tarabulis_Region: fortress -> castle (castle), pop 12500 -> 1600
+    core core_castle_building fortress -> core_castle_building castle
+Sfax_Region: city -> city (city), pop 11000 -> 2400
+Gafsa_Region: fortress -> castle (castle), pop 7500 -> 1000
+    core core_castle_building fortress -> core_castle_building castle
+Msila_Region: large_town -> town (city), pop 2500 -> 400
+    core core_building wooden_wall -> core_building wooden_pallisade
+Constantine_Region: fortress -> fortress (castle), pop 8500 -> 4400
+Bejaia_Region: large_city -> large_city (city), pop 20000 -> 4800
+Annaba_Region: city -> city (city), pop 6000 -> 1200
+Bizerte_Region: large_town -> large_town (city), pop 5000 -> 1000
+Jirba_Region: castle -> castle (castle), pop 3500 -> 600
+Gabes_Region: large_town -> large_town (city), pop 5000 -> 800
+Kerkenah_Region: wooden_castle -> wooden_castle (castle), pop 2500 -> 200
+Sousse_Region: city -> city (city), pop 8500 -> 1600
+Mahdiyyah_Region: fortress -> castle (castle), pop 4800 -> 800
+    core core_castle_building fortress -> core_castle_building castle
+Kairouan_Region: large_city -> city (city), pop 14000 -> 1200
+    core core_building large_stone_wall -> core_building stone_wall
+El_Kef_Region: castle -> wooden_castle (castle), pop 2200 -> 400
+    core core_castle_building castle -> core_castle_building wooden_castle
+Touggourt_Region: town -> large_town (city), pop 2000 -> 800
+    core core_building wooden_pallisade -> core_building wooden_wall
+Souf_Region: village -> village (city), pop 1000 -> 400
+    KEPT hinterland_roads roads (lowest level, needs town)
+Gharyan_Region: village -> village (city), pop 1000 -> 1260
+Jefara_Pastures_Region: village -> village (city), pop 1000 -> 1890
+Nalout_Region: village -> village (city), pop 1000 -> 940
+Tadmur_Region: town -> town (city), pop 800 -> 200
+Hauran_Region: village -> village (city), pop 1000 -> 880
+Barqa_Region: town -> town (city), pop 1000 -> 400
+Derna_Region: town -> town (city), pop 1000 -> 400
+Jebel_Akhdar_Region: village -> village (city), pop 1000 -> 1480
+Surte_Region: town -> town (city), pop 1000 -> 200
+Al_Bahnasa_Region: city -> large_town (city), pop 6500 -> 1000
+    core core_building stone_wall -> core_building wooden_wall
+Bahariya_Oasis_Region: village -> village (city), pop 1000 -> 720
+Al_Farafra_Oasis_Region: village -> village (city), pop 1000 -> 650
+Al_Bataih_Region: village -> village (city), pop 1000 -> 580
+Al_Taff_Region: village -> village (city), pop 1000 -> 740
+Cairo_Region: huge_city -> huge_city (city), pop 200000 -> 40000
+Damascus_Region: huge_city -> huge_city (city), pop 38000 -> 11400
+Jerusalem_Region: city -> large_town (city), pop 11500 -> 1000
+    core core_building stone_wall -> core_building wooden_wall
+Majdal_Region: large_town -> town (city), pop 2500 -> 400
+    core core_building wooden_wall -> core_building wooden_pallisade
+Maan_Region: castle -> wooden_castle (castle), pop 3500 -> 400
+    core core_castle_building castle -> core_castle_building wooden_castle
+Ramla_Region: city -> large_town (city), pop 8000 -> 1000
+    core core_building stone_wall -> core_building wooden_wall
+Ajloun_Region: fortress -> castle (castle), pop 4500 -> 800
+    header -> settlement castle (had castle core)
+    core core_castle_building fortress -> core_castle_building castle
+Al_Karak_Region: fortress -> castle (castle), pop 3500 -> 1000
+    core core_castle_building fortress -> core_castle_building castle
+Aqaba_Region: large_town -> town (city), pop 2500 -> 400
+    core core_building wooden_wall -> core_building wooden_pallisade
+Gaza_Region: city -> city (city), pop 12500 -> 1600
+Alexandria_Region: huge_city -> huge_city (city), pop 17500 -> 3000
+Dumyat_Region: fortress -> fortress (castle), pop 7000 -> 4000
+Rashid_Region: city -> city (city), pop 7500 -> 2400
+At_Tur_Region: large_town -> town (city), pop 2500 -> 200
+    core core_building wooden_wall -> core_building wooden_pallisade
+Tiberias_Region: large_town -> town (city), pop 2500 -> 600
+    core core_building wooden_wall -> core_building wooden_pallisade
+Nablus_Region: city -> city (city), pop 5500 -> 1600
+Bosra_Region: castle -> castle (castle), pop 2500 -> 600
+Safad_Region: fortress -> castle (castle), pop 7500 -> 1200
+    core core_castle_building fortress -> core_castle_building castle
+Damanhur_Region: castle -> castle (castle), pop 6500 -> 1400
+Fawwah_Region: city -> large_town (city), pop 6500 -> 1000
+    core core_building stone_wall -> core_building wooden_wall
+El_Mahallah_Region: city -> city (city), pop 9500 -> 1600
+Bilbeis_Region: fortress -> castle (castle), pop 2500 -> 1200
+    core core_castle_building fortress -> core_castle_building castle
+Manuf_Region: large_town -> large_town (city), pop 2500 -> 1200
+Al_Salt_Region: castle -> castle (castle), pop 2500 -> 600
+Qatya_Region: wooden_castle -> wooden_castle (castle), pop 1100 -> 200
+Atfih_Region: castle -> castle (castle), pop 3500 -> 600
+Al_Fayyum_Region: city -> city (city), pop 6500 -> 1600
+Siwa_Oasis_Region: large_town -> town (city), pop 2500 -> 200
+    core core_building wooden_wall -> core_building wooden_pallisade
+Tobruk_Region: town -> town (city), pop 800 -> 200
+Baghras_Region: large_town -> town (city), pop 4500 -> 400
+    core core_building wooden_wall -> core_building wooden_pallisade
+    sea_trade merchants_wharf removed (needs large_town)
+Latakia_Region: city -> city (city), pop 7500 -> 1200
+Tripolis_Region: large_city -> city (city), pop 16000 -> 3000
+    core core_building large_stone_wall -> core_building stone_wall
+Aleppo_Region: huge_city -> huge_city (city), pop 32000 -> 10000
+Hama_Region: city -> city (city), pop 8500 -> 2400
+Homs_Region: city -> city (city), pop 8000 -> 2400
+Ayntab_Region: fortress -> castle (castle), pop 4500 -> 1200
+    core core_castle_building fortress -> core_castle_building castle
+Al_Bira_Region: castle -> wooden_castle (castle), pop 2500 -> 200
+    core core_castle_building castle -> core_castle_building wooden_castle
+Raqqa_Region: town -> town (city), pop 1200 -> 400
+Qasr_Rahba_Region: castle -> wooden_castle (castle), pop 1800 -> 200
+    core core_castle_building castle -> core_castle_building wooden_castle
+Rumkale_Region: castle -> wooden_castle (castle), pop 1500 -> 400
+    core core_castle_building castle -> core_castle_building wooden_castle
+Beirut_Region: city -> city (city), pop 9000 -> 1600
+Krak_Des_Chevaliers_Region: fortress -> wooden_castle (castle), pop 3000 -> 400
+    core core_castle_building fortress -> core_castle_building wooden_castle
+Baalbek_Region: large_town -> large_town (city), pop 4000 -> 1000
+Margat_Castle_Region: castle -> wooden_castle (castle), pop 1500 -> 200
+    core core_castle_building castle -> core_castle_building wooden_castle
+Devregi_Region: castle -> wooden_castle (castle), pop 2200 -> 400
+    core core_castle_building castle -> core_castle_building wooden_castle
+Malatya_Region: city -> city (city), pop 11000 -> 1200
+Maarat_al_Numan_Region: large_town -> large_town (city), pop 3500 -> 800
+Sis_Region: castle -> castle (castle), pop 3000 -> 800
+Rome_Province: huge_city -> huge_city (city), pop 30000 -> 7000
+Ancona_Region: large_city -> city (city), pop 25000 -> 1800
+    core core_building large_stone_wall -> core_building stone_wall
+    market great_market -> fairground
+Perugia_Region: large_city -> large_city (city), pop 25000 -> 3600
+Avignon_Region: large_city -> large_city (city), pop 15000 -> 3600
+Carpentras_Region: city -> town (city), pop 6500 -> 600
+    core core_building stone_wall -> core_building wooden_pallisade
+Spoleto_Region: city -> large_town (castle), pop 15000 -> 1400
+    core core_castle_building fortress -> core_castle_building castle
+Benevento_Region: city -> large_town (city), pop 4000 -> 1000
+    core core_building stone_wall -> core_building wooden_wall
+Viterbo_Region: city -> city (city), pop 8000 -> 1600
+Napoli_Region: huge_city -> huge_city (city), pop 50000 -> 12000
+Aquila_Region: city -> city (city), pop 15000 -> 2200
+Salerno_Region: city -> large_town (castle), pop 10000 -> 800
+    core core_castle_building fortress -> core_castle_building castle
+San_Severo_Region: town -> large_town (city), pop 3500 -> 800
+    core core_building wooden_pallisade -> core_building wooden_wall
+Bari_Region: city -> large_town (castle), pop 13000 -> 1400
+    core core_castle_building fortress -> core_castle_building castle
+Taranto_Region: city -> city (city), pop 9000 -> 1600
+Reggio_Region: city -> city (city), pop 11000 -> 1600
+Potenza_Region: large_town -> large_town (city), pop 6000 -> 800
+Cosenza_Region: large_town -> large_town (castle), pop 4000 -> 800
+Palermo_Region: huge_city -> huge_city (city), pop 25000 -> 11000
+Messina_Region: city -> city (castle), pop 20000 -> 5000
+Catania_Region: city -> city (castle), pop 20000 -> 2000
+Caltanissetta_Region: city -> large_town (castle), pop 20000 -> 1000
+    core core_castle_building fortress -> core_castle_building castle
+Malta_Region: city -> large_town (castle), pop 20000 -> 1000
+    core core_castle_building fortress -> core_castle_building castle
+Cagliari_Region: city -> large_town (castle), pop 9000 -> 1400
+    core core_castle_building fortress -> core_castle_building castle
+Oristano_Region: city -> large_town (city), pop 7500 -> 800
+    core core_building stone_wall -> core_building wooden_wall
+    hinterland_farms farms+3 -> farms+2
+    KEPT education_university university (needs city)
+Sassari_Region: fortress -> castle (castle), pop 5500 -> 1200
+    core core_castle_building fortress -> core_castle_building castle
+Gaeta_Region: castle -> castle (castle), pop 2500 -> 1000
+Lecce_Region: city -> city (city), pop 7500 -> 1400
+Crotone_Region: large_town -> town (city), pop 2800 -> 600
+    core core_building wooden_wall -> core_building wooden_pallisade
+Gallura_Region: town -> town (city), pop 1200 -> 400
+Otranto_Region: large_town -> large_town (city), pop 3500 -> 800
+Terni_Region: large_town -> large_town (city), pop 3000 -> 800
+Pescara_Region: large_town -> town (city), pop 2500 -> 600
+    core core_building wooden_wall -> core_building wooden_pallisade
+Termoli_Region: town -> town (city), pop 1500 -> 600
+Campobasso_Region: wooden_castle -> castle (castle), pop 1800 -> 800
+    core core_castle_building wooden_castle -> core_castle_building castle
+Prague_Region: huge_city -> huge_city (city), pop 45000 -> 5000
+Brunn_Region: large_town -> large_town (castle), pop 8500 -> 1000
+Ceske_Budejovice_Region: large_town -> town (city), pop 4500 -> 600
+    core core_building wooden_wall -> core_building wooden_pallisade
+    city_hall city_hall -> town_hall
+Opava_Region: town -> town (castle), pop 2500 -> 200
+Plzen_Region: city -> city (city), pop 4500 -> 1200
+Cheb_Region: large_town -> town (city), pop 3000 -> 500
+    core core_building wooden_wall -> core_building wooden_pallisade
+Chomutov_Region: large_town -> town (city), pop 2500 -> 400
+    core core_building wooden_wall -> core_building wooden_pallisade
+Kassa_Region: city -> city (city), pop 10000 -> 1200
+Lucenec_Region: castle -> castle (castle), pop 2200 -> 600
+Spis_Region: castle -> castle (castle), pop 2500 -> 600
+Cremnicia_Region: city -> large_town (city), pop 5000 -> 800
+    core core_building stone_wall -> core_building wooden_wall
+Innsbruck_Region: city -> large_town (city), pop 8000 -> 800
+    core core_building stone_wall -> core_building wooden_wall
+Schwaz_Region: city -> city (city), pop 20000 -> 1600
+Trient_Region: large_town -> large_town (castle), pop 3500 -> 800
+Bolzano_Region: city -> large_town (city), pop 4500 -> 800
+    core core_building stone_wall -> core_building wooden_wall
+Sterzing_Region: town -> town (city), pop 2500 -> 400
+Freiburg_Region: city -> large_town (castle), pop 9000 -> 1400
+    core core_castle_building fortress -> core_castle_building castle
+Ensisheim_Region: large_town -> town (city), pop 3000 -> 600
+    core core_building wooden_wall -> core_building wooden_pallisade
+Belfort_Region: castle -> wooden_castle (castle), pop 2500 -> 400
+    core core_castle_building castle -> core_castle_building wooden_castle
+Feldkirch_Region: castle -> wooden_castle (castle), pop 2000 -> 400
+    header -> settlement castle (had castle core)
+    core core_castle_building castle -> core_castle_building wooden_castle
+Wien_Region: huge_city -> huge_city (city), pop 25000 -> 4000
+Laibach_Region: large_town -> large_town (city), pop 4500 -> 1000
+Sankt_Veit_Region: town -> town (city), pop 3500 -> 600
+Gratz_Region: large_town -> large_town (castle), pop 4000 -> 1000
+Sopron_Region: large_town -> large_town (castle), pop 4000 -> 1000
+Linz_Region: town -> town (city), pop 2400 -> 600
+Trieste_Region: large_town -> large_town (city), pop 3500 -> 800
+Mitterburg_Region: wooden_castle -> wooden_castle (castle), pop 1200 -> 200
+Wiener_Neustadt_Region: city -> large_town (city), pop 5500 -> 800
+    core core_building stone_wall -> core_building wooden_wall
+Sankt_Polten_Region: large_town -> town (city), pop 3000 -> 600
+    core core_building wooden_wall -> core_building wooden_pallisade
+Kreuzenstein_Region: castle -> wooden_castle (castle), pop 1500 -> 200
+    core core_castle_building castle -> core_castle_building wooden_castle
+Marburg_Region: large_town -> town (city), pop 2800 -> 600
+    core core_building wooden_wall -> core_building wooden_pallisade
+Judenburg_Region: large_town -> town (city), pop 3200 -> 600
+    core core_building wooden_wall -> core_building wooden_pallisade
+Landshut_Region: city -> city (city), pop 6000 -> 1200
+Ingolstadt_Region: large_town -> large_town (castle), pop 3500 -> 800
+Munchen_Region: city -> city (city), pop 15000 -> 2400
+    KEPT bank bank_fugger (needs large_city)
+Straubing_Region: town -> town (city), pop 2300 -> 400
+Passau_Region: town -> large_town (city), pop 1800 -> 1000
+    core core_building wooden_pallisade -> core_building wooden_wall
+Muhldorf_Region: town -> town (city), pop 1800 -> 400
+Landsberg_Region: large_town -> large_town (city), pop 4800 -> 800
+Luzern_Region: large_town -> large_town (castle), pop 4000 -> 800
+Bern_Region: large_town -> large_town (city), pop 4100 -> 1000
+Stuttgart_Region: large_town -> large_town (city), pop 4000 -> 1000
+Urach_Region: large_town -> large_town (castle), pop 3200 -> 600
+Goppingen_Region: town -> town (city), pop 1800 -> 400
+Chambery_Region: fortress -> castle (castle), pop 5000 -> 400
+    core core_castle_building fortress -> core_castle_building castle
+Ivrea_Region: castle -> castle (castle), pop 2500 -> 400
+Aosta_Region: castle -> castle (castle), pop 2500 -> 400
+Cuneo_Region: castle -> castle (castle), pop 2500 -> 1000
+Suza_Region: castle -> castle (castle), pop 2500 -> 400
+Pinerolo_Region: castle -> castle (castle), pop 2500 -> 400
+Torino_Region: city -> city (city), pop 5500 -> 2000
+Nice_Region: city -> large_town (city), pop 6500 -> 1000
+    core core_building stone_wall -> core_building wooden_wall
+Vaud_Region: large_town -> town (city), pop 3500 -> 600
+    core core_building wooden_wall -> core_building wooden_pallisade
+Annecy_Region: large_town -> town (city), pop 4500 -> 400
+    core core_building wooden_wall -> core_building wooden_pallisade
+Aix_en_Provence_Region: city -> city (city), pop 7000 -> 1600
+Forcalquier_Region: castle -> wooden_castle (castle), pop 3500 -> 400
+    core core_castle_building castle -> core_castle_building wooden_castle
+Arles_Region: large_town -> large_town (city), pop 4000 -> 1000
+Marseille_Region: large_city -> city (city), pop 14500 -> 2400
+    core core_building large_stone_wall -> core_building stone_wall
+Bar_le_Duc_Region: castle -> castle (castle), pop 2500 -> 600
+Nancy_Region: city -> large_town (city), pop 5500 -> 800
+    core core_building stone_wall -> core_building wooden_wall
+Sisteron_Region: fortress -> wooden_castle (castle), pop 2500 -> 400
+    header -> settlement castle (had castle core)
+    core core_castle_building fortress -> core_castle_building wooden_castle
+Draguignan_Region: wooden_castle -> wooden_castle (castle), pop 2500 -> 400
+Digne_Region: large_town -> town (city), pop 2500 -> 400
+    core core_building wooden_wall -> core_building wooden_pallisade
+Dijon_Region: large_city -> city (city), pop 14000 -> 2400
+    core core_building large_stone_wall -> core_building stone_wall
+Cambrai_Region: city -> city (city), pop 12000 -> 2000
+Macon_Region: large_town -> large_town (city), pop 5000 -> 800
+Autun_Region: large_town -> large_town (city), pop 4000 -> 800
+Beaune_Region: city -> town (city), pop 6000 -> 600
+    core core_building stone_wall -> core_building wooden_pallisade
+Chatillon_Region: castle -> castle (castle), pop 2500 -> 400
+Gray_Region: large_town -> town (city), pop 2500 -> 400
+    core core_building wooden_wall -> core_building wooden_pallisade
+Dole_Region: city -> town (city), pop 5000 -> 600
+    core core_building stone_wall -> core_building wooden_pallisade
+Vesoul_Region: castle -> castle (castle), pop 2500 -> 400
+    header -> settlement castle (had castle core)
+Pontarlier_Region: castle -> castle (castle), pop 2500 -> 400
+    header -> settlement castle (had castle core)
+Luxembourg_Region: fortress -> castle (castle), pop 2500 -> 600
+    header -> settlement castle (had castle core)
+    core core_castle_building fortress -> core_castle_building castle
+Bastogne_Region: large_town -> town (city), pop 2500 -> 400
+    core core_building wooden_wall -> core_building wooden_pallisade
+Lyon_Region: large_city -> large_city (city), pop 25000 -> 4000
+Laon_Region: fortress -> castle (castle), pop 5000 -> 1200
+    core core_castle_building fortress -> core_castle_building castle
+Epinal_Region: castle -> wooden_castle (castle), pop 2500 -> 400
+    core core_castle_building castle -> core_castle_building wooden_castle
+Troyes_Region: city -> city (city), pop 10000 -> 2600
+Reims_Region: large_city -> city (city), pop 13000 -> 2400
+    core core_building large_stone_wall -> core_building stone_wall
+Montpellier_Region: large_city -> city (city), pop 15000 -> 1600
+    core core_building large_stone_wall -> core_building stone_wall
+Montelimar_Region: castle -> castle (castle), pop 5500 -> 600
+Vienne_Region: large_town -> large_town (city), pop 4500 -> 1000
+Gap_Region: castle -> wooden_castle (castle), pop 1500 -> 400
+    core core_castle_building castle -> core_castle_building wooden_castle
+Valence_Region: large_town -> large_town (city), pop 4000 -> 800
+Grenoble_Region: city -> city (city), pop 6000 -> 1200
+Viviers_Region: wooden_castle -> wooden_castle (castle), pop 1000 -> 200
+    header -> settlement castle (had castle core)
+St_Etienne_Region: large_town -> town (city), pop 2500 -> 600
+    core core_building wooden_wall -> core_building wooden_pallisade
+Nimes_Region: city -> city (city), pop 6000 -> 1200
+Chalons_Region: city -> city (city), pop 7000 -> 1200
+Bratzlav_Region: town -> town (castle), pop 1500 -> 200
+Krzemieniec_Region: large_town -> town (city), pop 3000 -> 400
+    core core_building wooden_wall -> core_building wooden_pallisade
+Ozu-Cale_Region: town -> town (city), pop 1500 -> 200
+Odesa_Region: town -> village (city), pop 2500 -> 400
+    core core_building wooden_pallisade removed (village)
+    feudal_economy feudal_estates removed (needs town)
+    feudal_barracks feudal_muster_field removed (needs town)
+    KEPT hinterland_roads roads (lowest level, needs town)
+    barracks town_guard removed (needs town)
+Chortyca_Region: town -> village (city), pop 2500 -> 400
+    core core_building wooden_pallisade removed (village)
+    feudal_economy feudal_estates removed (needs town)
+    feudal_barracks feudal_muster_field removed (needs town)
+    KEPT hinterland_roads roads (lowest level, needs town)
+    barracks town_guard removed (needs town)
+Asti_Region: city -> city (castle), pop 18000 -> 2000
+Mantova_Region: city -> city (castle), pop 18000 -> 4400
+Bologna_Region: large_city -> large_city (city), pop 50000 -> 10000
+Lucca_Region: large_city -> large_city (city), pop 13000 -> 4000
+Piombino_Region: castle -> wooden_castle (castle), pop 4000 -> 500
+    core core_castle_building castle -> core_castle_building wooden_castle
+Corte_Region: castle -> castle (castle), pop 2000 -> 400
+Urbino_Region: large_town -> large_town (castle), pop 7000 -> 1000
+Rimini_Region: large_town -> large_town (castle), pop 7000 -> 1600
+Forli_Region: large_town -> large_town (castle), pop 7000 -> 1200
+Ascoli_Region: castle -> wooden_castle (castle), pop 5500 -> 400
+    core core_castle_building castle -> core_castle_building wooden_castle
+    castle_barracks drill_square -> garrison_quarters
+Salzburg_Region: large_town -> large_town (castle), pop 6000 -> 1200
+Chur_Region: town -> town (city), pop 1800 -> 400
+Augsburg_Region: large_city -> large_city (city), pop 40000 -> 6000
+Konstanz_Region: large_town -> large_town (city), pop 6000 -> 1000
+Nurnberg_Region: large_city -> large_city (city), pop 20800 -> 6000
+Zurich_Region: large_town -> large_town (city), pop 6000 -> 1000
+    smith armourer -> blacksmith
+Strassburg_Region: city -> large_city (city), pop 18000 -> 3600
+    core core_building stone_wall -> core_building large_stone_wall
+Theodoro_Region: castle -> castle (castle), pop 3000 -> 600
+Kigi_Region: castle -> wooden_castle (castle), pop 1500 -> 200
+    core core_castle_building castle -> core_castle_building wooden_castle
+Sinjar_Region: castle -> wooden_castle (castle), pop 1800 -> 200
+    core core_castle_building castle -> core_castle_building wooden_castle
+Bayburt_Region: castle -> wooden_castle (castle), pop 2200 -> 400
+    core core_castle_building castle -> core_castle_building wooden_castle
+Anah_Region: town -> town (city), pop 1200 -> 200
+Hakkari_Region: castle -> wooden_castle (castle), pop 2000 -> 400
+    core core_castle_building castle -> core_castle_building wooden_castle
+Amedi_Region: castle -> wooden_castle (castle), pop 2000 -> 400
+    core core_castle_building castle -> core_castle_building wooden_castle
+Cizre_Region: castle -> castle (castle), pop 3500 -> 800
+Sokhumi_Region: fortress -> castle (castle), pop 4000 -> 400
+    core core_castle_building fortress -> core_castle_building castle
+Kalmius_Region: town -> village (city), pop 800 -> 200
+    core core_building wooden_pallisade removed (village)
+    hinterland_farms farms+1 -> farms
+    KEPT hinterland_roads roads (lowest level, needs town)
+    barracks town_guard removed (needs town)
+    market corn_exchange removed (needs town)
+Tavan_Region: town -> village (city), pop 1000 -> 200
+    core core_building wooden_pallisade removed (village)
+    hinterland_farms farms+1 -> farms
+    KEPT hinterland_roads roads (lowest level, needs town)
+    barracks town_guard removed (needs town)
+    market corn_exchange removed (needs town)
+Poti_Region: large_town -> town (city), pop 2500 -> 400
+    core core_building wooden_wall -> core_building wooden_pallisade
+Batumi_Region: large_town -> town (city), pop 3000 -> 400
+    core core_building wooden_wall -> core_building wooden_pallisade
+Akhaltsike_Region: city -> town (city), pop 6000 -> 400
+    core core_building stone_wall -> core_building wooden_pallisade
+Kopa_Region: large_town -> village (city), pop 3000 -> 200
+    core core_building wooden_wall removed (village)
+    KEPT hinterland_roads roads (lowest level, needs town)
+Erzincan_Region: city -> city (city), pop 8000 -> 2000
+Sebinkarahisar_Region: fortress -> castle (castle), pop 3500 -> 800
+    core core_castle_building fortress -> core_castle_building castle
+Manych_Region: town -> village (city), pop 800 -> 200
+    core core_building wooden_pallisade removed (village)
+    hinterland_farms farms+1 -> farms
+    KEPT hinterland_roads roads (lowest level, needs town)
+    barracks town_guard removed (needs town)
+    market corn_exchange removed (needs town)
+Khopyor_Region: town -> village (city), pop 800 -> 200
+    core core_building wooden_pallisade removed (village)
+    hinterland_farms farms+1 -> farms
+    KEPT hinterland_roads roads (lowest level, needs town)
+    barracks town_guard removed (needs town)
+    market corn_exchange removed (needs town)
+Tylihul_Region: town -> village (city), pop 800 -> 200
+    core core_building wooden_pallisade removed (village)
+    hinterland_farms farms+1 -> farms
+    KEPT hinterland_roads roads (lowest level, needs town)
+    barracks town_guard removed (needs town)
+    market corn_exchange removed (needs town)
+Molochnaya_Region: town -> village (city), pop 800 -> 200
+    core core_building wooden_pallisade removed (village)
+    hinterland_farms farms+1 -> farms
+    KEPT hinterland_roads roads (lowest level, needs town)
+    barracks town_guard removed (needs town)
+    market corn_exchange removed (needs town)
+Inhul_Region: town -> village (city), pop 800 -> 200
+    core core_building wooden_pallisade removed (village)
+    hinterland_farms farms+1 -> farms
+    KEPT hinterland_roads roads (lowest level, needs town)
+    barracks town_guard removed (needs town)
+    market corn_exchange removed (needs town)
+Aidar_Region: town -> village (city), pop 800 -> 200
+    core core_building wooden_pallisade removed (village)
+    hinterland_farms farms+1 -> farms
+    KEPT hinterland_roads roads (lowest level, needs town)
+    barracks town_guard removed (needs town)
+    market corn_exchange removed (needs town)
+Yegorlyk_Region: town -> village (city), pop 800 -> 200
+    core core_building wooden_pallisade removed (village)
+    hinterland_farms farms+1 -> farms
+    KEPT hinterland_roads roads (lowest level, needs town)
+    barracks town_guard removed (needs town)
+    market corn_exchange removed (needs town)
+Sal_Region: town -> village (city), pop 800 -> 200
+    core core_building wooden_pallisade removed (village)
+    hinterland_farms farms+1 -> farms
+    KEPT hinterland_roads roads (lowest level, needs town)
+    barracks town_guard removed (needs town)
+    market corn_exchange removed (needs town)
+Hasankeyf_Region: fortress -> castle (castle), pop 5500 -> 800
+    header -> settlement castle (had castle core)
+    core core_castle_building fortress -> core_castle_building castle
+Trebinje_Region: large_town -> town (city), pop 2500 -> 400
+    core core_building wooden_wall -> core_building wooden_pallisade
+Gorz_Region: town -> large_town (castle), pop 3500 -> 600
+    core core_castle_building wooden_castle -> core_castle_building castle
+Camerino_Region: fortress -> castle (castle), pop 7500 -> 1200
+    core core_castle_building fortress -> core_castle_building castle
+Castello_Caetani_Region: large_town -> town (city), pop 2500 -> 400
+    core core_building wooden_wall -> core_building wooden_pallisade
+Ratibor_Region: large_town -> town (city), pop 2500 -> 400
+    core core_building wooden_wall -> core_building wooden_pallisade
+Oswiecim_Region: large_town -> town (city), pop 2500 -> 400
+    core core_building wooden_wall -> core_building wooden_pallisade
+Cieszyn_Region: large_town -> town (city), pop 2500 -> 400
+    core core_building wooden_wall -> core_building wooden_pallisade
+Nysa_Region: large_town -> town (city), pop 2500 -> 500
+    core core_building wooden_wall -> core_building wooden_pallisade
+Hradec_Kralove_Region: large_town -> town (city), pop 2500 -> 500
+    core core_building wooden_wall -> core_building wooden_pallisade
+Kutna_Hora_Region: city -> city (city), pop 10000 -> 1600
+Weiden_Region: town -> town (city), pop 1800 -> 400
+Ravensburg_Region: town -> large_town (city), pop 1800 -> 800
+    core core_building wooden_pallisade -> core_building wooden_wall
+Wurzburg_Region: town -> large_town (city), pop 1800 -> 1200
+    core core_building wooden_pallisade -> core_building wooden_wall
+Bamberg_Region: town -> large_town (city), pop 1800 -> 1200
+    core core_building wooden_pallisade -> core_building wooden_wall
+Chemnitz_Region: town -> town (city), pop 1800 -> 600
+Ansbach_Region: town -> town (city), pop 1800 -> 400
+Baden_Region: town -> town (city), pop 1800 -> 400
+Zweibrucken_Region: town -> town (city), pop 1800 -> 400
+Simmern_Region: town -> town (city), pop 1800 -> 400
+Hohenzollern_Region: town -> town (city), pop 1800 -> 400
+Ulm_Region: town -> city (city), pop 1800 -> 2400
+    core core_building wooden_pallisade -> core_building stone_wall
+Casale_Region: large_town -> large_town (city), pop 4500 -> 800
+Mirandola_Region: large_town -> large_town (castle), pop 4500 -> 600
+Pontremoli_Region: castle -> wooden_castle (castle), pop 6500 -> 400
+    core core_castle_building castle -> core_castle_building wooden_castle
+Monferrato_Region: large_town -> town (city), pop 2500 -> 400
+    core core_building wooden_wall -> core_building wooden_pallisade
+Vercelli_Region: city -> city (city), pop 7500 -> 1600
+Geneva_Region: large_town -> city (city), pop 2500 -> 1400
+    core core_building wooden_wall -> core_building stone_wall
+Saluzzo_Region: large_town -> large_town (city), pop 2500 -> 800
+Besancon_Region: large_town -> city (city), pop 2500 -> 1400
+    core core_building wooden_wall -> core_building stone_wall
+Metz_Region: large_city -> city (city), pop 17500 -> 3000
+    core core_building large_stone_wall -> core_building stone_wall
+Verdun_Region: large_town -> large_town (city), pop 4500 -> 800
+Mulhouse_Region: large_town -> large_town (city), pop 2500 -> 1200
+Trier_Region: large_town -> city (city), pop 2500 -> 1600
+    core core_building wooden_wall -> core_building stone_wall
+Neuchatel_Region: large_town -> town (city), pop 2500 -> 400
+    core core_building wooden_wall -> core_building wooden_pallisade
+Basel_Region: large_town -> city (city), pop 2500 -> 2000
+    core core_building wooden_wall -> core_building stone_wall
+Colmar_Region: large_town -> large_town (city), pop 2500 -> 1200
+Saarbrucken_Region: large_town -> town (city), pop 2500 -> 400
+    core core_building wooden_wall -> core_building wooden_pallisade
+Ghadamis_Region: large_town -> town (city), pop 2500 -> 400
+    core core_building wooden_wall -> core_building wooden_pallisade
+Ouargala_Region: large_town -> town (city), pop 2500 -> 400
+    core core_building wooden_wall -> core_building wooden_pallisade
+Zalla_Region: large_town -> town (city), pop 2500 -> 200
+    core core_building wooden_wall -> core_building wooden_pallisade
+Awjilah_Region: large_town -> town (city), pop 2500 -> 200
+    core core_building wooden_wall -> core_building wooden_pallisade
+Siirt_Region: large_town -> town (city), pop 2500 -> 600
+    core core_building wooden_wall -> core_building wooden_pallisade
+Orange_Region: castle -> castle (castle), pop 5500 -> 600
+Sion_Region: large_town -> town (city), pop 3500 -> 600
+    core core_building wooden_wall -> core_building wooden_pallisade
+Mustair_Region: wooden_castle -> wooden_castle (castle), pop 500 -> 200
+    core core_castle_building castle -> core_castle_building wooden_castle
+Kut_Region: large_town -> town (city), pop 2500 -> 400
+    core core_building wooden_wall -> core_building wooden_pallisade
+Kizlyar_Region: large_town -> village (city), pop 2500 -> 400
+    core core_building wooden_wall removed (village)
+    KEPT hinterland_roads roads (lowest level, needs town)
+El_Kantara_Region: large_town -> town (city), pop 2500 -> 400
+    core core_building wooden_wall -> core_building wooden_pallisade
+Tebessa_Region: large_town -> town (city), pop 2500 -> 600
+    core core_building wooden_wall -> core_building wooden_pallisade
+Jabal_al_Halal_Region: village -> village (city), pop 1000 -> 400
+Azraq_Region: village -> village (city), pop 1000 -> 640
+Jawf_Region: village -> village (city), pop 1000 -> 400
+Hail_Region: village -> village (city), pop 1000 -> 510
+Tiffeh_Region: village -> village (city), pop 1000 -> 800
+Chott_el_Jerid_Region: village -> village (city), pop 1000 -> 400
+Chott_Melrhir_Region: village -> village (city), pop 1000 -> 420
+Chott_el_Hodna_Region: village -> village (city), pop 1000 -> 400
+Dirj_Region: village -> village (city), pop 1000 -> 1580
+Wadi_Feiran_Region: village -> village (city), pop 1000 -> 450
+Al_Muwaileh_Region: village -> village (city), pop 1000 -> 400
+Tabuk_Region: village -> village (city), pop 1000 -> 430
+Ula_Region: village -> village (city), pop 1000 -> 400
+Setif_Region: village -> village (city), pop 1000 -> 400
+Gammouda_Plain_Region: village -> village (city), pop 1000 -> 680
+Zarzis_Region: village -> village (city), pop 1000 -> 400
+Waddan_Region: village -> village (city), pop 1000 -> 2390
+Qasr_Ibn_Maymun_Region: village -> village (city), pop 1000 -> 1650
+Taourirt_Region: village -> village (city), pop 1000 -> 480
+Wadi_al_Natrun_Region: village -> village (city), pop 1000 -> 540
+Tayyma_Region: village -> village (city), pop 1000 -> 420
+Linah_Region: village -> village (city), pop 1000 -> 490
+Badiyat_al_Iraq_Region: village -> village (city), pop 1000 -> 460
+Shithatha_Region: village -> village (city), pop 1000 -> 500

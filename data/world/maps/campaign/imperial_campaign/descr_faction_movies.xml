@@ -1,0 +1,531 @@
+<?xml version="1.0" encoding="utf-8" ?> 
+<faction_movies>
+	<faction>
+		<name>hungary</name>
+		<intro>faction/minor_intro.bik</intro>
+		<victory>faction/minor_win.bik</victory>
+		<defeat>faction/minor_lose.bik</defeat>
+		<death>faction/minor_lose.bik</death>
+	</faction>
+
+	<faction>
+		<name>croatia</name>
+		<intro>faction/minor_intro.bik</intro>
+		<victory>faction/minor_win.bik</victory>
+		<defeat>faction/minor_lose.bik</defeat>
+		<death>faction/minor_lose.bik</death>
+	</faction>
+
+	<faction>
+		<name>bosnia</name>
+		<intro>faction/minor_intro.bik</intro>
+		<victory>faction/minor_win.bik</victory>
+		<defeat>faction/minor_lose.bik</defeat>
+		<death>faction/minor_lose.bik</death>
+	</faction>
+
+	<faction>
+		<name>ragusa</name>
+		<intro>faction/minor_intro.bik</intro>
+		<victory>faction/minor_win.bik</victory>
+		<defeat>faction/minor_lose.bik</defeat>
+		<death>faction/minor_lose.bik</death>
+	</faction>
+
+	<faction>
+		<name>serbia</name>
+		<intro>faction/minor_intro.bik</intro>
+		<victory>faction/minor_win.bik</victory>
+		<defeat>faction/minor_lose.bik</defeat>
+		<death>faction/minor_lose.bik</death>
+	</faction>
+
+	<faction>
+		<name>albania</name>
+		<intro>faction/minor_intro.bik</intro>
+		<victory>faction/minor_win.bik</victory>
+		<defeat>faction/minor_lose.bik</defeat>
+		<death>faction/minor_lose.bik</death>
+	</faction>
+
+	<faction>
+		<name>wallachia</name>
+		<intro>faction/minor_intro.bik</intro>
+		<victory>faction/minor_win.bik</victory>
+		<defeat>faction/minor_lose.bik</defeat>
+		<death>faction/minor_lose.bik</death>
+	</faction>
+
+	<faction>
+		<name>moldova</name>
+		<intro>faction/minor_intro.bik</intro>
+		<victory>faction/minor_win.bik</victory>
+		<defeat>faction/minor_lose.bik</defeat>
+		<death>faction/minor_lose.bik</death>
+	</faction>
+
+	<faction>
+		<name>byzantium</name>
+		<intro>faction/minor_intro.bik</intro>
+		<victory>faction/minor_win.bik</victory>
+		<defeat>faction/minor_lose.bik</defeat>
+		<death>faction/minor_lose.bik</death>
+	</faction>
+
+	<faction>
+		<name>trebizond</name>
+		<intro>faction/minor_intro.bik</intro>
+		<victory>faction/minor_win.bik</victory>
+		<defeat>faction/minor_lose.bik</defeat>
+		<death>faction/minor_lose.bik</death>
+	</faction>
+	
+	<faction>
+		<name>rhodes</name>
+		<intro>faction/major_intro.bik</intro>
+		<victory>faction/england_win.bik</victory>
+		<defeat>faction/england_lose.bik</defeat>
+		<death>faction/england_lose.bik</death>
+	</faction>
+
+	<faction>
+		<name>ottoman</name>
+		<intro>faction/minor_intro.bik</intro>
+		<victory>faction/minor_win.bik</victory>
+		<defeat>faction/minor_lose.bik</defeat>
+		<death>faction/minor_lose.bik</death>
+	</faction>
+
+	<faction>
+		<name>aydin</name>
+		<intro>faction/minor_intro.bik</intro>
+		<victory>faction/minor_win.bik</victory>
+		<defeat>faction/minor_lose.bik</defeat>
+		<death>faction/minor_lose.bik</death>
+	</faction>
+
+	<faction>
+		<name>karaman</name>
+		<intro>faction/minor_intro.bik</intro>
+		<victory>faction/minor_win.bik</victory>
+		<defeat>faction/minor_lose.bik</defeat>
+		<death>faction/minor_lose.bik</death>
+	</faction>
+
+	<faction>
+		<name>tatars</name>
+		<intro>faction/minor_intro.bik</intro>
+		<victory>faction/minor_win.bik</victory>
+		<defeat>faction/minor_lose.bik</defeat>
+		<death>faction/minor_lose.bik</death>
+	</faction>
+	
+	<faction>
+		<name>ramadanids</name>
+		<intro>faction/minor_intro.bik</intro>
+		<victory>faction/minor_win.bik</victory>
+		<defeat>faction/minor_lose.bik</defeat>
+		<death>faction/minor_lose.bik</death>
+	</faction>
+
+	<faction>
+		<name>dulkadirs</name>
+		<intro>faction/minor_intro.bik</intro>
+		<victory>faction/minor_win.bik</victory>
+		<defeat>faction/minor_lose.bik</defeat>
+		<death>faction/minor_lose.bik</death>
+	</faction>
+
+	<faction>
+		<name>aq_qoyunlu</name>
+		<intro>faction/minor_intro.bik</intro>
+		<victory>faction/minor_win.bik</victory>
+		<defeat>faction/minor_lose.bik</defeat>
+		<death>faction/minor_lose.bik</death>
+	</faction>
+
+	<faction>
+		<name>qara_qoyunlu</name>
+		<intro>faction/minor_intro.bik</intro>
+		<victory>faction/minor_win.bik</victory>
+		<defeat>faction/minor_lose.bik</defeat>
+		<death>faction/minor_lose.bik</death>
+	</faction>
+
+	<faction>
+		<name>venice</name>
+		<intro>faction/major_intro.bik</intro>
+		<victory>faction/venice_win.bik</victory>
+		<defeat>faction/venice_lose.bik</defeat>
+		<death>faction/venice_lose.bik</death>
+	</faction>
+
+	<faction>
+		<name>milan</name>
+		<intro>faction/minor_intro.bik</intro>
+		<victory>faction/minor_win.bik</victory>
+		<defeat>faction/minor_lose.bik</defeat>
+		<death>faction/minor_lose.bik</death>
+	</faction>
+
+	<faction>
+		<name>genoa</name>
+		<intro>faction/minor_intro.bik</intro>
+		<victory>faction/minor_win.bik</victory>
+		<defeat>faction/minor_lose.bik</defeat>
+		<death>faction/minor_lose.bik</death>
+	</faction>
+	
+		<faction>
+		<name>gattilusi</name>
+		<intro>faction/minor_intro.bik</intro>
+		<victory>faction/minor_win.bik</victory>
+		<defeat>faction/minor_lose.bik</defeat>
+		<death>faction/minor_lose.bik</death>
+	</faction>
+
+	<faction>
+		<name>florence</name>
+		<intro>faction/minor_intro.bik</intro>
+		<victory>faction/minor_win.bik</victory>
+		<defeat>faction/minor_lose.bik</defeat>
+		<death>faction/minor_lose.bik</death>
+	</faction>
+
+	<faction>
+		<name>papal_states</name>
+		<intro>faction/minor_intro.bik</intro>
+		<victory>faction/minor_win.bik</victory>
+		<defeat>faction/minor_lose.bik</defeat>
+		<death>faction/minor_lose.bik</death>
+	</faction>
+
+	<faction>
+		<name>trinacria</name>
+		<intro>faction/minor_intro.bik</intro>
+		<victory>faction/minor_win.bik</victory>
+		<defeat>faction/minor_lose.bik</defeat>
+		<death>faction/minor_lose.bik</death>
+	</faction>
+
+	<faction>
+		<name>austria</name>
+		<intro>faction/major_intro.bik</intro>
+		<victory>faction/hre_win.bik</victory>
+		<defeat>faction/hre_lose.bik</defeat>
+		<death>faction/hre_lose.bik</death>
+	</faction>
+	
+	<faction>
+		<name>bohemia</name>
+		<intro>faction/major_intro.bik</intro>
+		<victory>faction/hre_win.bik</victory>
+		<defeat>faction/hre_lose.bik</defeat>
+		<death>faction/hre_lose.bik</death>
+	</faction>
+	
+		<faction>
+		<name>bratrici</name>
+		<intro>faction/major_intro.bik</intro>
+		<victory>faction/hre_win.bik</victory>
+		<defeat>faction/hre_lose.bik</defeat>
+		<death>faction/hre_lose.bik</death>
+	</faction>
+
+
+	<faction>
+		<name>bavaria</name>
+		<intro>faction/major_intro.bik</intro>
+		<victory>faction/hre_win.bik</victory>
+		<defeat>faction/hre_lose.bik</defeat>
+		<death>faction/hre_lose.bik</death>
+	</faction>
+
+	<faction>
+		<name>switzerland</name>
+		<intro>faction/minor_intro.bik</intro>
+		<victory>faction/minor_win.bik</victory>
+		<defeat>faction/minor_lose.bik</defeat>
+		<death>faction/minor_lose.bik</death>
+	</faction>
+
+	<faction>
+		<name>slave</name>
+		<intro>faction/minor_intro.bik</intro>
+		<victory>faction/minor_win.bik</victory>
+		<defeat>faction/minor_lose.bik</defeat>
+		<death>faction/minor_lose.bik</death>
+	</faction>
+	
+	<faction>
+		<name>cyprus</name>
+		<intro>faction/minor_intro.bik</intro>
+		<victory>faction/minor_win.bik</victory>
+		<defeat>faction/minor_lose.bik</defeat>
+		<death>faction/minor_lose.bik</death>
+	</faction>
+
+	<faction>
+		<name>siena</name>
+		<intro>faction/minor_intro.bik</intro>
+		<victory>faction/minor_win.bik</victory>
+		<defeat>faction/minor_lose.bik</defeat>
+		<death>faction/minor_lose.bik</death>
+	</faction>
+
+	<faction>
+		<name>hafsids</name>
+		<intro>faction/minor_intro.bik</intro>
+		<victory>faction/minor_win.bik</victory>
+		<defeat>faction/minor_lose.bik</defeat>
+		<death>faction/minor_lose.bik</death>
+	</faction>
+
+	<faction>
+		<name>bejaia</name>
+		<intro>faction/minor_intro.bik</intro>
+		<victory>faction/minor_win.bik</victory>
+		<defeat>faction/minor_lose.bik</defeat>
+		<death>faction/minor_lose.bik</death>
+	</faction>
+
+	<faction>
+		<name>touggourt</name>
+		<intro>faction/minor_intro.bik</intro>
+		<victory>faction/minor_win.bik</victory>
+		<defeat>faction/minor_lose.bik</defeat>
+		<death>faction/minor_lose.bik</death>
+	</faction>
+
+	<faction>
+		<name>dabbab</name>
+		<intro>faction/minor_intro.bik</intro>
+		<victory>faction/minor_win.bik</victory>
+		<defeat>faction/minor_lose.bik</defeat>
+		<death>faction/minor_lose.bik</death>
+	</faction>
+
+	<faction>
+		<name>al_fadl</name>
+		<intro>faction/minor_intro.bik</intro>
+		<victory>faction/minor_win.bik</victory>
+		<defeat>faction/minor_lose.bik</defeat>
+		<death>faction/minor_lose.bik</death>
+	</faction>
+	
+	<faction>
+		<name>banu_uqba</name>
+		<intro>faction/minor_intro.bik</intro>
+		<victory>faction/minor_win.bik</victory>
+		<defeat>faction/minor_lose.bik</defeat>
+		<death>faction/minor_lose.bik</death>
+	</faction>
+
+	<faction>
+		<name>awlad_sulaym</name>
+		<intro>faction/minor_intro.bik</intro>
+		<victory>faction/minor_win.bik</victory>
+		<defeat>faction/minor_lose.bik</defeat>
+		<death>faction/minor_lose.bik</death>
+	</faction>
+
+	<faction>
+		<name>hawwara</name>
+		<intro>faction/minor_intro.bik</intro>
+		<victory>faction/minor_win.bik</victory>
+		<defeat>faction/minor_lose.bik</defeat>
+		<death>faction/minor_lose.bik</death>
+	</faction>
+
+	<faction>
+		<name>al_mughamis</name>
+		<intro>faction/minor_intro.bik</intro>
+		<victory>faction/minor_win.bik</victory>
+		<defeat>faction/minor_lose.bik</defeat>
+		<death>faction/minor_lose.bik</death>
+	</faction>
+
+	<faction>
+		<name>mamluks</name>
+		<intro>faction/minor_intro.bik</intro>
+		<victory>faction/minor_win.bik</victory>
+		<defeat>faction/minor_lose.bik</defeat>
+		<death>faction/minor_lose.bik</death>
+	</faction>
+
+	<faction>
+		<name>poland</name>
+		<intro>faction/minor_intro.bik</intro>
+		<victory>faction/minor_win.bik</victory>
+		<defeat>faction/minor_lose.bik</defeat>
+		<death>faction/minor_lose.bik</death>
+	</faction>
+
+	<faction>
+		<name>france</name>
+		<intro>faction/minor_intro.bik</intro>
+		<victory>faction/minor_win.bik</victory>
+		<defeat>faction/minor_lose.bik</defeat>
+		<death>faction/minor_lose.bik</death>
+	</faction>
+
+	<faction>
+		<name>wurttemberg</name>
+		<intro>faction/minor_intro.bik</intro>
+		<victory>faction/minor_win.bik</victory>
+		<defeat>faction/minor_lose.bik</defeat>
+		<death>faction/minor_lose.bik</death>
+	</faction>
+
+	<faction>
+		<name>ferrara</name>
+		<intro>faction/minor_intro.bik</intro>
+		<victory>faction/minor_win.bik</victory>
+		<defeat>faction/minor_lose.bik</defeat>
+		<death>faction/minor_lose.bik</death>
+	</faction>
+
+	<faction>
+		<name>kiev</name>
+		<intro>faction/minor_intro.bik</intro>
+		<victory>faction/minor_win.bik</victory>
+		<defeat>faction/minor_lose.bik</defeat>
+		<death>faction/minor_lose.bik</death>
+	</faction>
+
+	<faction>
+		<name>epirus</name>
+		<intro>faction/minor_intro.bik</intro>
+		<victory>faction/minor_win.bik</victory>
+		<defeat>faction/minor_lose.bik</defeat>
+		<death>faction/minor_lose.bik</death>
+	</faction>
+
+	<faction>
+		<name>acciaiuoli</name>
+		<intro>faction/minor_intro.bik</intro>
+		<victory>faction/minor_win.bik</victory>
+		<defeat>faction/minor_lose.bik</defeat>
+		<death>faction/minor_lose.bik</death>
+	</faction>
+
+	<faction>
+		<name>alaiye</name>
+		<intro>faction/minor_intro.bik</intro>
+		<victory>faction/minor_win.bik</victory>
+		<defeat>faction/minor_lose.bik</defeat>
+		<death>faction/minor_lose.bik</death>
+	</faction>
+
+	<faction>
+		<name>anjou</name>
+		<intro>faction/minor_intro.bik</intro>
+		<victory>faction/minor_win.bik</victory>
+		<defeat>faction/minor_lose.bik</defeat>
+		<death>faction/minor_lose.bik</death>
+	</faction>
+
+	<faction>
+		<name>archipelago</name>
+		<intro>faction/minor_intro.bik</intro>
+		<victory>faction/minor_win.bik</victory>
+		<defeat>faction/minor_lose.bik</defeat>
+		<death>faction/minor_lose.bik</death>
+	</faction>
+
+	<faction>
+		<name>bitlis</name>
+		<intro>faction/minor_intro.bik</intro>
+		<victory>faction/minor_win.bik</victory>
+		<defeat>faction/minor_lose.bik</defeat>
+		<death>faction/minor_lose.bik</death>
+	</faction>
+
+	<faction>
+		<name>burgundy</name>
+		<intro>faction/minor_intro.bik</intro>
+		<victory>faction/minor_win.bik</victory>
+		<defeat>faction/minor_lose.bik</defeat>
+		<death>faction/minor_lose.bik</death>
+	</faction>
+
+	<faction>
+		<name>circassia</name>
+		<intro>faction/minor_intro.bik</intro>
+		<victory>faction/minor_win.bik</victory>
+		<defeat>faction/minor_lose.bik</defeat>
+		<death>faction/minor_lose.bik</death>
+	</faction>
+
+	<faction>
+		<name>frankopans</name>
+		<intro>faction/minor_intro.bik</intro>
+		<victory>faction/minor_win.bik</victory>
+		<defeat>faction/minor_lose.bik</defeat>
+		<death>faction/minor_lose.bik</death>
+	</faction>
+
+	<faction>
+		<name>freiburg</name>
+		<intro>faction/minor_intro.bik</intro>
+		<victory>faction/minor_win.bik</victory>
+		<defeat>faction/minor_lose.bik</defeat>
+		<death>faction/minor_lose.bik</death>
+	</faction>
+
+	<faction>
+		<name>georgia</name>
+		<intro>faction/minor_intro.bik</intro>
+		<victory>faction/minor_win.bik</victory>
+		<defeat>faction/minor_lose.bik</defeat>
+		<death>faction/minor_lose.bik</death>
+	</faction>
+	
+	<faction>
+		<name>samtskhe</name>
+		<intro>faction/minor_intro.bik</intro>
+		<victory>faction/minor_win.bik</victory>
+		<defeat>faction/minor_lose.bik</defeat>
+		<death>faction/minor_lose.bik</death>
+	</faction>
+
+	<faction>
+		<name>horde</name>
+		<intro>faction/minor_intro.bik</intro>
+		<victory>faction/minor_win.bik</victory>
+		<defeat>faction/minor_lose.bik</defeat>
+		<death>faction/minor_lose.bik</death>
+	</faction>
+
+	<faction>
+		<name>landshut</name>
+		<intro>faction/minor_intro.bik</intro>
+		<victory>faction/minor_win.bik</victory>
+		<defeat>faction/minor_lose.bik</defeat>
+		<death>faction/minor_lose.bik</death>
+	</faction>
+
+	<faction>
+		<name>sava</name>
+		<intro>faction/minor_intro.bik</intro>
+		<victory>faction/minor_win.bik</victory>
+		<defeat>faction/minor_lose.bik</defeat>
+		<death>faction/minor_lose.bik</death>
+	</faction>
+
+	<faction>
+		<name>savoy</name>
+		<intro>faction/minor_intro.bik</intro>
+		<victory>faction/minor_win.bik</victory>
+		<defeat>faction/minor_lose.bik</defeat>
+		<death>faction/minor_lose.bik</death>
+	</faction>
+
+	<faction>
+		<name>tyrol</name>
+		<intro>faction/minor_intro.bik</intro>
+		<victory>faction/minor_win.bik</victory>
+		<defeat>faction/minor_lose.bik</defeat>
+		<death>faction/minor_lose.bik</death>
+	</faction>
+</faction_movies>

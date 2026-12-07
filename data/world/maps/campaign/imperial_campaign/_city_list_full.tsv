@@ -1,0 +1,687 @@
+Buda	Buda	Medium Regni Hungariae	in-table
+Pest	Pest	Pest	uncovered
+Pozsony	Pozsony	Pozsony	in-table
+Nitra	Nyitra	Nyitra V�rmegye	uncovered
+Pecs	Pecs	Also-Pannonia	in-table
+Ujlak	Ujlak	Valko-kornyeke	in-table
+Knin	Knin	Croatia	in-table
+Nandorfehervar	Nandorfehervar	Macva	in-table
+Temesvar	Temesvar	Also-Resz	uncovered
+Szeged	Szeged	Homok	in-table
+Varad	Varad	Bihar-kornyeke	uncovered
+Debrecen	Debrezun	Szabolcs-kornyeke	uncovered
+Beszterce	Bistritz	Nosnerland	uncovered
+Gyulafehervar	Gyulafehervar	Albensis	in-table
+Fagaras	Hermannstadt	Konigsboden	in-table
+Kronstadt	Kronstadt	Szekelyfold und Burzenland	in-table
+Chilia	Chilia	Bessarabia	in-table
+Trentsen	Trencs�n	Trencs�n V�rmegye	uncovered
+Huszt	Huszt	M�ramaros V�rmegye	uncovered
+Eger	Eger	Heves V�rmegye	uncovered
+Nagybanya	Nagyb�nya	Szatm�r V�rmegye	uncovered
+Munkacs	Munk�cs	Bereg V�rmegye	uncovered
+Bacs	B�cs	B�cs V�rmegye	uncovered
+Kovin	Kevev�ra	Keve V�rmegye	uncovered
+Hunyavarad	Vajdahunyad	Hunyad V�rmegye	uncovered
+Schasbrich	Sch��burg	Sch��burger Stuhl	uncovered
+Balvanyosvar	B�lv�nyosv�r	H�romsz�k	uncovered
+Gyula	Gyula	B�k�s V�rmegye	uncovered
+Udvarhely	Sz�kelyudvarhely	Udvarhelysz�k	uncovered
+Severin	Sz�r�nyv�r	Sz�r�nyi B�ns�g	uncovered
+Orsova	Orsova	Sz�r�nyi B�ns�g	uncovered
+Pozega	Pozsega	Pozsega V�rmegye	uncovered
+Veszprem	Veszpr�m	Veszpr�m V�rmegye	in-table
+Krakow	Krakow	Lesser Poland	in-table
+Pilzno	Pilzno	Sandomierz	uncovered
+Lwow	Lwow	Ruthenia	in-table
+Halicz	Halicz	Galicia	in-table
+Kamianets	Kamianets	Podolia	in-table
+Hotin	Hotin	Bucovina	in-table
+Przemysl	Przemy[l	Ziemia Przemyska	uncovered
+Sandomierz	Sandomierz	Wojew�dztwo Sandomierskie	uncovered
+Biecz	Biecz	Powiat Biecki	uncovered
+Nowy_Targ	Nowy Targ	Ziemia Krakowska	uncovered
+Modrus	Modrus	Modrus Region	uncovered
+Krk	Krk	Krk	uncovered
+Bihac	Biha	}upa Pset	uncovered
+Senj	Senj	Northern Adriatic	in-table
+Trsat	Trsat	Vinodol	uncovered
+Cilli	Cilli	Lower Styria	uncovered
+Zagreb	Zabrag	Slavonia	in-table
+Krupa	Krupa	Southern Slavonia	in-table
+Sisak	Sisak	Z�gr�b V�rmegye	uncovered
+Varasd	Varasd	Varasd V�rmegye	uncovered
+Blagaj	Blagaj	Hum	in-table
+Milesevac	Milesevac	Milesevac Region	uncovered
+Makarska	Macarsca	Riviera di Macarsca	uncovered
+Bobovac	Bobovac	Bosnia	uncovered
+Duvno	Duvno	}upa Duvno	uncovered
+Jajce	Jajce	Donji Kraji	uncovered
+Doboj	Doboj	Usora	uncovered
+Srebrenik	Srebrenik	Soli	uncovered
+Pavlovac	Pavlovac	Zemlja Pavlovia	uncovered
+Ragusa	Ragusa	Ragusa	in-table
+Ston	Stagno	Sabbioncello	in-table
+Smederovo	Smederovo	Podunavlje	in-table
+Uzice	Uzice	Dabar	in-table
+Golubac	Golubac	Branievo	uncovered
+Ras	Ras	Raska	in-table
+Prizren	Prizren	Metohija	in-table
+Novo_Brdo	Novo Brdo	Kosovo	in-table
+Nis	Nis	Nisava	in-table
+Cetinje	Cetinje	Zeta	in-table
+Rudnik	Rudnik	}upa Rudnik	uncovered
+Krusevac	Kruaevac	}upa Rasina	uncovered
+Zvecan	Zvean	}upa Ibar	uncovered
+Sabac	Zaslon	Mava	uncovered
+Srebrenica	Srebrenica	Podrinje	uncovered
+Kruje	Kruje	Northern Albania	in-table
+Berat	Berat	Albania	in-table
+Pogradec	Istarova	Istarova	uncovered
+Targoviste	Targoviste	Muntenia	in-table
+Arges	Arges	Arges	in-table
+Targu_Jiu	Targu Jiu	Terra Zeurino	uncovered
+Braila	Braila	Braila	in-table
+Craiova	Craiova	Oltenia	in-table
+Bucuresti	Bucuresti	Ilfov	uncovered
+Suceava	Suceava	Tara de Sus	uncovered
+Cetatea_Alba	Cetatea Alba	Cetatea Alba	in-table
+Iasi	Iasi	Tara de Jos	uncovered
+Targu_Neamt	Targu Neamt	Neamt	uncovered
+Bacau	Bacau	Bacau	in-table
+Kyiv	Kiev	Kiev	in-table
+Cherkasy	Cherkasy	Cherkasy	uncovered
+Poltava	Oltava	Severia	uncovered
+Sarai_Berke	Sarai Al-Jadid	Desht-i Kipchak	uncovered
+Astrakhan	Astrakhan	Astrakhan Region	uncovered
+Saray	Sarai	Desht-i Kipchak	uncovered
+Qirim	Qirim	Crimea	in-table
+Oleski	Oleski	Wild Fields	in-table
+Perekop	Or Qap1	Or	uncovered
+Qirq_Yer	Q1rq Yer	Q1r1m	uncovered
+Constantinople	Konstantinoupolis	Constantinople	in-table
+Nesebar	Nesebar	Zagora	in-table
+Palaiokastro	Palaiokastro	Nothern Aegean Isles	uncovered
+Mystras	Mystras	Morea	in-table
+Corinth	Corint	Corinthia	in-table
+Patras	Patras	Achaea	in-table
+Andreville	Andreville	Elis	in-table
+Kalamata	Kalamata	Moreas	uncovered
+Monemvasia	Monemvasia	Morea	uncovered
+Selymbria	Selymbria	Eparchia Thrakis	uncovered
+Skyros	Sciro	Cicladi	uncovered
+Shanjir	Shanjir	Shanjir	uncovered
+Tuapse	Tuapse	Circassia	uncovered
+Kabardia	Kabardia	Kabardia	uncovered
+Karachay	Karachay	Karachay	uncovered
+Tbilisi	Tbilisi	Kartli	uncovered
+Kutaisi	Kutaisi	Imereti	uncovered
+Roustavi	Rustavi	Kartli	uncovered
+Gori	Gori	Kartli	uncovered
+Telavi	Telavi	Kakheti	uncovered
+Dariali	Dariali	Dariali	uncovered
+Mtskheta	Mtskheta	Kartli	uncovered
+Akhaltsike	Akhaltsikhe	Samtskhe	uncovered
+Batumi	Batumi	Guria	uncovered
+Trebizond	Trapezous	Chaldia	uncovered
+Kerausos	Kerasous	Kerasous	uncovered
+Rize	Rhizaion	Rhizaion	uncovered
+Torul	Ardasa	Chaldia	uncovered
+Arta	Arta	Epirus	in-table
+Angelokastro	Angelokastro	Aetolia	uncovered
+Cephalonia	Peratata	Ionian Isles	uncovered
+Lefkada	Santa Maura	Isole Ionie	uncovered
+Zakynthos	Zante	Isole Ionie	uncovered
+Rhodes	Rhodus	Isle of Rhodes	in-table
+Petronium	Petronium	Petronium	in-table
+Kos	Kos	Isle of Kos	in-table
+Leros	Leros	Leros Region	uncovered
+Kolossi	Colossi	Colossi	uncovered
+Lindos	Lindos	Rodi	uncovered
+Adrianople	Hadrianoupolis	Central Thrace	in-table
+Bursa	Bursa	Hudavendigar	in-table
+Iznik	Iznik	Iznik	in-table
+Balik_Hisar	Balik Hisar	Karesi	in-table
+Bolu	Bolu	Bolu	in-table
+Skopje	Skopje	Northern Macedonia	in-table
+Ohrid	Ohrid	Pelagonia	in-table
+Kastoria	Kastoria	Servia	in-table
+Valona	Avlonas	Southern Albania	in-table
+Tarnovo	Tarnovgrad	Tarnovo	in-table
+Bdin	Bdin	Vidin	in-table
+Sredets	Sredets	Znepolje	in-table
+Plovdiv	Plovdiv	Upper Thrace	in-table
+Nikopol	Nikopol	Nikopol	in-table
+Drastar	Drastar	Silistra	in-table
+Varna	Varna	Dobrudzha	in-table
+Kalliakra	Celigra	Celigra	uncovered
+Shumen	^umnu	Silistre	uncovered
+Konstanta	K�stence	Dobruca	uncovered
+Salonica	Saloniki	Macedonia	in-table
+Pegai	Pegai	Pegai	in-table
+Didymoteichon	Didymoteichon	Morrha	in-table
+Kallipolis	Kallipolis	Dardanelles	in-table
+Serrai	Serrai	Eastern Macedonia	in-table
+Larissa	Larissa	Thessaly	in-table
+Trikkala	T1rhala	T1rhala Sanca1	uncovered
+Raidestos	Raidestos	Lower Thrace	in-table
+Neopatria	Neopatria	Neopatras	in-table
+Manisa	Manisa	Saruhan	in-table
+Guzelhisar	Guzelhisar	Aydin	in-table
+Beskaza	Megri	Western Teke	in-table
+Adalia	Adalia	Eastern Teke	in-table
+Ladik	Ladik	Ladik	in-table
+Smyrna	0zmir	Ayd1n 	uncovered
+Marmaris	Marmaris	Mente_e	uncovered
+Milas	Milas	Mente_e 	uncovered
+Ephesus	Ayasulug	Ayd1n 	uncovered
+Isparta	Isparta	Hamid	in-table
+Kutahya	Kutahya	Germiyan	in-table
+Kara_Hissar	Kara Hissar	Karahisar-i Sahib	in-table
+Angora	Angora	Angora	in-table
+Pontoheraklea	Ereli	Bolu	uncovered
+Iznikmid	0zmit	Kocaeli	uncovered
+Finike	Finike	Teke	uncovered
+Siwas	Sivas	Rum	uncovered
+Mangavat	Manavgat	Teke	uncovered
+Samsun	Samsun	Canik	uncovered
+Amasya	Amasya	Rum	uncovered
+Tokat	Tokat	Rum	uncovered
+Eskisehir	Eski_ehir	Sultan�n�	uncovered
+Corum	�orum	�orum	uncovered
+Sarkisla	^ark1_la	Bozok	uncovered
+Velbazhd	K�stendil	K�stendil Sanca1	uncovered
+Harsova	H1rsova	Silistre Sanca1	uncovered
+Ormenio	�irmen	�irmen Sanca1	uncovered
+Monastir	Manast1r	Manast1r Sanca1	uncovered
+Stip	0_tip	�sk�p Sanca1	uncovered
+Giannitsa	Yenice-i Vardar	Sel�nik Sanca1	uncovered
+Komotini	G�m�lcine	G�m�lcine Sanca1	uncovered
+Ruse	Rus�uk	Nibolu Sanca1	uncovered
+Nevrokop	Nevrekop	Pa_a Sanca1	uncovered
+Dyrama	Drama	Siroz Sanca1	uncovered
+Pirot	^ehirk�y	Sofya Sanca1	uncovered
+Yambol	Yanbolu	�irmen Sanca1	uncovered
+Pleven	Plevne	Nibolu Sanca1	uncovered
+Beogradchik	Belgrad�1k	Vidin Sanca1	uncovered
+Giurgiu	Yerg��	Nibolu Sanca1	in-table
+Turnu	Holavnik	Nibolu Sanca1	uncovered
+Bergama	Bergama	Karesi Sanca1	uncovered
+Edremit	Edremit	Karesi Sanca1	uncovered
+Beysehir	Bey_ehir	Bey_ehir Sanca1	uncovered
+Edincik	Ayd1nc1k	Karesi Sanca1	uncovered
+Elmali	Elmal1	Teke Sanca1	uncovered
+Platamon	Platamon	Sel�nik Sanca1	uncovered
+Vizyon	Vize	Vize Sanca1	uncovered
+Argyrokastron	Ergiri	Arnavutluk	uncovered
+Ioaninna	Yanya	Yanya 	uncovered
+Usak	U_ak	Germiyan Sanca1	uncovered
+Alasehir	Ala_ehir	Ayd1n Sanca1	uncovered
+Seydisehir	Seydi_ehir	Bey_ehir Sanca1	uncovered
+Uluborlu	Uluborlu	Hamideli Sanca1	uncovered
+Sivrihisar	Sivrihisar	Ankara Sanca1	uncovered
+Mugla	Mula	Mente_e Sanca1	uncovered
+Merzifon	Merzifon	Amasya Sanca1	uncovered
+Kisehir	K1r_ehir	K1r_ehir	uncovered
+Sinop	Sinop	Paflagonya	uncovered
+Kastamonu	Kastamonu	Kastamonu	in-table
+Kangri	Kangri	Kangri	in-table
+Boyabat	Boyabat	Boyabat	uncovered
+Konya	Konya	Konya	in-table
+Karaman	Karaman	Karaman	in-table
+Aksehir	Aksehir	Aksehir	in-table
+Aksaray	Aksaray	Aksaray	uncovered
+Silfike	Silifke	0�el	uncovered
+Ermenak	Ermenek	0�el	uncovered
+Nigde	Nigde	Nigde	uncovered
+Elbistan	Elbistan	Dulkadir	uncovered
+Marash	Mara_	Mara_	uncovered
+Harput	Harput	Harput	uncovered
+Yozgat	Yozgat	Yozgat Region	uncovered
+Daranda	Darende	Darende	uncovered
+Kayseri	Kayseri	Kayseri	uncovered
+Bitlis	Bidlis	Bidlis	uncovered
+Mus	Mus	Mus Region	uncovered
+Adana	Adana	Adana	uncovered
+Tarsus	Tarsus	�ukurova	uncovered
+Gulek	G�lek	G�lek	uncovered
+Alaiye	Alaiye	Alaiye	in-table
+Amida	Amid	Diyar Bakr	uncovered
+Mardin	Mardin	Diyar Rabi'a	uncovered
+Urfa	Urfa	Ar-Ruha	uncovered
+Ceyanpinar	Ra's al-'Ayn	Ra's al-'Ayn	uncovered
+Nusaybin	Nusaybin	Nusaybin	uncovered
+Ergani	Ergani	Diy�r-1 Bekr	uncovered
+Siverek	Siverek	Diy�r-1 Bekr	uncovered
+Tabriz	Tabriz	Azerbaijan	uncovered
+Erevan	Erivan	Chukhursaad	uncovered
+Nakhichivan	Nakhchivan	Nakhchivan	uncovered
+Salmas	Salmas	Salmas	uncovered
+Khoy	Khoy	Khoy	uncovered
+Ganja	Ganja	Arran	uncovered
+Urmia	Urmia	Urmia	uncovered
+Maragha	Maragha	Maragha	uncovered
+Kapan	Kapan	Syunik	uncovered
+Mosul	Al-Mawsil	Al-Mawsil	uncovered
+Hit	Hit	Hit	uncovered
+Samarra	Samarra	Samarra	uncovered
+Kirkuk	Kirkuk	Kirkuk	uncovered
+Erbil	Irbil	Irbil	uncovered
+Tikrit	Tikrit	Tikrit	uncovered
+Kars	Kars	Kars	uncovered
+Baghdad	Baghdad	Iraq 'Arabi	uncovered
+Hillah	Hillah	Hillah Region	uncovered
+Erzurum	Erzurum	Erzurum	uncovered
+Van	Van	Vaspurakan	uncovered
+Ercis	Erci_	Erci_	uncovered
+Nasso	Nasso	Cyclades Isles	in-table
+Santorini	Santorino	Cicladi	uncovered
+Milos	Milo	Cicladi	uncovered
+Paros	Paros	Paros Region	uncovered
+Andros	Andro	Cicladi	uncovered
+Venezia	Venexia	Veneto	uncovered
+Brescia	Brescia	Brescia	uncovered
+Udine	Udine	Friuli	uncovered
+Padova	Padova	Padova	uncovered
+Verona	Verona	Verona	uncovered
+Ravenna	Ravenna	Romagna	uncovered
+Modon	Modon	Messenia	in-table
+Napflio	Napoli di Romania	Argolide	uncovered
+Pola	Capo d'Istria	Istria	in-table
+Treviso	Trevixo	Treviso	uncovered
+Zadar	Jadera	Northern Dalmatia	in-table
+Split	Split	Southern Dalmatia	in-table
+Kotor	Cattaro	Albania Veneta	uncovered
+Skadar	Skadar	Pilot	in-table
+Durazzo	Durazzo	Durazzo	in-table
+Corfu	Corfou	Ise of Corfou	in-table
+Candia	Candia	Crete	in-table
+La_Canea	La Canea	Creta	uncovered
+Negroponte	Negroponte	Isle of Euboea	in-table
+Sitia	Sitia	Creta	uncovered
+Carpathos	Scarpanto	Scarpanto	uncovered
+Sibenik	Sebenico	Dalmazia	uncovered
+Lepanto	Lepanto	Provincia di Lepanto	uncovered
+Vicenza	Vicenza	Domini di Terraferma	uncovered
+Bergamo	Bergamo	Domini di Terraferma	uncovered
+Hvar	Hvar	Hvar	uncovered
+Korcula	Curzola	Isola di Curzola	uncovered
+Cres	Cherso	Isola di Cherso	uncovered
+Kythira	Kythira	Kythira Region	uncovered
+Milan	Milan	Lombardia	uncovered
+Parma	Parma	Parma	uncovered
+Cremona	Cremona	Cremona	uncovered
+Como	Como	Como	uncovered
+Belinzona	Bellinzona	Ticino	uncovered
+Alessandria	Alessandria	Ducato di Milano	uncovered
+Tortona	Tortona	Ducato di Milano	uncovered
+Chiavenna	Chiavenna	Chiavenna Region	uncovered
+Piacenza	Piacenza	Ducato di Milano	uncovered
+Novara	Novara	Ducato di Milano	uncovered
+Pavia	Pavia	Contea di Pavia	uncovered
+Ferrara	Ferrara	Ferrara	uncovered
+Rovigo	Rovigo	Rovigo Region	uncovered
+Modena	Modena	Modena	uncovered
+Reggio_di_Lombardia	Reggio	Ducato di Reggio	uncovered
+Genova	Zena	Liguria	uncovered
+Sarzano	Sarzana	La Spezia	uncovered
+Galata	Galata	Galata	in-table
+Caffa	Caffa	Gazaria	in-table
+Matrega	Matrega	Zichia	uncovered
+Vosporo	Vosporo	Gazaria	uncovered
+Cembalo	Cembalo	Gazaria	uncovered
+Anapa	Mapa	Zichia	uncovered
+Azov	Tana	Gazaria	uncovered
+Chio	Chio	Isle of Chios	in-table
+Amastri	Amastri	Amastri	in-table
+Samos	Samo	Samo	uncovered
+Famagusta	Famagosta	Famagosta	uncovered
+Bonifacio	Bonifacio	Corsica	uncovered
+Savona	Savona	Repubblica di Genova	uncovered
+Ikaria	Ikaria	Ikaria Region	uncovered
+Bastia	Bastia	Capo Corso	uncovered
+Mytilene	Metelino	Isle of Lesbos	uncovered
+Imbros	Imvros	Imvros	uncovered
+Molyvos	Molivo	Lesbo	uncovered
+Samothrace	Samotracia	Tracia	uncovered
+Thasos	Tasso	Tracia	uncovered
+Phocea	Foglia Vecchia	Foglia	uncovered
+Athens	Cetines	Attica	in-table
+Livadeia	Livadia	Grecia	uncovered
+Thiva	Tebe	Beozia	uncovered
+Firenze	Fiorenza	Firenze	in-table
+Arezzo	Arezzo	Arezzo	uncovered
+Pisa	Pisa	Pisa	uncovered
+Volterra	Volterra	Dominio Fiorentino	uncovered
+Nicosie	Nicosie	Cyprus	in-table
+Paphos	Baffe	Baffe	uncovered
+Corycos	Korikos	0�el	uncovered
+Siena	Siena	Siena	uncovered
+Grosetto	Grosetto	Grosetto	uncovered
+Tunis	Tknis	Ifriqiya	uncovered
+Tozeur	Tozeur	Tozeur Region	uncovered
+Biskra	Biskra	Biskra Region	uncovered
+Misrata	Misrata	Misrata Region	uncovered
+Tarabulis	Tarabulis	Tarabulis Region	uncovered
+Sfax	Sfax	Sfax Region	uncovered
+Gafsa	Gafsa	Gafsa Region	uncovered
+Msila	Msila	Msila Region	uncovered
+Constantine	Constantine	Constantine Region	uncovered
+Bejaia	Bejaia	Bejaia Region	uncovered
+Annaba	Annaba	Annaba Region	uncovered
+Bizerte	Bizerte	Bizerte Region	uncovered
+Jirba	Jirba	Jirba Region	uncovered
+Gabes	Gabes	Gabes Region	uncovered
+Kerkenah	Kerkenah	Kerkenah Region	uncovered
+Sousse	Sksah	Sksah	uncovered
+Mahdiyyah	Al-Mahd+yah	Al-Mahd+yah	uncovered
+Kairouan	Al-Qayrawn	Al-Qayrawn	uncovered
+El_Kef	Al-Kf	Al-Kf	uncovered
+Touggourt	Touggourt	Touggourt Region	uncovered
+Souf	Souf	Souf Region	uncovered
+Gharyan	Gharyan	Gharyan Region	uncovered
+Jefara_Pastures	Jefara Pastures	Jefara Pastures Region	uncovered
+Nalout	Nalout	Nalout Region	uncovered
+Tadmur	Tadmur	Tadmur	uncovered
+Hauran	Hauran	Hauran Region	uncovered
+Barqa	Barqa	Barqa Region	uncovered
+Derna	Derna	Derna Region	uncovered
+Jebel_Akhdar	Jebel Akhdar	Jebel Akhdar Region	uncovered
+Surte	Surte	Surte Region	uncovered
+Al_Bahnasa	Al Bahnasa	Al Bahnasa Region	uncovered
+Bahariya_Oasis	Bahariya Oasis	Bahariya Oasis Region	uncovered
+Al_Farafra_Oasis	Al Farafra Oasis	Al Farafra Oasis Region	uncovered
+Al_Bataih	al-Bata'ih	al-Bata'ih Region	uncovered
+Al_Taff	al-Taff	al-Taff Region	uncovered
+Tabuk	Tabuk	Tabuk Region	uncovered
+Cairo	Cairo	Cairo Region	uncovered
+Damascus	Dimashq	Dimashq	uncovered
+Jerusalem	Jerusalem	Jerusalem Region	uncovered
+Majdal	Majdal	Majdal Region	uncovered
+Maan	Maan	Maan Region	uncovered
+Ramla	Ramla	Ramla Region	uncovered
+Ajloun	Ajloun	Ajloun Region	uncovered
+Al_Karak	Al-Karak	Al-Karak Region	uncovered
+Aqaba	Aqaba	Aqaba Region	uncovered
+Gaza	Gaza	Gaza Region	uncovered
+Alexandria	Alexandria	Alexandria Region	uncovered
+Dumyat	Dumyat	Dumyat Region	uncovered
+Rashid	Rashid	Rashid Region	uncovered
+At_Tur	At Tur	At Tur Region	uncovered
+Tiberias	Tiberias	Tiberias Region	uncovered
+Nablus	Nablus	Nablus Region	uncovered
+Bosra	Bosra	Bosra Region	uncovered
+Safad	Safad	Safad Region	uncovered
+Damanhur	Damanhur	Damanhur Region	uncovered
+Fawwah	Fawwah	Fawwah Region	uncovered
+El_Mahallah	El Mahallah	El Mahallah Region	uncovered
+Bilbeis	Bilbeis	Bilbeis Region	uncovered
+Manuf	Manuf	Manuf Region	uncovered
+Al_Salt	Al Salt	Al Salt Region	uncovered
+Qatya	Qatya	Qatya Region	uncovered
+Atfih	Atfih	Atfih Region	uncovered
+Al_Fayyum	Al Fayyum	Al Fayyum Region	uncovered
+Siwa_Oasis	Siwa Oasis	Siwa Oasis Region	uncovered
+Tobruk	Tobruk	Tobruk Region	uncovered
+Baghras	Baghras	Baghras		uncovered
+Latakia	Al-Ladhiqiyah	Al-Ladhiqiyah	uncovered
+Tripolis	Tarabulus	Tarabulus	uncovered
+Aleppo	Halab	Halab	uncovered
+Hama	Hama	Hama	uncovered
+Homs	Hims	Hims	uncovered
+Ayntab	Ayntab	Ayntab	uncovered
+Al_Bira	Al-Bira	Al-Bira	uncovered
+Raqqa	Ar-Raqqah	Ar-Raqqah	uncovered
+Qasr_Rahba	Al-Rahba	Al-Rahba	uncovered
+Rumkale	Qal'at ar-Rum	Qal'at ar-Rum	uncovered
+Beirut	Bayrut	Bayrut	uncovered
+Krak_Des_Chevaliers	Hisn al-Akrad	Hisn al-Akrad	uncovered
+Baalbek	Ba'albak	Ba'albak	uncovered
+Margat_Castle	Qal'at Marqab	Marqab	uncovered
+Devregi	Divrii	Divrii	uncovered
+Malatya	Malatya	Malatya	uncovered
+Maarat_al_Numan	Ma'arrat al-Nu'man	Ma'arrat	uncovered
+Sis	Sis	Cilicia	uncovered
+Rome_Province	Lazio		uncovered
+Ancona	Ancona	Marche	uncovered
+Perugia	Perugia	Perugia	uncovered
+Avignon	Avignon	Avignon Region	uncovered
+Carpentras	Carpentras	Carpentras Region	uncovered
+Spoleto	Spoleto	Spoleto	uncovered
+Benevento	Benevento	Ducato di Benevento	uncovered
+Viterbo	Viterbo	Patrimonio di San Pietro	uncovered
+Napoli	Napoli	Lavoro	uncovered
+Aquila	Aquila	Abruzzi	uncovered
+Salerno	Salerno	Principato	uncovered
+San_Severo	San Severo	Capitanata	uncovered
+Bari	Bari	Bari	uncovered
+Taranto	Taranto	Taranto	uncovered
+Reggio	Reggio	Calabria Ultra	uncovered
+Potenza	Potenza	Basilicata	uncovered
+Cosenza	Cosenza	Calabria	uncovered
+Palermo	Palermo	Mazzara	uncovered
+Messina	Messina	Demona	uncovered
+Catania	Catania	Val di Noto	uncovered
+Caltanissetta	Caltanissetta	Val di Mazara	uncovered
+Malta	Citt� Notabile	Malta	uncovered
+Cagliari	Cagliari	Southern Sardinia	uncovered
+Oristano	Oristany	Arborea	uncovered
+Sassari	S�sser	Cap de Sasser	uncovered
+Gaeta	Gaeta	Terra di Lavoro	uncovered
+Lecce	Lecce	Terra d'Otranto	uncovered
+Crotone	Cotrone	Calabria Ulteriore	uncovered
+Gallura	Terranova	Gallura	uncovered
+Otranto	Otranto	Terra d'Otranto	uncovered
+Terni	Terni	Ducato di Spoleto	uncovered
+Pescara	Pescara	Abruzzo Citeriore	uncovered
+Termoli	Termoli	Contado di Molise	uncovered
+Campobasso	Campobasso	Contado di Molise	uncovered
+Prague	Praha	Bohemia	in-table
+Brunn	Brno	Moravia	in-table
+Ceske_Budejovice	Ceske Budejovice	Southern Bohemia	in-table
+Opava	Opava	Silesia	in-table
+Plzen	PlzeH	PlzeHsk� kraj	uncovered
+Cheb	Cheb	Chebsko	uncovered
+Chomutov	Chomutov	}ateck� kraj	uncovered
+Kassa	Kassa	Cassovia	uncovered
+Lucenec	Losonc	N�gr�d V�rmegye	uncovered
+Spis	Szepes	Szepes V�rmegye	uncovered
+Cremnicia	Cremnicia	Zolyom-kornyeke	uncovered
+Innsbruck	Innsbruck	Tyrol	uncovered
+Schwaz	Schwaz	Grafschaft Tirol	uncovered
+Trient	Trient	South Tyrol	uncovered
+Bolzano	Bozen	Grafschaft Tirol	uncovered
+Sterzing	Sterzing	Grafschaft Tirol	uncovered
+Freiburg	Freiburg	Further Austria	uncovered
+Ensisheim	Ensisheim	Vorder�sterreich	uncovered
+Belfort	Belfort	Belfort Region	uncovered
+Feldkirch	Feldkirch	Vorarlberg	uncovered
+Wien	Wien	Lower Austria	in-table
+Laibach	Laibach	Carniola	uncovered
+Sankt_Veit	Sankt Veit	Carinthia	uncovered
+Gratz	Graz	Styria	uncovered
+Sopron	Sopron	Felso-Pannonia	uncovered
+Linz	Linz	Upper Austria	uncovered
+Trieste	Triest	Reichsstadt Triest	uncovered
+Mitterburg	Mitterburg	Grafschaft Mitterburg	uncovered
+Wiener_Neustadt	Wiener Neustadt	Herzogtum Steiermark	uncovered
+Sankt_Polten	Sankt P�lten	Herzogtum �sterreich	uncovered
+Kreuzenstein	Kreuzenstein	Herzogtum �sterreich	uncovered
+Marburg	Marburg	Untersteiermark	uncovered
+Judenburg	Judenburg	Obersteiermark	uncovered
+Landshut	Landshut	Bayern-Landshut	uncovered
+Ingolstadt	Ingolstadt	Bavaria-Ingolstadt	uncovered
+Munchen	Munchen	Bavaria-Munich	uncovered
+Straubing	Straubing	Bavaria-Straubing	uncovered
+Passau	Passau	Hochstift Passau	uncovered
+Muhldorf	M�hldorf	Erzstift Salzburg	uncovered
+Landsberg	Landsberg	Herzogtum Bayern	uncovered
+Luzern	Luzern	Luzern	uncovered
+Bern	Bern	Bern	uncovered
+Stuttgart	Stuttgart	Wurtemberg-Stuttgart	uncovered
+Urach	Urach	Wurtemberg-Urach	uncovered
+Goppingen	G�ppingen	Herzogtum W�rttemberg	uncovered
+Chambery	Chambery	Chambery Region	uncovered
+Ivrea	Ivrea	Ivrea Region	uncovered
+Aosta	Aosta	Aosta Region	uncovered
+Cuneo	Cuneo	Cuneo Region	uncovered
+Suza	Suza	Suza Region	uncovered
+Pinerolo	Pinerolo	Pinerolo Region	uncovered
+Torino	Torino	Torino Region	uncovered
+Nice	Nice	Nice Region	uncovered
+Vaud	Vaud	Vaud Region	uncovered
+Annecy	Annecy	Annecy Region	uncovered
+Aix_en_Provence	Aix en Provence	Aix en Provence Region	uncovered
+Forcalquier	Forcalquier	Forcalquier Region	uncovered
+Arles	Arles	Arles Region	uncovered
+Marseille	Marseille	Marseille Region	uncovered
+Bar_le_Duc	Bar-le-Duc	Bar-le-Duc Region	uncovered
+Nancy	Nancy	Nancy Region	uncovered
+Sisteron	Sisteron	Sisteron Region	uncovered
+Draguignan	Draguignan	Draguignan Region	uncovered
+Digne	Digne	Digne Region	uncovered
+Dijon	Dijon	Dijon Region	uncovered
+Cambrai	Cambrai	Cambrai Region	uncovered
+Macon	Macon	Macon Region	uncovered
+Autun	Autun	Autun Region	uncovered
+Beaune	Beaune	Beaune Region	uncovered
+Chatillon	Chatillon	Chatillon Region	uncovered
+Gray	Gray	Gray Region	uncovered
+Dole	Dole	Dole Region	uncovered
+Vesoul	Vesoul	Vesoul Region	uncovered
+Pontarlier	Pontarlier	Pontarlier Region	uncovered
+Luxembourg	Luxembourg	Luxembourg Region	uncovered
+Bastogne	Bastogne	Bastogne Region	uncovered
+Lyon	Lyon	Lyon Region	uncovered
+Laon	Laon	Laon Region	uncovered
+Epinal	Epinal	Epinal Region	uncovered
+Troyes	Troyes	Troyes Region	uncovered
+Reims	Reims	Reims Region	uncovered
+Montpellier	Montpellier	Montpellier Region	uncovered
+Montelimar	Montelimar	Montelimar Region	uncovered
+Vienne	Vienne	Vienne Region	uncovered
+Gap	Gap	Gap Region	uncovered
+Valence	Valence	Valence Region	uncovered
+Grenoble	Grenoble	Grenoble Region	uncovered
+Viviers	Viviers	Viviers Region	uncovered
+St_Etienne	St Etienne	St Etienne Region	uncovered
+Nimes	Nimes	Nimes Region	uncovered
+Chalons	Chalons	Chalons Region	uncovered
+Bratzlav	Bratzlav	Bratzlav	uncovered
+Krzemieniec	Krzemieniec	Volhynia	in-table
+Ozu-Cale	Ozu-Cale	Yedisan	in-table
+Odesa	Kotsiubiyiv	Yedisan	uncovered
+Chortyca	Khortytsia	Dykye Pole	uncovered
+Asti	Asti	Monferrato	uncovered
+Mantova	Mantova	Mantovano	uncovered
+Bologna	Bologna	Bologna	uncovered
+Lucca	Lucca	Lucca	uncovered
+Piombino	Piombino	Piombino	uncovered
+Corte	Corte	Corte	uncovered
+Urbino	Urbino	Montefeltro	uncovered
+Rimini	Rimini	Romagna	uncovered
+Forli	Forli	Romagna	uncovered
+Ascoli	Ascoli	Marca Anconitana	uncovered
+Salzburg	Salzburg	Salzburg	uncovered
+Chur	Chur	Churraetia	uncovered
+Augsburg	Augsburg	Eastern Swabia	uncovered
+Konstanz	Konstanz	Western Swabia	uncovered
+Nurnberg	Nurnberg	Franconia	uncovered
+Zurich	Zurich	Zurich	uncovered
+Strassburg	Strassburg	Alsace	uncovered
+Theodoro	Doros	Gothia	in-table
+Kigi	Ki1	Ki1	uncovered
+Sinjar	Sinjar	Sinjar	uncovered
+Bayburt	Bayburt	Bayburt	uncovered
+Anah	Anah	Anah	uncovered
+Hakkari	Julamerk	Hakkari	uncovered
+Amedi	Amadiya	Bahdinan	uncovered
+Cizre	Jazirat Ibn 'Umar	Bohtan	uncovered
+Sokhumi	Tskhumi	Odishi	uncovered
+Kalmius	Kalmius	Kalmius	uncovered
+Tavan	Tavan	Tavan	uncovered
+Poti	Poti	Odishi	uncovered
+Kopa	Coppa	Zichia	uncovered
+Erzincan	Erzincan	Erzincan	uncovered
+Sebinkarahisar	Karahisar-i ^arki	Karahisar-i ^arki	uncovered
+Manych	Manych	Manych	uncovered
+Khopyor	Khopyor	Khopyor	uncovered
+Tylihul	Tylihul	Tylihul	uncovered
+Molochnaya	Molochna	Molochna	uncovered
+Inhul	Inhul	Inhul	uncovered
+Aidar	Aidar	Aidar	uncovered
+Yegorlyk	Yegorlyk	Yegorlyk	uncovered
+Sal	Sal	Sal	uncovered
+Hasankeyf	Hasankeyf	Hasankeyf Region	uncovered
+Trebinje	Trebinje	Travunija	uncovered
+Gorz	G�rz	Grafschaft G�rz	uncovered
+Camerino	Camerino	Marca Anconitana	uncovered
+Castello_Caetani	Sermoneta	Campagna e Marittima	uncovered
+Ratibor	Ratibor	Herzogtum Ratibor	uncovered
+Oswiecim	O[wicim	Ksistwo O[wicimskie	uncovered
+Cieszyn	Cieszyn	Ksistwo CieszyDskie	uncovered
+Nysa	Neisse	F�rstentum Neisse	uncovered
+Hradec_Kralove	Hradec Kr�lov�	Hradeck� kraj	uncovered
+Kutna_Hora	Kutn� Hora	�slavsk� kraj	uncovered
+Weiden	Weiden	Oberpfalz	uncovered
+Ravensburg	Ravensburg	Schwaben	uncovered
+Wurzburg	W�rzburg	Hochstift W�rzburg	uncovered
+Bamberg	Bamberg	Hochstift Bamberg	uncovered
+Chemnitz	Chemnitz	Markgrafschaft Mei�en	uncovered
+Ansbach	Ansbach	Brandenburg-Ansbach	uncovered
+Baden	Baden	Markgrafschaft Baden	uncovered
+Zweibrucken	Zweibr�cken	Pfalz-Zweibr�cken	uncovered
+Simmern	Simmern	Pfalz-Simmern	uncovered
+Hohenzollern	Hechingen	Grafschaft Hohenzollern	uncovered
+Ulm	Ulm	Schwaben	uncovered
+Casale	Casale	Marchesato del Monferrato	uncovered
+Mirandola	Mirandola	Signoria di Mirandola	uncovered
+Pontremoli	Pontremoli	Lunigiana	uncovered
+Monferrato	Alba	Marchesato del Monferrato	uncovered
+Vercelli	Vercelli	Ducato di Savoia	uncovered
+Geneva	Geneva	Geneva Region	uncovered
+Saluzzo	Saluzzo	Saluzzo Region	uncovered
+Besancon	Besancon	Besancon Region	uncovered
+Metz	Metz	Metz Region	uncovered
+Verdun	Verdun	Verdun Region	uncovered
+Mulhouse	Mulhouse	Mulhouse Region	uncovered
+Trier	Trier	Trier Region	uncovered
+Neuchatel	Neuchatel	Neuchatel Region	uncovered
+Basel	Basel	Basel Region	uncovered
+Colmar	Colmar	Colmar Region	uncovered
+Saarbrucken	Saarbrucken	Saarbrucken Region	uncovered
+Ghadamis	Ghadamis	Ghadamis Region	uncovered
+Ouargala	Ouargala	Ouargala Region	uncovered
+Zalla	Zalla	Zalla Region	uncovered
+Awjilah	Awjilah	Awjilah Region	uncovered
+Siirt	Siirt	Siirt Region	uncovered
+Orange	Orange	Orange Region	uncovered
+Sion	Sion	Sion Region	uncovered
+Mustair	Mustair	Mustair Region	uncovered
+Kut	Kut	Kut Region	uncovered
+Kizlyar	Kizlyar	Kizlyar Region	uncovered
+El_Kantara	El Kantara	El Kantara Region	uncovered
+Tebessa	Tebessa	Tebessa Region	uncovered
+Jabal_al_Halal	Jabal al-Halal	Jabal al-Halal Region	uncovered
+Azraq	Azraq	Azraq Region	uncovered
+Jawf	Jawf	Jawf Region	uncovered
+Hail	Ha'il	Ha'il Region	uncovered
+Tiffeh	Tiffeh	Tiffeh Region	uncovered
+Chott_el_Jerid	Chott el Jerid	Chott el Jerid Region	uncovered
+Chott_Melrhir	Chott Melrhir	Chott Melrhir Region	uncovered
+Chott_el_Hodna	Chott el Hodna	Chott el Hodna Region	uncovered
+Dirj	Dirj	Dirj Region	uncovered
+Wadi_Feiran	Wadi Feiran	Wadi Feiran Region	uncovered
+Al_Muwaileh	Al Muwaileh	Al Muwaileh Region	uncovered
+Ula	Ula	Ula Region	uncovered
+Setif	Setif	Setif Region	uncovered
+Gammouda_Plain	Gammouda Plain	Gammouda Plain Region	uncovered
+Zarzis	Zarzis	Zarzis Region	uncovered
+Waddan	Waddan	Waddan Region	uncovered
+Qasr_Ibn_Maymun	Qasr Ibn Maymun	Qasr Ibn Maymun Region	uncovered
+Taourirt	Taourirt	Taourirt Region	uncovered
+Wadi_al_Natrun	Wadi al-Natrun	Wadi al-Natrun Region	uncovered
+Tayyma	Tayyma	Tayyma Region	uncovered
+Linah	Linah	Linah Region	uncovered
+Badiyat_al_Iraq	Badiyat al-Iraq	Badiyat al-Iraq Region	uncovered
+Shithatha	Shithatha	Shithatha Region	uncovered

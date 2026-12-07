@@ -1,0 +1,11 @@
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;
+;; Animation event file
+;;
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+event SOUND ANIM_Culverin_Fire 42 42
+event SOUND ANIM_cannon_small_distant 42 42
+event SHOCKWAVE  42 42
+event SOUND ANIM_cannon_wheel_bounce 49 49
+event SOUND ANIM_cannon_creaks 56 56

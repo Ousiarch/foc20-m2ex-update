@@ -1,0 +1,11 @@
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;
+;; Animation event file
+;;
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+event SOUND ANIM_Serpentine_Fire 20 20
+event SOUND ANIM_cannon_small_distant 20 20
+event SHOCKWAVE  20 20
+event SOUND ANIM_cannon_wheel_bounce 27 27
+event SOUND ANIM_cannon_creaks 30 30

@@ -1,0 +1,368 @@
+;trade value of zero indicates it cannot be traded
+; Tsardoms 2.0 trade rebalance 2026-12-05: every tradeable trade_value halved (round half up)
+; to offset the expanded resource node count (975 trade nodes on the map). Rationale and data:
+; E:\Tsardoms\research\TRADE_RESOURCE_AUDIT.md + the 99-turn economy export of 2026-12-04.
+
+mine				data/models_strat/resources/resource_mine.CAS;	Machiavello
+
+
+; VANILLA RESOURCES
+
+
+type				gold
+trade_value			11		; DONE (was 21, halved 2026-12-05)
+item				data/models_strat/resources/resource_gold.CAS;	Macamilus
+icon				data/ui/resources/resource_gold.tga
+has_mine
+
+type				silver
+trade_value			9		; DONE (was 17, halved 2026-12-05)
+item				data/models_strat/resources/resource_silver.CAS;	Macamilus
+icon				data/ui/resources/resource_silver.tga
+has_mine
+
+type				iron
+trade_value			7		; DONE (was 13, halved 2026-12-05)
+item				data/models_strat/resources/resource_iron.CAS;	Macamilus
+icon				data/ui/resources/resource_iron.tga
+has_mine
+
+type				marble
+trade_value			6		; DONE (was 12, halved 2026-12-05)
+item				data/models_strat/resources/resource_marble.CAS;	Machiavello
+icon				data/ui/resources/resource_marble.tga
+has_mine
+
+type				silk
+trade_value			9		; DONE (was 18, halved 2026-12-05)
+item				data/models_strat/resources/resource_silk.CAS;	Macamilus
+icon				data/ui/resources/resource_silk.tga
+
+type				wine
+trade_value			5		; DONE (was 10, halved 2026-12-05)
+item				data/models_strat/resources/resource_wine.CAS;	Macamilus
+icon				data/ui/resources/resource_wine.tga
+
+type				furs
+trade_value			6		; DONE (was 11, halved 2026-12-05)
+item				data/models_strat/resources/resource_fur.CAS;	 SSHIP
+icon				data/ui/resources/resource_fur.tga
+
+type				grain
+trade_value			4		; DONE (was 8, halved 2026-12-05)
+item				data/models_strat/resources/resource_grain.CAS;	Macamilus
+icon				data/ui/resources/resource_grain.tga
+
+type				timber
+trade_value			4		; DONE (was 7, halved 2026-12-05)
+item				data/models_strat/resources/resource_timber.CAS;	 SSHIP + Macamilus
+icon				data/ui/resources/resource_timber.tga
+
+type				fish
+trade_value			3		; DONE (was 6, halved 2026-12-05)
+item				data/models_strat/resources/resource_fish.CAS;	Macamilus
+icon				data/ui/resources/resource_fish.tga
+
+type				olive_oil
+trade_value			3		; was 6, halved 2026-12-05
+item				data/models_strat/resources/resource_olives.CAS;	Machiavello
+icon				data/ui/resources/resource_cotton.tga
+
+type				textiles
+trade_value			3		; was 6, halved 2026-12-05
+item				data/models_strat/resources/resource_textile.CAS;	Macamilus
+icon				data/ui/resources/resource_textiles.tga
+
+type				wool
+trade_value			3		; was 5, halved 2026-12-05
+item				data/models_strat/resources/resource_wool.CAS;	 SSHIP
+icon				data/ui/resources/resource_wool.tga
+
+type				dyes
+trade_value			4		; restored from base game (dropped by mod override); was 8, halved 2026-12-05
+item				data/models_strat/resource_dye.CAS
+icon				data/ui/resources/resource_dyes.tga
+
+; elephants/dogs: restored from base game 2026-12-05 — descr_strat places 1 elephant and 3 dog
+; nodes but the mod override had no type blocks for them, so the engine dropped the nodes with
+; resource_db link errors. Vanilla semantics kept: trade_value 0 (not tradeable).
+type				elephants
+trade_value			0
+item				data/models_strat/resource_elephants.CAS
+icon				data/ui/resources/resource_elephants.tga
+localised_name	SMT_RESOURCE_ELEPHANT
+
+type				dogs
+trade_value			0
+item				data/models_strat/resource_dogs.CAS
+icon				data/ui/resources/resource_dogs.tga
+localised_name	SMT_RESOURCE_DOG
+
+
+
+
+; CUSTOM RESOURCES
+
+
+type				copper
+trade_value			5		; DONE (was 10, halved 2026-12-05)
+item				data/models_strat/resources/resource_copper.CAS;		Machiavello
+icon				data/ui/resources/resource_copper.tga
+has_mine
+
+type				lead
+trade_value			5		; DONE (was 9, halved 2026-12-05)
+item				data/models_strat/resources/resource_iron.CAS;		Machiavello
+icon				data/ui/resources/resource_lead.tga
+has_mine
+
+type				carpets
+trade_value			7		; DONE (was 13, halved 2026-12-05)
+item				data/models_strat/resources/resource_carpets.CAS
+icon				data/ui/resources/resource_carpets.tga
+
+type				salt
+trade_value			6		; DONE (was 12, halved 2026-12-05)
+item				data/models_strat/resources/resource_salt.CAS;	Macamilus
+icon				data/ui/resources/resource_salt.tga
+
+type				livestock
+trade_value			5		; DONE (was 10, halved 2026-12-05)
+item				data/models_strat/resources/resource_livestock.CAS;		Machiavello
+icon				data/ui/resources/resource_livestock.tga
+
+type				wax
+trade_value			5		; was 9, halved 2026-12-05
+item				data/models_strat/resources/resource_honey.CAS;	 SSHIP
+icon				data/ui/resources/resource_honey.tga
+
+type				weapons
+trade_value			3		; was 6, halved 2026-12-05
+item				data/models_strat/resources/resource_weapons.CAS
+icon				data/ui/resources/resource_weapons.tga
+
+type				luxury_goods
+trade_value			10		; was 20, halved 2026-12-05
+item				data/models_strat/resources/resource_luxury_goods.CAS
+icon				data/ui/resources/resource_amber.tga
+
+type				slaves
+trade_value			15		; was 19, halved 2026-12-05; partial restore 2026-12-05 for the steppe slave economies (tatars etc.)
+item				data/models_strat/resources/resource_slave.CAS;	Macamilus
+icon				data/ui/resources/resource_slaves.tga
+
+type				glass
+trade_value			4		; was 7, halved 2026-12-05
+item				data/models_strat/resources/resource_glass.CAS;	Macamilus
+icon				data/ui/resources/resource_tobacco.tga
+
+type				catholic_monastery_italian
+trade_value			0
+item				data/models_strat/resources/resource_it_monastery.CAS;	
+icon				data/ui/resources/resource_spices.tga
+
+type				catholic_monastery_saxon
+trade_value			0
+item				data/models_strat/resources/resource_saxon_church.CAS;	
+icon				data/ui/resources/resource_spices.tga
+
+type				catholic_monastery_central_european
+trade_value			0
+item				data/models_strat/resources/resource_ce_monastery.CAS
+icon				data/ui/resources/resource_sugar.tga
+
+type				vlach_monastery
+trade_value			0
+item				data/models_strat/resources/monastery_vlach.CAS
+icon				data/ui/resources/resource_linen.tga
+
+type				orthodox_monastery
+trade_value			0
+item				data/models_strat/resources/resource_athos.CAS
+icon				data/ui/resources/resource_elephants.tga
+
+type				melkite_monastery
+trade_value			0
+item				data/models_strat/resources/resource_athos.CAS
+icon				data/ui/resources/resource_elephants.tga
+
+type				assyrian_monastery
+trade_value			0
+item				data/models_strat/resources/resource_athos.CAS
+icon				data/ui/resources/resource_elephants.tga
+
+type				armenian_monastery
+trade_value			0
+item				data/models_strat/resources/resource_athos.CAS
+icon				data/ui/resources/resource_elephants.tga
+
+type				coptic_monastery
+trade_value			0
+item				data/models_strat/resources/resource_athos.CAS
+icon				data/ui/resources/resource_elephants.tga
+
+type				mamluk_mausoleum
+trade_value			0
+item				data/models_strat/resources/resource_mamluk_mausoleum.CAS
+icon				data/ui/resources/resource_elephants.tga
+
+type				caravanserai
+trade_value			0
+item				data/models_strat/resources/resource_mamluk_mausoleum.CAS
+icon				data/ui/resources/resource_elephants.tga
+
+
+; NEW RESOURCES — TSARDOMS 2.0
+; 3D models use nearest thematic vanilla placeholder — replace with final assets
+; Icons follow naming convention data/ui/resources/resource_NAME.tga
+
+; Black Sea/Caspian sturgeon roe — luxury export
+type				caviar
+trade_value			8		; was 16, halved 2026-12-05
+item				data/models_strat/resources/resource_caviar.CAS	; placeholder
+icon				data/ui/resources/resource_caviar.tga
+
+; Luxury spice — Abruzzo, Kozani, Anatolia, Persia
+type				saffron
+trade_value			9		; was 18, halved 2026-12-05
+item				data/models_strat/resources/resource_saffron.CAS	; placeholder
+icon				data/ui/resources/resource_saffron.tga
+
+; Chios mastic gum — Genoese monopoly
+type				mastic
+trade_value			6		; was 11, halved 2026-12-05
+item				data/models_strat/resources/resource_mastic.CAS	; placeholder
+icon				data/ui/resources/resource_mastic.tga
+
+; Pine tar — naval stores, Pontic forests, Dalmatia
+type				pitch
+trade_value			4		; was 7, halved 2026-12-05
+item				data/models_strat/resources/resource_pitch.CAS	; placeholder
+icon				data/ui/resources/resource_pitch.tga
+
+; Naval oak/cedar — Dalmatia, Pontus, Lebanon
+type				shipbuilding
+trade_value			4		; was 8, halved 2026-12-05
+item				data/models_strat/resources/resource_timber.CAS	; placeholder
+icon				data/ui/resources/resource_shipbuilding.tga
+
+; Mercury — Idria near Ljubljana; silver refining
+type				mercury
+trade_value			7		; was 14, halved 2026-12-05
+item				data/models_strat/resources/resource_mercury.CAS	; placeholder
+icon				data/ui/resources/resource_mercury.tga
+has_mine
+
+; Natural saltpeter — Hungary, Bohemia, Levant, Egypt
+type				saltpeter
+trade_value			7		; was 13, halved 2026-12-05
+item				data/models_strat/resources/resource_salt.CAS	; placeholder
+icon				data/ui/resources/resource_saltpeter.tga
+
+; Volcanic sulfur — Sicily, Aegean, Caucasus
+type				sulfur
+trade_value			4		; was 8, halved 2026-12-05
+item				data/models_strat/resources/resource_salt.CAS	; placeholder
+icon				data/ui/resources/resource_sulfur.tga
+has_mine
+
+; Tin — Bohemia, Sardinia; bronze cannon alloy
+type				tin
+trade_value			5		; was 10, halved 2026-12-05
+item				data/models_strat/resources/resource_iron.CAS	; placeholder
+icon				data/ui/resources/resource_tin.tga
+has_mine
+
+; Hemp/flax — eastern Europe, Po valley; rope and sailcloth
+type				hemp
+trade_value			3		; was 6, halved 2026-12-05
+item				data/models_strat/resources/resource_wool.CAS	; placeholder
+icon				data/ui/resources/resource_hemp.tga
+
+; Horse breeding — steppe, Anatolia, Hungary, Italy
+type				horses
+trade_value			7		; was 14, halved 2026-12-05
+item				data/models_strat/resources/resource_livestock.CAS	; placeholder
+icon				data/ui/resources/resource_horses.tga
+
+; Rice — Po valley, Nile delta, Mesopotamia
+type				rice
+trade_value			4		; was 7, halved 2026-12-05
+item				data/models_strat/resources/resource_grain.CAS	; placeholder
+icon				data/ui/resources/resource_rice.tga
+
+; Dates — Saharan oases, Levant, Mesopotamia
+type				dates
+trade_value			4		; was 7, halved 2026-12-05
+item				data/models_strat/resources/resource_dates.CAS	
+icon				data/ui/resources/resource_dates.tga
+
+; Cork oak — Sardinia, Corsica, Tunisia, Algeria
+type				cork
+trade_value			3		; was 5, halved 2026-12-05
+item				data/models_strat/resources/resource_cork.CAS	
+icon				data/ui/resources/resource_cork.tga
+
+; Paper — Fabriano, Venice, Strasbourg, Damascus
+type				paper
+trade_value			4		; was 8, halved 2026-12-05
+item				data/models_strat/resources/resource_textile.CAS	; placeholder
+icon				data/ui/resources/resource_paper.tga
+
+; Cheese — Parma, Sardinia, Greece, Anatolia
+type				cheese
+trade_value			4		; was 7, halved 2026-12-05
+item				data/models_strat/resources/resource_livestock.CAS	; placeholder
+icon				data/ui/resources/resource_cheese.tga
+
+; Coral — Trapani, Sardinia, Ligurian coast, Algeria
+type				coral
+trade_value			7		; was 13, halved 2026-12-05
+item				data/models_strat/resources/resource_coral.CAS	
+icon				data/ui/resources/resource_coral.tga
+
+; Baltic amber — western Ukraine, Crimea
+type				amber
+trade_value			5		; was 10, halved 2026-12-05
+item				data/models_strat/resources/resource_amber.CAS	;
+icon				data/ui/resources/resource_amber.tga
+
+; Potash — eastern European forests; glass/textile processing
+type				potash
+trade_value			3		; was 6, halved 2026-12-05
+item				data/models_strat/resources/resource_timber.CAS	; placeholder
+icon				data/ui/resources/resource_potash.tga
+
+; Natron — Wadi Natrun Egypt, Beypazarı Anatolia, Tunisian chotts
+type				natron
+trade_value			5		; was 10, halved 2026-12-05
+item				data/models_strat/resources/resource_salt.CAS	; placeholder
+icon				data/ui/resources/resource_natron.tga
+
+; Naphtha/petroleum — Mesopotamia, Caucasus; Greek fire
+type				naphtha
+trade_value			6		; was 12, halved 2026-12-05
+item				data/models_strat/resources/resource_nafta.CAS	; placeholder
+icon				data/ui/resources/resource_naphtha.tga
+
+; Raw cotton — Cilicia, Egypt, Syria, Anatolia
+type				cotton
+trade_value			3		; was 6, halved 2026-12-05
+item				data/models_strat/resources/resource_cotton.CAS	; placeholder
+icon				data/ui/resources/resource_cotton.tga
+
+type				sugar
+trade_value			8		; was 15, halved 2026-12-05
+item				data/models_strat/resources/resource_sugar.CAS	; placeholder
+icon				data/ui/resources/resource_sugar.tga
+
+type				alum
+trade_value			8		; was 16, halved 2026-12-05
+item				data/models_strat/resources/resource_luxury_goods.CAS	; placeholder
+icon				data/ui/resources/resource_alum.tga
+
+; DO NOT ADD THE FOLLOWING RESOURCE TO THE CAMPAIGN MAP. GENERIC RESOURCE USED TO REPRESENT GENERIC TRADE PIP IN TRADE SCROLL
+type				generic
+trade_value			0
+item				data/models_strat/resources/resource_dogs.CAS	; NOT ACTUALLY USED
+icon				data/ui/resources/resource_trade_goods.tga

@@ -1,0 +1,35 @@
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;
+
+accent English
+
+
+accent Scottish
+
+
+accent French
+    factions rhodes, france, anjou, burgundy, cyprus, savoy
+
+accent German
+    factions austria, bavaria, wurttemberg, freiburg, landshut, tyrol
+
+accent Mediterranean
+    factions byzantium, epirus, ragusa, albania, slave, trebizond, georgia, samtskhe
+
+accent East_European
+    factions hungary, croatia, bosnia, serbia, poland, wallachia, moldova, bohemia, kiev, bratrici, frankopans, sava
+
+accent Arabic
+    factions ottoman, aydin, karaman, tatars, alaiye, aq_qoyunlu, bitlis, circassia, dulkadirs, hafsids, bejaia, touggourt, dabbab, al_fadl, banu_uqba, awlad_sulaym, dhawwawuda, hawwara, al_mughamis, qara_qoyunlu, mamluks, ramadanids
+
+accent Mongolian
+    factions horde
+
+accent Italian
+    factions florence, genoa, milan, venice, papal_states, ferrara, acciaiuoli, archipelago, gattilusi, siena
+
+accent Spanish
+    factions trinacria
+
+accent Swiss
+    factions switzerland

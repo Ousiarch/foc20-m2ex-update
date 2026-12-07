@@ -1,0 +1,11 @@
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;
+;; Animation event file
+;;
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+event SOUND ANIM_Mortar_Fire 30 30
+event SOUND ANIM_cannon_small_distant 30 30
+event SHOCKWAVE  30 30
+event SOUND ANIM_cannon_wheel_bounce 37 37
+event SOUND ANIM_cannon_creaks 42 42

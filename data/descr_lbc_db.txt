@@ -1,0 +1,256 @@
+faction hungary
+model roman_peasant			 40
+model greek_female_peasant   60
+
+faction poland
+model roman_peasant			 40
+model greek_female_peasant   60
+
+faction croatia
+model roman_peasant			 40
+model greek_female_peasant   60
+
+faction bosnia
+model roman_peasant			 40
+model greek_female_peasant   60
+
+faction acciaiuoli
+model roman_peasant			 40
+model greek_female_peasant   60
+
+faction horde
+model roman_peasant			 40
+model greek_female_peasant   60
+
+faction ragusa
+model roman_peasant			 40
+model roman_female_peasant   60
+
+faction serbia
+model roman_peasant			 40
+model greek_female_peasant   60
+
+faction albania
+model roman_peasant			 40
+model greek_female_peasant   60
+
+faction wallachia
+model barb_male_peasant		40
+model barb_female_peasant   60
+
+faction moldova
+model eastern_male_peasant	40
+model east_female_peasant   60
+
+faction tatars
+model eastern_male_peasant	40
+model east_female_peasant   60
+
+faction byzantium
+model roman_peasant			 40
+model greek_female_peasant   60
+
+faction trebizond
+model roman_peasant			 40
+model greek_female_peasant   60
+
+faction georgia
+model roman_peasant			 40
+model greek_female_peasant   60
+
+faction samtskhe
+model roman_peasant			 40
+model greek_female_peasant   60
+
+faction sava
+model roman_peasant			 40
+model greek_female_peasant   60
+
+faction circassia
+model roman_peasant			 40
+model greek_female_peasant   60
+
+faction alaiye
+model roman_peasant			 40
+model greek_female_peasant   60
+
+faction archipelago
+model roman_peasant			 40
+model greek_female_peasant   60
+
+faction frankopans
+model roman_peasant			 40
+model greek_female_peasant   60
+
+faction epirus
+model barb_male_peasant		40
+model barb_female_peasant   60
+
+faction cyprus
+model roman_peasant			 40
+model greek_female_peasant   60
+
+faction siena
+model roman_peasant			 40
+model roman_female_peasant   60
+
+faction hafsids
+model eastern_male_peasant	40
+model east_female_peasant   60
+
+faction bejaia
+model eastern_male_peasant	40
+model east_female_peasant   60
+
+faction touggourt
+model eastern_male_peasant	40
+model east_female_peasant   60
+
+faction dabbab
+model eastern_male_peasant	40
+model east_female_peasant   60
+
+faction al_fadl
+model eastern_male_peasant	40
+model east_female_peasant   60
+
+faction banu_uqba
+model eastern_male_peasant	40
+model east_female_peasant   60
+
+faction awlad_sulaym
+model eastern_male_peasant	40
+model east_female_peasant   60
+
+faction hawwara
+model eastern_male_peasant	40
+model east_female_peasant   60
+
+faction al_mughamis
+model eastern_male_peasant	40
+model east_female_peasant   60
+
+faction mamluks
+model eastern_male_peasant	40
+model east_female_peasant   60
+
+faction rhodes
+model barb_male_peasant		40
+model barb_female_peasant   60
+
+faction ottoman
+model eastern_male_peasant	40
+model east_female_peasant   60
+
+faction aydin
+model egyptian_male_peasant	 40
+model egypt_female_peasant   60
+
+faction karaman
+model eastern_male_peasant	40
+model east_female_peasant   60
+
+faction dulkadirs
+model eastern_male_peasant	40
+model east_female_peasant   60
+
+faction ramadanids
+model eastern_male_peasant	40
+model east_female_peasant   60
+
+faction aq_qoyunlu
+model eastern_male_peasant	40
+model east_female_peasant   60
+
+faction qara_qoyunlu
+model eastern_male_peasant	40
+model east_female_peasant   60
+
+faction venice
+model roman_peasant			 40
+model roman_female_peasant   60
+
+faction milan
+model roman_peasant			 40
+model roman_female_peasant   60
+
+faction ferrara
+model roman_peasant			 40
+model roman_female_peasant   60
+
+faction genoa
+model roman_peasant			 40
+model roman_female_peasant   60
+
+faction gattilusi
+model roman_peasant			 40
+model roman_female_peasant   60
+
+faction tyrol
+model roman_peasant			 40
+model roman_female_peasant   60
+
+faction freiburg
+model roman_peasant			 40
+model roman_female_peasant   60
+
+faction anjou
+model roman_peasant			 40
+model roman_female_peasant   60
+
+faction landshut
+model roman_peasant			 40
+model roman_female_peasant   60
+
+faction florence
+model roman_peasant			 40
+model roman_female_peasant   60
+
+faction papal_states
+model roman_peasant			 40
+model roman_female_peasant   60
+
+faction trinacria
+model roman_peasant			 40
+model roman_female_peasant   60
+
+faction austria
+model barb_male_peasant		40
+model barb_female_peasant   60
+
+faction bavaria
+model barb_male_peasant		40
+model barb_female_peasant   60
+
+faction bitlis
+model barb_male_peasant		40
+model barb_female_peasant   60
+
+faction burgundy
+model barb_male_peasant		40
+model barb_female_peasant   60
+
+faction savoy
+model barb_male_peasant		40
+model barb_female_peasant   60
+
+faction switzerland
+model roman_peasant			 40
+model roman_female_peasant   60
+
+faction wurttemberg
+model roman_peasant			 40
+model roman_female_peasant   60
+
+faction france
+model roman_peasant			 40
+model roman_female_peasant   60
+
+faction slave
+model roman_peasant			 40
+model roman_female_peasant   60
+
+faction kiev
+model roman_peasant			 40
+model roman_female_peasant   60
+
