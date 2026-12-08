@@ -2257,7 +2257,7 @@ Kairouan_Region
 	hafsids
 	Ifriqiyan_Rebels
 	240 0 210
-	core_hafsids, aor_ifriqiya, no_pirates, warm_winter
+	core_hafsids, aor_ifriqiya, no_pirates, arid_pasture, warm_winter
 	5
 	5
 	religions { islam 86 sufi 6 judaism 8 }
@@ -5528,7 +5528,7 @@ Tarabulis_Region
 	hafsids
 	Ifriqiyan_Rebels
 	30 180 180
-	coastal, aor_ifriqiya, warm_winter
+	coastal, aor_ifriqiya, arid_pasture, warm_winter
 	5
 	6
 	religions { islam 85 sufi 5 judaism 10 }
@@ -5591,7 +5591,7 @@ Gabes_Region
 	hafsids
 	Ifriqiyan_Rebels
 	180 30 150
-	coastal, core_hafsids, aor_ifriqiya, warm_winter
+	coastal, core_hafsids, aor_ifriqiya, arid_pasture, warm_winter
 	5
 	2
 	religions { islam 87 sufi 8 judaism 5 }
@@ -5600,7 +5600,7 @@ Tozeur_Region
 	hafsids
 	Ifriqiyan_Rebels
 	60 210 120
-	aor_ifriqiya, no_pirates, warm_winter
+	aor_ifriqiya, no_pirates, arid_pasture, warm_winter
 	5
 	3
 	religions { islam 85 sufi 10 judaism 5 }
@@ -5627,7 +5627,7 @@ Misrata_Region
 	hafsids
 	Ifriqiyan_Rebels
 	150 90 210
-	coastal, aor_ifriqiya, warm_winter
+	coastal, aor_ifriqiya, arid_pasture, warm_winter
 	5
 	4
 	religions { islam 90 judaism 5 old_faith 5 }

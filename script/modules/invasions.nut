@@ -61,6 +61,40 @@
 //   tatar_raid_last             turn the last raid was called
 //   raid_handover_region        region id of a sacked raid target waiting for handover (-1 = none)
 //   raid_handover_due           turn the handover is due
+//
+// 2026-12-08 (b): keeping the wrong factions out, for real. The 165-turn run: 8 of the 10
+// factions that fielded jihad armies were joiners the design never invited (mamluks, hafsids,
+// banu_uqba, qara_qoyunlu, al_fadl, aydin, dabbab, horde) - they parked at home for 40+ turns,
+// dragged a two-settlement zombie (al_fadl, ~1,000 denari in the bank) across the map, and only
+// the mamluk march saved the Kruje campaign, after 47 turns. Three layers:
+//   - The window closes at OPEN, not after the levy. The CrusadeCalled anchor fires inside
+//     start() itself, and the handler slams joinWindow to 0 (startTurn one back) right there:
+//     no gap for pr_consider_crusade, and no dependence on the post-levy writes surviving an
+//     exception. The levy is untouched: Character.joinJihad() is the script path and skips
+//     can_join_crusade by design ("a script is not a player"). The caller turn re-asserts the
+//     closure afterwards, in case anything ever recomputes the fields.
+//   - The join police. Whatever still slips through (some engine path the window does not
+//     gate), every jihad army of a faction that is not the running program's caller is taken
+//     off the jihad again on that faction's turn start (Character.leaveJihad, the engine's own
+//     abandon path - the stack keeps its men and position, and the ordinary AI plus desertion
+//     rules take it back from there). The war a join declared on the target cannot be undone;
+//     the parking and the merc churn can. Skipped while the caller is human: an open window
+//     (JOIN_WINDOW_HUMAN) is then the point.
+//   - The no-progress kick. The engine counts stalled progress for every general
+//     (crusadeNoProgressTurns - the number its own disband penalty is keyed on) but only
+//     penalises humans. The caller's AI stacks now get the same test: NO_PROGRESS_KICK turns
+//     without progress towards the target and not besieging, and the general is taken off the
+//     jihad (the stack keeps its men; the levy tops up with a fresh one in range). The 39-turn
+//     park at Arta that burned 287,940 denari of mercenary churn is the case this kills.
+//
+// 2026-12-08 (c): enforcement at PreFactionTurnStart. The window re-closure and the join police
+//   run at the PRE-turn anchor of every faction now, not at the caller's turn: the AI join test
+//   (pr_consider_crusade) runs inside the faction's own turn processing, so the pre-turn pass is
+//   the last word before it reads the window - a reopening (round-boundary recompute, save/load,
+//   an unknown path) cannot survive in front of the next faction's turn - and a wrong joiner is
+//   stripped before its AI moves at all, so it never spends a turn on the doubled movement or the
+//   crusade controller. The re-closure logs whenever it actually had to close an open window:
+//   that line is the diagnostic for whatever reopened it.
 
 // ---- tuning -------------------------------------------------------------------------------------
 const OTTOMAN = "ottoman"
@@ -78,6 +112,7 @@ const RAID_TO = 1530
 const RAID_CHANCE = 25           // percent per round, once a candidate target exists
 const RAID_GAP = 10              // turns between two raids
 const JOIN_WINDOW_HUMAN = 8      // join window when the invader is player-controlled
+const NO_PROGRESS_KICK = 10     // 2026-12-08: caller AI stacks this many turns stalled are dismissed
 const LOG = true
 
 // Campaigns, in priority order within each tier (bordering first, then the rest).
@@ -152,6 +187,97 @@ local function invasionOwner() {
     if (o == 0 && ours())
         return 1
     return o
+}
+
+// 2026-12-08: the faction whose program owns the running invasion (old saves: the Ottoman one).
+local function ownerName() {
+    return invasionOwner() == 2 ? TATARS : OTTOMAN
+}
+
+local function factionByName(name) {
+    for (local i = 0; i < ::game.factionCount(); i++) {
+        local f = ::game.faction(i)
+        if (f != null && f.name == name)
+            return f
+    }
+    return null
+}
+
+// 2026-12-08 (c): the join window, re-closed at every faction's PRE-turn while our jihad runs.
+// Already-closed means exactly what can_join_crusade tests: no turn from here on can join. When
+// the window is actually open again, the closure is logged with the values found - that line is
+// the diagnostic for whatever reopened it.
+local function closeJoinWindow(c, jh) {
+    if (jh.target == null || !ours())
+        return
+    local owner = factionByName(ownerName())
+    if (owner != null && isHuman(owner))
+        return
+    if (c.turnNumber > jh.startTurn + jh.joinWindow)
+        return                                  // nobody can join from this turn on: closed
+    local had = jh.joinWindow
+    local hadStart = jh.startTurn
+    jh.joinWindow = 0
+    jh.startTurn = c.turnNumber - 1
+    say("join window was open again (window=" + had + ", startTurn=" + hadStart + ") - re-closed")
+}
+
+// 2026-12-08: whatever let a wrong faction onto the jihad, take its armies off again. The caller's
+// own faction is exempt (its stacks are the levy), and so is any human caller's open window.
+local function policeJoins(f, c, jh) {
+    if (jh.target == null || !ours())
+        return
+    if (f.name == ownerName())
+        return
+    local owner = factionByName(ownerName())
+    if (owner != null && isHuman(owner))
+        return
+    local kicked = 0
+    for (local i = 0; i < f.characterCount; i++) {
+        local ch = null
+        try { ch = f.character(i) } catch (_e) {}
+        if (ch == null)
+            continue
+        local ct = 99
+        try { ct = ch.crusadeType } catch (_e) {}
+        if (ct != -1)
+            continue
+        if (ch.leaveJihad(false))
+            kicked++
+    }
+    if (kicked > 0)
+        say("police: " + kicked + (kicked > 1 ? " armies" : " army") + " of " + f.name
+            + " taken off the invasion of " + jh.target.name)
+}
+
+// 2026-12-08: a caller stack that stops making for the target is dismissed, not parked. The
+// engine's own no-progress count is read straight off the general; a besieging stack is making
+// progress by definition. Dismissed stacks keep their men - the levy replaces them in range.
+local function noProgressKick(f, jh) {
+    local kicked = 0
+    for (local i = 0; i < f.characterCount; i++) {
+        local ch = null
+        try { ch = f.character(i) } catch (_e) {}
+        if (ch == null)
+            continue
+        local ct = 99
+        try { ct = ch.crusadeType } catch (_e) {}
+        if (ct != -1)
+            continue
+        local np = 0
+        try { np = ch.crusadeNoProgressTurns } catch (_e) {}
+        if (np < NO_PROGRESS_KICK)
+            continue
+        local a = null
+        try { a = ch.army } catch (_e) {}
+        if (a != null && a.siege != null)
+            continue
+        if (ch.leaveJihad(false))
+            kicked++
+    }
+    if (kicked > 0)
+        say("invasion of " + jh.target.name + ": " + kicked + (kicked > 1 ? " armies" : " army")
+            + " of " + f.name + " dismissed after " + NO_PROGRESS_KICK + " turns without progress")
 }
 
 local function listed(list, name) {
@@ -463,24 +589,48 @@ local function tryHandover(c) {
 
 // ---- triggers -----------------------------------------------------------------------------------
 
-// Once per round, on each program's own faction turn: hand over a sacked raid target, top up the
-// running invasion if it is this program's, or call the next one.
-::events.on("FactionTurnStart", function(e) {
+// 2026-12-08 (c): enforcement before each faction's turn. The AI join test runs inside the
+// faction's own turn processing, so this is the last word before it reads the window; a wrong
+// joiner is also stripped here, before its AI moves at all.
+::events.on("PreFactionTurnStart", function(e) {
     try {
         local f = e.faction
-        if (f == null || f.settlementCount <= 0)
+        if (f == null)
             return
-        if (!(f.name in PROGRAMS))
-            return
-        local prog = PROGRAMS[f.name]
         local c = ::game.campaign()
         local jh = c.jihad
         if (jh == null)
             return
+        closeJoinWindow(c, jh)
+        policeJoins(f, c, jh)
+    }
+    catch (err) {
+        println("invasions: FAILED (PreFactionTurnStart) - " + err)
+    }
+})
+
+// Once per round, on each program's own faction turn: hand over a sacked raid target, top up the
+// running invasion if it is this program's, or call the next one. Enforcement lives at
+// PreFactionTurnStart (above); this handler is program logic only.
+::events.on("FactionTurnStart", function(e) {
+    try {
+        local f = e.faction
+        if (f == null)
+            return
+        local c = ::game.campaign()
+        local jh = c.jihad
+        if (jh == null)
+            return
+        if (f.settlementCount <= 0)
+            return
+        if (!(f.name in PROGRAMS))
+            return
+        local prog = PROGRAMS[f.name]
         if (f.name == TATARS)
             tryHandover(c)
         if (jh.target != null) {
             if (ours() && invasionOwner() == prog.id && !isHuman(f)) {
+                noProgressKick(f, jh)            // 2026-12-08: stalled stacks are dismissed first
                 local n = levy(f, jh.target, prog.armies, prog.range)
                 if (n > 0)
                     say("reinforced the " + prog.label + " of " + jh.target.name + " with " + n + " armies")
@@ -506,13 +656,26 @@ local function tryHandover(c) {
     }
 })
 
-// Fires for crusades AND jihads, from inside start(). Mark a foreign jihad for cancelling.
+// Fires for crusades AND jihads, from inside start(). For our own calls this is the instant the
+// jihad opens: the window closes HERE (2026-12-08), before the levy runs and before any other
+// faction's turn can consider joining. Foreign jihads are marked for cancelling as before.
 ::events.on("CrusadeCalled", function(e) {
     try {
         local c = ::game.campaign()
         local jh = c.jihad
-        if (jh == null || jh.target == null || ours())
+        if (jh == null || jh.target == null)
             return
+        if (ours()) {
+            if (jh.startTurn == c.turnNumber) {          // our jihad, called this very turn
+                local owner = factionByName(ownerName())
+                if (owner == null || !isHuman(owner)) {
+                    jh.joinWindow = 0                   // closed at open: nobody else can join
+                    jh.startTurn = c.turnNumber - 1
+                    say("join window closed at open (" + jh.target.name + ")")
+                }
+            }
+            return
+        }
         if (jh.startTurn != c.turnNumber)
             return                               // a crusade was called; the running jihad is older
         S.cancel = true

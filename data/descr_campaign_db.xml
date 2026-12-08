@@ -131,7 +131,7 @@
       <piety_admin_sif_modifier float="1.0"/>
       <port_to_port_mp_min float="100.0"/>
       <heresy_unrest_modifier float="30.0"/>
-      <religion_unrest_modifier float="20.0"/>
+      <religion_unrest_modifier float="28.0"/>
       <siege_gear_required_for_city_level string="huge_city"/>
       <siege_gear_required_for_castle_level string="moot_and_bailey"/>
       <no_towers_only_for_city_level string="huge_city"/>

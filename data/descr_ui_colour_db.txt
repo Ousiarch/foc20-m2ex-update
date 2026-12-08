@@ -105,7 +105,7 @@ diplomacy_instruct_text		255, 50, 50, 50		; the text colour for the diplomacy in
 diplomacy_select_text		255, 0, 0, 200		; the text colour for selectable diplomacy items
 
 sea_route			128, 50, 255, 128		; sea route colour (classic sea only) ;2026-12-07 opacity 196 -> 128 (50%) - lines were too strong
-sea_route_pbr			128, 50, 255, 128		; sea route colour over the PBR campaign sea (M2EX default) ;2026-12-08 opacity 220 -> 128 (50%) - this is the entry the PBR sea actually reads
+sea_route_pbr			96, 50, 255, 128		; sea route colour over the PBR campaign sea (M2EX default) ;2026-12-08 opacity 220 -> 128 -> 96 (38%) - this is the entry the PBR sea actually reads
 sea_route_fogged		178, 200, 200, 196	; sea route colour when under fog of war ;2026-12-07 opacity 196 -> 178 (70%)
 
 riot				255, 200, 0, 0

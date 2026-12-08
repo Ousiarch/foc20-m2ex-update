@@ -1,4 +1,4 @@
-FALL OF CONSTANTINOPLE 2.0 - UPDATE CLEANUP LIST (2026-12-07)
+FALL OF CONSTANTINOPLE 2.0 - UPDATE CLEANUP LIST (2026-12-08)
 
 These 24 obsolete engine files are part of the 2.0 m2ex base package
 but were removed from the mod in this update. They must be deleted
@@ -31,3 +31,11 @@ data/siege_engines/bonemaps/mortar.xml
 data/siege_engines/siege_mortar.mesh
 data/siege_engines/siege_serpentine.mesh
 data/siege_engines/small_ribault.mesh
+
+In addition, script/modules/ottoman_campaigns.nut was renamed to
+script/modules/invasions.nut on 2026-12-08. If an earlier update
+snapshot left the old copy in your mod folder, delete it too: the
+module loader runs every script/modules/*.nut, so both versions would
+load and the invasion logic would double.
+
+script/modules/ottoman_campaigns.nut

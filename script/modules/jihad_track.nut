@@ -10,11 +10,15 @@
 //     state, enemy-land flag;
 //   - the treasury and the faction's last completed turn of mercenary spend
 //     (recruitmentExpenseMercs = FET_RECRUITMENT_OTHER: merc hires and settlement retrain
-//     both funnel there - this is the number the churn diagnosis ran on);
+//     both funnel there - this is the number the churn diagnosis ran on). Faction-level, so it
+//     is logged on the FIRST army's row of the turn only (2026-12-08): repeating it on every
+//     army row double-counted in any per-faction sum;
 //   - the state of the standing region's mercenary pool restricted to the jihad-only entries
 //     (crusadingOnly - the `religions { islam } crusading` rows added 2026-12-08): how many
 //     entries, units available now, units the pool can hold. Watch mercs against pool drain:
-//     the churn diagnosis was jihad re-hires folding back into the pools.
+//     the churn diagnosis was jihad re-hires folding back into the pools;
+//   - the running jihad's target settlement and its owner (target=, targetOwner=, 2026-12-08):
+//     the CSV analysis had to infer targets from march routes before this.
 // Line format:  jihad|<turn>|<faction>|key=value|key=value|...
 
 ::events.on("FactionTurnStart", function(e) {
@@ -33,6 +37,24 @@
                 mercSpend = ec["recruitmentExpenseMercs"].tostring()
         }
         catch (_e) {}
+
+        // 2026-12-08: the running jihad's target and its owner, once per faction turn
+        local tname = ""
+        local towner = ""
+        if (c != null) {
+            try {
+                local jt = c.jihad
+                if (jt != null && jt.target != null) {
+                    tname = jt.target.name
+                    if (jt.target.owner != null)
+                        towner = jt.target.owner.name
+                }
+            }
+            catch (_e) {}
+        }
+
+        // 2026-12-08: mercSpend is a faction-level number - log it on the first army row only
+        local spentLogged = false
 
         local seen = {}
         for (local i = 0; i < f.characterCount; i++) {
@@ -105,6 +127,8 @@
                 "kind=" + kind,
                 "x=" + ch.x.tostring(), "y=" + ch.y.tostring(),
                 "region=" + regionName,
+                "target=" + tname,
+                "targetOwner=" + towner,
                 "units=" + units.tostring(),
                 "mercs=" + mercs.tostring(),
                 "men=" + men.tostring() + "/" + menMax.tostring(),
@@ -114,11 +138,12 @@
                 "poolAvail=" + poolAvail.tostring(),
                 "poolMax=" + poolMax.tostring(),
                 "denari=" + f.money.tostring(),
-                "mercSpend=" + mercSpend]
+                "mercSpend=" + (spentLogged ? "" : mercSpend)]
             local s = ""
             foreach (idx, part in parts)
                 s += (idx == 0 ? "" : "|") + part
             println(s)
+            spentLogged = true
         }
     }
     catch (err) {

@@ -57,8 +57,8 @@
          <pip_modifier value="1.0"/>
       </factor>
 ;-----------------------------------------------------------------------------------------------------------------------
-      <factor name="SOF_GARRISON">
-         <pip_modifier value="1.0"/>
+      <factor name="SOF_GARRISON">			;1.0->0.8->0.5->0.25 2026-12-08: garrison order impact too dominant on top of raised religious unrest
+         <pip_modifier value="0.25"/>
 		 <castle_modifier value="0.7"/>
       </factor>
       <factor name="SOF_BUILDINGS_LAW">
@@ -128,10 +128,11 @@
       <factor name="SOF_BLOCKADED">
          <pip_modifier value="5.0"/>
       </factor>
-      <factor name="SOF_RELIGIOUS_UNREST">
-         <pip_modifier value="0.275"/>
-         <castle_modifier value="0.2"/>
-         <pip_max value="12"/>
+      <factor name="SOF_RELIGIOUS_UNREST">			;0.275->0.5->1.0, castle 0.2->0.5, pip_max 12->16->25->40->60 2026-12-08: religious conquest unrest too weak (Rhodes steamrolls Anatolia)
+						;2026-12-08 late: pip_max 60->14 = hard 70% unrest cap, now BINDS (raw max was ~18): pairs with religion_unrest_modifier 28 in descr_campaign_db.xml; design: a freshly taken 0%-own-religion city needs gov buildings + police garrison to stay above riot, see sim foc_order_sim
+         <pip_modifier value="1.0"/>
+         <castle_modifier value="0.5"/>
+         <pip_max value="14"/>
       </factor>
       <factor name="SOF_EXCOMMUNICATION">
          <pip_modifier value="2.0"/>

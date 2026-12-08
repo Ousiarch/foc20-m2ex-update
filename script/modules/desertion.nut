@@ -48,6 +48,32 @@
 //   the army is under the cross or the crescent: these turns add no script memory, but the engine
 //   trait triggers keep feeding FieldFatigue, so when the crusade or jihad ends the host picks its
 //   count back up from the leader's trait - a host three years in the field still comes home tired.
+//
+// 2026-12-08 (b): the uptick and the garrisons. The 165-turn economy run: five factions held
+//   treasuries of -60k to -95k for 65-91 consecutive turns without dying, because the 2026-12-07
+//   home vector trims field armies to a low-upkeep floor but garrisons stay untouched (Archipelago
+//   sat at net -1,966/turn on -75k for 70 turns). Three changes:
+//   - Some arrears already from -5,000 (MID_DEBT_FLOOR). The field arrears vector adds 50% of the
+//     regular loss between -5k and -10k (the full 110% still under -10k), and the home arrears
+//     rate is graded: 0.02 under -5k, 0.04 under -10k. The slide now meets resistance before it
+//     compounds into the deep-debt lock-in, instead of only once the -10k floor is history.
+//   - Garrison arrears under DEEP_DEBT_FLOOR: GARRISON_DEBT_RATE per turn off the garrison's men.
+//     Soldiers only: units are thinned, never dissolved, and the last man holds the wall.
+//     Bodyguards exempt; units in free-upkeep slots exempt (they cost the treasury nothing - they
+//     are the settlement's order backbone); AI-only (GARRISON_DEBT_AI_ONLY). The -5k uptick does
+//     NOT reach garrisons: walls and the men on them only crack at deep debt.
+//
+// 2026-12-08 (c): peacetime demobilization. Some factions hold armies that were bought for a war
+//   that never came and never let them go: Samtskhe grew from 2 to 11 settlements and still spent
+//   111% of its income on the army, the Dulkadirs paid for the Cilician feud's build-up for sixty
+//   turns. An AI faction that is at peace with everyone (rebels do not count: a campaign against
+//   the rebel belt is not a war), in debt and paying more for its army than its whole economy
+//   yields stands units down at the start of its turn: DEMOB_UNITS_PER_TURN per turn, mercenaries
+//   and the largest units first, field armies on home soil only. Armies on campaign abroad,
+//   garrisons, besiegers and holy-war hosts are left alone, and a stack with no bodyguard keeps
+//   its last line unit. The chosen units are removed outright, released home: the upkeep is gone
+//   the same turn. AI-only (DEMOB_AI_ONLY); self-limiting, because the melt stops at
+//   DEMOB_DEBT_FLOOR or as soon as the army share falls under DEMOB_MIL_SHARE of income.
 
 // ---- tuning -------------------------------------------------------------------------------------
 const GRACE = 2             // turns in enemy lands before anyone leaves (4 turns = 1 year)
@@ -66,6 +92,15 @@ const DEEP_DEBT_FLOOR = -10000 // faction treasury this far in the red: the pay 
 const DEEP_DEBT_VECTOR = 1.10  // additional desertion vector, this share of the regular loss on top
 const DEEP_DEBT_HOME_RATE = 0.04     // per turn in own, allied or access land while under DEEP_DEBT_FLOOR
 const DEEP_DEBT_HOME_AI_ONLY = true  // player home armies are exempt while this is true
+const MID_DEBT_FLOOR = -5000         // some arrears already from here: the uptick before the deep floor
+const MID_DEBT_VECTOR = 0.50         // share of the regular field loss added on top between MID and DEEP floors
+const MID_DEBT_HOME_RATE = 0.02      // per turn at home while under MID_DEBT_FLOOR but not the deep floor
+const GARRISON_DEBT_RATE = 0.05      // per turn off garrison men while under DEEP_DEBT_FLOOR
+const GARRISON_DEBT_AI_ONLY = true   // player garrisons are exempt while this is true
+const DEMOB_AI_ONLY = true           // peacetime demobilization: the player's army is the player's business
+const DEMOB_DEBT_FLOOR = -2000       // stand units down only while the treasury is this far in the red
+const DEMOB_MIL_SHARE = 0.95        // army upkeep + wages at or above this share of income
+const DEMOB_UNITS_PER_TURN = 2      // units released per turn: a slow melt, not a purge
 const LOGISTICS_STEP = 0.25 // each LogisticalSkill level takes this much off, down to LOGISTICS_FLOOR
 const LOGISTICS_FLOOR = 0.25
 const AI_FACTOR = 0.5       // AI factions desert at this share of the player's rate
@@ -274,14 +309,16 @@ local function processArmy(faction, army, newMemory, newLeaders, newFallback, ol
             desert *= WINTER_FACTOR
         if (faction.money < 0)
             desert *= DEBT_FACTOR
-        if (faction.money < DEEP_DEBT_FLOOR) {
-            desert += desert * DEEP_DEBT_VECTOR   // the additional vector: 110% of the regular loss
+        if (faction.money < MID_DEBT_FLOOR) {
+            // 2026-12-08: graded arrears - 50% of the regular loss from -5k, the full 110% under -10k
+            desert += desert * (faction.money < DEEP_DEBT_FLOOR ? DEEP_DEBT_VECTOR : MID_DEBT_VECTOR)
             deep = true
         }
     }
-    if (land == 0.0 && faction.money < DEEP_DEBT_FLOOR
+    if (land == 0.0 && faction.money < MID_DEBT_FLOOR
             && (DEEP_DEBT_HOME_AI_ONLY ? !isLocal : true)) {
-        homeDesert = DEEP_DEBT_HOME_RATE              // unpaid men also walk at home
+        // 2026-12-08: graded home arrears - 0.02 from -5k, 0.04 under the deep floor
+        homeDesert = faction.money < DEEP_DEBT_FLOOR ? DEEP_DEBT_HOME_RATE : MID_DEBT_HOME_RATE
         deep = true
     }
     local hazard = (land > 0.0 || ATTRITION_AT_HOME) ? terrainHazard(faction, army) : null
@@ -345,6 +382,165 @@ local function processArmy(faction, army, newMemory, newLeaders, newFallback, ol
     return { men = men, dead = dead, gone = gone, f = f, hazard = hazard != null ? hazard.name : null, deep = deep, home = homeDesert > 0.0 }
 }
 
+// ---- garrison arrears (2026-12-08) --------------------------------------------------------------
+// Under DEEP_DEBT_FLOOR the pay is years in arrears and the garrison walks too. One pass over the
+// faction's settlements at the start of its turn. Soldiers only: each unit is thinned by
+// GARRISON_DEBT_RATE of its men, never below one man, and no unit is dissolved - the walls stay
+// manned, just thinner every year nobody is paid. Bodyguards stay (the general does not abandon
+// his post to a wage dispute), and units sitting in free-upkeep slots stay: they cost the treasury
+// nothing, so deserting them saves nothing and they are the settlement's order backbone. AI-only
+// by default. Deep debt only - the -5k uptick does not reach garrisons.
+local function processGarrisons(faction, isLocal) {
+    if (faction.money >= DEEP_DEBT_FLOOR)
+        return
+    if (GARRISON_DEBT_AI_ONLY && isLocal)
+        return
+    local men = 0
+    local towns = 0
+    for (local i = 0; i < faction.settlementCount; i++) {
+        local s = faction.settlement(i)
+        if (s == null)
+            continue
+        local a = s.army                         // the garrison stack, or null
+        if (a == null || a.isNavy || a.inBattle)
+            continue
+        local lead = a.leader
+        if (lead != null && lead.isCrusading())  // the 2026-12-08 exemption holds here too
+            continue
+        local lostHere = 0
+        for (local j = 0; j < a.unitCount; j++) {
+            local u = a.unit(j)
+            if (u == null || !u.valid || u.general != null || u.isFreeUpkeep)
+                continue
+            local n = u.soldiers
+            if (n <= 1)
+                continue
+            local d = u.isMercenary ? GARRISON_DEBT_RATE * MERCENARY_FACTOR : GARRISON_DEBT_RATE
+            local leave = (n * d + 0.5).tointeger()
+            if (leave <= 0)
+                continue
+            if (leave >= n)
+                leave = n - 1                    // the last man holds the wall
+            u.soldiers = n - leave
+            men += leave
+            lostHere += leave
+        }
+        if (lostHere > 0)
+            towns += 1
+    }
+    if (men > 0)
+        say(faction.name + ": " + men + " garrison men left " + towns
+            + (towns > 1 ? " settlements" : " settlement") + " - the pay is in arrears")
+}
+
+// ---- peacetime demobilization (2026-12-08 c) -------------------------------------------------------
+// A faction that owes nobody a war, sits in debt and pays more for its army than its whole economy
+// yields is holding a war host nobody needs. It stands units down at the start of its turn:
+// mercenaries first, then the largest units, up to DEMOB_UNITS_PER_TURN of them. The books are the
+// last completed turn's (economyAt(1), the same accessor economy_log.nut writes its rows from).
+// Rebels do not count as a war (see header), dead factions do not, and armies standing in somebody
+// else's, rebel or unowned land are on campaign and keep every man. AI-only.
+local function atPeace(faction) {
+    local c = ::game.campaign()
+    if (c == null)
+        return false
+    local R = ::Enum.DiplomaticRelation
+    for (local i = 0; i < ::game.factionCount(); i++) {
+        local o = ::game.faction(i)
+        if (o == null || !o.valid || o.id == faction.id || o.name == "slave")
+            continue
+        if (o.settlementCount <= 0)          // the dead owe nobody a war either
+            continue
+        if (c.checkStance(R.war, faction, o))
+            return false
+    }
+    return true
+}
+
+local function demobilize(faction, isLocal) {
+    if (DEMOB_AI_ONLY && isLocal)
+        return
+    if (faction.money >= DEMOB_DEBT_FLOOR)
+        return
+    if (faction.settlementCount <= 0)
+        return
+    local e = faction.economyAt(1)          // the last completed turn's books
+    if (e == null)
+        return
+    local income = 0
+    foreach (k in ["farmingIncome", "taxesIncome", "miningIncome", "tradeIncome",
+                   "merchantIncome", "constructionIncome", "lootingIncome", "missionIncome",
+                   "diplomacyIncome", "tributesIncome", "adminIncome", "kingsPurseIncome"]) {
+        if (k in e && e[k] != null)
+            income += e[k]
+    }
+    local mil = 0
+    if ("upkeepExpense" in e && e.upkeepExpense != null)
+        mil += e.upkeepExpense
+    if ("wagesExpense" in e && e.wagesExpense != null)
+        mil += e.wagesExpense
+    if (income <= 0 || mil < income * DEMOB_MIL_SHARE)
+        return
+    if (!atPeace(faction))
+        return
+
+    // candidates: field armies on home soil, not besieging, not on a holy war
+    local cands = []          // { u, army, score }
+    local allowance = {}      // army key -> units the army may lose
+    for (local i = 0; i < faction.armyCount; i++) {
+        local a = faction.army(i)
+        if (a == null || a.isNavy || a.inBattle || a.siege != null)
+            continue
+        local leader = a.leader
+        if (leader == null || leader.settlement != null || leader.isCrusading())
+            continue
+        if (landFactor(faction, a) > 0.0)   // on campaign in somebody else's or rebel land
+            continue
+        local hasBody = false
+        local lines = 0
+        for (local j = 0; j < a.unitCount; j++) {
+            local u = a.unit(j)
+            if (u == null || !u.valid || u.soldiers <= 0)
+                continue
+            if (u.general != null) {
+                hasBody = true              // the bodyguard is never stood down
+                continue
+            }
+            lines += 1
+            cands.append({ u = u, army = key(a),
+                           score = (u.isMercenary ? 1000000 : 0) + u.soldiers })
+        }
+        if (lines > 0)
+            // a stack with no bodyguard keeps its last line unit
+            allowance[key(a)] <- hasBody ? lines : lines - 1
+    }
+
+    local stood = 0
+    while (stood < DEMOB_UNITS_PER_TURN) {
+        local best = -1
+        for (local i = 0; i < cands.len(); i++) {
+            local cd = cands[i]
+            if (cd.score <= 0)
+                continue
+            local al = allowance[cd.army]
+            if (al == null || al <= 0)
+                continue
+            if (best < 0 || cd.score > cands[best].score)
+                best = i
+        }
+        if (best < 0)
+            break
+        local cd = cands[best]
+        cd.u.soldiers = 0                    // released home: the unit is removed
+        cd.score = -1
+        allowance[cd.army] = allowance[cd.army] - 1
+        stood += 1
+    }
+    if (stood > 0)
+        say(faction.name + ": " + stood + " unit(s) stood down at peace - the treasury is "
+            + faction.money)
+}
+
 // ---- the faction's turn -------------------------------------------------------------------------
 local function processFaction(faction) {
     if (faction.name == "slave")        // rebels: not a realm, and hundreds of scattered stacks
@@ -403,6 +599,19 @@ local function processFaction(faction) {
     if (!isLocal && homeMen > 0)
         say(faction.name + ": " + homeMen + " men left "
             + homeArmies + (homeArmies > 1 ? " armies" : " army") + " at home - the pay is in arrears")
+    try {
+        processGarrisons(faction, isLocal)
+    }
+    catch (e) {
+        say("garrisons FAILED - " + e)
+    }
+    // 2026-12-08 (c): peacetime demobilization - armies bought for a war that never came
+    try {
+        demobilize(faction, isLocal)
+    }
+    catch (e) {
+        say("demob FAILED - " + e)
+    }
     unitMemory[fid] <- newMemory
     armyLeaders[fid] <- newLeaders
     fallback[fid] <- newFallback

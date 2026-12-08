@@ -575,6 +575,12 @@
 			-->
 
 			<decision_entry>
+				<!-- 1448-1454: the Brankovic vassalage holds - Serbia is off-limits (2026-12-08); Mehmed II's historical campaign is 1454 = turn 12 -->
+				<min_entry	target_faction="serbia"/>
+				<max_entry	target_faction="serbia" turn_number="11"/>
+				<faction_attitude	invade="invade_none" can_force_invade="false"/>
+			</decision_entry>
+			<decision_entry>
 				<!-- trusted ally: 90% chance to skip -->
 				<min_entry	trusted_ally="true"/>
 				<max_entry	rand="0.90"/>

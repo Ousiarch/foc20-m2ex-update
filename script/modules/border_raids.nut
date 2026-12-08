@@ -44,9 +44,15 @@
 // league no longer bleeds population to Ottoman raids it cannot answer. Run 4 (2026-12-06, -ai
 // economy): Albania's real settlement income 72/turn against ~3,300 of army and court, so the
 // crown cannot live off its two castle-towns however they are taxed.
+// Circassia (2026-12-08): the other steppe march. The Xhabze hills rode for captives like the
+// horde did - their captives went to the Kaffa markets and their sons to the Mamluk throne - so
+// Circassia rides as a slaver (double plunder, like the horde) and, like every raider, does not
+// bleed population to the Horde's counter-raids. A raider earns only with an army standing in
+// the enemy's border region: the ai_focus.nut plan (the rebel belt, then the Horde from the
+// Manych, then the Georgian kingdoms and Trebizond) is what puts those armies there.
 local RAIDERS = [
     "ottoman", "aydin", "karaman", "dulkadirs", "ramadanids", "alaiye", "aq_qoyunlu", "qara_qoyunlu",
-    "tatars", "horde",
+    "tatars", "horde", "circassia",
     "dabbab", "al_fadl", "banu_uqba", "awlad_sulaym", "hawwara", "al_mughamis",
     "albania"
 ]
@@ -60,7 +66,7 @@ const REFUGEES = true           // false: those who flee are simply lost
 // Plunder: what a raider earns per person driven from a settlement his army's region holds
 // (see header). Tuned so a tatar war on Poland or Moldova is worth a few thousand a turn.
 const CAPTIVE_VALUE = 8        // florins per person carried off
-local SLAVERS = ["tatars", "horde"]   // the slave-market steppe takes double plunder
+local SLAVERS = ["tatars", "horde", "circassia"]   // the slave-market steppe takes double plunder; Circassia's captives go to Kaffa
 const SLAVER_FACTOR = 2.0
 local TURKOMANS = ["aydin", "karaman", "alaiye", "dulkadirs", "ramadanids", "aq_qoyunlu", "qara_qoyunlu"]   // the ghazi frontier takes half again (the Kurds are no ghazis: they defend, they do not raid)
 const TURKOMAN_FACTOR = 1.5

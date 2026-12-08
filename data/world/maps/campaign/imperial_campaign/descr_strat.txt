@@ -7231,9 +7231,10 @@ relative	Nikola Gondola,	Mariyana Bona,	Vlaho Gondola,	end
 
 
 faction	serbia, trader wyvadslaw treacherous
+;2026-12-08 Brankovic Serbia econ rescue: purse 1000->3000, Novo Brdo mines+2, new mines Srebrenica/Rudnik/Zvecan (Trepca) - the Serbian silver belt
 ai_label	default
 denari 5000
-denari_kings_purse	1000
+denari_kings_purse	3000
 
 ;-------------------------------------------------------;
 ; NAME:  Smederovo (CAPITAL)							;
@@ -7561,7 +7562,7 @@ settlement
 	}
 	building
 	{
-		type hinterland_mines mines+1
+		type hinterland_mines mines+2
 	}
 	building
 	{
@@ -7739,6 +7740,10 @@ settlement
 	{
 		type hinterland_roads roads
 	}
+	building
+	{
+		type hinterland_mines mines
+	}
 }
 
 settlement castle
@@ -7799,6 +7804,10 @@ settlement castle
 	{
 		type hinterland_roads roads
 	}
+	building
+	{
+		type hinterland_mines mines
+	}
 }
 
 settlement
@@ -7858,6 +7867,10 @@ settlement
 	building
 	{
 		type hinterland_roads roads
+	}
+	building
+	{
+		type hinterland_mines mines+1
 	}
 }
 
@@ -11757,7 +11770,7 @@ relative	Alexios Philanthropenos,	Alexandra,	end
 faction	circassia, trader wyvadslaw neutral
 ai_label	default
 denari	15000
-denari_kings_purse	1500
+denari_kings_purse	2500
 
 settlement
 {
@@ -11920,25 +11933,21 @@ character	Shabat Kassog, spy, male, age 30, x 481, y 345
 character	Chemrug, general, male, age 26, x 520, y 318
 army
 unit		Genoese Marines			exp 0 armour 0 weapon_lvl 0
-unit		Italian Pavise Spearmen			exp 0 armour 0 weapon_lvl 0
 
 ;;; Shanjir garrison
 character	Beslan, general, male, age 49, x 496, y 344
 army
 unit		Genoese Marines			exp 0 armour 0 weapon_lvl 0
-unit		Italian Pavise Spearmen			exp 0 armour 0 weapon_lvl 0
 
 ;;; Karachay garrison
 character	Tabuld, general, male, age 42, x 538, y 319
 army
 unit		Genoese Marines			exp 0 armour 0 weapon_lvl 0
-unit		Italian Pavise Spearmen			exp 0 armour 0 weapon_lvl 0
 
 ;;; Kabardia garrison
 character	Inal, general, male, age 35, x 562, y 307
 army
 unit		Kontaratoi			exp 0 armour 0 weapon_lvl 0
-unit		Tush Javelinmen			exp 0 armour 0 weapon_lvl 0
 
 faction	georgia, trader wyvadslaw neutral
 ai_label	default
@@ -17990,6 +17999,17 @@ ancillaries 	House_Ottoman_1_Osmanoglu, tooth_of_mohammed, cyriacus_of_ancona
 army
 unit		Silahdar Corps					exp 2 armour 0 weapon_lvl 0
 unit		Kapikulu Sipahis				exp 2 armour 0 weapon_lvl 0
+;2026-12-08 Korkut's strayed sea-tile army merged under the Sehzade (general removed)
+unit		Sipahi Lancers				exp 0 armour 0 weapon_lvl 0
+unit		Cebelu Light Lancers				exp 0 armour 0 weapon_lvl 0
+unit		Deli Frontier Cavalry				exp 0 armour 0 weapon_lvl 0
+unit		Martolos						exp 0 armour 0 weapon_lvl 0
+unit		Martolos						exp 0 armour 0 weapon_lvl 0
+unit		Voynuk Auxiliaries				exp 0 armour 0 weapon_lvl 0
+unit		Voynuk Auxiliaries				exp 0 armour 0 weapon_lvl 0
+unit		Zihrli Nefer Swordsmen			exp 0 armour 0 weapon_lvl 0
+unit		Azap Archers					exp 0 armour 0 weapon_lvl 0
+unit		Azap Archers					exp 0 armour 0 weapon_lvl 0
 
 
 ;;; Edirne
@@ -18806,19 +18826,6 @@ unit		Voynuk Auxiliaries				exp 0 armour 0 weapon_lvl 0
 unit		Voynuk Auxiliaries				exp 0 armour 0 weapon_lvl 0
 unit		Piyade Halberdiers				exp 0 armour 0 weapon_lvl 0
 unit		Piyade Halberdiers				exp 0 armour 0 weapon_lvl 0
-unit		Zihrli Nefer Swordsmen			exp 0 armour 0 weapon_lvl 0
-unit		Azap Archers					exp 0 armour 0 weapon_lvl 0
-unit		Azap Archers					exp 0 armour 0 weapon_lvl 0
-
-character	Korkut, general, male, age 34, x 283, y 242
-army
-unit		Sipahi Lancers				exp 0 armour 0 weapon_lvl 0
-unit		Cebelu Light Lancers				exp 0 armour 0 weapon_lvl 0
-unit		Deli Frontier Cavalry				exp 0 armour 0 weapon_lvl 0
-unit		Martolos						exp 0 armour 0 weapon_lvl 0
-unit		Martolos						exp 0 armour 0 weapon_lvl 0
-unit		Voynuk Auxiliaries				exp 0 armour 0 weapon_lvl 0
-unit		Voynuk Auxiliaries				exp 0 armour 0 weapon_lvl 0
 unit		Zihrli Nefer Swordsmen			exp 0 armour 0 weapon_lvl 0
 unit		Azap Archers					exp 0 armour 0 weapon_lvl 0
 unit		Azap Archers					exp 0 armour 0 weapon_lvl 0
@@ -22239,7 +22246,7 @@ relative 	Jahan Shah, Gawhar, Pir_Budaq Mirza, Hasan_Ali Mirza, Muhammedi Mirza,
 faction	archipelago, trader napoleon opportunist
 ai_label	default
 denari	15000
-denari_kings_purse	0
+denari_kings_purse	500
 
 ;-------------------------------------------------------;
 ; NAME:  Nasso											;
@@ -22521,10 +22528,6 @@ ancillaries	duke_of_naxos
 army
 unit		Excusati Guard						exp 1 armour 0 weapon_lvl 0
 unit		Spadacini Militia					exp 0 armour 0 weapon_lvl 0
-unit		Spadacini Militia					exp 0 armour 0 weapon_lvl 0
-unit		Italian Pavise Spearmen				exp 0 armour 0 weapon_lvl 0
-unit		Italian Pavise Spearmen				exp 0 armour 0 weapon_lvl 0
-unit		Psiloi Peasant Archers				exp 0 armour 0 weapon_lvl 0
 unit		Psiloi Peasant Archers				exp 0 armour 0 weapon_lvl 0
 
 ;;Santorini
@@ -22532,20 +22535,17 @@ character	Marco, general, male, age 30, x 324, y 167
 traits		LoyaltyStarter 1 , Ethnic_Mainland_Venetian 1 , ReligionStarter 1 , Western_Edu 1 , EthnoDetermined 1
 army
 unit		Venetian Colonial Archers			exp 0 armour 0 weapon_lvl 0
-unit		Venetian Colonial Archers			exp 0 armour 0 weapon_lvl 0
 
 ;;Milos
 character	Marco, general, male, age 30, x 309, y 174
 traits		LoyaltyStarter 1 , Ethnic_Mainland_Venetian 1 , ReligionStarter 1 , Western_Edu 1 , EthnoDetermined 1
 army
 unit		Venetian Colonial Archers			exp 0 armour 0 weapon_lvl 0
-unit		Venetian Colonial Archers			exp 0 armour 0 weapon_lvl 0
 
 ;;Andros
 character	Marco, general, male, age 30, x 313, y 198
 traits		LoyaltyStarter 1 , Ethnic_Mainland_Venetian 1 , ReligionStarter 1 , Western_Edu 1 , EthnoDetermined 1
 army
-unit		Venetian Colonial Archers			exp 0 armour 0 weapon_lvl 0
 unit		Venetian Colonial Archers			exp 0 armour 0 weapon_lvl 0
 
 
@@ -28009,13 +28009,9 @@ traits		FactionLeader 1 , Biography_Neri_II_Acciaiuoli 1 , Ethnic_Florentine 1 ,
 ancillaries	House_Florence_4_Acciaiuoli, duke_of_ epirus
 army
 unit		Late Italian Bodyguard				exp 1 armour 0 weapon_lvl 0
-unit		Frankish Knights					exp 0 armour 0 weapon_lvl 0
-unit		Dismounted Frankish Knights			exp 0 armour 0 weapon_lvl 0
-unit		Navarrese Infantry					exp 0 armour 0 weapon_lvl 0
 unit		Navarrese Infantry					exp 0 armour 0 weapon_lvl 0
 unit		Kontaratoi							exp 0 armour 0 weapon_lvl 0
 unit		Kontaratoi							exp 0 armour 0 weapon_lvl 0
-unit		Psiloi Peasant Archers				exp 0 armour 0 weapon_lvl 0
 unit		Psiloi Peasant Archers				exp 0 armour 0 weapon_lvl 0
 
 
@@ -28023,19 +28019,16 @@ unit		Psiloi Peasant Archers				exp 0 armour 0 weapon_lvl 0
 character	Agnolo, general, male, age 39, x 290, y 206
 army
 unit		Navarrese Infantry			exp 0 armour 0 weapon_lvl 0
-unit		Kontaratoi			exp 0 armour 0 weapon_lvl 0
 
 ;;; Livadeia garrison
 character	Umur, general, male, age 32, x 282, y 210
 army
 unit		Navarrese Infantry			exp 0 armour 0 weapon_lvl 0
-unit		Kontaratoi			exp 0 armour 0 weapon_lvl 0
 
 ;;; Athens garrison
 character	Cosimo, general, male, age 25, x 296, y 201
 army
 unit		Navarrese Infantry			exp 0 armour 0 weapon_lvl 0
-unit		Kontaratoi			exp 0 armour 0 weapon_lvl 0
 
 faction	florence, trader heinrich neutral
 ai_label	default
@@ -28786,15 +28779,9 @@ traits		Biography_Jean_de_Lusignan 1 , Ethnic_French 1 , LoyaltyStarter 1 , Reli
 ancillaries	House_Rhodes_5_Lusignan, king_of_cyprus
 army
 unit		Knights of the High Court	exp 1 armour 0 weapon_lvl 0
-unit		Dismounted Frankish Knights		exp 0 armour 0 weapon_lvl 0
-unit		French Spearmen					exp 0 armour 0 weapon_lvl 0
 unit		French Spearmen					exp 0 armour 0 weapon_lvl 0
 unit		Viglai Pezoi					exp 0 armour 0 weapon_lvl 0
-unit		Viglai Pezoi					exp 0 armour 0 weapon_lvl 0
-unit		Merc Genoese Pavise Crossbowmen	exp 0 armour 0 weapon_lvl 0
 unit		Latin Crossbowmen				exp 0 armour 0 weapon_lvl 0
-unit		Latin Crossbowmen				exp 0 armour 0 weapon_lvl 0
-unit		Psiloi Peasant Archers			exp 0 armour 0 weapon_lvl 0
 unit		Psiloi Peasant Archers			exp 0 armour 0 weapon_lvl 0
 
 ; Faction Heir: James "The Bastard" (Aged up to 16 for gameplay)
@@ -30423,7 +30410,7 @@ faction	dhawwawuda, trader arslan opportunist
 ai_label	nomad
 ;2026-12-07 new faction: dhawwawuda (Dawawida, Banu Hilal nomads of the Zab around Biskra/Constantine, Hafsid tributaries) - cloned from awlad_sulaym, allied to hafsids, placeholder UI symbols from awlad_sulaym
 denari	2500
-denari_kings_purse	500
+denari_kings_purse	750
 
 ;2026-12-07 Biskra and Constantine moved here from the hafsids block (dhawwawuda homelands)
 
@@ -30566,15 +30553,12 @@ traits Factionleader 1 , GoodCommander 1
 army
 unit		Shaykh Askar						exp 2 armour 0 weapon_lvl 0
 unit		Kurdish Javelinmen						exp 1 armour 0 weapon_lvl 0
-unit		Kurdish Javelinmen						exp 1 armour 0 weapon_lvl 0
-unit		Arab Cavalry		exp 0 armour 0 weapon_lvl 0
 unit		Arab Cavalry		exp 0 armour 0 weapon_lvl 0
 
 character	Nasir al_Jazairi, named character, male, age 32, x 28, y 159
 traits GoodCommander 1
 army
 unit		Shaykh Askar						exp 1 armour 0 weapon_lvl 0
-unit		Kurdish Javelinmen						exp 0 armour 0 weapon_lvl 0
 unit		Kurdish Javelinmen						exp 0 armour 0 weapon_lvl 0
 unit		Arab Cavalry		exp 0 armour 0 weapon_lvl 0
 
@@ -30916,6 +30900,7 @@ unit		Shaykh Askar		exp 0 armour 0 weapon_lvl 0
 
 
 faction	mamluks, trader saladin steadfast
+;2026-12-08 mamluk nerf: Damascus/Jerusalem/Alexandria/Tripolis/Aleppo estates decayed cadastre -> farm_malikane; Cairo keeps the sultan's cadastre (10 of 12 estates now decayed farms)
 ai_label	default
 denari	9000
 denari_kings_purse	3000
@@ -31001,7 +30986,7 @@ settlement
 	}
 	building
 	{
-		type rural_estates cadastre
+		type rural_estates farm_malikane
 	}
 ;	building
 ;	{
@@ -31043,7 +31028,7 @@ settlement
 	}
 	building
 	{
-		type rural_estates cadastre
+		type rural_estates farm_malikane
 	}
 }
 
@@ -31295,7 +31280,7 @@ settlement
 	}
 	building
 	{
-		type rural_estates cadastre
+		type rural_estates farm_malikane
 	}
 	building
 	{
@@ -31980,7 +31965,7 @@ settlement
 	}
 	building
 	{
-		type rural_estates cadastre
+		type rural_estates farm_malikane
 	}
 ;	building
 ;	{
@@ -32023,7 +32008,7 @@ settlement
 	}
 	building
 	{
-		type rural_estates cadastre
+		type rural_estates farm_malikane
 	}
 ;	building
 ;	{
@@ -47073,7 +47058,7 @@ faction_standings	dulkadirs,		-0.3	papal_states
 faction_standings	dulkadirs,		0.1		aydin
 faction_standings	dulkadirs,		0.1		alaiye
 faction_standings	dulkadirs,		0.2		ramadanids		; fellow Cilician beyliks
-faction_standings	dulkadirs,		0.6		mamluks			; Mamluk clients historically
+faction_standings	dulkadirs,		-0.4		mamluks			; 2026-12-08: ex-client beylik, allied to Cairo but resentful
 
 ; ── RAMADANIDS ───────────────────────────────────────────────────────────────────
 ; Tiny Cilician beylik, Mamluk clients
@@ -47193,7 +47178,7 @@ faction_standings	georgia,		0.6		rhodes			; Hospitaller outreach to eastern Chri
 faction_standings	mamluks,		-0.6	qara_qoyunlu	; competition over Iraq/Syria
 faction_standings	mamluks,		-0.4	aq_qoyunlu
 faction_standings	mamluks,		-0.4	ottoman			; Ottoman expansion threatens Syria
-faction_standings	mamluks,		0.3		dulkadirs		; Mamluk vassal beylik (beys invested from Cairo); succession meddling keeps it short of warm
+faction_standings	mamluks,		-0.4		dulkadirs		; 2026-12-08: ex-vassal beylik downgraded to ally; succession meddling curdled into distrust
 faction_standings	mamluks,		-0.3	rhodes			; Hospitaller-Mamluk friction
 faction_standings	mamluks,		-0.2	karaman
 faction_standings	mamluks,		-0.2	cyprus			; Cypriot raids on Egyptian coast
@@ -47808,7 +47793,7 @@ faction_relationships	tatars,						at_war_with		moldova
 faction_relationships	tatars,						at_war_with		horde
 faction_relationships	tatars,						at_war_with		slave
 
-faction_relationships	dulkadirs,					protectorate_of	mamluks
+faction_relationships	dulkadirs,					allied_to		mamluks
 faction_relationships	mamluks,					allied_to		karaman
 faction_relationships	ramadanids,					protectorate_of	mamluks
 faction_relationships	al_fadl,					protectorate_of	mamluks

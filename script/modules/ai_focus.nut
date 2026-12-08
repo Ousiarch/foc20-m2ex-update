@@ -113,6 +113,49 @@ local PLANS = {
             { targets = ["slave", "moldova"], priority = 1500, insist = true },
         ]
     },
+    // The Cilician feud (2026-12-08): the Dulkadirs sat passive for a reason no budget could fix -
+    // pr_set_invasion_targets returns before the XML ladder is ever read for a protectorate
+    // (ai_long_term_goal_director.cpp: a vassal "sits on ALI_NONE", defend decisions only, unless
+    // descr_ex protectorate_invasions_enable hands every vassal on the map its ladder at once).
+    // This hook fires AFTER that early return, so the plan arms exactly one vassal and no one
+    // else: Mehmed Bey bullied the Ramadanids over Tarsus and Adana for decades, both Mamluk
+    // clients. 2026-12-08 (b): the Dulkadirs are no longer a Mamluk protectorate (allied_to with
+    // standing -0.4 both ways in descr_strat), so the ladder runs for them again - suppressed
+    // here to keep the feud their only war. With Elbistan out of Cairo's orbit, vassal_wars no
+    // longer keeps the Sultan out: if the Dulkadirs attack the Ramadanids, Cairo (regard 0.6 for
+    // its vassal, well over SUZERAIN_MIN) declares on the attacker, so the feud can now pull
+    // the Mamluks in against Elbistan. insist on: 19 units against 12 never clears the
+    // default ladder's 1.5-3x frontline gates from bad standing, but the 1500 priority wins
+    // the single new-war slot once the build-up has the strength. Karaman stays Ottoman prey.
+    dulkadirs = {
+        suppressOthers = true,
+        stages = [
+            { targets = ["ramadanids"], priority = 1500, insist = true },
+        ]
+    },
+    // The steppe war (2026-12-08): Circassia starts behind a belt of rebel ground - Kopa, Kizlyar
+    // and Manych toward the Volga, Sokhumi and Poti down the coast - so nobody the chronicles have
+    // them fighting is on their border at turn 0: the Horde holds the Volga mouth seventy tiles
+    // east, the Georgian kingdoms and Trebizond sit beyond the coastal rebels, and from neutral
+    // standing the default ladder's gates never open. The plan walks the arc in order. First the
+    // belt and the Horde: the slave target never dies, so the rebel regions fall to the 1500
+    // at-war desire until Circassian armies stand on the Manych, and the Horde war is insisted on
+    // from turn 0 even while it is still cold - it goes hot the day the border reaches Astrakhan,
+    // and the raid country starts paying (border_raids.nut: Circassia rides as a slaver). From
+    // 1453 the south joins: Georgia over the Darial pass, Samtskhe with it (a vassal joins its
+    // lord's war and the lord defends the vassal, so the Georgian kingdoms come as one war either
+    // way), Trebizond at the end of the coast road. If the 1460 Ottoman campaign takes Trebizond
+    // first, Circassia keeps fighting the empire's remaining coastal holds and never turns on the
+    // new owner: Ottoman-held ground is not this faction's target and the Ottomans stay parked.
+    // The Genoese colonies stay parked too - Anapa is a border region, but Kaffa buys Circassian
+    // captives, it is not to be sacked - and everything else holds at do-not-invade.
+    circassia = {
+        suppressOthers = true,
+        stages = [
+            { targets = ["slave", "horde"], priority = 1500, insist = true, until = 1452 },
+            { targets = ["slave", "horde", "georgia", "samtskhe", "trebizond"], priority = 1500, insist = true },
+        ]
+    },
 }
 
 // ---- helpers ------------------------------------------------------------------------------------

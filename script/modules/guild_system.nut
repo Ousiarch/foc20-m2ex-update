@@ -33,11 +33,13 @@ const LOG = true                 // per-action log lines
 const SEED_ON_MAP_LOAD = true    // trade seeds on campaignMapLoaded / GameReloaded
 const PROCESS_TURNS = true       // spawn/upgrade pass on FactionTurnStart
 const CHARGE_COSTS = true        // charge the EDB level cost from the treasury
-const RHODES_RESPONSION = true   // yearly (4-turn) subsidy to Rhodes per hospitaller chapter house
-const RESPONSION_PER_SITE = 25    // florins per hospitaller chapter building, paid every 4 turns
-const RESPONSION_PHASE = 0        // turnNumber % 4 phase that counts as the year start (0 = spring)
+const RHODES_GUILD_PURSE = true  // hospitaller chapters abroad feed the Order's kings purse
+const PURSE_PER_SITE = 6          // purse per turn per foreign chapter site (24/yr, the old yearly weight)
 const FONDACO_PAY = true          // fondaco tribute: every fondaco building pays its patron each turn
 const BANK_SPAWN = true          // home-bank self-heal: (re)create each republic's bank in its capital
+
+// saved with the campaign: the module's counters
+local persistent = require("game.persistent")
 
 // EDG block order (0-based) - fallback when ::EDB.getGuildByName is unavailable.
 local GIDX = {
@@ -586,11 +588,19 @@ if (PROCESS_TURNS) {
     })
 }
 
-// Rhodes responsion: 25 florins per hospitaller chapter building, once a year (every 4 turns).
-// PreFactionTurnStart is the first thing FACTION::strat_start_turn does, before income, queue
-// purchases and the AI's turn-start decisions, so the subsidy is in the treasury before Rhodes
-// (or the AI running it) plans anything.
-if (RHODES_RESPONSION) {
+// Rhodes guild purse: every hospitaller chapter house standing OUTSIDE Rhodes' own settlements
+// feeds the Order's kings purse. Each Rhodes turn start the module counts chapter sites in
+// foreign hands (any level of guild_hospitallers, one site per settlement) and moves the purse
+// by the change since the last count through increment_kings_purse - the purse goes up when a
+// faction founds a new commandery and back down when the chapter is lost to Rhodes or to
+// another power, with no BuildingCompleted bookkeeping to miss. The delta recalculation is
+// also what makes it reload-safe: the purse itself is campaign state (saved with the campaign),
+// and only the last count lives in the persistent store. Counting starts from zero, so
+// chapters already standing abroad at campaign start are priced in on turn 0 on top of the
+// descr_strat purse. PreFactionTurnStart is the first thing FACTION::strat_start_turn does,
+// before income and the AI's turn-start decisions, so the adjusted purse is in force for the
+// whole turn.
+if (RHODES_GUILD_PURSE) {
     ::events.on("PreFactionTurnStart", function(e) {
         try {
             if (e == null || e.faction == null)
@@ -598,24 +608,37 @@ if (RHODES_RESPONSION) {
             local f = e.faction
             if (!f.valid || f.name != "rhodes")
                 return
-            local c = ::game.campaign()
-            if (c == null || (c.turnNumber % 4) != RESPONSION_PHASE)
-                return
             local n = 0
-            for (local i = 0; i < f.settlementCount; i++) {
-                local s = null
-                try { s = f.settlement(i) } catch (_e) {}
-                if (s != null && s.valid && s.buildingOfChain("guild_hospitallers") != null)
-                    n++
+            for (local fi = 0; fi < ::game.factionCount(); fi++) {
+                local hf = null
+                try { hf = ::game.faction(fi) } catch (_e) {}
+                if (hf == null || !hf.valid || hf.name == "rhodes")
+                    continue
+                for (local si = 0; si < hf.settlementCount; si++) {
+                    local s = null
+                    try { s = hf.settlement(si) } catch (_e) {}
+                    if (s != null && s.valid && s.buildingOfChain("guild_hospitallers") != null)
+                        n++
+                }
             }
-            if (n > 0) {
-                local pay = RESPONSION_PER_SITE * n
-                f.money = f.money + pay
-                if (LOG) println("guild_system: rhodes responsion +" + pay + " (" + n + " hospitaller chapters)")
+            if (!("guildSystem" in persistent)) persistent.guildSystem <- {}
+            local st = persistent.guildSystem
+            if (!("rhodesPurseSites" in st)) st.rhodesPurseSites <- 0
+            local delta = n - st.rhodesPurseSites
+            if (delta != 0) {
+                local pay = PURSE_PER_SITE * delta
+                if (::game.runScriptCommand("increment_kings_purse", "rhodes " + pay)) {
+                    st.rhodesPurseSites = n
+                    if (LOG) println("guild_system: rhodes purse " + (pay > 0 ? "+" : "") + pay
+                                     + " (" + n + " foreign hospitaller chapters)")
+                }
+                else {
+                    println("guild_system: rhodes purse increment_kings_purse refused (delta " + delta + ")")
+                }
             }
         }
         catch (err) {
-            println("guild_system: rhodes responsion FAILED - " + err)
+            println("guild_system: rhodes purse FAILED - " + err)
         }
     })
 }

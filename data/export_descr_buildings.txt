@@ -930,6 +930,8 @@ building government
             convert_to 0
             capability
             {
+                law_bonus bonus -20 requires hidden_resource arid_pasture and not factions { tatars, horde, qara_qoyunlu, aq_qoyunlu, dulkadirs, ramadanids, touggourt, dabbab, al_fadl, banu_uqba, awlad_sulaym, dhawwawuda, hawwara, al_mughamis, circassia, } ; arid pasture: the desert shaykhs obey no charter (2026-12-08)
+                law_bonus bonus -15 requires hidden_resource steppe_pastures and not factions { tatars, horde, qara_qoyunlu, aq_qoyunlu, dulkadirs, ramadanids, touggourt, dabbab, al_fadl, banu_uqba, awlad_sulaym, dhawwawuda, hawwara, al_mughamis, circassia, } ; steppe pasture: war-bands beyond the charter (2026-12-08)
             }
             material wooden
             destroy_on_conquest 1.0
@@ -954,6 +956,8 @@ building government
             convert_to 1
             capability
             {
+                law_bonus bonus -20 requires hidden_resource arid_pasture and not factions { tatars, horde, qara_qoyunlu, aq_qoyunlu, dulkadirs, ramadanids, touggourt, dabbab, al_fadl, banu_uqba, awlad_sulaym, dhawwawuda, hawwara, al_mughamis, circassia, } ; arid pasture: the desert shaykhs obey no charter (2026-12-08)
+                law_bonus bonus -15 requires hidden_resource steppe_pastures and not factions { tatars, horde, qara_qoyunlu, aq_qoyunlu, dulkadirs, ramadanids, touggourt, dabbab, al_fadl, banu_uqba, awlad_sulaym, dhawwawuda, hawwara, al_mughamis, circassia, } ; steppe pasture: war-bands beyond the charter (2026-12-08)
                 farm_income_bonus bonus 25 requires not factions { tatars, horde, touggourt, dabbab, al_fadl, banu_uqba, awlad_sulaym, dhawwawuda, hawwara, al_mughamis, circassia, venice, genoa, ragusa, florence, siena, } ; settled-states offset for descr_regions farm baseline cut 2026-12-05 - republics and nomads keep the cut
                 taxable_income_bonus bonus 10 requires factions { papal_states, } and is_capital ; papal capital bonus 2026-12-05
                 farm_income_bonus bonus 10 requires factions { papal_states, } and is_capital ; papal capital bonus 2026-12-05
@@ -1908,8 +1912,10 @@ building government
             convert_to 2
             capability
             {
+                law_bonus bonus -20 requires hidden_resource arid_pasture and not factions { tatars, horde, qara_qoyunlu, aq_qoyunlu, dulkadirs, ramadanids, touggourt, dabbab, al_fadl, banu_uqba, awlad_sulaym, dhawwawuda, hawwara, al_mughamis, circassia, } ; arid pasture: the desert shaykhs obey no charter (2026-12-08)
+                law_bonus bonus -15 requires hidden_resource steppe_pastures and not factions { tatars, horde, qara_qoyunlu, aq_qoyunlu, dulkadirs, ramadanids, touggourt, dabbab, al_fadl, banu_uqba, awlad_sulaym, dhawwawuda, hawwara, al_mughamis, circassia, } ; steppe pasture: war-bands beyond the charter (2026-12-08)
                 law_bonus bonus 2
-                happiness_bonus bonus 2
+                happiness_bonus bonus 9 ; 2026-12-08 commune/charter town franchise: mid-tier between direct rule (7) and patrimony (12)
                 trade_base_income_bonus bonus 2
                 order_bonus_fine bonus 5
                 population_growth_bonus bonus 1
@@ -2656,8 +2662,10 @@ building government
             convert_to 3
             capability
             {
+                law_bonus bonus -20 requires hidden_resource arid_pasture and not factions { tatars, horde, qara_qoyunlu, aq_qoyunlu, dulkadirs, ramadanids, touggourt, dabbab, al_fadl, banu_uqba, awlad_sulaym, dhawwawuda, hawwara, al_mughamis, circassia, } ; arid pasture: the desert shaykhs obey no charter (2026-12-08)
+                law_bonus bonus -15 requires hidden_resource steppe_pastures and not factions { tatars, horde, qara_qoyunlu, aq_qoyunlu, dulkadirs, ramadanids, touggourt, dabbab, al_fadl, banu_uqba, awlad_sulaym, dhawwawuda, hawwara, al_mughamis, circassia, } ; steppe pasture: war-bands beyond the charter (2026-12-08)
                 law_bonus bonus 3
-                happiness_bonus bonus 3
+                happiness_bonus bonus 8 ; 2026-12-08 commune/charter town franchise: mid-tier between direct rule (7) and patrimony (12)
                 trade_base_income_bonus bonus 3
                 order_bonus_fine bonus 5
                 mine_income_bonus bonus 30 requires hidden_resource mines
@@ -3069,7 +3077,10 @@ building government
             convert_to 4
             capability
             {
+                law_bonus bonus -20 requires hidden_resource arid_pasture and not factions { tatars, horde, qara_qoyunlu, aq_qoyunlu, dulkadirs, ramadanids, touggourt, dabbab, al_fadl, banu_uqba, awlad_sulaym, dhawwawuda, hawwara, al_mughamis, circassia, } ; arid pasture: the desert shaykhs obey no charter (2026-12-08)
+                law_bonus bonus -15 requires hidden_resource steppe_pastures and not factions { tatars, horde, qara_qoyunlu, aq_qoyunlu, dulkadirs, ramadanids, touggourt, dabbab, al_fadl, banu_uqba, awlad_sulaym, dhawwawuda, hawwara, al_mughamis, circassia, } ; steppe pasture: war-bands beyond the charter (2026-12-08)
                 law_bonus bonus 2
+                happiness_bonus bonus 9 ; 2026-12-08 commune/charter town franchise: mid-tier between direct rule (7) and patrimony (12)
                 religious_unrest_bonus bonus 3
                 trade_base_income_bonus bonus 2
                 order_bonus_fine bonus 5
@@ -3192,8 +3203,10 @@ building government
             convert_to 5
             capability
             {
+                law_bonus bonus -20 requires hidden_resource arid_pasture and not factions { tatars, horde, qara_qoyunlu, aq_qoyunlu, dulkadirs, ramadanids, touggourt, dabbab, al_fadl, banu_uqba, awlad_sulaym, dhawwawuda, hawwara, al_mughamis, circassia, } ; arid pasture: the desert shaykhs obey no charter (2026-12-08)
+                law_bonus bonus -15 requires hidden_resource steppe_pastures and not factions { tatars, horde, qara_qoyunlu, aq_qoyunlu, dulkadirs, ramadanids, touggourt, dabbab, al_fadl, banu_uqba, awlad_sulaym, dhawwawuda, hawwara, al_mughamis, circassia, } ; steppe pasture: war-bands beyond the charter (2026-12-08)
                 law_bonus bonus 2
-                happiness_bonus bonus 2
+                happiness_bonus bonus 9 ; 2026-12-08 commune/charter town franchise: mid-tier between direct rule (7) and patrimony (12)
                 trade_base_income_bonus bonus 2
                 order_bonus_fine bonus 5
                 trade_base_income_bonus bonus 1
@@ -3296,8 +3309,10 @@ building government
             convert_to 6
             capability
             {
+                law_bonus bonus -20 requires hidden_resource arid_pasture and not factions { tatars, horde, qara_qoyunlu, aq_qoyunlu, dulkadirs, ramadanids, touggourt, dabbab, al_fadl, banu_uqba, awlad_sulaym, dhawwawuda, hawwara, al_mughamis, circassia, } ; arid pasture: the desert shaykhs obey no charter (2026-12-08)
+                law_bonus bonus -15 requires hidden_resource steppe_pastures and not factions { tatars, horde, qara_qoyunlu, aq_qoyunlu, dulkadirs, ramadanids, touggourt, dabbab, al_fadl, banu_uqba, awlad_sulaym, dhawwawuda, hawwara, al_mughamis, circassia, } ; steppe pasture: war-bands beyond the charter (2026-12-08)
                 law_bonus bonus 2
-                happiness_bonus bonus 2
+                happiness_bonus bonus 12 ; 2026-12-08 patrimony (retain) vassal outsourcing: locals keep their own lords -> contentment, clearly above direct rule (10->12 late) - the price is the -15% income
                 order_bonus_fine bonus 5
                 free_upkeep_cavalry bonus 1
                 taxable_income_bonus bonus -15
@@ -3717,8 +3732,10 @@ building government
             convert_to 7
             capability
             {
+                law_bonus bonus -20 requires hidden_resource arid_pasture and not factions { tatars, horde, qara_qoyunlu, aq_qoyunlu, dulkadirs, ramadanids, touggourt, dabbab, al_fadl, banu_uqba, awlad_sulaym, dhawwawuda, hawwara, al_mughamis, circassia, } ; arid pasture: the desert shaykhs obey no charter (2026-12-08)
+                law_bonus bonus -15 requires hidden_resource steppe_pastures and not factions { tatars, horde, qara_qoyunlu, aq_qoyunlu, dulkadirs, ramadanids, touggourt, dabbab, al_fadl, banu_uqba, awlad_sulaym, dhawwawuda, hawwara, al_mughamis, circassia, } ; steppe pasture: war-bands beyond the charter (2026-12-08)
                 law_bonus bonus 2
-                happiness_bonus bonus 2
+                happiness_bonus bonus 12 ; 2026-12-08 patrimony (retain) vassal outsourcing: locals keep their own lords -> contentment, clearly above direct rule (10->12 late) - the price is the -15% income
                 order_bonus_fine bonus 5
                 free_upkeep_cavalry bonus 1
                 taxable_income_bonus bonus -15
@@ -4138,8 +4155,10 @@ building government
             convert_to 8
             capability
             {
+                law_bonus bonus -20 requires hidden_resource arid_pasture and not factions { tatars, horde, qara_qoyunlu, aq_qoyunlu, dulkadirs, ramadanids, touggourt, dabbab, al_fadl, banu_uqba, awlad_sulaym, dhawwawuda, hawwara, al_mughamis, circassia, } ; arid pasture: the desert shaykhs obey no charter (2026-12-08)
+                law_bonus bonus -15 requires hidden_resource steppe_pastures and not factions { tatars, horde, qara_qoyunlu, aq_qoyunlu, dulkadirs, ramadanids, touggourt, dabbab, al_fadl, banu_uqba, awlad_sulaym, dhawwawuda, hawwara, al_mughamis, circassia, } ; steppe pasture: war-bands beyond the charter (2026-12-08)
                 law_bonus bonus 2
-                happiness_bonus bonus 2
+                happiness_bonus bonus 12 ; 2026-12-08 patrimony (retain) vassal outsourcing: locals keep their own lords -> contentment, clearly above direct rule (10->12 late) - the price is the -15% income
                 order_bonus_fine bonus 5
                 free_upkeep_cavalry bonus 1
                 taxable_income_bonus bonus -15
@@ -4559,8 +4578,10 @@ building government
             convert_to 9
             capability
             {
+                law_bonus bonus -20 requires hidden_resource arid_pasture and not factions { tatars, horde, qara_qoyunlu, aq_qoyunlu, dulkadirs, ramadanids, touggourt, dabbab, al_fadl, banu_uqba, awlad_sulaym, dhawwawuda, hawwara, al_mughamis, circassia, } ; arid pasture: the desert shaykhs obey no charter (2026-12-08)
+                law_bonus bonus -15 requires hidden_resource steppe_pastures and not factions { tatars, horde, qara_qoyunlu, aq_qoyunlu, dulkadirs, ramadanids, touggourt, dabbab, al_fadl, banu_uqba, awlad_sulaym, dhawwawuda, hawwara, al_mughamis, circassia, } ; steppe pasture: war-bands beyond the charter (2026-12-08)
                 law_bonus bonus 2
-                happiness_bonus bonus 2
+                happiness_bonus bonus 12 ; 2026-12-08 patrimony (retain) vassal outsourcing: locals keep their own lords -> contentment, clearly above direct rule (10->12 late) - the price is the -15% income
                 order_bonus_fine bonus 5
                 free_upkeep_cavalry bonus 1
                 taxable_income_bonus bonus -15
@@ -4872,8 +4893,10 @@ building government
             convert_to 10
             capability
             {
+                law_bonus bonus -20 requires hidden_resource arid_pasture and not factions { tatars, horde, qara_qoyunlu, aq_qoyunlu, dulkadirs, ramadanids, touggourt, dabbab, al_fadl, banu_uqba, awlad_sulaym, dhawwawuda, hawwara, al_mughamis, circassia, } ; arid pasture: the desert shaykhs obey no charter (2026-12-08)
+                law_bonus bonus -15 requires hidden_resource steppe_pastures and not factions { tatars, horde, qara_qoyunlu, aq_qoyunlu, dulkadirs, ramadanids, touggourt, dabbab, al_fadl, banu_uqba, awlad_sulaym, dhawwawuda, hawwara, al_mughamis, circassia, } ; steppe pasture: war-bands beyond the charter (2026-12-08)
                 law_bonus bonus 2
-                happiness_bonus bonus 2
+                happiness_bonus bonus 8 ; 2026-12-08 commune/charter town franchise: mid-tier between direct rule (7) and patrimony (12)
                 trade_base_income_bonus bonus 2
                 order_bonus_fine bonus 5
                 happiness_bonus bonus 1
@@ -5620,6 +5643,8 @@ building government
             convert_to 11
             capability
             {
+                law_bonus bonus -20 requires hidden_resource arid_pasture and not factions { tatars, horde, qara_qoyunlu, aq_qoyunlu, dulkadirs, ramadanids, touggourt, dabbab, al_fadl, banu_uqba, awlad_sulaym, dhawwawuda, hawwara, al_mughamis, circassia, } ; arid pasture: the desert shaykhs obey no charter (2026-12-08)
+                law_bonus bonus -15 requires hidden_resource steppe_pastures and not factions { tatars, horde, qara_qoyunlu, aq_qoyunlu, dulkadirs, ramadanids, touggourt, dabbab, al_fadl, banu_uqba, awlad_sulaym, dhawwawuda, hawwara, al_mughamis, circassia, } ; steppe pasture: war-bands beyond the charter (2026-12-08)
                 law_bonus bonus 2
                 order_bonus_fine bonus -10
                 taxable_income_bonus bonus 10 requires not gov_malikane
@@ -6459,6 +6484,8 @@ building government
             convert_to 12
             capability
             {
+                law_bonus bonus -20 requires hidden_resource arid_pasture and not factions { tatars, horde, qara_qoyunlu, aq_qoyunlu, dulkadirs, ramadanids, touggourt, dabbab, al_fadl, banu_uqba, awlad_sulaym, dhawwawuda, hawwara, al_mughamis, circassia, } ; arid pasture: the desert shaykhs obey no charter (2026-12-08)
+                law_bonus bonus -15 requires hidden_resource steppe_pastures and not factions { tatars, horde, qara_qoyunlu, aq_qoyunlu, dulkadirs, ramadanids, touggourt, dabbab, al_fadl, banu_uqba, awlad_sulaym, dhawwawuda, hawwara, al_mughamis, circassia, } ; steppe pasture: war-bands beyond the charter (2026-12-08)
                 farm_income_bonus bonus 25 requires not factions { tatars, horde, touggourt, dabbab, al_fadl, banu_uqba, awlad_sulaym, dhawwawuda, hawwara, al_mughamis, circassia, venice, genoa, ragusa, florence, siena, } ; settled-states offset for descr_regions farm baseline cut 2026-12-05 - republics and nomads keep the cut
                 taxable_income_bonus bonus 10 requires factions { papal_states, } and is_capital ; papal capital bonus 2026-12-05
                 farm_income_bonus bonus 10 requires factions { papal_states, } and is_capital ; papal capital bonus 2026-12-05
@@ -6540,6 +6567,7 @@ building government
                 taxable_income_bonus bonus 5 requires factions { ottoman, } and not gov_malikane and not region_religion islam 60 ; ottoman jizya surtax (taxation as state core)
                 taxable_income_bonus bonus 5 requires factions { ottoman, } and not gov_malikane and not region_religion islam 40 ; ottoman jizya surtax (taxation as state core)
                 taxable_income_bonus bonus 5 requires factions { ottoman, } and not gov_malikane and not region_religion islam 20 ; ottoman jizya surtax (taxation as state core)
+                happiness_bonus bonus 7 ; 2026-12-08 global order offset for the raised religious unrest cap (gov_2+ levels) ; 10->7 late: patrimony (retain) becomes the clear stability-over-income pick
                 happiness_bonus bonus 2 requires ai_controlled
                 taxable_income_bonus bonus 50 requires factions { qara_qoyunlu, aq_qoyunlu, } ; turkoman kharaj on the cities of the east (folded from trade_levies.nut 2026-12-05)
                 recruit_pool "Hungarian Town Guard"  1 0.125 2 0 requires building_present government and factions { hungary, } and hidden_resource core_hungary
@@ -7721,6 +7749,8 @@ building government
             convert_to 13
             capability
             {
+                law_bonus bonus -20 requires hidden_resource arid_pasture and not factions { tatars, horde, qara_qoyunlu, aq_qoyunlu, dulkadirs, ramadanids, touggourt, dabbab, al_fadl, banu_uqba, awlad_sulaym, dhawwawuda, hawwara, al_mughamis, circassia, } ; arid pasture: the desert shaykhs obey no charter (2026-12-08)
+                law_bonus bonus -15 requires hidden_resource steppe_pastures and not factions { tatars, horde, qara_qoyunlu, aq_qoyunlu, dulkadirs, ramadanids, touggourt, dabbab, al_fadl, banu_uqba, awlad_sulaym, dhawwawuda, hawwara, al_mughamis, circassia, } ; steppe pasture: war-bands beyond the charter (2026-12-08)
                 farm_income_bonus bonus 25 requires not factions { tatars, horde, touggourt, dabbab, al_fadl, banu_uqba, awlad_sulaym, dhawwawuda, hawwara, al_mughamis, circassia, venice, genoa, ragusa, florence, siena, } ; settled-states offset for descr_regions farm baseline cut 2026-12-05 - republics and nomads keep the cut
                 taxable_income_bonus bonus 10 requires factions { papal_states, } and is_capital ; papal capital bonus 2026-12-05
                 farm_income_bonus bonus 10 requires factions { papal_states, } and is_capital ; papal capital bonus 2026-12-05
@@ -7803,6 +7833,7 @@ building government
                 taxable_income_bonus bonus 5 requires factions { ottoman, } and not gov_malikane and not region_religion islam 60 ; ottoman jizya surtax (taxation as state core)
                 taxable_income_bonus bonus 5 requires factions { ottoman, } and not gov_malikane and not region_religion islam 40 ; ottoman jizya surtax (taxation as state core)
                 taxable_income_bonus bonus 5 requires factions { ottoman, } and not gov_malikane and not region_religion islam 20 ; ottoman jizya surtax (taxation as state core)
+                happiness_bonus bonus 7 ; 2026-12-08 global order offset for the raised religious unrest cap (gov_2+ levels) ; 10->7 late: patrimony (retain) becomes the clear stability-over-income pick
                 happiness_bonus bonus 3 requires ai_controlled
                 taxable_income_bonus bonus 50 requires factions { qara_qoyunlu, aq_qoyunlu, } ; turkoman kharaj on the cities of the east (folded from trade_levies.nut 2026-12-05)
                 recruit_pool "Hungarian Town Guard"  1 0.125 2 0 requires building_present government and factions { hungary, } and hidden_resource core_hungary
@@ -9405,6 +9436,8 @@ building government
             convert_to 14
             capability
             {
+                law_bonus bonus -20 requires hidden_resource arid_pasture and not factions { tatars, horde, qara_qoyunlu, aq_qoyunlu, dulkadirs, ramadanids, touggourt, dabbab, al_fadl, banu_uqba, awlad_sulaym, dhawwawuda, hawwara, al_mughamis, circassia, } ; arid pasture: the desert shaykhs obey no charter (2026-12-08)
+                law_bonus bonus -15 requires hidden_resource steppe_pastures and not factions { tatars, horde, qara_qoyunlu, aq_qoyunlu, dulkadirs, ramadanids, touggourt, dabbab, al_fadl, banu_uqba, awlad_sulaym, dhawwawuda, hawwara, al_mughamis, circassia, } ; steppe pasture: war-bands beyond the charter (2026-12-08)
                 farm_income_bonus bonus 25 requires not factions { tatars, horde, touggourt, dabbab, al_fadl, banu_uqba, awlad_sulaym, dhawwawuda, hawwara, al_mughamis, circassia, venice, genoa, ragusa, florence, siena, } ; settled-states offset for descr_regions farm baseline cut 2026-12-05 - republics and nomads keep the cut
                 taxable_income_bonus bonus 10 requires factions { papal_states, } and is_capital ; papal capital bonus 2026-12-05
                 farm_income_bonus bonus 10 requires factions { papal_states, } and is_capital ; papal capital bonus 2026-12-05
@@ -9487,6 +9520,7 @@ building government
                 taxable_income_bonus bonus 5 requires factions { ottoman, } and not gov_malikane and not region_religion islam 60 ; ottoman jizya surtax (taxation as state core)
                 taxable_income_bonus bonus 5 requires factions { ottoman, } and not gov_malikane and not region_religion islam 40 ; ottoman jizya surtax (taxation as state core)
                 taxable_income_bonus bonus 5 requires factions { ottoman, } and not gov_malikane and not region_religion islam 20 ; ottoman jizya surtax (taxation as state core)
+                happiness_bonus bonus 7 ; 2026-12-08 global order offset for the raised religious unrest cap (gov_2+ levels) ; 10->7 late: patrimony (retain) becomes the clear stability-over-income pick
                 happiness_bonus bonus 3 requires ai_controlled
                 order_bonus_fine bonus 5
                 taxable_income_bonus bonus 50 requires factions { qara_qoyunlu, aq_qoyunlu, } ; turkoman kharaj on the cities of the east (folded from trade_levies.nut 2026-12-05)
@@ -21098,6 +21132,7 @@ building port
                 trade_fleet 1
 		trade_base_income_bonus bonus 2
 		trade_base_income_bonus bonus -2 requires not factions { venice, genoa, ragusa, florence, siena, byzantium, trebizond, cyprus, rhodes, trinacria, anjou, ottoman, mamluks, hafsids, bejaia, } and hidden_resource coastal ; sea-blind realms: coastal trade without the merchant fleets (economy attune, 2026-12-05)
+		happiness_bonus bonus 2 requires factions { rhodes, venice, genoa, ragusa, cyprus, archipelago, gattilusi, acciaiuoli, trinacria, } ; marine/colonial states: port-town contentment 2026-12-08
             }
             material wooden
             construction  3
@@ -21277,6 +21312,7 @@ building castle_port
                 trade_fleet 1
                 trade_base_income_bonus bonus 2
                 trade_base_income_bonus bonus -2 requires not factions { venice, genoa, ragusa, florence, siena, byzantium, trebizond, cyprus, rhodes, trinacria, anjou, ottoman, mamluks, hafsids, bejaia, } and hidden_resource coastal ; sea-blind realms: coastal trade without the merchant fleets (economy attune, 2026-12-05)
+                happiness_bonus bonus 2 requires factions { rhodes, venice, genoa, ragusa, cyprus, archipelago, gattilusi, acciaiuoli, trinacria, } ; marine/colonial states: port-town contentment 2026-12-08
             }
             material wooden
             construction  3
