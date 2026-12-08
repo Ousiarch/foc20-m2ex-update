@@ -26015,7 +26015,7 @@ relative	Venceslao Rangoni,	Emilia Boiardo,	end
 
 
 
-faction	genoa, trader roger opportunist
+faction	genoa, trader roger loyal
 ai_label	genoa
 denari	8000
 denari_kings_purse	1000
@@ -46632,7 +46632,7 @@ faction_standings	byzantium,		0.6		wallachia
 faction_standings	byzantium,		0.6		moldova
 faction_standings	byzantium,		0.6		albania
 faction_standings	byzantium,		0.7		serbia
-faction_standings	byzantium,		0.8		genoa			; Galata/Pera — lifeline, deeply embedded
+faction_standings	byzantium,		1.0		genoa			; Galata/Pera — lifeline, deeply embedded
 
 ; ── SERBIA ───────────────────────────────────────────────────────────────────────
 ; Serbia: Ottoman vassal since Kosovo (1389), internally divided post-Branković

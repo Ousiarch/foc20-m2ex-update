@@ -1067,6 +1067,26 @@
   </region>
 </texture>
 
+<texture>_M2_Options_Extended_PANELS.tga
+  <path>textures</path>
+  <region>_M2_Options_Extended_PANELS
+    <left>0</left>
+    <top>0</top>
+    <right>568</right>
+    <bottom>459</bottom>
+  </region>
+</texture>
+
+<texture>textures\backdrop_image.tga
+  <path>textures</path>
+  <region>backdrop_image
+    <left>0</left>
+    <top>0</top>
+    <right>1024</right>
+    <bottom>463</bottom>
+  </region>
+</texture>
+
 <texture>_M2_Options_Controls_PANELS.tga
   <path>textures</path>
   <region>_M2_Options_Controls_PANELS
@@ -3713,6 +3733,22 @@
   <UI region>art
     <page>_M2_Border.tga</page>
     <region>_M2_Border</region>
+  </UI region>
+</UI object>
+
+<UI object>backdrop_image
+  <type>art</type>
+  <UI region>art
+    <page>textures\backdrop_image.tga</page>
+    <region>backdrop_image</region>
+  </UI region>
+</UI object>
+
+<UI object>_M2_Options_Extended_PANELS
+  <type>art</type>
+  <UI region>art
+    <page>_M2_Options_Extended_PANELS.tga</page>
+    <region>_M2_Options_Extended_PANELS</region>
   </UI region>
 </UI object>
 
@@ -10348,18 +10384,6 @@
       <object_data></object_data>
       <object_id>_M2_Options_PANELS</object_id>
     </UI piece>
-    <UI piece>_M2_Battle_Editor_PANELS
-      <identifier>UIP_BATTLE_EDITOR_PANEL</identifier>
-      <Parameters>
-        <x>37</x>
-        <y>467</y>
-        <width>404</width>
-        <height>59</height>
-        <locked>false</locked>
-      </Parameters>
-      <object_data></object_data>
-      <object_id>_M2_Battle_Editor_PANELS</object_id>
-    </UI piece>
     <UI piece>options_title
       <identifier>UIP_EMPTY_ART</identifier>
       <Parameters>
@@ -10375,6 +10399,18 @@
       </Parameters>
       <object_data></object_data>
       <object_id>empty_art</object_id>
+    </UI piece>
+    <UI piece>options_bar_video
+      <identifier>UIP_EMPTY_ART</identifier>
+      <Parameters>
+        <x>37</x>
+        <y>207</y>
+        <width>404</width>
+        <height>59</height>
+        <locked>false</locked>
+      </Parameters>
+      <object_data></object_data>
+      <object_id>_M2_Battle_Editor_PANELS</object_id>
     </UI piece>
     <UI piece>options_video
       <identifier>UIP_MENU_BUTTON</identifier>
@@ -10394,6 +10430,18 @@
       <object_data></object_data>
       <object_id>empty_push_button</object_id>
     </UI piece>
+    <UI piece>options_bar_audio
+      <identifier>UIP_EMPTY_ART</identifier>
+      <Parameters>
+        <x>37</x>
+        <y>263</y>
+        <width>404</width>
+        <height>59</height>
+        <locked>false</locked>
+      </Parameters>
+      <object_data></object_data>
+      <object_id>_M2_Battle_Editor_PANELS</object_id>
+    </UI piece>
     <UI piece>options_audio
       <identifier>UIP_AUDIO_OPTIONS</identifier>
       <Parameters>
@@ -10411,6 +10459,18 @@
       </Parameters>
       <object_data></object_data>
       <object_id>empty_push_button</object_id>
+    </UI piece>
+    <UI piece>options_bar_assign_keys
+      <identifier>UIP_EMPTY_ART</identifier>
+      <Parameters>
+        <x>37</x>
+        <y>319</y>
+        <width>404</width>
+        <height>59</height>
+        <locked>false</locked>
+      </Parameters>
+      <object_data></object_data>
+      <object_id>_M2_Battle_Editor_PANELS</object_id>
     </UI piece>
     <UI piece>options_assign_keys
       <identifier>UIP_MENU_BUTTON</identifier>
@@ -10430,6 +10490,18 @@
       <object_data></object_data>
       <object_id>empty_push_button</object_id>
     </UI piece>
+    <UI piece>options_bar_game_settings
+      <identifier>UIP_EMPTY_ART</identifier>
+      <Parameters>
+        <x>37</x>
+        <y>375</y>
+        <width>404</width>
+        <height>59</height>
+        <locked>false</locked>
+      </Parameters>
+      <object_data></object_data>
+      <object_id>_M2_Battle_Editor_PANELS</object_id>
+    </UI piece>
     <UI piece>options_game_settings
       <identifier>UIP_MENU_BUTTON</identifier>
       <Parameters>
@@ -10448,11 +10520,53 @@
       <object_data></object_data>
       <object_id>empty_push_button</object_id>
     </UI piece>
+    <UI piece>options_bar_extended
+      <identifier>UIP_EMPTY_ART</identifier>
+      <Parameters>
+        <x>37</x>
+        <y>431</y>
+        <width>404</width>
+        <height>59</height>
+        <locked>false</locked>
+      </Parameters>
+      <object_data></object_data>
+      <object_id>_M2_Battle_Editor_PANELS</object_id>
+    </UI piece>
+    <UI piece>options_extended
+      <identifier>UIP_MENU_BUTTON</identifier>
+      <Parameters>
+        <x>79</x>
+        <y>448</y>
+        <width>320</width>
+        <height>38</height>
+        <menu_id>extended_options</menu_id>
+        <UI text>UI_OPTIONS_EXTENDED
+          <font_id>verdana</font_id>
+          <align>centre</align>
+        </UI text>
+        <tool_tip_id>UI_OPTIONS_INFO_EXTENDED</tool_tip_id>
+        <locked>false</locked>
+      </Parameters>
+      <object_data></object_data>
+      <object_id>empty_push_button</object_id>
+    </UI piece>
+    <UI piece>options_bar_editors
+      <identifier>UIP_EMPTY_ART</identifier>
+      <Parameters>
+        <x>37</x>
+        <y>487</y>
+        <width>404</width>
+        <height>59</height>
+        <locked>false</locked>
+      </Parameters>
+      <object_data></object_data>
+      <object_id>_M2_Battle_Editor_PANELS</object_id>
+    </UI piece>
     <UI piece>options_editors
       <identifier>UIP_BATTLE_EDITOR</identifier>
       <Parameters>
         <x>79</x>
-        <y>484</y>
+        <y>504</y>
         <width>320</width>
         <height>38</height>
         <menu_id>battlefield_editor</menu_id>
@@ -11302,6 +11416,339 @@
       </Parameters>
       <object_data></object_data>
       <object_id>arrow_return</object_id>
+    </UI piece>
+  </lpage>
+  <lpage>extended_options
+    <UI piece>backdrop_image
+      <identifier>UIP_EMPTY_ART</identifier>
+      <Parameters>
+        <x>0</x>
+        <y>154</y>
+        <width>1024</width>
+        <height>463</height>
+        <locked>true</locked>
+      </Parameters>
+      <object_data></object_data>
+      <object_id>backdrop_image</object_id>
+    </UI piece>
+    <UI piece>_M2_Border_extended_options
+      <identifier>UIP_EMPTY_ART</identifier>
+      <Parameters>
+        <x>0</x>
+        <y>0</y>
+        <width>1024</width>
+        <height>768</height>
+        <locked>true</locked>
+      </Parameters>
+      <object_data></object_data>
+      <object_id>_M2_Border</object_id>
+    </UI piece>
+    <UI piece>_M2_Options_Extended_PANELS
+      <identifier>UIP_EMPTY_ART</identifier>
+      <Parameters>
+        <x>46</x>
+        <y>201</y>
+        <width>568</width>
+        <height>459</height>
+        <locked>true</locked>
+      </Parameters>
+      <object_data></object_data>
+      <object_id>_M2_Options_Extended_PANELS</object_id>
+    </UI piece>
+    <UI piece>extended_options_title
+      <identifier>UIP_EMPTY_ART</identifier>
+      <Parameters>
+        <x>0</x>
+        <y>44</y>
+        <width>1023</width>
+        <height>90</height>
+        <UI text>UI_OPTIONS_EXTENDED
+          <font_id>kpl_60</font_id>
+          <align>centre</align>
+        </UI text>
+        <locked>false</locked>
+      </Parameters>
+      <object_data></object_data>
+      <object_id>empty_art</object_id>
+    </UI piece>
+    <UI piece>extended_options_arrow_return
+      <identifier>UIP_EXIT_OPTIONS_BUTTON</identifier>
+      <Parameters>
+        <x>0</x>
+        <y>738</y>
+        <width>136</width>
+        <height>29</height>
+        <menu_id>assign_keys</menu_id>
+        <tool_tip_id>UI_MAIN_MENU_BACK_INFO</tool_tip_id>
+        <locked>false</locked>
+      </Parameters>
+      <object_data></object_data>
+      <object_id>arrow_return</object_id>
+    </UI piece>
+    <UI piece>video_campaign_ground_style_text
+      <identifier>UIP_EXTENDED_CAMPAIGN_GROUND_STYLE_TEXT</identifier>
+      <Parameters>
+        <x>61</x>
+        <y>207</y>
+        <width>190</width>
+        <height>26</height>
+        <UI text>UI_EXTENDED_CAMPAIGN_GROUND_STYLE
+          <font_id>verdana_med</font_id>
+          <align>left</align>
+        </UI text>
+        <locked>false</locked>
+      </Parameters>
+      <object_data></object_data>
+      <object_id>empty_art</object_id>
+    </UI piece>
+    <UI piece>video_campaign_ground_style_dropdown
+      <identifier>UIP_EXTENDED_CAMPAIGN_GROUND_STYLE</identifier>
+      <Parameters>
+        <x>60</x>
+        <y>230</y>
+        <width>190</width>
+        <height>21</height>
+        <tool_tip_id>UI_EXTENDED_CAMPAIGN_GROUND_STYLE_INFO</tool_tip_id>
+        <locked>false</locked>
+      </Parameters>
+      <object_data></object_data>
+      <object_id>empty_art</object_id>
+    </UI piece>
+    <UI piece>video_campaign_details_text
+      <identifier>UIP_EXTENDED_CAMPAIGN_DETAILS_TEXT</identifier>
+      <Parameters>
+        <x>61</x>
+        <y>270</y>
+        <width>190</width>
+        <height>26</height>
+        <UI text>UI_EXTENDED_CAMPAIGN_DETAILS
+          <font_id>verdana_med</font_id>
+          <align>left</align>
+        </UI text>
+        <locked>false</locked>
+      </Parameters>
+      <object_data></object_data>
+      <object_id>empty_art</object_id>
+    </UI piece>
+    <UI piece>video_campaign_details_dropdown
+      <identifier>UIP_EXTENDED_CAMPAIGN_DETAILS</identifier>
+      <Parameters>
+        <x>60</x>
+        <y>293</y>
+        <width>190</width>
+        <height>21</height>
+        <tool_tip_id>UI_EXTENDED_CAMPAIGN_DETAILS_INFO</tool_tip_id>
+        <locked>false</locked>
+      </Parameters>
+      <object_data></object_data>
+      <object_id>empty_art</object_id>
+    </UI piece>
+    <UI piece>video_battle_water_style_text
+      <identifier>UIP_EXTENDED_BATTLE_WATER_STYLE_TEXT</identifier>
+      <Parameters>
+        <x>61</x>
+        <y>333</y>
+        <width>190</width>
+        <height>26</height>
+        <UI text>UI_EXTENDED_BATTLE_WATER_STYLE
+          <font_id>verdana_med</font_id>
+          <align>left</align>
+        </UI text>
+        <locked>false</locked>
+      </Parameters>
+      <object_data></object_data>
+      <object_id>empty_art</object_id>
+    </UI piece>
+    <UI piece>video_battle_water_style_dropdown
+      <identifier>UIP_EXTENDED_BATTLE_WATER_STYLE</identifier>
+      <Parameters>
+        <x>60</x>
+        <y>356</y>
+        <width>190</width>
+        <height>21</height>
+        <tool_tip_id>UI_EXTENDED_BATTLE_WATER_STYLE_INFO</tool_tip_id>
+        <locked>false</locked>
+      </Parameters>
+      <object_data></object_data>
+      <object_id>empty_art</object_id>
+    </UI piece>
+    <UI piece>video_battle_terrain_style_text
+      <identifier>UIP_EXTENDED_BATTLE_TERRAIN_STYLE_TEXT</identifier>
+      <Parameters>
+        <x>61</x>
+        <y>396</y>
+        <width>190</width>
+        <height>26</height>
+        <UI text>UI_EXTENDED_BATTLE_TERRAIN_STYLE
+          <font_id>verdana_med</font_id>
+          <align>left</align>
+        </UI text>
+        <locked>false</locked>
+      </Parameters>
+      <object_data></object_data>
+      <object_id>empty_art</object_id>
+    </UI piece>
+    <UI piece>video_battle_terrain_style_dropdown
+      <identifier>UIP_EXTENDED_BATTLE_TERRAIN_STYLE</identifier>
+      <Parameters>
+        <x>60</x>
+        <y>416</y>
+        <width>190</width>
+        <height>21</height>
+        <tool_tip_id>UI_EXTENDED_BATTLE_TERRAIN_STYLE_INFO</tool_tip_id>
+        <locked>false</locked>
+      </Parameters>
+      <object_data></object_data>
+      <object_id>empty_art</object_id>
+    </UI piece>
+    <UI piece>video_ui_style_text
+      <identifier>UIP_EXTENDED_UI_STYLE_TEXT</identifier>
+      <Parameters>
+        <x>61</x>
+        <y>459</y>
+        <width>190</width>
+        <height>26</height>
+        <UI text>UI_EXTENDED_UI_STYLE
+          <font_id>verdana_med</font_id>
+          <align>left</align>
+        </UI text>
+        <locked>false</locked>
+      </Parameters>
+      <object_data></object_data>
+      <object_id>empty_art</object_id>
+    </UI piece>
+    <UI piece>video_ui_style_dropdown
+      <identifier>UIP_EXTENDED_UI_STYLE</identifier>
+      <Parameters>
+        <x>60</x>
+        <y>479</y>
+        <width>190</width>
+        <height>21</height>
+        <tool_tip_id>UI_EXTENDED_UI_STYLE_INFO</tool_tip_id>
+        <locked>false</locked>
+      </Parameters>
+      <object_data></object_data>
+      <object_id>empty_art</object_id>
+    </UI piece>
+    <UI piece>video_army_size_text
+      <identifier>UIP_EXTENDED_ARMY_SIZE_TEXT</identifier>
+      <Parameters>
+        <x>61</x>
+        <y>519</y>
+        <width>190</width>
+        <height>26</height>
+        <UI text>UI_EXTENDED_ARMY_SIZE
+          <font_id>verdana_med</font_id>
+          <align>left</align>
+        </UI text>
+        <locked>false</locked>
+      </Parameters>
+      <object_data></object_data>
+      <object_id>empty_art</object_id>
+    </UI piece>
+    <UI piece>video_army_size_dropdown
+      <identifier>UIP_EXTENDED_ARMY_SIZE</identifier>
+      <Parameters>
+        <x>60</x>
+        <y>539</y>
+        <width>190</width>
+        <height>21</height>
+        <tool_tip_id>UI_EXTENDED_ARMY_SIZE_INFO</tool_tip_id>
+        <locked>false</locked>
+      </Parameters>
+      <object_data></object_data>
+      <object_id>empty_art</object_id>
+    </UI piece>
+    <UI piece>video_campaign_sea_text
+      <identifier>UIP_EXTENDED_CAMPAIGN_SEA_STYLE_TEXT</identifier>
+      <Parameters>
+        <x>61</x>
+        <y>579</y>
+        <width>190</width>
+        <height>26</height>
+        <UI text>UI_EXTENDED_CAMPAIGN_SEA_STYLE
+          <font_id>verdana_med</font_id>
+          <align>left</align>
+        </UI text>
+        <locked>false</locked>
+      </Parameters>
+      <object_data></object_data>
+      <object_id>empty_art</object_id>
+    </UI piece>
+    <UI piece>video_campaign_sea_dropdown
+      <identifier>UIP_EXTENDED_CAMPAIGN_SEA_STYLE</identifier>
+      <Parameters>
+        <x>60</x>
+        <y>599</y>
+        <width>190</width>
+        <height>21</height>
+        <tool_tip_id>UI_EXTENDED_CAMPAIGN_SEA_STYLE_INFO</tool_tip_id>
+        <locked>false</locked>
+      </Parameters>
+      <object_data></object_data>
+      <object_id>empty_art</object_id>
+    </UI piece>
+    <UI piece>apply_changes_extended
+      <identifier>UIP_APPLY_CHANGES_GAME</identifier>
+      <Parameters>
+        <x>410</x>
+        <y>637</y>
+        <width>202</width>
+        <height>21</height>
+        <menu_id>assign_keys</menu_id>
+        <tool_tip_id>UI_VIDEO_APPLY_INFO</tool_tip_id>
+        <locked>false</locked>
+      </Parameters>
+      <object_data></object_data>
+      <object_id>test_vidres</object_id>
+    </UI piece>
+    <UI piece>apply_changes_extended_text
+      <identifier>UIP_STATIC_TEXT</identifier>
+      <Parameters>
+        <x>434</x>
+        <y>637</y>
+        <width>170</width>
+        <height>21</height>
+        <UI text>UI_APPLE_CHANGES
+          <font_id>verdana_sml</font_id>
+          <align>left</align>
+        </UI text>
+        <locked>false</locked>
+      </Parameters>
+      <object_data></object_data>
+      <object_id>empty_art</object_id>
+    </UI piece>
+    <UI piece>extended_options_info
+      <identifier>UIP_STATIC_TOOLTIP</identifier>
+      <Parameters>
+        <x>128</x>
+        <y>741</y>
+        <width>769</width>
+        <height>26</height>
+        <UI text>EMPTY_TEXT
+          <font_id>verdana_sml</font_id>
+          <align>centre</align>
+        </UI text>
+        <locked>false</locked>
+      </Parameters>
+      <object_data></object_data>
+      <object_id>empty_art</object_id>
+    </UI piece>
+    <UI piece>back_text
+      <identifier>UIP_STATIC_TEXT</identifier>
+      <Parameters>
+        <x>43</x>
+        <y>742</y>
+        <width>81</width>
+        <height>21</height>
+        <UI text>UI_BACK
+          <font_id>verdana_sml</font_id>
+          <align>centre</align>
+        </UI text>
+        <locked>false</locked>
+      </Parameters>
+      <object_data></object_data>
+      <object_id>empty_art</object_id>
     </UI piece>
   </lpage>
   <lpage>video_options
@@ -15110,6 +15557,7 @@
     </UI piece>
     <UI piece>automanage_text
       <identifier>UIP_STATIC_TEXT</identifier>
+      <Parameters>
         <x>30</x>
         <y>656</y>
         <width>130</width>

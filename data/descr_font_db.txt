@@ -1,0 +1,17 @@
+;; This file contains descriptions used for the fonts in the game.
+;; The fonts currently recognised by the game are: tnr, tnr_med, tnr_sml, verdana, verdana_med, verdana_sml, kpl_60
+;;
+;; Format: font <name> <file> <size> [kerned] [key=value ...]
+;; Size = ppem (pixels per em at 72 DPI). Tweak until it looks right or something.
+;; Optional metric overrides: lineheight, ascender, descender, spacing, boundingheight
+
+font	tnr			times.ttf			20	kerned
+font	tnr_med			times.ttf			16	kerned
+font	tnr_sml			times.ttf			12	kerned
+font	verdana_sml		Lazarus-Regular.ttf	11	kerned
+
+font	verdana			Lazarus-UprightItalic.ttf	21	kerned
+font	verdana_med		Lazarus-UprightItalic.ttf	16	kerned
+font	kpl_60			Lazarus-Fraktur.ttf	60	kerned
+;; map_names: the HD campaign map realm names (AERIAL_MAP_DETAILS realm_names)
+font	map_names		Lazarus-Regular.ttf	60	kerned

@@ -39,6 +39,15 @@
 //   the treasury is under DEEP_DEBT_FLOOR: DEEP_DEBT_HOME_RATE, mercenaries at MERCENARY_FACTOR,
 //   LogisticalSkill still softens it. AI-only by default (DEEP_DEBT_HOME_AI_ONLY); the const is the
 //   real AI rate, so AI_FACTOR does not halve it. Garrisons inside settlements stay exempt.
+//
+// 2026-12-08: crusade and jihad armies are exempt. An army whose leader is on a crusade or a jihad
+//   (Character.isCrusading() is true for both) takes no losses from this script at all: no field
+//   desertion, no arrears desertion, no terrain attrition. The cause carries the pay and the
+//   convoys; hosts were melting in enemy lands long before they reached the enemy (the Ottoman
+//   jihads of the 1453+ campaigns are the case study). The script's own fatigue count pauses while
+//   the army is under the cross or the crescent: these turns add no script memory, but the engine
+//   trait triggers keep feeding FieldFatigue, so when the crusade or jihad ends the host picks its
+//   count back up from the leader's trait - a host three years in the field still comes home tired.
 
 // ---- tuning -------------------------------------------------------------------------------------
 const GRACE = 2             // turns in enemy lands before anyone leaves (4 turns = 1 year)
@@ -197,6 +206,9 @@ local function terrainHazard(faction, army) {
 local function processArmy(faction, army, newMemory, newLeaders, newFallback, oldMemory, oldLeaders, oldFallback, isLocal) {
     local leader = army.leader
     if (leader == null || army.isNavy || army.inBattle)
+        return null
+    // 2026-12-08: no losses while on a crusade or a jihad - the cause carries the pay (see header)
+    if (leader.isCrusading())
         return null
     local record = leader.record
     local named = isNamed(leader)

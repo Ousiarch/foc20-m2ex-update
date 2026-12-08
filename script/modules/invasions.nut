@@ -1,0 +1,585 @@
+// Invasions on the jihad engine. 2026-12-08: renamed from ottoman_campaigns.nut and generalised
+// into two programs sharing the single global jihad slot; native jihads stay switched off and
+// this module calls the jihad (renamed "Invasion" in the text tables) itself:
+//
+//   1. Ottoman campaigns - unchanged behaviour: fixed, date-gated campaigns against Christian
+//      neighbours of the Ottoman state, tried bordering-first in list order.
+//   2. Tatar raids - at random, against a random settlement of Moldova, Wallachia, Poland or
+//      Kiev. A raid that takes its target does NOT keep the town: on the next Tatar turn the
+//      settlement is handed to the slave faction with a fresh rebel garrison (the sack loot and
+//      the jihad reward are kept by the raiders). Raids burn out the border rather than reshape it.
+//
+// The jihad machinery gives the marching armies doubled movement for the
+// marching armies (descr_campaign_db movement_points_modifier), the AI crusade controller driving
+// them at the target at top priority, crusading-only mercenaries (the `religions { islam }
+// crusading` rows of descr_mercenaries.txt: the Ottoman block on the campaign route pools, the
+// Tatar block in the northern pools), and the reward on success.
+//
+// Native paths closed (engine source, build 2026-12-03):
+//   - AI imams (ai_priest_controller.cpp) and the player's imam "Call Jihad" button
+//     (character_info_pieces.cpp) both need piety >= required_jihad_piety, now 99 in
+//     descr_campaign_db; jihad_called_start_turn int="9999" is a second lock on the AI.
+//   - Anything else (console, an old save): CrusadeCalled for a jihad this module did not start is
+//     cancelled on the next frame.
+//
+// Keeping other Muslim factions out. Every islam AI faction joins a running jihad on its own
+// (AI_GLOBAL_STRATEGY_DIRECTOR::pr_consider_crusade) and joining declares war on the target
+// (CRUSADE_BASE::on_character_join). The only gate is CHARACTER::can_join_crusade's join window, so
+// for an AI caller the window is closed the moment the invasion starts (joinWindow 0, startTurn one
+// back) and the module joins the caller's own stacks itself: Character.joinJihad() skips
+// can_join_crusade. Each caller turn it tops the force up. The per-general no-progress test runs
+// from each general's own join turn and only penalises humans, so the closed window costs nothing.
+// A human Ottoman or Tatar player gets an open window (JOIN_WINDOW_HUMAN), joins by hand, and no
+// levy is made.
+//
+// Targets are NEVER Muslim-owned. The jihad is hard-wired as Muslims against infidels:
+// AI_CRUSADE_CONTROLLER::pr_can_attack_army will not engage Muslim field armies, and the strat UI
+// refuses a human jihad army's attack on a Muslim faction (TMT_JIHAD_CANNOT_ATTACK_MUSLIM). Karaman
+// and the other beyliks are steered through ai_focus.nut (the Ottoman long-term goal director) instead.
+//
+// The slot is single and global: one invasion of either kind runs at a time. The global gap
+// (MIN_GAP_TURNS after the last one ended) rests the slot for both programs; raids additionally
+// wait RAID_GAP turns after the last raid. When a campaign and a raid are both ready in the same
+// round, whichever faction's turn comes first wins the slot; campaign windows are years wide, so a
+// preempted campaign simply fires a few rounds later.
+//
+// Engine rules worth knowing:
+//   - Success: an army on the invasion takes the target.
+//   - Cancelled: a Muslim army NOT on the invasion takes it (JIHAD::on_target_taken), e.g. an
+//     unlevied stack of the caller. The campaign is spent either way (a repeating one goes on
+//     cooldown); a cancelled raid simply yields no handover.
+//   - Failed: after the window, no general left on it or too little army left.
+//   - The crusade controller has no naval logic of its own: island and across-the-sea targets rely
+//     on the general AI's fleets.
+//
+// State in event counters (saved by the engine; names are save-compatible, never rename them):
+//   ottoman_evt_<id>            turn that campaign was last called (0 = never)        [name kept]
+//   ottoman_jihad_active        1 while the running jihad was started by this module  [name kept]
+//   ottoman_jihad_last_end      turn the last invasion of either kind ended           [name kept]
+//   invasion_owner              which program owns the running jihad: 1 Ottoman, 2 Tatar
+//                               (0 while jihad_active is 1 = old save: an Ottoman campaign)
+//   tatar_raid_last             turn the last raid was called
+//   raid_handover_region        region id of a sacked raid target waiting for handover (-1 = none)
+//   raid_handover_due           turn the handover is due
+
+// ---- tuning -------------------------------------------------------------------------------------
+const OTTOMAN = "ottoman"
+const TATARS = "tatars"
+const SLAVE = "slave"
+const RAID_FACTIONS = ["moldova", "wallachia", "poland", "kiev"]   // whose towns get raided
+const MIN_GAP_TURNS = 6          // turns between the end of one invasion and the next call (4 = a year)
+const LEVY_ARMIES = 2            // Ottoman campaigns: 2026-12-07 3 -> 2, enough pressure without draining
+const RAID_ARMIES = 3            // raids: massive hosts, three stacks
+const LEVY_MIN_UNITS = 8         // smallest stack sent (the engine's own join rule is 8)
+const LEVY_MAX_TILES = 70        // campaigns: ignore stacks farther than this from the target
+const RAID_MAX_TILES = 80        // raids: a little wider, the steppe is big and the targets far
+const RAID_FROM = 1450           // raid years, inclusive
+const RAID_TO = 1530
+const RAID_CHANCE = 25           // percent per round, once a candidate target exists
+const RAID_GAP = 10              // turns between two raids
+const JOIN_WINDOW_HUMAN = 8      // join window when the invader is player-controlled
+const LOG = true
+
+// Campaigns, in priority order within each tier (bordering first, then the rest).
+//   id        counter suffix, never rename after release (saves key on it)
+//   from/to   campaign years, inclusive
+//   chance    percent per round once the campaign is the one picked
+//   targets   regions in priority order; the first eligible one is used
+//   owners    no `targets`: any eligible settlement of these factions bordering Ottoman land, the one
+//             closest to an Ottoman field stack. "*" = any non-Muslim owner (rebels included).
+//   repeat    turns before the same campaign may be called again; absent = once only
+local CAMPAIGNS = [
+    { id = "constantinople", from = 1449, to = 1460, chance = 40, targets = ["Constantinople_Region"] },
+    { id = "serbia",         from = 1454, to = 1465, chance = 30, targets = ["Smederovo_Region", "Novo_Brdo_Region"] },
+    { id = "belgrade",       from = 1455, to = 1475, chance = 20, targets = ["Nandorfehervar_Region"] },
+    { id = "morea",          from = 1458, to = 1466, chance = 30, targets = ["Mystras_Region", "Corinth_Region", "Athens_Region"] },
+    { id = "trebizond",      from = 1460, to = 1470, chance = 30, targets = ["Trebizond_Region"] },
+    { id = "wallachia",      from = 1461, to = 1470, chance = 25, targets = ["Targoviste_Region"] },
+    { id = "bosnia",         from = 1462, to = 1470, chance = 30, targets = ["Bobovac_Region", "Jajce_Region"] },
+    { id = "albania",        from = 1466, to = 1480, chance = 25, targets = ["Kruje_Region"] },
+    { id = "moldavia",       from = 1475, to = 1490, chance = 25, targets = ["Cetatea_Alba_Region", "Chilia_Region"] },
+    { id = "negroponte",     from = 1469, to = 1476, chance = 25, targets = ["Negroponte_Region"] },
+    { id = "rhodes",         from = 1479, to = 1490, chance = 25, targets = ["Rhodes_Region"] },
+    { id = "otranto",        from = 1479, to = 1485, chance = 20, targets = ["Otranto_Region"] },
+    // Standing frontier pressure once the named campaigns are spent or not yet due.
+    { id = "frontier",       from = 1450, to = 1530, chance = 20, owners = ["*"], repeat = 12 },
+]
+
+// The two programs. id doubles as the invasion_owner counter value.
+local PROGRAMS = {}
+PROGRAMS[OTTOMAN] <- { id = 1, armies = LEVY_ARMIES, range = LEVY_MAX_TILES, label = "invasion" }
+PROGRAMS[TATARS] <- { id = 2, armies = RAID_ARMIES, range = RAID_MAX_TILES, label = "raid" }
+
+// ---- helpers ------------------------------------------------------------------------------------
+local math = require("math")
+local S = { cancel = false, regionIds = null, slave = null }
+
+local function say(msg) {
+    if (LOG)
+        println("invasions: " + msg)
+}
+
+local function counter(name, dflt) {
+    local v = ::game.eventCounter(name)
+    return v == null ? dflt : v
+}
+
+local function regionIdByName(name) {
+    if (S.regionIds == null) {
+        S.regionIds = {}
+        local n = ::stratMap.regionCount()
+        for (local i = 0; i < n; i++) {
+            local r = ::stratMap.region(i)
+            if (r != null)
+                S.regionIds[r.name] <- i
+        }
+    }
+    return (name in S.regionIds) ? S.regionIds[name] : -1
+}
+
+local function isHuman(f) {
+    return f.isPlayerControlled || f.id == ::game.localFactionId()
+}
+
+local function ours() {
+    return counter("ottoman_jihad_active", 0) == 1
+}
+
+// Which program owns the running jihad. An old save has no invasion_owner counter set while a
+// campaign from ottoman_campaigns.nut is still marching: that is the Ottoman program (id 1).
+local function invasionOwner() {
+    local o = counter("invasion_owner", 0)
+    if (o == 0 && ours())
+        return 1
+    return o
+}
+
+local function listed(list, name) {
+    foreach (o in list)
+        if (o == "*" || o == name)
+            return true
+    return false
+}
+
+// A settlement the invasion may target: not ours, not Muslim (see header), not our protectorate.
+local function eligibleOwner(c, owner, caller) {
+    if (owner == null || !owner.valid || owner.id == caller.id)
+        return false
+    if (owner.name != "slave" && ::game.religionName(owner.religionId) == "islam")
+        return false
+    if (owner.name != "slave" && c.checkStance(::Enum.DiplomaticRelation.suzerain, owner, caller))
+        return false
+    return true
+}
+
+local function bordersFaction(regionId, f) {
+    local r = ::stratMap.region(regionId)
+    for (local i = 0; i < r.neighbourCount; i++) {
+        local nb = r.neighbour(i)
+        if (nb == null)
+            continue
+        local s = ::stratMap.region(nb.regionId)?.settlement
+        if (s != null && s.owner != null && s.owner.id == f.id)
+            return true
+    }
+    return false
+}
+
+// Field stacks eligible for a levy: led by a general, on land, not in a settlement or fort, big
+// enough, not already marching. Each entry carries its tile for distance tests.
+local function fieldStacks(f) {
+    local out = []
+    for (local i = 0; i < f.armyCount; i++) {
+        local a = f.army(i)
+        if (a == null || a.isNavy || a.unitCount < LEVY_MIN_UNITS || a.tileX == null)
+            continue
+        local g = a.leader
+        if (g == null || g.isCrusading() || g.settlement != null || g.fort != null)
+            continue
+        out.append({ g = g, x = a.tileX, y = a.tileY })
+    }
+    return out
+}
+
+local function dist2(ax, ay, bx, by) {
+    return (ax - bx) * (ax - bx) + (ay - by) * (ay - by)
+}
+
+// Squared distance from a settlement to the nearest stack, or -1 when none is within reach.
+local function nearestStack(stacks, s, range) {
+    local best = -1
+    foreach (st in stacks) {
+        local d = dist2(st.x, st.y, s.tileX, s.tileY)
+        if (d <= range * range && (best < 0 || d < best))
+            best = d
+    }
+    return best
+}
+
+// Reach test for a target. AI: a levy stack must be in range. Human: always reachable.
+local function reachable(stacks, human, s, range) {
+    return human || nearestStack(stacks, s, range) >= 0
+}
+
+// The target one campaign would use now, or null.
+local function targetFor(c, ev, otto, stacks, human) {
+    if ("targets" in ev) {
+        foreach (rname in ev.targets) {
+            local rid = regionIdByName(rname)
+            if (rid < 0) {
+                say("campaign '" + ev.id + "': unknown region " + rname)
+                continue
+            }
+            local s = ::stratMap.region(rid).settlement
+            if (s != null && eligibleOwner(c, s.owner, otto) && reachable(stacks, human, s, LEVY_MAX_TILES))
+                return { s = s, rid = rid }
+        }
+        return null
+    }
+    // owners mode: bordering settlements of the listed owners, closest to a stack (or the capital)
+    local best = null
+    local bestD = -1
+    local cap = otto.capital
+    local n = ::stratMap.regionCount()
+    for (local rid = 0; rid < n; rid++) {
+        local s = ::stratMap.region(rid)?.settlement
+        if (s == null || s.owner == null || !listed(ev.owners, s.owner.name))
+            continue
+        if (!eligibleOwner(c, s.owner, otto) || !bordersFaction(rid, otto))
+            continue
+        local d = human ? (cap != null ? dist2(cap.tileX, cap.tileY, s.tileX, s.tileY) : 0)
+                        : nearestStack(stacks, s, LEVY_MAX_TILES)
+        if (d < 0)
+            continue
+        if (bestD < 0 || d < bestD) {
+            best = { s = s, rid = rid }
+            bestD = d
+        }
+    }
+    return best
+}
+
+local function due(c, ev) {
+    local last = counter("ottoman_evt_" + ev.id, 0)
+    if (last == 0)
+        return true
+    return ("repeat" in ev) && c.turnNumber - last >= ev.repeat
+}
+
+local function marchingCount(f) {
+    local n = 0
+    for (local i = 0; i < f.armyCount; i++) {
+        local a = f.army(i)
+        if (a != null && !a.isNavy && a.leader != null && a.leader.isCrusading())
+            n++
+    }
+    return n
+}
+
+// Join the nearest eligible stacks until maxArmies are marching.
+local function levy(f, target, maxArmies, range) {
+    local need = maxArmies - marchingCount(f)
+    if (need <= 0)
+        return 0
+    local cands = []
+    foreach (st in fieldStacks(f)) {
+        local d = dist2(st.x, st.y, target.tileX, target.tileY)
+        if (d <= range * range)
+            cands.append({ g = st.g, d = d })
+    }
+    cands.sort(@(a, b) a.d <=> b.d)
+    local joined = 0
+    foreach (cd in cands) {
+        if (joined >= need)
+            break
+        if (cd.g.joinJihad())
+            joined++
+    }
+    return joined
+}
+
+local function considerCampaigns(c, otto, jh) {
+    if (c.turnNumber < 1)
+        return                                   // the window trick needs startTurn - 1
+    if (c.turnNumber - counter("ottoman_jihad_last_end", -1000) < MIN_GAP_TURNS)
+        return
+    local human = isHuman(otto)
+    local stacks = human ? [] : fieldStacks(otto)
+    if (!human && stacks.len() == 0)
+        return                                   // nothing to send: the jihad would fail at once
+    local year = c.year
+
+    // collect, then neighbours first
+    local near = []
+    local far = []
+    foreach (ev in CAMPAIGNS) {
+        if (year < ev.from || year > ev.to || !due(c, ev))
+            continue
+        local t = targetFor(c, ev, otto, stacks, human)
+        if (t == null)
+            continue
+        if (bordersFaction(t.rid, otto))
+            near.append({ ev = ev, t = t })
+        else
+            far.append({ ev = ev, t = t })
+    }
+    local pick = near.len() > 0 ? near[0] : (far.len() > 0 ? far[0] : null)
+    if (pick == null)
+        return
+    local ev = pick.ev
+    local target = pick.t.s
+    if (math.rand() % 100 >= ev.chance)
+        return                                   // the picked campaign failed its roll this round
+
+    ::game.setEventCounter("ottoman_jihad_active", 1)   // before start: CrusadeCalled fires inside it
+    ::game.setEventCounter("invasion_owner", 1)
+    if (!jh.start(target, human ? JOIN_WINDOW_HUMAN : 1, null)) {
+        ::game.setEventCounter("ottoman_jihad_active", 0)
+        ::game.setEventCounter("invasion_owner", 0)
+        say("campaign '" + ev.id + "': engine refused start against " + target.name)
+        return
+    }
+    ::game.setEventCounter("ottoman_evt_" + ev.id, c.turnNumber)
+    local tier = near.len() > 0 ? "bordering" : "distant"
+    if (!human) {
+        local n = levy(otto, target, LEVY_ARMIES, LEVY_MAX_TILES)
+        jh.joinWindow = 0                        // close it: no one else can join from here on
+        jh.startTurn = c.turnNumber - 1
+        say("invasion '" + ev.id + "' against " + target.name + " (" + target.owner.name + ", "
+            + tier + "), year " + year + ", " + n + " armies sent")
+    }
+    else
+        say("invasion '" + ev.id + "' against " + target.name + " (" + target.owner.name + ", "
+            + tier + "), year " + year + ", player joins by hand")
+}
+
+// ---- tatar raids --------------------------------------------------------------------------------
+
+// A raid is a jihad against one random settlement of the raid factions. Nothing is scripted about
+// which town or when: every eligible, reachable candidate goes in, one is drawn at random, and the
+// whole thing only happens if the chance roll passes. The host is levied like a campaign host.
+local function considerRaid(c, tat, jh) {
+    if (c.turnNumber < 1)
+        return                                   // the window trick needs startTurn - 1
+    if (c.turnNumber - counter("ottoman_jihad_last_end", -1000) < MIN_GAP_TURNS)
+        return                                   // the slot rests after any invasion
+    if (c.turnNumber - counter("tatar_raid_last", -1000) < RAID_GAP)
+        return                                   // and raids are not back-to-back either
+    local year = c.year
+    if (year < RAID_FROM || year > RAID_TO)
+        return
+    local human = isHuman(tat)
+    local stacks = human ? [] : fieldStacks(tat)
+    if (!human && stacks.len() == 0)
+        return                                   // nothing to send: the jihad would fail at once
+
+    local cands = []
+    local n = ::stratMap.regionCount()
+    for (local rid = 0; rid < n; rid++) {
+        local s = ::stratMap.region(rid)?.settlement
+        if (s == null)
+            continue
+        local own = s.owner
+        if (own == null || !listed(RAID_FACTIONS, own.name))
+            continue
+        if (!eligibleOwner(c, own, tat) || !reachable(stacks, human, s, RAID_MAX_TILES))
+            continue
+        cands.append({ s = s, rid = rid })
+    }
+    if (cands.len() == 0)
+        return
+    if (math.rand() % 100 >= RAID_CHANCE)
+        return                                   // no raid this round
+
+    local pick = cands[math.rand() % cands.len()]
+    local target = pick.s
+    ::game.setEventCounter("ottoman_jihad_active", 1)   // before start: CrusadeCalled fires inside it
+    ::game.setEventCounter("invasion_owner", 2)
+    if (!jh.start(target, human ? JOIN_WINDOW_HUMAN : 1, null)) {
+        ::game.setEventCounter("ottoman_jihad_active", 0)
+        ::game.setEventCounter("invasion_owner", 0)
+        say("raid: engine refused start against " + target.name)
+        return
+    }
+    ::game.setEventCounter("tatar_raid_last", c.turnNumber)
+    if (!human) {
+        local n2 = levy(tat, target, RAID_ARMIES, RAID_MAX_TILES)
+        jh.joinWindow = 0                        // close it: no one else can join from here on
+        jh.startTurn = c.turnNumber - 1
+        say("raid against " + target.name + " (" + target.owner.name + "), year " + year
+            + ", " + n2 + " armies sent")
+    }
+    else
+        say("raid against " + target.name + " (" + target.owner.name + "), year " + year
+            + ", player joins by hand")
+}
+
+// The raid aftermath: the taken town goes to the slave faction, garrisoned, one turn after the
+// capture. Capture happens on the Tatar turn; the handover runs at the start of the next one, so
+// the sack resolves and the loot is banked first. Counters are consumed in one attempt: if the
+// town changed hands again in between, the handover is skipped.
+local function slaveFaction() {
+    if (S.slave != null && S.slave.valid)
+        return S.slave
+    for (local i = 0; i < ::game.factionCount(); i++) {
+        local f = ::game.faction(i)
+        if (f != null && f.name == SLAVE) {
+            S.slave = f
+            return f
+        }
+    }
+    return null
+}
+
+local function tryHandover(c) {
+    local rid = counter("raid_handover_region", -1)
+    if (rid < 0)
+        return
+    if (c.turnNumber < counter("raid_handover_due", 999999))
+        return
+    ::game.setEventCounter("raid_handover_region", -1)
+    ::game.setEventCounter("raid_handover_due", 0)
+    local s = ::stratMap.region(rid)?.settlement
+    if (s == null || !s.valid)
+        return
+    if (s.owner == null || s.owner.name != TATARS) {
+        say("raid aftermath skipped: " + s.name + " is no longer tatar")
+        return
+    }
+    local slave = slaveFaction()
+    if (slave == null) {
+        say("raid aftermath skipped: no slave faction found")
+        return
+    }
+    s.owner = slave                              // real capture path: garrison evacuated, triggers fire
+    try {
+        s.createGarrisonArmy()
+    }
+    catch (err) {
+        println("invasions: FAILED (createGarrisonArmy on " + s.name + ") - " + err)
+    }
+    say("raid aftermath: " + s.name + " sacked and left to the rebels")
+}
+
+// ---- triggers -----------------------------------------------------------------------------------
+
+// Once per round, on each program's own faction turn: hand over a sacked raid target, top up the
+// running invasion if it is this program's, or call the next one.
+::events.on("FactionTurnStart", function(e) {
+    try {
+        local f = e.faction
+        if (f == null || f.settlementCount <= 0)
+            return
+        if (!(f.name in PROGRAMS))
+            return
+        local prog = PROGRAMS[f.name]
+        local c = ::game.campaign()
+        local jh = c.jihad
+        if (jh == null)
+            return
+        if (f.name == TATARS)
+            tryHandover(c)
+        if (jh.target != null) {
+            if (ours() && invasionOwner() == prog.id && !isHuman(f)) {
+                local n = levy(f, jh.target, prog.armies, prog.range)
+                if (n > 0)
+                    say("reinforced the " + prog.label + " of " + jh.target.name + " with " + n + " armies")
+            }
+            return
+        }
+        //2026-12-07 slot-clear end detection: CrusadeEnds only fires on success (outcome 1); failed
+        // or cancelled invasions clear the slot silently, so the end is recorded here whenever the
+        // active counter still claims ours but no jihad is running.
+        if (ours()) {
+            ::game.setEventCounter("ottoman_jihad_active", 0)
+            ::game.setEventCounter("invasion_owner", 0)
+            ::game.setEventCounter("ottoman_jihad_last_end", c.turnNumber)
+            say("invasion ended (slot clear), turn " + c.turnNumber)
+        }
+        if (f.name == OTTOMAN)
+            considerCampaigns(c, f, jh)
+        else
+            considerRaid(c, f, jh)
+    }
+    catch (err) {
+        println("invasions: FAILED (FactionTurnStart) - " + err)
+    }
+})
+
+// Fires for crusades AND jihads, from inside start(). Mark a foreign jihad for cancelling.
+::events.on("CrusadeCalled", function(e) {
+    try {
+        local c = ::game.campaign()
+        local jh = c.jihad
+        if (jh == null || jh.target == null || ours())
+            return
+        if (jh.startTurn != c.turnNumber)
+            return                               // a crusade was called; the running jihad is older
+        S.cancel = true
+        say("native jihad against " + jh.target.name + " will be cancelled")
+    }
+    catch (err) {
+        println("invasions: FAILED (CrusadeCalled) - " + err)
+    }
+})
+
+// Fires for crusades AND jihads. Only act when the jihad slot is actually empty now.
+::events.on("CrusadeEnds", function(e) {
+    try {
+        local c = ::game.campaign()
+        local jh = c.jihad
+        if (jh == null || jh.target != null || !ours())
+            return
+        ::game.setEventCounter("ottoman_jihad_active", 0)
+        ::game.setEventCounter("invasion_owner", 0)
+        ::game.setEventCounter("ottoman_jihad_last_end", c.turnNumber)
+        say("invasion ended, outcome " + jh.outcome + " (1 success, 2 failure, 3 cancelled)")
+    }
+    catch (err) {
+        println("invasions: FAILED (CrusadeEnds) - " + err)
+    }
+})
+
+// 2026-12-08: a raid host took its target. Schedule the handover: on the next Tatar turn the town
+// goes to the slave faction. Campaign captures (owner 1) keep the town, as before.
+::events.on("ArmyTakesCrusadeTarget", function(e) {
+    try {
+        if (!ours() || invasionOwner() != 2)
+            return
+        local s = null
+        if ("settlement" in e)
+            s = e.settlement
+        else if ("targetSettlement" in e)
+            s = e.targetSettlement
+        if (s == null || !s.valid)
+            return
+        local c = ::game.campaign()
+        ::game.setEventCounter("raid_handover_region", s.regionId)
+        ::game.setEventCounter("raid_handover_due", c.turnNumber + 1)
+        say("raid took " + s.name + ": it will be left to the rebels")
+    }
+    catch (err) {
+        println("invasions: FAILED (ArmyTakesCrusadeTarget) - " + err)
+    }
+})
+
+// The cancel runs one frame later, so the engine finishes start() (and its message) first.
+::events.on("campaignTick", function(...) {
+    if (!S.cancel)
+        return
+    S.cancel = false
+    try {
+        local jh = ::game.campaign().jihad
+        if (jh != null && jh.target != null && !ours()) {
+            local name = jh.target.name
+            jh.stop(3)
+            say("cancelled native jihad against " + name)
+        }
+    }
+    catch (err) {
+        println("invasions: FAILED (cancel) - " + err)
+    }
+})
+
+println("invasions: ready (" + CAMPAIGNS.len() + " ottoman campaigns, tatar raids "
+    + RAID_FROM + "-" + RAID_TO + ")")

@@ -1,0 +1,324 @@
+; descr_toggles_ex.txt - player-selectable data configurations
+;
+; Each 'section' names a game feature that can load one of several interchangeable data files.
+; The configurations of a section become the entries of a dropdown in the options menus.
+;
+;   section <SECTION_NAME>
+;   {
+;       enabled <true|false>    ; true: players choose any configuration from the menus.
+;                               ; false: the dropdown shows the default, greyed out; it is always used.
+;       default <name>          ; the configuration used until a player chooses another, and the
+;                               ; base a configuration falls back to (see below). An unknown name
+;                               ; uses the classic configuration.
+;
+;       configuration <name>    ; a unique name (not case sensitive); the player's choice is saved
+;       {                       ; by this name, so renaming one resets players to the default
+;           <role> <filename>   ; one line per data file the configuration replaces; the roles
+;                               ; depend on the section (see below). Paths are relative to the
+;                               ; data folder (a mod's data first)
+;           <setting> <value>   ; a setting of this configuration, for sections that have them
+;                               ; (see below). A setting it leaves out takes its classic value;
+;                               ; settings are not taken from the default configuration
+;           text <KEY>          ; menu_english.txt key shown in the dropdown; the name if omitted
+;       }
+;   }
+;
+; A configuration need not name every role: a role it leaves out uses the default configuration's
+; file, and failing that the section's built-in file. Configurations without any file, or with a
+; duplicate name, are skipped (see the log); unknown roles are ignored. A section with no usable
+; configuration, a missing section or a missing file falls back to the built-in behaviour of that
+; feature, and its dropdown and label are hidden.
+;
+; Every section must have a configuration named 'classic' (normally the built-in files); a section
+; without one is ignored. The toggles only take effect when descr_caps_ex.txt sets
+; 'enable_file_toggles true'. Without it (the default, so a mod without its own descr_caps_ex.txt
+; keeps its files) every section uses its classic configuration, shown greyed out in the menus
+; (CAMPAIGN_SEA uses classic, ARMY_SIZE uses 20). UI is the exception, see below.
+;
+; The choice-only sections (UI, ARMY_SIZE, CAMPAIGN_SEA) name no data files. They list 'option'
+; blocks instead of configurations, and the game fixes the option names because it acts on them:
+;
+;       option <name>           ; one of the section's options (see below); an unknown one is
+;       {                       ; skipped (see the log)
+;           text <KEY>          ; menu_english.txt key shown in the dropdown; the game's own if omitted
+;       }
+;
+; List every option of the section, in any order (the dropdown keeps the game's order). A missing
+; option is added with the game's own text (see the log). 'default' names an option; it is used
+; until a player picks another.
+;
+; Sections
+; --------
+; AERIAL_MAP        campaign map terrain.
+;                   Dropdown: Options > Extended Options and the in-campaign Extended Options;
+;                   changing it in a campaign reloads the terrain straight away.
+;   ground_types    ground art: a descr_aerial_map_ground_types-style file. Every configuration
+;                   other than the default falls back to the default's art for any texture
+;                   missing on disk and for any climate it does not describe.
+;                   Built-in: descr_aerial_map_ground_types.txt
+;   tile_models     tile models: a descr_aerial_map_tile_models-style file. It must keep the
+;                   tile_set and link names of the original file (the game looks models up by
+;                   them); an unusable file falls back to the default's.
+;                   Built-in: descr_aerial_map_tile_models.txt
+;
+; AERIAL_MAP_DETAILS  the HD campaign map. Its configurations name no data files, only settings;
+;                   a configuration needs no line at all ('classic' sets none: everything classic).
+;                   Independent of AERIAL_MAP (any art set with or without the HD map).
+;                   Dropdown: Options > Extended Options and the in-campaign Extended Options;
+;                   changing it in a campaign reloads the terrain straight away.
+;   Settings:
+;   lines           smooth = region borders drawn as smooth curves shared by both regions (each
+;                   side in its owner's colours, down the middle of a river they follow) and roads
+;                   as smooth curves (no more staircases, no junction squares). Classic: classic.
+;   terrain         procedural = mountains and hills made from the map itself instead of the tile
+;                   models: ridged relief as tall as the model it replaces, running along the
+;                   chain. Display only, gameplay never sees it. Rivers drawn as smooth ribbons. Classic:
+;                   classic.
+;   labels          hd = settlement labels on the game's own plates, in its own lettering, as
+;                   descr_settlement_labels_ex.txt describes them (a prototype). Without that
+;                   file or its art: classic. Classic: classic.
+;   realm_names     on = the realm names (each realm's name written across its land, fading in as
+;                   the camera rises) show on the normal map too, not only in the political and
+;                   diplomatic map modes. Font: map_names in descr_font_db.txt. Default: off.
+;
+; BATTLE_TERRAIN    battle map terrain.
+;                   Dropdown: Options > Extended Options and the in-campaign Extended Options;
+;                   a change applies from the next battle.
+;   geography       ground textures and climates: a descr_geography-style file. Its binary cache
+;                   is the same name with .db (descr_geography_ex.txt -> descr_geography_ex.db).
+;                   A missing or unusable file falls back to descr_geography_new.txt, drawn with
+;                   the classic configuration's settings (see the log).
+;                   Built-in: descr_geography_new.txt
+;   Settings - how the ground textures of the configuration are drawn (the log lists the values
+;   in effect at every terrain load):
+;   tiling          how often a ground texture repeats, 1-5. 1 = classic; each step up tiles it 4x
+;                   more (2x along each axis): 2 = 4x, 3 = 16x. E.g. at 2 one 1024x1024 texture
+;                   covers the ground like a 1024x1024 made of 4x the same 512x512 at 1.
+;                   A texture can override this with a "tiling" line in the .txt of the same name
+;                   next to its micro texture (grass_micro.tga -> grass_micro.txt), 0.0-64.0, how
+;                   often it repeats along each axis: 1.0 = classic, 2.0 = like level 2,
+;                   4.0 = level 3, 8.0 = level 4, 16.0 = level 5, 0.5 = twice as big as classic;
+;                   0 or no line = this setting. E.g. "tiling 3.0". Re-read at every battle load,
+;                   so a battle restart applies edits. Classic: 1.
+;   anti_tiling     true = break up the visible repeat of the ground textures when zoomed out (each
+;                   patch of ground uses its own random offset, blended softly where patches meet),
+;                   false = plain repeat. Classic: false.
+;   smooth_blend    width in metres (0-128) over which neighbouring ground types blend into each
+;                   other along meandering edges, each texture's own detail (blades, stones)
+;                   deciding which one shows through instead of a cross-fade.
+;                   0 = the blocky 8 m terrain-post grid blend. Classic: 0.
+;   normal_strength how much of a ground texture's normal map (its pbrn texture) is applied,
+;                   0.0 (flat ground; the pbr mask still applies) to 1.0 (full). Classic: 1.0.
+;   far_tiling      the tiling level (same 1-5 scale) distant ground fades to. Fine tiling turns
+;                   into a flat smear far away (the repeat gets smaller than a pixel), so the
+;                   ground fades to this coarser tiling with distance. 0 = off (tiling at every
+;                   distance); only has an effect below tiling. Costs a second texture lookup per
+;                   ground type inside the fade. Classic: 0.
+;   far_tiling_range  start and end of that fade, metres from the camera. Classic: 150 600.
+;   macro_colour  geography sets other than descr_geography_new.txt only: how much of the classic
+;                   descr_geography_new.txt macro texture's colour variation is laid over each
+;                   ground texture, at the classic macro texture's own (large) scale, 0.0-1.0.
+;                   Shifts the colour only (greener and browner patches), never the brightness; see
+;                   brightness_noise for that. Each texture is paired with the classic texture of
+;                   the same climate, season and ground type; a climate the classic file lacks gets
+;                   none. Classic: 0.
+;   brightness_noise  how much the ground's brightness varies in large soft patches (roughly
+;                   150 m and 40 m across), fixed in place on the map: the ground is brightened or
+;                   darkened by up to this much, 0.0-0.5. Works on any geography set. Classic: 0.
+;
+; BATTLE_WATER      battle water.
+;                   Dropdown: Options > Extended Options and the in-campaign Extended Options;
+;                   a change applies at once (the water never changes under a running battle).
+;   water           the water surface: a descr_water_ex-style file for the modern water, or
+;                   'none' for the classic water. A missing file falls back to the classic water
+;                   (see the log). In single player the file is reloaded when saved, also
+;                   mid-battle; in multiplayer battles it is fixed, and every player needs the
+;                   same water configuration and file (they are part of the multiplayer data
+;                   check, with descr_underwater.txt).
+;                   Built-in: none
+;   effects         the interactive effects of the modern water (ripples, foam trails, splashes):
+;                   a descr_water_effects_ex-style file, reloaded when saved (visual only, so
+;                   also in multiplayer). Without it the original effects show; the classic
+;                   water never uses it.
+;                   Built-in: descr_water_effects_ex.txt
+;
+; UI                interface style. A choice-only section: it names no data files (the choice is
+;                   saved in the preferences). Options: rescaled (the classic interface on a
+;                   bigger, screen-shaped canvas), classic, hd. Without enable_file_toggles, or
+;                   when a mod's own file has no UI section, the dropdown offers classic (the
+;                   default) and rescaled, but not hd. Dropdown: Options > Extended Options and the
+;                   in-game Extended Options (campaign and battle, also in multiplayer).
+;
+; ARMY_SIZE         army-size mode. A choice-only section (no data files). Without
+;                   enable_file_toggles it is locked on 20. Options: 20 (20 everywhere),
+;                   20_40 (20 on the campaign, up to 40 in a large battle), 40 (40 everywhere).
+;                   Dropdown: Options > Extended Options only (multiplayer games pick their army
+;                   size when hosting).
+;
+; CAMPAIGN_SEA      campaign map sea. A choice-only section (no data files). Without
+;                   enable_file_toggles it is locked on classic. Options: classic (the classic
+;                   sea), pbr (the PBR sea: normal-mapped waves with calm and rough patches and a
+;                   Fresnel reflection of a sky light probe with sun glitter, lit per pixel).
+;                   The PBR sea needs data/terrain/aerial_map/sea/pbr_waves_normal.tga.dds and
+;                   pbr_sky_probe.tga.dds (a mod can ship its own); without them the classic sea
+;                   is drawn. Its water colour is pbr_water_surface.tga when the map folder that
+;                   holds the water_surface.tga in use also has one, else water_surface.tga; the
+;                   classic sea always uses water_surface.tga. Rivers keep the classic water.
+;                   Purely visual. Dropdown: Options > Extended Options and the in-campaign
+;                   Extended Options (also in multiplayer); a change on the campaign map applies
+;                   at once.
+;
+; Where each dropdown shows is fixed by the game, not by this file.
+;
+; A mod without its own descr_toggles_ex.txt inherits this one. Its 'classic' still reads the mod's
+; own built-in files (its own descr_aerial_map_ground_types.txt, ...); the other configurations read
+; the files they name, the mod's copy first. A mod with its own descr_geography_new.txt keeps it over an
+; inherited descr_geography_ex.txt. Ship your own descr_toggles_ex.txt to describe your own sets.
+
+section AERIAL_MAP
+{
+	enabled true
+	default classic
+
+	configuration classic
+	{
+		ground_types	descr_aerial_map_ground_types.txt
+		tile_models		descr_aerial_map_tile_models.txt
+		text			UI_TOGGLE_CLASSIC
+	}
+
+	configuration enhanced
+	{
+		ground_types	descr_aerial_map_ground_types_ex.txt
+		tile_models		descr_aerial_map_tile_models_ex.txt
+		text			UI_TOGGLE_ENHANCED
+	}
+}
+
+section AERIAL_MAP_DETAILS
+{
+	enabled true
+	default enhanced
+
+	configuration classic
+	{
+		text			UI_TOGGLE_CLASSIC
+	}
+
+	configuration enhanced
+	{
+		lines			smooth
+		terrain			procedural
+		labels			hd
+		realm_names		on
+		text			UI_TOGGLE_ENHANCED
+	}
+}
+
+section BATTLE_TERRAIN
+{
+	enabled true
+	default classic
+
+	configuration classic
+	{
+		geography		descr_geography_new.txt
+		text			UI_TOGGLE_CLASSIC
+	}
+
+	; not implemented by default!
+	; configuration enhanced
+	; {
+		; geography		descr_geography_new_ex.txt
+		; tiling			4
+		; anti_tiling		true
+		; smooth_blend	10
+		; normal_strength	0.5
+		; far_tiling		0
+		; far_tiling_range	150 600
+		; macro_colour	1
+		; brightness_noise	0.1
+		; text			UI_TOGGLE_ENHANCED
+	; }
+}
+
+section BATTLE_WATER
+{
+	enabled true
+	default enhanced
+
+	configuration classic
+	{
+		water			none
+		text			UI_TOGGLE_CLASSIC
+	}
+
+	configuration enhanced
+	{
+		water			descr_water_ex.txt
+		effects			descr_water_effects_ex.txt
+		text			UI_TOGGLE_ENHANCED
+	}
+}
+
+; UI and ARMY_SIZE are choice-only: they name no data files (the player's choice is saved in the
+; preferences) and list 'option' blocks. List every option. Without enable_file_toggles ARMY_SIZE
+; is locked on 20, and UI offers classic (the default) and rescaled but not hd.
+
+section UI
+{
+	enabled true
+	default classic
+
+	option classic
+	{
+		text			UI_TOGGLE_CLASSIC
+	}
+
+	option rescaled
+	{
+		text			UI_TOGGLE_RESCALED
+	}
+
+	option hd
+	{
+		text			UI_TOGGLE_HD
+	}
+}
+
+section ARMY_SIZE
+{
+	enabled true
+	default 40
+
+	option 20
+	{
+		text			UI_ARMY_SIZE_20
+	}
+
+	option 20_40
+	{
+		text			UI_ARMY_SIZE_20_40
+	}
+
+	option 40
+	{
+		text			UI_ARMY_SIZE_40
+	}
+}
+
+section CAMPAIGN_SEA
+{
+	enabled true
+	default pbr
+
+	option classic
+	{
+		text			UI_TOGGLE_CLASSIC
+	}
+
+	option pbr
+	{
+		text			UI_CAMPAIGN_SEA_PBR
+	}
+}

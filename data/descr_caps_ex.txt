@@ -2,6 +2,13 @@
 ;
 ; Engine feature toggles which can't be enabled transparently. Mods that don't ship this file get safe defaults so nothing breaks silently.
 
+; true = the player-selectable data sets of descr_toggles_ex.txt (campaign terrain, HD map details,
+; campaign sea, battle water/terrain, UI, army size) show in Options > Extended Options and use
+; their defaults. false/absent = every section locked on its classic configuration.
+; The mod inherits the base game's descr_toggles_ex.txt (AERIAL_MAP enhanced, AERIAL_MAP_DETAILS
+; enhanced, CAMPAIGN_SEA pbr) unless it ships its own.
+enable_file_toggles  true
+
 
 ; where sea trade fleet count comes from:
 ;   port_level   = port building level (original non-Kingdoms behaviour)
