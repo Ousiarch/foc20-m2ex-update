@@ -33012,6 +33012,16 @@ traits		LoyaltyStarter 1 , ReligionStarter 1
 army
 unit		Awlad al-Nas			exp 0 armour 0 weapon_lvl 0
 
+;2026-12-08 starting Mamluk fleet off the Egyptian coast - mix of small and big ships
+character	Nauruz al_Iskandari, admiral, male, age 40, x 394, y 74
+traits 		Sailor 1
+army
+unit		light galley			exp 0 armour 0 weapon_lvl 0
+unit		galley			exp 0 armour 0 weapon_lvl 0
+unit		galley			exp 0 armour 0 weapon_lvl 0
+unit		heavy galley			exp 0 armour 0 weapon_lvl 0
+unit		gun galley			exp 0 armour 0 weapon_lvl 0
+
 character	Baktamur, general, male, age 35, x 401, y 55
 traits		LoyaltyStarter 1 , ReligionStarter 1
 army
