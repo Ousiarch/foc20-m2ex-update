@@ -81,9 +81,9 @@ outlive tatars
 
 tatars
 hold_regions Qirim_Region Ozu-Cale_Region Caffa_Region Azov_Region Sarai_Berke_Region Cetatea_Alba_Region Chilia_Region Suceava_Region Kamianets_Region Targoviste_Region
-take_regions 40
+take_regions 80
 short_campaign hold_regions Qirim_Region Ozu-Cale_Region Caffa_Region Azov_Region Cetatea_Alba_Region Sarai_Berke_Region
-take_regions 20
+take_regions 40
 outlive horde
 
 ; ── GREEK / AEGEAN ──────────────────────────────────────────────────────────────
@@ -227,16 +227,16 @@ outlive georgia
 
 circassia
 hold_regions Tuapse_Region Anapa_Region Matrega_Region Kopa_Region Shanjir_Region Kabardia_Region Karachay_Region Caffa_Region Azov_Region Sarai_Berke_Region
-take_regions 25
+take_regions 80
 short_campaign hold_regions Tuapse_Region Anapa_Region Matrega_Region Kopa_Region Shanjir_Region Kabardia_Region
-take_regions 10
+take_regions 40
 outlive horde
 
 horde
 hold_regions Sarai_Berke_Region Astrakhan_Region Saray_Region Azov_Region Qirim_Region Caffa_Region Tavan_Region Kalmius_Region Ozu-Cale_Region Cetatea_Alba_Region Kyiv_Region
-take_regions 50
+take_regions 80
 short_campaign hold_regions Sarai_Berke_Region Astrakhan_Region Saray_Region Azov_Region Qirim_Region Caffa_Region Tavan_Region
-take_regions 20
+take_regions 40
 outlive tatars
 
 ; ── LEVANT / ISLAMIC ────────────────────────────────────────────────────────────
@@ -264,51 +264,51 @@ outlive hafsids
 
 touggourt
 hold_regions Touggourt_Region Souf_Region Biskra_Region Chott_Melrhir_Region
-take_regions 20
+take_regions 80
 short_campaign hold_regions Touggourt_Region Souf_Region Biskra_Region
-take_regions 10
+take_regions 40
 outlive hafsids
 
 dabbab
 hold_regions Gharyan_Region Jefara_Pastures_Region Nalout_Region Tarabulis_Region Ghadamis_Region
-take_regions 20
+take_regions 80
 short_campaign hold_regions Gharyan_Region Jefara_Pastures_Region Nalout_Region Tarabulis_Region
-take_regions 10
+take_regions 40
 outlive hafsids
 
 al_fadl
 hold_regions Tadmur_Region Hauran_Region Homs_Region Hama_Region
-take_regions 20
+take_regions 80
 short_campaign hold_regions Tadmur_Region Hauran_Region Homs_Region
-take_regions 10
+take_regions 40
 outlive mamluks
 
 banu_uqba
 hold_regions Tabuk_Region Maan_Region Al_Karak_Region Aqaba_Region
-take_regions 15
+take_regions 80
 short_campaign hold_regions Tabuk_Region Maan_Region Al_Karak_Region
-take_regions 8
+take_regions 40
 outlive mamluks
 
 awlad_sulaym
 hold_regions Barqa_Region Derna_Region Jebel_Akhdar_Region Surte_Region Alexandria_Region
-take_regions 20
+take_regions 80
 short_campaign hold_regions Barqa_Region Derna_Region Jebel_Akhdar_Region Surte_Region
-take_regions 10
+take_regions 40
 outlive mamluks
 
 hawwara
 hold_regions Bahariya_Oasis_Region Al_Farafra_Oasis_Region Siwa_Oasis_Region Al_Fayyum_Region Damanhur_Region
-take_regions 20
+take_regions 80
 short_campaign hold_regions Bahariya_Oasis_Region Al_Farafra_Oasis_Region Siwa_Oasis_Region
-take_regions 10
+take_regions 40
 outlive mamluks
 
 al_mughamis
 hold_regions Al_Bataih_Region Al_Taff_Region Kut_Region Hillah_Region
-take_regions 20
+take_regions 80
 short_campaign hold_regions Al_Bataih_Region Al_Taff_Region Kut_Region
-take_regions 10
+take_regions 40
 outlive qara_qoyunlu aq_qoyunlu
 
 ; ── ITALY ───────────────────────────────────────────────────────────────────────
