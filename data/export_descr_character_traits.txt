@@ -40412,7 +40412,7 @@ Trigger AIHealthofBesieged
 
 ;------------------------------------------
 Trigger PlayerHealthofPlagued
- WhenToTest CharacterTurnEnd
+ WhenToTest CharacterTurnEndInSettlement
 
  Condition EndedInSettlement
        and SettlementHasPlague
@@ -40424,7 +40424,7 @@ Trigger PlayerHealthofPlagued
 
 ;------------------------------------------
 Trigger AIHealthofPlagued
- WhenToTest CharacterTurnEnd
+ WhenToTest CharacterTurnEndInSettlement
 
  Condition EndedInSettlement
        and SettlementHasPlague
@@ -40526,7 +40526,7 @@ Trigger AINaturalHealthImprove
 
 ;------------------------------------------
 Trigger PlayerDeathlyUnhealthyTownPerson
- WhenToTest CharacterTurnEnd
+ WhenToTest CharacterTurnEndInSettlement
 
  Condition EndedInSettlement
        and not IsUnderSiege
@@ -40542,7 +40542,7 @@ Trigger PlayerDeathlyUnhealthyTownPerson
 
 ;------------------------------------------
 Trigger AIDeathlyUnhealthyTownPerson
- WhenToTest CharacterTurnEnd
+ WhenToTest CharacterTurnEndInSettlement
 
  Condition EndedInSettlement
        and not IsUnderSiege
@@ -40558,7 +40558,7 @@ Trigger AIDeathlyUnhealthyTownPerson
 
 ;------------------------------------------
 Trigger PlayerVeryUnhealthyTownPerson
- WhenToTest CharacterTurnEnd
+ WhenToTest CharacterTurnEndInSettlement
 
  Condition EndedInSettlement
        and not IsUnderSiege
@@ -40574,7 +40574,7 @@ Trigger PlayerVeryUnhealthyTownPerson
 
 ;------------------------------------------
 Trigger AIVeryUnhealthyTownPerson
- WhenToTest CharacterTurnEnd
+ WhenToTest CharacterTurnEndInSettlement
 
  Condition EndedInSettlement
        and not IsUnderSiege
@@ -40590,7 +40590,7 @@ Trigger AIVeryUnhealthyTownPerson
 
 ;------------------------------------------
 Trigger UnhealthyTownPerson
- WhenToTest CharacterTurnEnd
+ WhenToTest CharacterTurnEndInSettlement
 
  Condition EndedInSettlement
        and not IsUnderSiege
@@ -40605,7 +40605,7 @@ Trigger UnhealthyTownPerson
 
 ;------------------------------------------
 Trigger HealthofCleanTownPerson
- WhenToTest CharacterTurnEnd
+ WhenToTest CharacterTurnEndInSettlement
 
  Condition EndedInSettlement
        and not IsUnderSiege
@@ -40618,7 +40618,7 @@ Trigger HealthofCleanTownPerson
 
 ;------------------------------------------
 Trigger HealthofCleanTownPerson2
- WhenToTest CharacterTurnEnd
+ WhenToTest CharacterTurnEndInSettlement
 
  Condition EndedInSettlement
        and not IsUnderSiege
@@ -40631,7 +40631,7 @@ Trigger HealthofCleanTownPerson2
 
 ;------------------------------------------
 Trigger HealthofTreatedTownPerson
- WhenToTest CharacterTurnEnd
+ WhenToTest CharacterTurnEndInSettlement
 
  Condition EndedInSettlement
        and not IsUnderSiege
@@ -40644,7 +40644,7 @@ Trigger HealthofTreatedTownPerson
 
 ;------------------------------------------
 Trigger HealthofTreatedTownPerson2
- WhenToTest CharacterTurnEnd
+ WhenToTest CharacterTurnEndInSettlement
 
  Condition EndedInSettlement
        and not IsUnderSiege
@@ -41466,7 +41466,7 @@ Trigger King_GreekEducated2
 
 ;--------------------------------------------
 Trigger King_HigherEducation
- WhenToTest CharacterTurnEnd
+ WhenToTest CharacterTurnEndInSettlement
 
  Condition IsFactionLeader
        and EndedInSettlement
@@ -41998,7 +41998,7 @@ Trigger sitting_around_town_vnv_trigger
 
 ;------------------------------------------
 Trigger sitting_around_town_with_taverns
-    WhenToTest CharacterTurnEnd
+    WhenToTest CharacterTurnEndInSettlement
     Condition EndedInSettlement
           and RemainingMPPercentage = 100
           and SettlementBuildingExists >= brothel
@@ -42011,7 +42011,7 @@ Trigger sitting_around_town_with_taverns
 
 ;------------------------------------------
 Trigger sitting_around_town_with_taverns_major
-    WhenToTest CharacterTurnEnd
+    WhenToTest CharacterTurnEndInSettlement
     Condition EndedInSettlement
           and RemainingMPPercentage = 100
           and SettlementBuildingExists = pleasure_palace
@@ -42022,7 +42022,7 @@ Trigger sitting_around_town_with_taverns_major
 
 ;------------------------------------------
 Trigger sitting_around_town_with_jousting
-    WhenToTest CharacterTurnEnd
+    WhenToTest CharacterTurnEndInSettlement
     Condition IsGeneral
           and EndedInSettlement
           and RemainingMPPercentage = 100
@@ -42032,7 +42032,7 @@ Trigger sitting_around_town_with_jousting
 
 ;------------------------------------------
 Trigger sitting_around_town_with_racing
-    WhenToTest CharacterTurnEnd
+    WhenToTest CharacterTurnEndInSettlement
     Condition IsGeneral
           and EndedInSettlement
           and RemainingMPPercentage = 100
@@ -42042,7 +42042,7 @@ Trigger sitting_around_town_with_racing
 
 ;------------------------------------------
 Trigger sitting_around_town_with_banks
-    WhenToTest CharacterTurnEnd
+    WhenToTest CharacterTurnEndInSettlement
     Condition IsGeneral
           and EndedInSettlement
           and RemainingMPPercentage = 100
@@ -42052,7 +42052,7 @@ Trigger sitting_around_town_with_banks
 
 ;------------------------------------------
 Trigger sitting_around_town_with_docks
-    WhenToTest CharacterTurnEnd
+    WhenToTest CharacterTurnEndInSettlement
     Condition IsGeneral
           and EndedInSettlement
           and RemainingMPPercentage = 100
@@ -42122,7 +42122,7 @@ Trigger sitting_around_town_with_avignonchurch_castle
 
 ;------------------------------------------
 Trigger sitting_around_town_with_islammosque
-    WhenToTest CharacterTurnEnd
+    WhenToTest CharacterTurnEndInSettlement
     Condition IsGeneral
           and EndedInSettlement
           and RemainingMPPercentage = 100
@@ -42134,7 +42134,7 @@ Trigger sitting_around_town_with_islammosque
 
 ;------------------------------------------
 Trigger sitting_around_town_with_islammosque_castle
-    WhenToTest CharacterTurnEnd
+    WhenToTest CharacterTurnEndInSettlement
     Condition IsGeneral
           and EndedInSettlement
           and RemainingMPPercentage = 100
@@ -42144,7 +42144,7 @@ Trigger sitting_around_town_with_islammosque_castle
 
 ;------------------------------------------
 Trigger sitting_around_town_with_iconart
-    WhenToTest CharacterTurnEnd
+    WhenToTest CharacterTurnEndInSettlement
     Condition IsGeneral
           and EndedInSettlement
           and RemainingMPPercentage = 100
@@ -42155,7 +42155,7 @@ Trigger sitting_around_town_with_iconart
 
 ;------------------------------------------
 Trigger sitting_around_town_with_academia
-    WhenToTest CharacterTurnEnd
+    WhenToTest CharacterTurnEndInSettlement
     Condition IsGeneral
           and EndedInSettlement
           and RemainingMPPercentage = 100
@@ -42166,7 +42166,7 @@ Trigger sitting_around_town_with_academia
 
 ;------------------------------------------
 Trigger sitting_around_town_with_paper
-    WhenToTest CharacterTurnEnd
+    WhenToTest CharacterTurnEndInSettlement
     Condition IsGeneral
           and EndedInSettlement
           and RemainingMPPercentage = 100
@@ -42176,7 +42176,7 @@ Trigger sitting_around_town_with_paper
 
 ;------------------------------------------
 Trigger sitting_around_town_with_hospital
-    WhenToTest CharacterTurnEnd
+    WhenToTest CharacterTurnEndInSettlement
     Condition IsGeneral
           and EndedInSettlement
           and RemainingMPPercentage = 100
@@ -42199,7 +42199,7 @@ Trigger sitting_around_town_with_hospital
 
 ;------------------------------------------
 Trigger sitting_around_town_with_no_justice
-    WhenToTest CharacterTurnEnd
+    WhenToTest CharacterTurnEndInSettlement
     Condition IsGeneral
           and EndedInSettlement
           and RemainingMPPercentage = 100
@@ -42211,7 +42211,7 @@ Trigger sitting_around_town_with_no_justice
 
 ;------------------------------------------
 Trigger sitting_around_town_with_townhall_major
-    WhenToTest CharacterTurnEnd
+    WhenToTest CharacterTurnEndInSettlement
     Condition IsGeneral
           and EndedInSettlement
           and RemainingMPPercentage = 100
@@ -42221,7 +42221,7 @@ Trigger sitting_around_town_with_townhall_major
 
 ;------------------------------------------
 Trigger sitting_around_town_with_university
-    WhenToTest CharacterTurnEnd
+    WhenToTest CharacterTurnEndInSettlement
     Condition IsGeneral
           and EndedInSettlement
           and RemainingMPPercentage = 100
@@ -42232,7 +42232,7 @@ Trigger sitting_around_town_with_university
 
 ;------------------------------------------
 Trigger sitting_around_town_with_castle_academia
-    WhenToTest CharacterTurnEnd
+    WhenToTest CharacterTurnEndInSettlement
     Condition IsGeneral
           and EndedInSettlement
           and RemainingMPPercentage = 100
@@ -42242,7 +42242,7 @@ Trigger sitting_around_town_with_castle_academia
 
 ;------------------------------------------
 Trigger sitting_around_town_with_castle_barracks
-    WhenToTest CharacterTurnEnd
+    WhenToTest CharacterTurnEndInSettlement
     Condition IsGeneral
           and EndedInSettlement
           and RemainingMPPercentage = 100
@@ -42252,7 +42252,7 @@ Trigger sitting_around_town_with_castle_barracks
 
 ;------------------------------------------
 Trigger sitting_around_town_with_city_barracks
-    WhenToTest CharacterTurnEnd
+    WhenToTest CharacterTurnEndInSettlement
     Condition IsGeneral
           and EndedInSettlement
           and RemainingMPPercentage = 100
@@ -42262,7 +42262,7 @@ Trigger sitting_around_town_with_city_barracks
 
 ;------------------------------------------
 Trigger sitting_around_town_with_city_siege
-    WhenToTest CharacterTurnEnd
+    WhenToTest CharacterTurnEndInSettlement
     Condition IsGeneral
           and EndedInSettlement
           and RemainingMPPercentage = 100
@@ -42272,7 +42272,7 @@ Trigger sitting_around_town_with_city_siege
 
 ;------------------------------------------
 Trigger sitting_around_town_with_castle_siege
-    WhenToTest CharacterTurnEnd
+    WhenToTest CharacterTurnEndInSettlement
     Condition IsGeneral
           and EndedInSettlement
           and RemainingMPPercentage = 100
@@ -42282,7 +42282,7 @@ Trigger sitting_around_town_with_castle_siege
 
 ;------------------------------------------
 Trigger sitting_around_academic_free_settlement
-    WhenToTest CharacterTurnEnd
+    WhenToTest CharacterTurnEndInSettlement
     Condition IsGeneral
           and EndedInSettlement
           and RemainingMPPercentage = 100
@@ -43365,7 +43365,7 @@ Trigger achievement_destroyed_faction
 
 ;------------------------------------------
 Trigger luxurious_lifestyle_inns
-    WhenToTest CharacterTurnEnd
+    WhenToTest CharacterTurnEndInSettlement
     Condition EndedInSettlement
           and RemainingMPPercentage = 100
           and SettlementBuildingExists = coaching_house
@@ -43377,7 +43377,7 @@ Trigger luxurious_lifestyle_inns
 
 ;------------------------------------------
 Trigger luxurious_lifestyle_theatres
-    WhenToTest CharacterTurnEnd
+    WhenToTest CharacterTurnEndInSettlement
     Condition EndedInSettlement
           and RemainingMPPercentage = 100
           and SettlementBuildingExists >= theatre
@@ -43389,7 +43389,7 @@ Trigger luxurious_lifestyle_theatres
 
 ;------------------------------------------
 Trigger luxurious_lifestyle_sanitation
-    WhenToTest CharacterTurnEnd
+    WhenToTest CharacterTurnEndInSettlement
     Condition EndedInSettlement
           and RemainingMPPercentage = 100
           and SettlementBuildingExists >= water2_cisterns
@@ -43401,7 +43401,7 @@ Trigger luxurious_lifestyle_sanitation
 
 ;------------------------------------------
 Trigger luxurious_lifestyle4
-    WhenToTest CharacterTurnEnd
+    WhenToTest CharacterTurnEndInSettlement
     Condition EndedInSettlement
           and RemainingMPPercentage = 100
           and SettlementBuildingExists = pleasure_palace
@@ -43414,7 +43414,7 @@ Trigger luxurious_lifestyle4
 
 ;------------------------------------------
 Trigger luxurious_lifestyle5
-    WhenToTest CharacterTurnEnd
+    WhenToTest CharacterTurnEndInSettlement
     Condition EndedInSettlement
           and RemainingMPPercentage = 100
           and SettlementBuildingExists >= merchants_quarter
@@ -43426,7 +43426,7 @@ Trigger luxurious_lifestyle5
 
 ;------------------------------------------
 Trigger luxurious_lifestyle6
-    WhenToTest CharacterTurnEnd
+    WhenToTest CharacterTurnEndInSettlement
     Condition EndedInSettlement
           and RemainingMPPercentage = 100
           and SettlementBuildingExists >= artist_studio
@@ -44243,7 +44243,7 @@ Trigger agents40
 
 ;------------------------------------------
 Trigger agents41
-    WhenToTest CharacterTurnEnd
+    WhenToTest CharacterTurnEndInSettlement
     Condition EndedInSettlement
           and AgentType = priest
           and SettlementBuildingExists >= cathedral
@@ -44857,7 +44857,7 @@ Trigger governing6
 
 ;------------------------------------------
 Trigger governing6a
-    WhenToTest CharacterTurnEnd
+    WhenToTest CharacterTurnEndInSettlement
     Condition EndedInSettlement
           and IsGeneral
           and GovernorTaxLevel = tax_normal
@@ -45637,7 +45637,7 @@ Trigger selfperpetuating51
 
 ;------------------------------------------
 Trigger selfperpetuating52_catholic
-    WhenToTest CharacterTurnEnd
+    WhenToTest CharacterTurnEndInSettlement
     Condition EndedInSettlement
           and RemainingMPPercentage = 100
           and CharacterReligion catholic
@@ -45649,7 +45649,7 @@ Trigger selfperpetuating52_catholic
 
 ;------------------------------------------
 Trigger selfperpetuating52_orthodox
-    WhenToTest CharacterTurnEnd
+    WhenToTest CharacterTurnEndInSettlement
     Condition EndedInSettlement
           and RemainingMPPercentage = 100
           and CharacterReligion orthodox
@@ -49876,7 +49876,7 @@ Trigger ghibellin02
 
 ;------------------------------------------
 Trigger guelpfB
-   WhenToTest CharacterTurnEnd
+   WhenToTest CharacterTurnEndInSettlement
 
     Condition IsGeneral
           and EndedInSettlement
@@ -49890,7 +49890,7 @@ Trigger guelpfB
 Affects guelpf  1 Chance 3
 ;------------------------------------------
 Trigger guelpfC
-   WhenToTest CharacterTurnEnd
+   WhenToTest CharacterTurnEndInSettlement
 
     Condition IsGeneral
           and EndedInSettlement
@@ -49904,7 +49904,7 @@ Trigger guelpfC
 Affects guelpf  1 Chance 3
 ;------------------------------------------
 Trigger guelpfD
-   WhenToTest CharacterTurnEnd
+   WhenToTest CharacterTurnEndInSettlement
 
     Condition IsGeneral
           and EndedInSettlement
@@ -49919,7 +49919,7 @@ Affects guelpf  1 Chance 3
 ;------------------------------------------
 
 Trigger guelpfF
-   WhenToTest CharacterTurnEnd
+   WhenToTest CharacterTurnEndInSettlement
 
     Condition IsGeneral
           and EndedInSettlement
@@ -49934,7 +49934,7 @@ Affects guelpf  1 Chance 3
 ;------------------------------------------
 
 Trigger guelpfG
-   WhenToTest CharacterTurnEnd
+   WhenToTest CharacterTurnEndInSettlement
 
     Condition IsGeneral
           and EndedInSettlement
@@ -49948,7 +49948,7 @@ Trigger guelpfG
 Affects guelpf  1 Chance 3
 ;------------------------------------------
 Trigger guelpfH
-   WhenToTest CharacterTurnEnd
+   WhenToTest CharacterTurnEndInSettlement
 
     Condition IsGeneral
           and EndedInSettlement
@@ -49963,7 +49963,7 @@ Affects guelpf  1 Chance 3
 ;------------------------------------------
 
 Trigger guelpfH
-   WhenToTest CharacterTurnEnd
+   WhenToTest CharacterTurnEndInSettlement
 
     Condition IsGeneral
           and EndedInSettlement
@@ -49977,7 +49977,7 @@ Trigger guelpfH
 Affects guelpf  1 Chance 3
 ;------------------------------------------
 Trigger ghibellinA
-   WhenToTest CharacterTurnEnd
+   WhenToTest CharacterTurnEndInSettlement
 
     Condition IsGeneral
           and EndedInSettlement
@@ -49992,7 +49992,7 @@ Affects ghibellin  1 Chance 3
 
 ;------------------------------------------
 Trigger ghibellinB
-   WhenToTest CharacterTurnEnd
+   WhenToTest CharacterTurnEndInSettlement
 
     Condition IsGeneral
           and EndedInSettlement
@@ -50007,7 +50007,7 @@ Affects ghibellin  1 Chance 3
 
 ;------------------------------------------
 Trigger ghibellinC
-   WhenToTest CharacterTurnEnd
+   WhenToTest CharacterTurnEndInSettlement
 
     Condition IsGeneral
           and EndedInSettlement
@@ -50022,7 +50022,7 @@ Affects ghibellin  1 Chance 3
 
 ;------------------------------------------
 Trigger ghibellinD
-   WhenToTest CharacterTurnEnd
+   WhenToTest CharacterTurnEndInSettlement
 
     Condition IsGeneral
           and EndedInSettlement
@@ -50037,7 +50037,7 @@ Affects ghibellin  1 Chance 3
 
 ;------------------------------------------
 Trigger ghibellinE
-   WhenToTest CharacterTurnEnd
+   WhenToTest CharacterTurnEndInSettlement
 
     Condition IsGeneral
           and EndedInSettlement
@@ -50052,7 +50052,7 @@ Affects ghibellin  1 Chance 3
 
 ;------------------------------------------
 Trigger ghibellinF
-   WhenToTest CharacterTurnEnd
+   WhenToTest CharacterTurnEndInSettlement
 
     Condition IsGeneral
           and EndedInSettlement
@@ -50067,7 +50067,7 @@ Affects ghibellin  1 Chance 3
 
 ;------------------------------------------
 Trigger ghibellinF
-   WhenToTest CharacterTurnEnd
+   WhenToTest CharacterTurnEndInSettlement
 
     Condition IsGeneral
           and EndedInSettlement
@@ -50082,7 +50082,7 @@ Affects ghibellin  1 Chance 3
 
 ;------------------------------------------
 Trigger ghibellinG
-   WhenToTest CharacterTurnEnd
+   WhenToTest CharacterTurnEndInSettlement
 
     Condition IsGeneral
           and EndedInSettlement
@@ -50097,7 +50097,7 @@ Affects ghibellin  1 Chance 3
 
 ;------------------------------------------
 Trigger ghibellinH
-   WhenToTest CharacterTurnEnd
+   WhenToTest CharacterTurnEndInSettlement
 
     Condition IsGeneral
           and EndedInSettlement
@@ -50112,7 +50112,7 @@ Affects ghibellin  1 Chance 3
 
 ;------------------------------------------
 Trigger ghibellinI
-   WhenToTest CharacterTurnEnd
+   WhenToTest CharacterTurnEndInSettlement
 
     Condition IsGeneral
           and EndedInSettlement
@@ -50228,7 +50228,7 @@ Trigger whiteguelph02
 
 ;------------------------------------------
 Trigger blackguelpfA
-   WhenToTest CharacterTurnEnd
+   WhenToTest CharacterTurnEndInSettlement
 
     Condition IsGeneral
           and EndedInSettlement
@@ -50243,7 +50243,7 @@ Trigger blackguelpfA
 Affects blackguelpf  1 Chance 3
 ;------------------------------------------
 Trigger blackguelpfB
-   WhenToTest CharacterTurnEnd
+   WhenToTest CharacterTurnEndInSettlement
 
     Condition IsGeneral
           and EndedInSettlement
@@ -50258,7 +50258,7 @@ Trigger blackguelpfB
 Affects blackguelpf  1 Chance 3
 ;------------------------------------------
 Trigger blackguelpfC
-   WhenToTest CharacterTurnEnd
+   WhenToTest CharacterTurnEndInSettlement
 
     Condition IsGeneral
           and EndedInSettlement
@@ -50273,7 +50273,7 @@ Trigger blackguelpfC
 Affects blackguelpf  1 Chance 3
 ;------------------------------------------
 Trigger blackguelpfD
-   WhenToTest CharacterTurnEnd
+   WhenToTest CharacterTurnEndInSettlement
 
     Condition IsGeneral
           and EndedInSettlement
@@ -50288,7 +50288,7 @@ Trigger blackguelpfD
 Affects blackguelpf  1 Chance 3
 ;------------------------------------------
 Trigger blackguelpfE
-   WhenToTest CharacterTurnEnd
+   WhenToTest CharacterTurnEndInSettlement
 
     Condition IsGeneral
           and EndedInSettlement
@@ -50303,7 +50303,7 @@ Trigger blackguelpfE
 Affects blackguelpf  1 Chance 3
 ;------------------------------------------
 Trigger blackguelpfF
-   WhenToTest CharacterTurnEnd
+   WhenToTest CharacterTurnEndInSettlement
 
     Condition IsGeneral
           and EndedInSettlement
@@ -50318,7 +50318,7 @@ Trigger blackguelpfF
 Affects blackguelpf  1 Chance 3
 ;------------------------------------------
 Trigger blackguelpfG
-   WhenToTest CharacterTurnEnd
+   WhenToTest CharacterTurnEndInSettlement
 
     Condition IsGeneral
           and EndedInSettlement
@@ -50333,7 +50333,7 @@ Trigger blackguelpfG
 Affects guelpf  1 Chance 3
 ;------------------------------------------
 Trigger blackguelpfH
-   WhenToTest CharacterTurnEnd
+   WhenToTest CharacterTurnEndInSettlement
 
     Condition IsGeneral
           and EndedInSettlement
@@ -50348,7 +50348,7 @@ Trigger blackguelpfH
 Affects blackguelpf  1 Chance 3
 ;------------------------------------------
 Trigger blackguelpfH
-   WhenToTest CharacterTurnEnd
+   WhenToTest CharacterTurnEndInSettlement
 
     Condition IsGeneral
           and EndedInSettlement
@@ -50363,7 +50363,7 @@ Trigger blackguelpfH
 Affects blackguelpf  1 Chance 3
 ;------------------------------------------
 Trigger whiteguelphA
-   WhenToTest CharacterTurnEnd
+   WhenToTest CharacterTurnEndInSettlement
 
     Condition IsGeneral
           and EndedInSettlement
@@ -50379,7 +50379,7 @@ Affects whiteguelph  1 Chance 3
 
 ;------------------------------------------
 Trigger whiteguelphB
-   WhenToTest CharacterTurnEnd
+   WhenToTest CharacterTurnEndInSettlement
 
     Condition IsGeneral
           and EndedInSettlement
@@ -50395,7 +50395,7 @@ Affects whiteguelph  1 Chance 3
 
 ;------------------------------------------
 Trigger whiteguelphC
-   WhenToTest CharacterTurnEnd
+   WhenToTest CharacterTurnEndInSettlement
 
     Condition IsGeneral
           and EndedInSettlement
@@ -50411,7 +50411,7 @@ Affects whiteguelph  1 Chance 3
 
 ;------------------------------------------
 Trigger whiteguelphD
-   WhenToTest CharacterTurnEnd
+   WhenToTest CharacterTurnEndInSettlement
 
     Condition IsGeneral
           and EndedInSettlement
@@ -50427,7 +50427,7 @@ Affects whiteguelph  1 Chance 3
 
 ;------------------------------------------
 Trigger whiteguelphE
-   WhenToTest CharacterTurnEnd
+   WhenToTest CharacterTurnEndInSettlement
 
     Condition IsGeneral
           and EndedInSettlement
@@ -50443,7 +50443,7 @@ Affects whiteguelph  1 Chance 3
 
 ;------------------------------------------
 Trigger whiteguelphF
-   WhenToTest CharacterTurnEnd
+   WhenToTest CharacterTurnEndInSettlement
 
     Condition IsGeneral
           and EndedInSettlement
@@ -50459,7 +50459,7 @@ Affects whiteguelph  1 Chance 3
 
 ;------------------------------------------
 Trigger whiteguelphF
-   WhenToTest CharacterTurnEnd
+   WhenToTest CharacterTurnEndInSettlement
 
     Condition IsGeneral
           and EndedInSettlement
@@ -50475,7 +50475,7 @@ Affects whiteguelph  1 Chance 3
 
 ;------------------------------------------
 Trigger whiteguelphG
-   WhenToTest CharacterTurnEnd
+   WhenToTest CharacterTurnEndInSettlement
 
     Condition IsGeneral
           and EndedInSettlement
@@ -50643,7 +50643,7 @@ Trigger Antunini05
 
 ;------------------------------------------
 Trigger AntuniniA
-   WhenToTest CharacterTurnEnd
+   WhenToTest CharacterTurnEndInSettlement
 
     Condition IsGeneral
           and EndedInSettlement
@@ -50655,7 +50655,7 @@ Affects Antunini  1 Chance 3
 
 ;------------------------------------------
 Trigger LazariniA
-   WhenToTest CharacterTurnEnd
+   WhenToTest CharacterTurnEndInSettlement
 
     Condition IsGeneral
           and EndedInSettlement
@@ -50718,7 +50718,7 @@ Affects political_malus  1 Chance 100
 ;===============================================================
 ;------------------------------------------
 Trigger Visit_Constantinople
- WhenToTest CharacterTurnEnd
+ WhenToTest CharacterTurnEndInSettlement
  Condition EndedInSettlement
        and SettlementName Constantinople
        and IsGeneral
@@ -50768,7 +50768,7 @@ Trigger Priest_Visit_Constantinople
 
 ;------------------------------------------
 Trigger Visit_Rome
- WhenToTest CharacterTurnEnd
+ WhenToTest CharacterTurnEndInSettlement
  Condition EndedInSettlement
        and SettlementName Roma
        and IsGeneral
@@ -50815,7 +50815,7 @@ Trigger Priest_Visit_Rome
 
 ;------------------------------------------
 Trigger Visit_Milan
- WhenToTest CharacterTurnEnd
+ WhenToTest CharacterTurnEndInSettlement
  Condition EndedInSettlement
        and SettlementName Milan
        and IsGeneral
@@ -50861,7 +50861,7 @@ Trigger Priest_Visit_Milan
 
 ;------------------------------------------
 Trigger Visit_Venice
- WhenToTest CharacterTurnEnd
+ WhenToTest CharacterTurnEndInSettlement
  Condition EndedInSettlement
        and SettlementName Venezia
        and IsGeneral
@@ -50907,7 +50907,7 @@ Trigger Priest_Visit_Venice
 
 ;------------------------------------------
 Trigger Visit_Pisa
- WhenToTest CharacterTurnEnd
+ WhenToTest CharacterTurnEndInSettlement
  Condition EndedInSettlement
        and SettlementName Pisa
        and IsGeneral
@@ -50953,7 +50953,7 @@ Trigger Priest_Visit_Pisa
 
 ;------------------------------------------
 Trigger Visit_Bari
- WhenToTest CharacterTurnEnd
+ WhenToTest CharacterTurnEndInSettlement
  Condition EndedInSettlement
        and SettlementName Bari
        and IsGeneral
@@ -50996,7 +50996,7 @@ Trigger Priest_Visit_Bari
 
 ;------------------------------------------
 Trigger Visit_Buda
- WhenToTest CharacterTurnEnd
+ WhenToTest CharacterTurnEndInSettlement
  Condition EndedInSettlement
        and SettlementName Buda
        and IsGeneral
@@ -51042,7 +51042,7 @@ Trigger Priest_Visit_Buda
 
 ;------------------------------------------
 Trigger Visit_Wien
- WhenToTest CharacterTurnEnd
+ WhenToTest CharacterTurnEndInSettlement
  Condition EndedInSettlement
        and SettlementName Wien
        and IsGeneral
@@ -51088,7 +51088,7 @@ Trigger Priest_Visit_Wien
 
 ;------------------------------------------
 Trigger Visit_Konya
- WhenToTest CharacterTurnEnd
+ WhenToTest CharacterTurnEndInSettlement
  Condition EndedInSettlement
        and SettlementName Konya
        and IsGeneral
@@ -51122,7 +51122,7 @@ Trigger Priest_Visit_Konya
 
 ;------------------------------------------
 Trigger Visit_Firenze
- WhenToTest CharacterTurnEnd
+ WhenToTest CharacterTurnEndInSettlement
  Condition EndedInSettlement
        and SettlementName Firenze
 	   and SettlementBuildingExists = florence_cathedral
@@ -51170,7 +51170,7 @@ Trigger Priest_Visit_Firenze
 
 ;------------------------------------------
 Trigger Visit_Mount_Athos
- WhenToTest CharacterTurnEnd
+ WhenToTest CharacterTurnEndInSettlement
  Condition EndedInSettlement
        and SettlementName Salonica
        and IsGeneral
@@ -51218,7 +51218,7 @@ Trigger Priest_Visit_Mount_Athos
 
 ;------------------------------------------
 Trigger Visit_Suceava
- WhenToTest CharacterTurnEnd
+ WhenToTest CharacterTurnEndInSettlement
  Condition EndedInSettlement
        and SettlementName Suceava
        and IsGeneral
@@ -51266,7 +51266,7 @@ Trigger Priest_Visit_Suceava
 
 ;------------------------------------------
 Trigger Visit_Uzice
- WhenToTest CharacterTurnEnd
+ WhenToTest CharacterTurnEndInSettlement
  Condition EndedInSettlement
        and SettlementName Uzice
        and IsGeneral
@@ -51311,7 +51311,7 @@ Trigger Priest_Visit_Uzice
  
 ;------------------------------------------
 Trigger Visit_Kyiv
- WhenToTest CharacterTurnEnd
+ WhenToTest CharacterTurnEndInSettlement
  Condition EndedInSettlement
        and SettlementName Kyiv
 	   and SettlementBuildingExists = rus_monastery_5kiev
@@ -55694,7 +55694,7 @@ Trigger Inspiring_teacher_greek
 ;--------------------------------------------
 
 Trigger Military_Edu_castle1
- WhenToTest CharacterTurnEnd
+ WhenToTest CharacterTurnEndInSettlement
 
  Condition IsGeneral
        and EndedInSettlement
@@ -55705,7 +55705,7 @@ Trigger Military_Edu_castle1
 
 ;--------------------------------------------
 Trigger Military_Edu_castle2
- WhenToTest CharacterTurnEnd
+ WhenToTest CharacterTurnEndInSettlement
 
  Condition IsGeneral
        and EndedInSettlement
@@ -55759,7 +55759,7 @@ Trigger Military_Edu_castle_secondary3
 
 ;--------------------------------------------
 Trigger Western_Edu_school
- WhenToTest CharacterTurnEnd
+ WhenToTest CharacterTurnEndInSettlement
 
  Condition IsGeneral
        and not CharacterReligion islam
@@ -55775,7 +55775,7 @@ Trigger Western_Edu_school
 
 ;--------------------------------------------
 Trigger Western_Edu_school_library
- WhenToTest CharacterTurnEnd
+ WhenToTest CharacterTurnEndInSettlement
 
  Condition IsGeneral
        and not CharacterReligion islam
@@ -55792,7 +55792,7 @@ Trigger Western_Edu_school_library
 
 ;--------------------------------------------
 Trigger Western_Edu_university
- WhenToTest CharacterTurnEnd
+ WhenToTest CharacterTurnEndInSettlement
 
  Condition IsGeneral
        and not CharacterReligion islam
@@ -55808,7 +55808,7 @@ Trigger Western_Edu_university
 
 ;--------------------------------------------
 Trigger Western_Edu_university_library
- WhenToTest CharacterTurnEnd
+ WhenToTest CharacterTurnEndInSettlement
 
  Condition IsGeneral
        and not CharacterReligion islam
@@ -55825,7 +55825,7 @@ Trigger Western_Edu_university_library
 
 ;--------------------------------------------
 Trigger Western_Edu_greatuniversity
- WhenToTest CharacterTurnEnd
+ WhenToTest CharacterTurnEndInSettlement
 
  Condition IsGeneral
        and not CharacterReligion islam
@@ -55841,7 +55841,7 @@ Trigger Western_Edu_greatuniversity
 
 ;--------------------------------------------
 Trigger Western_Edu_greatuniversity_library
- WhenToTest CharacterTurnEnd
+ WhenToTest CharacterTurnEndInSettlement
 
  Condition IsGeneral
        and not CharacterReligion islam
@@ -55876,7 +55876,7 @@ Trigger Western_Edu_secondary
 
 ;--------------------------------------------
 Trigger Eastern_Edu_school
- WhenToTest CharacterTurnEnd
+ WhenToTest CharacterTurnEndInSettlement
 
  Condition IsGeneral
        and CharacterReligion islam
@@ -55890,7 +55890,7 @@ Trigger Eastern_Edu_school
 
 ;--------------------------------------------
 Trigger Eastern_Edu_school_libary
- WhenToTest CharacterTurnEnd
+ WhenToTest CharacterTurnEndInSettlement
 
  Condition IsGeneral
        and CharacterReligion islam
@@ -55905,7 +55905,7 @@ Trigger Eastern_Edu_school_libary
 
 ;--------------------------------------------
 Trigger Eastern_Edu_university
- WhenToTest CharacterTurnEnd
+ WhenToTest CharacterTurnEndInSettlement
 
  Condition IsGeneral
        and CharacterReligion islam
@@ -55919,7 +55919,7 @@ Trigger Eastern_Edu_university
 
 ;--------------------------------------------
 Trigger Eastern_Edu_university_library
- WhenToTest CharacterTurnEnd
+ WhenToTest CharacterTurnEndInSettlement
 
  Condition IsGeneral
        and CharacterReligion islam
@@ -55934,7 +55934,7 @@ Trigger Eastern_Edu_university_library
 
 ;--------------------------------------------
 Trigger Eastern_Edu_greatuniversity
- WhenToTest CharacterTurnEnd
+ WhenToTest CharacterTurnEndInSettlement
 
  Condition IsGeneral
        and CharacterReligion islam
@@ -55948,7 +55948,7 @@ Trigger Eastern_Edu_greatuniversity
 
 ;--------------------------------------------
 Trigger Eastern_Edu_greatuniversity_library
- WhenToTest CharacterTurnEnd
+ WhenToTest CharacterTurnEndInSettlement
 
  Condition IsGeneral
        and CharacterReligion islam
@@ -55979,7 +55979,7 @@ Trigger Eastern_Edu_secondary
 
 ;--------------------------------------------
 Trigger Medical_Skill_Edu
- WhenToTest CharacterTurnEnd
+ WhenToTest CharacterTurnEndInSettlement
 
  Condition IsGeneral
        and EndedInSettlement
@@ -55990,7 +55990,7 @@ Trigger Medical_Skill_Edu
 
 ;--------------------------------------------
 Trigger Greek_Edu_school
- WhenToTest CharacterTurnEnd
+ WhenToTest CharacterTurnEndInSettlement
 
  Condition IsGeneral
        and not CharacterReligion islam
@@ -56008,7 +56008,7 @@ Trigger Greek_Edu_school
 
 ;--------------------------------------------
 Trigger Greek_Edu_school_libary
- WhenToTest CharacterTurnEnd
+ WhenToTest CharacterTurnEndInSettlement
 
  Condition IsGeneral
        and not CharacterReligion islam
@@ -56027,7 +56027,7 @@ Trigger Greek_Edu_school_libary
 
 ;--------------------------------------------
 Trigger Greek_Edu_university
- WhenToTest CharacterTurnEnd
+ WhenToTest CharacterTurnEndInSettlement
 
  Condition IsGeneral
        and not CharacterReligion islam
@@ -56045,7 +56045,7 @@ Trigger Greek_Edu_university
 
 ;--------------------------------------------
 Trigger Greek_Edu_university_library
- WhenToTest CharacterTurnEnd
+ WhenToTest CharacterTurnEndInSettlement
 
  Condition IsGeneral
        and not CharacterReligion islam
@@ -56064,7 +56064,7 @@ Trigger Greek_Edu_university_library
 
 ;--------------------------------------------
 Trigger Greek_Edu_greatuniversity
- WhenToTest CharacterTurnEnd
+ WhenToTest CharacterTurnEndInSettlement
 
  Condition IsGeneral
        and not CharacterReligion islam
@@ -56082,7 +56082,7 @@ Trigger Greek_Edu_greatuniversity
 
 ;--------------------------------------------
 Trigger Greek_Edu_greatuniversity_library
- WhenToTest CharacterTurnEnd
+ WhenToTest CharacterTurnEndInSettlement
 
  Condition IsGeneral
        and not CharacterReligion islam
@@ -56122,7 +56122,7 @@ Trigger Greek_Edu_secondary
 ;------ Guild Buildings add to Education --------
 ;--------------------------------------------
 Trigger Education_Guild_Assassins
- WhenToTest CharacterTurnEnd
+ WhenToTest CharacterTurnEndInSettlement
 
  Condition IsGeneral
        and EndedInSettlement
@@ -56135,7 +56135,7 @@ Trigger Education_Guild_Assassins
 
 ;--------------------------------------------
 Trigger Education_Guild_Masons
- WhenToTest CharacterTurnEnd
+ WhenToTest CharacterTurnEndInSettlement
 
  Condition IsGeneral
        and EndedInSettlement
@@ -56148,7 +56148,7 @@ Trigger Education_Guild_Masons
 
 ;--------------------------------------------
 Trigger Education_Guild_Theologians
- WhenToTest CharacterTurnEnd
+ WhenToTest CharacterTurnEndInSettlement
 
  Condition IsGeneral
        and EndedInSettlement
@@ -56161,7 +56161,7 @@ Trigger Education_Guild_Theologians
 
 ;--------------------------------------------
 Trigger Education_Guild_Merchants
- WhenToTest CharacterTurnEnd
+ WhenToTest CharacterTurnEndInSettlement
 
  Condition IsGeneral
        and EndedInSettlement
@@ -56174,7 +56174,7 @@ Trigger Education_Guild_Merchants
 
 ;--------------------------------------------
 Trigger Education_Guild_Thieves
- WhenToTest CharacterTurnEnd
+ WhenToTest CharacterTurnEndInSettlement
 
  Condition IsGeneral
        and EndedInSettlement
@@ -56187,7 +56187,7 @@ Trigger Education_Guild_Thieves
 
 ;--------------------------------------------
 Trigger Education_Guild_Explorers
- WhenToTest CharacterTurnEnd
+ WhenToTest CharacterTurnEndInSettlement
 
  Condition IsGeneral
        and EndedInSettlement
@@ -56200,7 +56200,7 @@ Trigger Education_Guild_Explorers
 
 ;--------------------------------------------
 Trigger Education_Guild_Swordsmiths
- WhenToTest CharacterTurnEnd
+ WhenToTest CharacterTurnEndInSettlement
 
  Condition IsGeneral
        and EndedInSettlement
@@ -56213,7 +56213,7 @@ Trigger Education_Guild_Swordsmiths
 
 ;--------------------------------------------
 Trigger Education_Guild_Woodsmens
- WhenToTest CharacterTurnEnd
+ WhenToTest CharacterTurnEndInSettlement
 
  Condition IsGeneral
        and EndedInSettlement
@@ -56226,7 +56226,7 @@ Trigger Education_Guild_Woodsmens
 
 ;--------------------------------------------
 Trigger Education_Guild_Horsebreeders
- WhenToTest CharacterTurnEnd
+ WhenToTest CharacterTurnEndInSettlement
 
  Condition IsGeneral
        and EndedInSettlement
@@ -56374,7 +56374,7 @@ Trigger Lesser_General_Adoption_Military_Ed
 ;========== After School Education ===========
 ;--------------------------------------------
 Trigger Western_Edu_university_old
- WhenToTest CharacterTurnEnd
+ WhenToTest CharacterTurnEndInSettlement
 
  Condition IsGeneral
        and not CharacterReligion islam
@@ -56390,7 +56390,7 @@ Trigger Western_Edu_university_old
 
 ;--------------------------------------------
 Trigger Western_Edu_HighEd
- WhenToTest CharacterTurnEnd
+ WhenToTest CharacterTurnEndInSettlement
 
  Condition IsGeneral
        and not CharacterReligion islam
@@ -56408,7 +56408,7 @@ Trigger Western_Edu_HighEd
 
 ;--------------------------------------------
 Trigger Eastern_Edu_university_old
- WhenToTest CharacterTurnEnd
+ WhenToTest CharacterTurnEndInSettlement
 
  Condition IsGeneral
        and CharacterReligion islam
@@ -56422,7 +56422,7 @@ Trigger Eastern_Edu_university_old
 
 ;--------------------------------------------
 Trigger Eastern_Edu_HighEd
- WhenToTest CharacterTurnEnd
+ WhenToTest CharacterTurnEndInSettlement
 
  Condition IsGeneral
        and CharacterReligion islam
@@ -56438,7 +56438,7 @@ Trigger Eastern_Edu_HighEd
 
 ;--------------------------------------------
 Trigger Greek_Edu_university_old
- WhenToTest CharacterTurnEnd
+ WhenToTest CharacterTurnEndInSettlement
 
  Condition IsGeneral
        and not CharacterReligion islam
@@ -56456,7 +56456,7 @@ Trigger Greek_Edu_university_old
 
 ;--------------------------------------------
 Trigger Greek_Edu_HighEd
- WhenToTest CharacterTurnEnd
+ WhenToTest CharacterTurnEndInSettlement
 
  Condition IsGeneral
        and not CharacterReligion islam
@@ -56476,7 +56476,7 @@ Trigger Greek_Edu_HighEd
 
 ;--------------------------------------------
 Trigger Sitting_Around_Town_Education
- WhenToTest CharacterTurnEnd
+ WhenToTest CharacterTurnEndInSettlement
 
  Condition IsGeneral
        and EndedInSettlement

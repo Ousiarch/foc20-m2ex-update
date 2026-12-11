@@ -1,0 +1,194 @@
+; 2026-12-09: mod-local copy of the base descr_custom_battle_categories.txt with vanilla M2TW unit
+; types that do not exist in this mod removed (they were logged as unrecognized at startup).
+; This copy shadows the base file; the base file is untouched. Affects custom battles only.
+;
+;=====================================================================================
+; descr_custom_battle_categories.txt
+;
+; Defines unit categories that can limit the roster in custom battles
+; (single player and multiplayer). Lines starting with ';' are comments.
+; A copy in a mod/expansion data folder overrides this base game file.
+;
+; FORMAT
+;   Every entry is on its own line; every '{' and '}' is on its own line.
+;
+;   category_name                   ; single word, use underscores instead of spaces
+;   {
+;       inverse                     ; optional - the listed units are EXCLUDED instead of
+;                                   ; allowed. Units inside a limit block stay allowed
+;                                   ; (up to the limit) unless also excluded
+;                                   ; by an explicit rule.
+;       hidden                      ; optional - not listed in the dropdown, still usable
+;                                   ; by lock_category
+;       label <TEXT_KEY>            ; optional - display name from text/menu_english.txt.
+;                                   ; Without a label the category_name is shown.
+;       tooltip <TEXT_KEY>          ; optional - dropdown tooltip from text/menu_english.txt
+;                                   ; inverse, hidden, label and tooltip must come first,
+;                                   ; in this order, each at most once. The entries below
+;                                   ; may be in any order.
+;
+;       unit_type                   ; units matching ANY listed category AND ANY listed class
+;       {                           ; (leave category or class out to match all of them)
+;           category <category>     ; infantry, cavalry, siege, handler, ship, non_combatant
+;           class <class>           ; light, heavy, missile, spearmen, skirmish
+;       }
+;
+;       mount                       ; units using ANY listed mount OR mount class
+;       {
+;           type <mount name>       ; from descr_mount.txt, may contain spaces (fast pony)
+;           class <mount class>     ; horse, camel, elephant, ...
+;       }
+;
+;       engine                      ; units using ANY listed engine OR engine class
+;       {
+;           type <engine name>      ; from descr_engines.txt
+;           class <engine class>    ; ballista, catapult, trebuchet, ...
+;       }
+;
+;       unit <unit type>            ; a unit 'type' from export_descr_unit.txt
+;
+;       limit <N>                   ; units inside are allowed, at most N of them per army
+;       {
+;           <any unit_type / mount / engine / unit entry>
+;           faction <faction> <N>   ; optional per faction override of N (0 = unavailable)
+;       }
+;
+;       limit_per_unit <N>          ; same as limit, but at most N of each individual
+;       {                           ; unit type inside, per army
+;           <same entries as limit>
+;       }
+;       limit_per_unit <N>          ; standalone form: at most N of every unit type per army
+;
+;       battle_setup                ; optional, at most once. Not affected by inverse.
+;       {                           ; every entry is optional
+;           max_money <N> [budget]  ; money per team is fixed to N and cannot be changed
+;           max_money [budget]      ; or the block form:
+;           {
+;               default <N>         ; required
+;               faction <faction> <N> ; optional per faction override, e.g. faction england 40000
+;           }
+;                                   ; [budget] is optional: shared_budget (default, allied players
+;                                   ; split N) or individual_budget (every player gets N)
+;           max_exp <N>             ; highest experience (chevrons), 0-9
+;           max_attack <N>          ; highest weapon upgrade, 0-3
+;           max_defense <N>         ; highest armour upgrade, 0-3
+;                                   ; max_exp/max_attack/max_defense also accept the block form:
+;                                   ; max_exp { default 3  faction england 1 }
+;       }
+;   }
+;
+; NOTES
+;   - Every entry ADDS units: a category is the union of everything listed in it.
+;   - Unknown keywords, names or values and a missing '}' are load errors.
+;   - Duplicate units are ignored.
+;   - Once a limit is used up the unit card shows
+;     ui/generic/#generic_unit_card_limit_overlay.tga.
+;
+; IN GAME
+;   - The "LIMIT ROSTER" dropdown picks a category; only its units can be recruited.
+;   - The "INVERSE" checkbox inverts the selected category (allowed <-> excluded).
+;   - In multiplayer the host's choice applies; this file, custom_locations.txt and
+;     the custom map descr_battle.txt files must match on all machines (checksummed).
+;
+; LOCATION LOCK
+;   A custom location can force a category by adding, before 'playable' in
+;   custom_locations.txt or world/maps/custom/<map>/descr_battle.txt:
+;       lock_category <category_name> [exclude]
+;=====================================================================================
+
+no_siege_engines
+{
+	inverse
+	label 	NO_SIEGE_ENGINES
+	tooltip NO_SIEGE_ENGINES_TOOLTIP
+	
+	unit_type
+	{
+		category 	siege
+	}
+}
+
+; 6/2: max 6 cavalry (at most 2 horse archers), no artillery, no elephants, no gunpowder units. Naffatun, Great Cross and Carroccio are allowed
+m2_6_2
+{
+	inverse
+	label 	CB_M2_6_2
+	tooltip CB_M2_6_2_TOOLTIP
+	unit_type
+	{
+		category 	siege
+		class 		missile
+	}
+	unit 	Musketeers
+	unit 	Mercenary Arquebusiers
+	limit 6
+	{
+		unit_type
+		{
+			category 	cavalry
+		}
+	}
+	limit 2
+	{
+		unit 	Mounted Crossbowmen
+		unit 	Mongol Heavy Archers
+	}
+}
+
+; 6/2 with at most 2 pike units
+m2_6_2_pikes
+{
+	inverse
+	label 	CB_M2_6_2_PIKES
+	tooltip CB_M2_6_2_PIKES_TOOLTIP
+	unit_type
+	{
+		category 	siege
+		class 		missile
+	}
+	unit 	Musketeers
+	unit 	Mercenary Arquebusiers
+	limit 6
+	{
+		unit_type
+		{
+			category 	cavalry
+		}
+	}
+	limit 2
+	{
+		unit 	Mounted Crossbowmen
+		unit 	Mongol Heavy Archers
+	}
+	limit 2
+	{
+		unit 	Flemish Pikemen
+	}
+}
+
+; 5/2: max 5 cavalry (at most 2 horse archers), no artillery, no elephants, no gunpowder units
+m2_5_2
+{
+	inverse
+	label 	CB_M2_5_2
+	tooltip CB_M2_5_2_TOOLTIP
+	unit_type
+	{
+		category 	siege
+		class 		missile
+	}
+	unit 	Musketeers
+	unit 	Mercenary Arquebusiers
+	limit 5
+	{
+		unit_type
+		{
+			category 	cavalry
+		}
+	}
+	limit 2
+	{
+		unit 	Mounted Crossbowmen
+		unit 	Mongol Heavy Archers
+	}
+}

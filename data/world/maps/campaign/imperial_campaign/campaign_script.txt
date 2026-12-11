@@ -22,7 +22,7 @@
 ;;;;;;;;;;;;;;;;;;;;; 23. Avignon Schism ;;;;;;;;;;;;;;;;;;;;;; Work in progress...
 ;;;;;;;;;;;;;;;;;;;;; 24. AI Help ;;;;;;;;;;;;;;;;;;;;;;;;;;;;; Do something for the poor AI
 ;;;;;;;;;;;;;;;;;;;;; 25. Royal Princess of the Court ;;;;;;;;; Allows recruitment of Royal Princess
-;;;;;;;;;;;;;;;;;;;;; 26. Hussite Invasions ;;;;;;;;;;;;;;;;;;; Hussites are coming!
+;;;;;;;;;;;;;;;;;;;;; 26. Hussite Invasions ;;;;;;;;;;;;;;;;;;; Removed 2026-12-09: the bratrici faction (descr_strat) owns Upper Hungary, and the rising is ported to script/modules/hungarian_civil_war.nut (hussiteRising). The old block was still firing alongside the module (double spawn).
 ;;;;;;;;;;;;;;;;;;;;; 27. Other Invasions ;;;;;;;;;;;;;;;;;;;;; Scripted historical invasions
 ;;;;;;;;;;;;;;;;;;;;; 28. Republics Death Script ;;;;;;;;;;;;;; For Italian Republics and Teutonic factions
 ;;;;;;;;;;;;;;;;;;;;; 29. Miszel's Scripts ;;;;;;;;;;;;;;;;;;;; Raids, Maritime reinforcements and others
@@ -1482,66 +1482,10 @@ end_monitor
 ;;;;;;;;;;;;;;;;;;;;;;; HAFSIDS OF BEJAIA (1448) ;;;;;;;;;;;;;;;;;;;;;;;;
 ;;=====================================================================;;
 ; Abu al-Hasan Ali, son of Abu Faris, lost Bejaia to Uthman in 1439 and fought on from Kabylie
-; until betrayed and executed in 1452. bejaia starts dead_until_resurrected; spawn_army resurrects it as a horde (as france).
-
-monitor_event FactionTurnStart FactionType hafsids
-	and I_TurnNumber = 0
-
-	spawn_army
-		faction bejaia
-		character	Abu_al_Hasan Hafsid, named character, age 45, x 18, y 169, family
-		traits		GoodCommander 2
-		unit		Hafsid Royal Guard					exp 3 armour 0 weapon_lvl 0
-		unit		Hafsid Royal Guard					exp 1 armour 0 weapon_lvl 0
-		unit		Kurdish Javelinmen				exp 1 armour 0 weapon_lvl 0
-		unit		Kurdish Javelinmen				exp 1 armour 0 weapon_lvl 0
-		unit		Kurdish Javelinmen				exp 1 armour 0 weapon_lvl 0
-		unit		Kurdish Javelinmen				exp 0 armour 0 weapon_lvl 0
-		unit		Kurdish Javelinmen				exp 0 armour 0 weapon_lvl 0
-		unit		Kurdish Javelinmen				exp 0 armour 0 weapon_lvl 0
-		unit		Ghazi Infantry				exp 1 armour 0 weapon_lvl 0
-		unit		Zwawa Highlanders				exp 1 armour 0 weapon_lvl 0
-		unit		Zwawa Highlanders				exp 0 armour 0 weapon_lvl 0
-		unit		Andalusi Crossbowmen				exp 1 armour 0 weapon_lvl 0
-		unit		Arab Cavalry				exp 1 armour 0 weapon_lvl 0
-		unit		Foot Askari				exp 0 armour 0 weapon_lvl 0
-	end
-
-	spawn_army
-		faction bejaia
-		character	Yahya al_Bujayi, named character, age 38, x 21, y 170
-		traits		GoodCommander 1
-		unit		Hafsid Royal Guard					exp 1 armour 0 weapon_lvl 0
-		unit		Kurdish Javelinmen				exp 0 armour 0 weapon_lvl 0
-		unit		Kurdish Javelinmen				exp 0 armour 0 weapon_lvl 0
-		unit		Kurdish Javelinmen				exp 0 armour 0 weapon_lvl 0
-		unit		Ghazi Infantry				exp 0 armour 0 weapon_lvl 0
-		unit		Ghazi Infantry				exp 0 armour 0 weapon_lvl 0
-		unit		Zwawa Highlanders				exp 0 armour 0 weapon_lvl 0
-		unit		Andalusi Crossbowmen				exp 0 armour 0 weapon_lvl 0
-		unit		Arab Cavalry				exp 0 armour 0 weapon_lvl 0
-		unit		Foot Askari				exp 0 armour 0 weapon_lvl 0
-	end
-
-	spawn_army
-		faction bejaia
-		character	Ismail al_Jazairi, named character, age 33, x 16, y 168
-		traits		GoodCommander 1
-		unit		Hafsid Royal Guard					exp 1 armour 0 weapon_lvl 0
-		unit		Kurdish Javelinmen				exp 0 armour 0 weapon_lvl 0
-		unit		Kurdish Javelinmen				exp 0 armour 0 weapon_lvl 0
-		unit		Kurdish Javelinmen				exp 0 armour 0 weapon_lvl 0
-		unit		Ghazi Infantry				exp 0 armour 0 weapon_lvl 0
-		unit		Zwawa Highlanders				exp 0 armour 0 weapon_lvl 0
-		unit		Andalusi Crossbowmen				exp 0 armour 0 weapon_lvl 0
-		unit		Andalusi Crossbowmen				exp 0 armour 0 weapon_lvl 0
-		unit		Arab Cavalry				exp 0 armour 0 weapon_lvl 0
-		unit		Faris Lancers				exp 0 armour 0 weapon_lvl 0
-	end
-
-	console_command diplomatic_stance hafsids bejaia war
-terminate_monitor
-end_monitor
+; until betrayed and executed in 1452. bejaia starts dead_until_resurrected.
+; 2026-12-09 the whole sequence (the turn-0 horde spawn, the siege of Bejaia, the 1452 death
+; clock and the riot reemergence) moved to script/modules/bejaia.nut - the mod entry loads
+; every module under script/modules (see historical_spawns.nut for the first such move).
 
 ;;=====================================================================;;
 ;;;;;;;;;;;;;;;;;;;;;;;;;; THE ITALIAN WARS ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
@@ -3910,70 +3854,9 @@ monitor_event CharacterTurnStart Trait Kayser_of_Rum = 2
 end_monitor
 
 ;---------------------- Holy Crown of Hungary ----------------------;
-monitor_event FactionTurnEnd FactionType hungary
-	if I_IsFactionAIControlled hungary
-		terminate_monitor
-	end_if
-	if I_EventCounter scripted_events_disabled > 0
-		terminate_monitor
-	end_if
-
-	if I_EventCounter Hungarian_King_coronation > 0
-	and I_CharacterExists Matyas_Hunyadi1
-	and I_CharacterExists Friedrich_Habsburg1
-
-                historic_event HUNGARIAN_CROWN true factions { hungary, } ;
-
-
-                while I_EventCounter HUNGARIAN_CROWN_accepted = 0 ;;; while-loop to pause the script until a decision is made
-                    and I_EventCounter HUNGARIAN_CROWN_declined = 0
-                end_while
-
-                if I_EventCounter HUNGARIAN_CROWN_accepted = 1          ; if the player accepts
-
-				add_money hungary -8000
-				add_money austria 8000
-				console_command remove_ancillary Friedrich_Habsburg1 crown_of_saint_stephen
-				console_command give_ancillary Matyas_Hunyadi1 crown_of_saint_stephen
-				end_if
-		terminate_monitor
-	end_if
-	if I_TurnNumber > 200
-		terminate_monitor
-	end_if
-end_monitor
-
-monitor_event FactionTurnEnd FactionType austria
-	if I_IsFactionAIControlled austria
-		terminate_monitor
-	end_if
-	if I_EventCounter scripted_events_disabled > 0
-		terminate_monitor
-	end_if
-
-	if I_TurnNumber = 48
-	and I_NumberOfSettlements hungary > 0
-	and I_CharacterExists Friedrich_Habsburg1
-
-                historic_event HUNGARIAN_CROWN2 true factions { austria, } ;
-
-
-                while I_EventCounter HUNGARIAN_CROWN2_accepted = 0 ;;; while-loop to pause the script until a decision is made
-                    and I_EventCounter HUNGARIAN_CROWN2_declined = 0
-                end_while
-
-                if I_EventCounter HUNGARIAN_CROWN2_accepted = 1          ; if the player accepts
-
-				add_money austria 5000
-				console_command remove_ancillary Friedrich_Habsburg1 crown_of_saint_stephen
-				console_command give_ancillary Matyas_Hunyadi1 crown_of_saint_stephen
-				end_if
-		terminate_monitor
-	end_if
-	if I_TurnNumber > 48
-		terminate_monitor
-	end_if
-end_monitor
+;2026-12-08 the HUNGARIAN_CROWN / HUNGARIAN_CROWN2 monitors retired. The crown
+;question lives in script/modules/hungarian_civil_war.nut now (the crown asks);
+;these leftovers doubled the popup and charged the player twice on acceptance.
 ;---------------------- Major Coronation ----------------------;
 monitor_event CharacterTurnStart Trait Holy_Roman_Emperor = 1
 	and FactionIsLocal
@@ -9219,62 +9102,9 @@ end_monitor
 
 ;;;;;Historic Deaths
 
-monitor_event PreFactionTurnStart FactionIsLocal
-	if I_IsFactionAIControlled hungary
-		terminate_monitor
-	end_if
-	if I_TurnNumber = 35
-	and I_CharacterExists Janos_Hunyadi1
-
-                historic_event HISTORIC_DEATH_HUNYADI true factions { hungary, } ;
-
-
-                while I_EventCounter HISTORIC_DEATH_HUNYADI_accepted = 0 ;;; while-loop to pause the script until a decision is made
-                    and I_EventCounter HISTORIC_DEATH_HUNYADI_declined = 0
-                end_while
-
-                if I_EventCounter HISTORIC_DEATH_HUNYADI_accepted = 1          ; if the player accepts
-
-				kill_character DET_NATURAL Janos_Hunyadi1
-				end_if
-
-	end_if
-	if I_TurnNumber = 37
-	and I_CharacterExists Laszlo_Hunyadi1
-
-                historic_event HISTORIC_DEATH_LADISLAUS true factions { hungary, } ;
-
-
-                while I_EventCounter HISTORIC_DEATH_LADISLAUS_accepted = 0 ;;; while-loop to pause the script until a decision is made
-                    and I_EventCounter HISTORIC_DEATH_LADISLAUS_declined = 0
-                end_while
-
-                if I_EventCounter HISTORIC_DEATH_LADISLAUS_accepted = 1          ; if the player accepts
-
-				kill_character DET_EXECUTED Laszlo_Hunyadi1
-				end_if
-
-	end_if
-	if I_TurnNumber = 169
-	and I_CharacterExists Matyas_Hunyadi1
-
-                historic_event HISTORIC_DEATH_MATTHIAS true factions { hungary, } ;
-
-
-                while I_EventCounter HISTORIC_DEATH_MATTHIAS_accepted = 0 ;;; while-loop to pause the script until a decision is made
-                    and I_EventCounter HISTORIC_DEATH_MATTHIAS_declined = 0
-                end_while
-
-                if I_EventCounter HISTORIC_DEATH_MATTHIAS_accepted = 1          ; if the player accepts
-
-			kill_character DET_NATURAL Matyas_Hunyadi1
-				end_if
-
-	end_if
-	if I_TurnNumber = 170
-		terminate_monitor
-	end_if
-end_monitor
+;2026-12-08 the hungary historic-death monitor retired (HUNYADI/LADISLAUS/MATTHIAS): the asks
+;live in script/modules/hungarian_civil_war.nut now; this leftover doubled the popup
+;and its while-loop froze the turn at the answer.
 
 monitor_event PreFactionTurnStart FactionIsLocal
 	if I_IsFactionAIControlled byzantium
@@ -10020,90 +9850,6 @@ end_monitor
 
 
 ;;=====================================================================;;
-;;;;;;;;;;;;;;;;;;;; HUSSITES IN UPPER HUNGARY ;;;;;;;;;;;;;;;;;;;;;;;;;;
-;;=====================================================================;;
-
-
-monitor_event FactionTurnStart FactionIsLocal
-	if I_LocalFaction hungary
-
-		campaign_wait 1.0
-
-		;transfer Kassa, Kremnica to slave
-		console_command create_building Buda ros_po_bonus
-		console_command create_building Pest ros_po_bonus
-		console_command create_building Pozsony ros_po_bonus
-		console_command create_building Pecs ros_po_bonus
-		console_command create_building Ujlak ros_po_bonus
-		console_command create_building Knin ros_po_bonus
-		console_command create_building Bihac ros_po_bonus
-		console_command create_building Nandorfehervar ros_po_bonus
-		console_command create_building Temesvar ros_po_bonus
-		console_command create_building Szeged ros_po_bonus
-		console_command create_building Varad ros_po_bonus
-		console_command create_building Debrecen ros_po_bonus
-		console_command create_building Beszterce ros_po_bonus
-		console_command create_building Gyulafehervar ros_po_bonus
-		console_command create_building Fagaras ros_po_bonus
-		console_command create_building Kronstadt ros_po_bonus
-		console_command create_building Chilia ros_po_bonus
-
-		console_command create_building Kassa ros_target
-		console_command create_building Cremnicia ros_target
-		add_settlement_turmoil Kassa 15
-		add_settlement_turmoil Cremnicia 15
-
-		faction_emerge slave hungary 1 400.0 0.0 1.2 town false
-		faction_emerge slave hungary 1 400.0 0.0 1.2 town false
-		destroy_buildings hungary ros_temp_buildings false
-		destroy_buildings slave ros_temp_buildings false
-
-		campaign_wait 1.0
-		move Jan_Svehla1, 257, 414
-		create_unit Kassa, Hussite Halberdiers, num 2, exp 1, arm 0, wep 0
-		create_unit Kassa, Bohemian Flailmen, num 2, exp 1, arm 0, wep 0
-		create_unit Kassa, Hussite Pavise Crossbowmen, num 2, exp 1, arm 0, wep 0
-
-		move Jan_Talafus1, 254, 413
-		create_unit Jan_Talafus1, Lesser Knights, num 2, exp 1, arm 0, wep 0
-		create_unit Jan_Talafus1, Hussite Halberdiers, num 2, exp 1, arm 0, wep 0
-		create_unit Jan_Talafus1, Hungarian Mercenary Spearmen, num 2, exp 1, arm 0, wep 0
-		create_unit Jan_Talafus1, Bohemian Macemen, num 3, exp 1, arm 0, wep 0
-		create_unit Jan_Talafus1, Hussite Pavise Crossbowmen, num 2, exp 1, arm 0, wep 0
-		create_unit Jan_Talafus1, Bohemian Archers, num 2, exp 1, arm 0, wep 0
-		create_unit Jan_Talafus1, carrohus crew1, num 1, exp 1, arm 0, wep 0
-
-		move Jan_Jiskra1, 225, 414
-		campaign_wait 1.0
-		move Jan_Jiskra1, 228, 407
-		campaign_wait 1.0
-		create_unit Jan_Jiskra1, Lesser Knights, num 2, exp 1, arm 0, wep 0
-		create_unit Jan_Jiskra1, Hussite Halberdiers, num 2, exp 1, arm 0, wep 0
-		create_unit Jan_Jiskra1, Hungarian Mercenary Spearmen, num 2, exp 1, arm 0, wep 0
-		create_unit Jan_Jiskra1, Bohemian Flailmen, num 3, exp 1, arm 0, wep 0
-		create_unit Jan_Jiskra1, Hussite Pavise Crossbowmen, num 3, exp 1, arm 0, wep 0
-		create_unit Jan_Jiskra1, Bohemian Archers, num 2, exp 1, arm 0, wep 0
-		create_unit Jan_Jiskra1, carrohus crew1, num 1, exp 1, arm 0, wep 0
-
-		create_unit Cremnicia, Mounted Sergeants, num 2, exp 0, arm 0, wep 0
-		create_unit Cremnicia, Pavise Spearmen, num 2, exp 0, arm 0, wep 0
-		create_unit Cremnicia, Bohemian Macemen, num 2, exp 0, arm 0, wep 0
-		create_unit Cremnicia, Hungarian Hook Gunners, num 2, exp 0, arm 0, wep 0
-
-	end_if
-	if not I_LocalFaction hungary
-
-		create_unit Kassa, Mounted Sergeants, num 2, exp 0, arm 0, wep 0
-		create_unit Kassa, Hungarian Spear Militia, num 2, exp 0, arm 0, wep 0
-		create_unit Kassa, Hungarian Pavise Crossbowmen, num 2, exp 0, arm 0, wep 0
-
-		create_unit Cremnicia, Mounted Sergeants, num 2, exp 0, arm 0, wep 0
-		create_unit Cremnicia, Castle Spearmen, num 2, exp 0, arm 0, wep 0
-		create_unit Cremnicia, Hungarian Hook Gunners, num 2, exp 0, arm 0, wep 0
-	end_if
-terminate_monitor
-end_monitor
-
 ;;=====================================================================;;
 ;;;;;;;;;;;;;;;;;;;;;;;;; HABSBURG CIVIL WARS ;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;=====================================================================;;
@@ -10165,7 +9911,7 @@ monitor_event FactionTurnStart FactionIsLocal
 	end_if
 	if not I_LocalFaction austria
 	kill_character DET_NATURAL Habsburg_rebel1
-	kill_character DET_NATURAL Habsburg_rebel2
+	;kill_character DET_NATURAL Habsburg_rebel2	; 2026-12-10 commented out: character commented out in descr_strat, kill errored at launch
 	kill_character DET_NATURAL Habsburg_rebel3
 	kill_character DET_NATURAL Habsburg_rebel4
 	kill_character DET_NATURAL Johannes_Hinderbach2
@@ -11531,7 +11277,7 @@ monitor_event PreFactionTurnStart FactionIsLocal
 			kill_character DET_EXECUTED austrian_fort4
 			kill_character DET_EXECUTED austrian_fort5
 			kill_character DET_EXECUTED Genoese_Outpost1
-			kill_character DET_EXECUTED cillian_fort1
+			;kill_character DET_EXECUTED cillian_fort1	; 2026-12-10 commented out: character absent from descr_strat, kill errored at launch
 			kill_character DET_EXECUTED cillian_fort2
 			kill_character DET_EXECUTED cillian_fort3
 			kill_character DET_EXECUTED cillian_fort4
@@ -11600,7 +11346,7 @@ monitor_event PreFactionTurnStart FactionIsLocal
 			move Laiota_Basarab1, 299, 351			
 	end_if
 	if not I_LocalFaction hungary		
-			console_command move_character Janos_Hunyadi1, 253, 348
+			move Janos_Hunyadi1, 253, 348		; 2026-12-10 was console_command move_character (errored: destination tile not valid); native move command (pattern of Laiota_Basarab1 above) checks tile validity correctly
 	end_if
 	;2026-12-07 the three Piombino characters are no longer killed when the player is neither
 	;florence nor trinacria: the scripted siege of Piombino now plays out on the map in those
@@ -12978,123 +12724,16 @@ terminate_monitor
 end_monitor
 
 ;;=====================================================================;;
-;;;;;;;;;;;;;;;;;;;;;;;;; BATTLE OF PIOMBINO ;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;2026-12-09 BATTLE OF PIOMBINO cinematic retired: the two condottieri left descr_strat
+;and the condotta is hired whole from script/modules/historical_spawns.nut now (a florence
+;player answers the "hire the condotta" question; an AI florence hires and marches alone).
+;The old monitors armed and moved the removed labels, so every command in them had gone dead.
 ;;=====================================================================;;
-
-; Florence
-monitor_event FactionTurnStart FactionIsLocal
-	if I_LocalFaction florence
-
-					create_unit Sigismondo_Malatesti2, Condottieri Heavy Cavalry, num 2, exp 0, arm 0, wep 0
-					create_unit Sigismondo_Malatesti2, Lanzelonghe Militia, num 2, exp 0, arm 0, wep 0
-					create_unit Sigismondo_Malatesti2, Italian Pavise Spearmen, num 3, exp 0, arm 0, wep 0
-					create_unit Sigismondo_Malatesti2, Dismounted Armigeri, num 2, exp 0, arm 0, wep 0
-					create_unit Sigismondo_Malatesti2, Italian Crossbow Militia, num 2, exp 0, arm 1, wep 0
-					create_unit Sigismondo_Malatesti2, Condotta Handgunners, num 1, exp 0, arm 1, wep 0
-					create_unit Sigismondo_Malatesti2, Giavellottieri Skirmishers, num 2, exp 0, arm 0, wep 0
-					create_unit Sigismondo_Malatesti2, NE Cannon, num 1, exp 0, arm 0, wep 0
-
-			console_command move_character Sigismondo_Malatesti2 100, 305
-
-
-		set_counter piombino_battle 1
-	end_if
-terminate_monitor
-end_monitor
-
-
-monitor_event PreFactionTurnStart FactionIsLocal
-		if I_LocalFaction florence
-
-		historic_event BATTLE_OF_PIOMBINO factions { florence, }
-
-		hide_ui
-		disable_movie_view
-		move_strat_camera 100, 305
-			zoom_strat_camera 0.1
-
-		end_if
-	terminate_monitor
-end_monitor
-
-monitor_event MessageClosed
-	if I_LocalFaction florence
-		engage_armies Emanuele_Appiani1, Sigismondo_Malatesti2
-	end_if
-terminate_monitor
-end_monitor
-
-monitor_event PostBattle TrueCondition
-if I_LocalFaction florence
-	show_ui
-	campaign_wait 5.0
-	;2026-12-07 post-battle kills removed: survivors carry on; the aftermath (re-hold the
-	;siege, then attempt the assault) is driven from script/modules/historical_spawns.nut
-
-end_if
-terminate_monitor
-end_monitor
-
-
-; Sicily
-monitor_event FactionTurnStart FactionIsLocal
-	if I_LocalFaction trinacria
-
-			kill_character DET_EXECUTED Sigismondo_Malatesti2
-			move Rinaldo_Orsini1, 100, 305
-					create_unit Rinaldo_Orsini1, Condottieri Heavy Cavalry, num 2, exp 0, arm 0, wep 0
-					create_unit Rinaldo_Orsini1, Lanzelonghe Militia, num 2, exp 0, arm 0, wep 0
-					create_unit Rinaldo_Orsini1, Italian Pavise Spearmen, num 3, exp 0, arm 0, wep 0
-					create_unit Rinaldo_Orsini1, Dismounted Armigeri, num 2, exp 0, arm 0, wep 0
-					create_unit Rinaldo_Orsini1, Doppisoldi Longswordsmen, num 1, exp 0, arm 0, wep 0
-					create_unit Rinaldo_Orsini1, Italian Crossbow Militia, num 2, exp 0, arm 1, wep 0
-					create_unit Rinaldo_Orsini1, Condotta Handgunners, num 1, exp 0, arm 1, wep 0
-					create_unit Rinaldo_Orsini1, Giavellottieri Skirmishers, num 2, exp 0, arm 0, wep 0
-					create_unit Rinaldo_Orsini1, NE Cannon, num 1, exp 0, arm 0, wep 0
-
-
-
-		set_counter piombino_battle 1
-	end_if
-terminate_monitor
-end_monitor
-
-
-monitor_event PreFactionTurnStart FactionIsLocal
-		if I_LocalFaction trinacria
-
-		historic_event BATTLE_OF_PIOMBINO factions { trinacria, }
-
-		hide_ui
-		disable_movie_view
-		move_strat_camera 100, 305
-			zoom_strat_camera 0.1
-
-		end_if
-	terminate_monitor
-end_monitor
-
-monitor_event MessageClosed
-	if I_LocalFaction trinacria
-		engage_armies Rinaldo_Orsini1, Emanuele_Appiani1
-	end_if
-terminate_monitor
-end_monitor
-
-monitor_event PostBattle TrueCondition
-if I_LocalFaction trinacria
-	show_ui
-	;2026-12-07 post-battle kill removed: survivors carry on; the aftermath is driven from
-	;script/modules/historical_spawns.nut
-
-end_if
-terminate_monitor
-end_monitor
-
 
 ;;=====================================================================;;
 ;;;;;;;;;;;;;;;;;;;;;;;; SCRIPTED REEMERGENCE ;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;=====================================================================;;
+
 
 monitor_event PreFactionTurnStart FactionIsLocal
 	if not I_IsFactionAIControlled switzerland

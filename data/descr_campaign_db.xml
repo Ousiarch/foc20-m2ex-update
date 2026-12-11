@@ -43,6 +43,15 @@
       <convert_to_heretic_unorthodox_modifier float="0.7"/>
       <inquisitor_turn_start uint="20"/>
       <inquisitor_target_crusades bool="false"/>
+      <!-- 2026-12-09: tags the M2EX parser looks up but this file lacked (added with engine default values - zero behavior change, silences the tag-not-found warnings at startup) -->
+      <governor_conversion_rate_offset float="0.0"/>
+      <governor_conversion_rate_modifier float="0.0"/>
+      <spy_conversion_rate_offset float="0.0"/>
+      <spy_conversion_rate_modifier float="0.0"/>
+      <spy_conversion_rate_foreign_modifier float="0.0"/>
+      <founding_conversion_default_rate float="0.0"/>
+      <owner_conversion_default_rate float="0.0"/>
+      <neighbour_normalise_weight float="0.0"/>
    </religion>
    <bribery>
       <bribe_to_family_tree bool="false"/>
@@ -98,6 +107,16 @@
       <use_orig_rebel_faction_models bool="true"/>
       <keep_original_heretic_portraits bool=false/>
       <alt_sett_order_colours bool=false/>
+      <!-- 2026-12-09: tags the M2EX parser looks up but this file lacked (added with engine default values - zero behavior change, silences the tag-not-found warnings at startup) -->
+      <hud_tab_text_vert_offset uint="18"/>
+      <use_faction_creator_sett_models bool="true"/>
+      <enable_radar_zoom bool="true"/>
+      <show_building_browser_castles bool="true"/>
+      <separate_games_races bool="false"/>
+      <show_slave_religion bool="true"/>
+      <standard_soldier_level_scale uint="50"/>
+      <chivalry_display_threshold int="0"/>
+      <clear_battle_models_on_new_faction bool="true"/>
    </display>
    <ransom>
       <captor_release_chance_base float="50.0"/>
@@ -120,6 +139,28 @@
       <naval_sink_modifier float="1.5"/>
       <naval_sink_offset float="15.0"/>
       <naval_sink_max float="80.0"/>
+      <!-- 2026-12-09: tags the M2EX parser looks up but this file lacked (added with engine default values - zero behavior change, silences the tag-not-found warnings at startup) -->
+      <sally_att_def_draw_divisor float="2.0"/>
+      <use_new_sett_autoresolve bool="true"/>
+      <switchable_defence_exposed bool="false"/>
+      <gate_defence_num_oil_attacks int="3"/>
+      <gate_defence_strength_oil_base float="8.0"/>
+      <gate_defence_strength_oil_level_modifier float="0.0"/>
+      <gate_defence_num_arrow_attacks int="2"/>
+      <gate_defence_strength_arrow_base float="2.0"/>
+      <gate_defence_strength_arrow_level_modifier float="2.0"/>
+      <gate_defence_num_default_attacks int="2"/>
+      <gate_defence_strength_default_base float="1.0"/>
+      <gate_defence_strength_default_level_modifier float="1.0"/>
+      <sett_defence_num_arrow_attacks int="2"/>
+      <sett_defence_strength_arrow_base float="2.0"/>
+      <sett_defence_strength_arrow_level_modifier float="2.0"/>
+      <sett_defence_num_default_attacks int="0"/>
+      <sett_defence_strength_default_base float="1.0"/>
+      <sett_defence_strength_default_level_modifier float="1.0"/>
+      <display_strength_oil float="1000"/>
+      <display_strength_arrow float="1000"/>
+      <display_strength_default float="500"/>
    </autoresolve>
    <settlement>
       <sack_money_modifier float="0.4"/>
@@ -137,6 +178,16 @@
       <no_towers_only_for_city_level string="huge_city"/>
       <no_towers_only_for_castle_level string="moot_and_bailey"/>
       <min_turn_keep_rebel_garrison int="999"/>
+      <!-- 2026-12-09: tags the M2EX parser looks up but this file lacked (added with engine default values - zero behavior change, silences the tag-not-found warnings at startup) -->
+      <destroy_empty_forts bool="true"/>
+      <destroy_empty_forts_turns int="3"/>
+      <can_build_forts bool="true"/>
+      <fort_fortification_level string="0"/>
+      <games_races_cost_modifier float="1.0"/>
+      <alternative_religious_unrest bool="false"/>
+      <alt_rel_allied_modifier float="0.5"/>
+      <alt_rel_gov_modifier_base float="2.0"/>
+      <alt_rel_gov_coefficient float="-1.8"/>
    </settlement>
    <revolt>
       <end_turn_modifier float="2"/>
@@ -154,9 +205,14 @@
       <ai_revolt_modifier float="0.25"/>
       <revolt_additional_armies bool="false"/>
       <revolt_crusading_armies bool="false"/>
+      <!-- 2026-12-09: tags the M2EX parser looks up but this file lacked (added with engine default values - zero behavior change, silences the tag-not-found warnings at startup) -->
+      <shadow_authority_modifier float="5.0"/>
+      <shadow_authority_modifier_sett float="10.0"/>
    </revolt>
    <characters>
       <agents_can_hide bool="false"/>
+      <!-- 2026-12-09: tags the M2EX parser looks up but this file lacked (added with engine default values - zero behavior change, silences the tag-not-found warnings at startup) -->
+      <max_number_of_ancillaries uint="8"/>
    </characters>
    <hordes>
       <end_target_faction_bonus int="-300"/>
@@ -168,7 +224,8 @@
       <horde_target_resource_bonus int="1000"/>
    </hordes>
    <merchants>
-      <base_income_modifier float="0.7"/>
+      <!-- 2026-12-09 merchant income x3: engine applies base_income_modifier ONLY to merchant income (settlement_mechanics.cpp, get_resource_trade_income + calculate_merchant_trade_values); settlement trade income is unaffected. Was 0.7 -->
+      <base_income_modifier float="2.1"/>
       <trade_bonus_offset float="10.0"/>
    </merchants>
    <agents>
@@ -205,12 +262,29 @@
       <inquisitor_crt_chance_max float="0.1"/>
       <inquisitor_target_leaders bool="false"/>
       <inquisitor_target_heirs bool="false"/>
+      <!-- 2026-12-09: tags the M2EX parser looks up but this file lacked (added with engine default values - zero behavior change, silences the tag-not-found warnings at startup) -->
+      <spy_base_chance float="25.0"/>
+      <spy_level_modifier float="0.5"/>
+      <not_spy_level_modifier float="0.5"/>
+      <spy_public_modifier float="1.0"/>
+      <spy_counter_spy_modifier float="1.0"/>
+      <spy_distance_modifier float="1.0"/>
+      <spy_secret_agent_target_modifier float="0.5"/>
+      <spy_sedentary_turns_modifier float="0.2"/>
+      <spy_alliance_modifier float="1.5"/>
+      <spy_target_engaged_modifier float="2.0"/>
+      <spy_in_settlement_modifier float="5.0"/>
+      <spy_watchtower_modifier float="2.5"/>
+      <spy_in_own_region_modifier float="1.0"/>
+      <spy_chance_min int="5"/>
+      <spy_chance_max int="95"/>
+      <spy_rescale_chance bool="false"/>
    </agents>
    <crusades>
       <required_jihad_piety int="99"/>
       <max_disband_progress float="20.0"/>
       <near_target_no_disband_distance float="4.0"/>
-      <disband_progress_window float="3"/>
+      <disband_progress_window uint="3"/>
       <crusade_called_start_turn int="9999"/>
       <jihad_called_start_turn int="9999"/>
       <!--2026-12-07 crusading movement bonus 2.0 -> 1.5 (vanilla parity): crusader rushes on Constantinople were too fast. One shared field: it slows the scripted Ottoman invasions equally.-->

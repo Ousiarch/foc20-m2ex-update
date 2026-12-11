@@ -2466,7 +2466,7 @@ local function alreadyDone(c, o) {
 }
 
 local function condHolds(cond) {
-    return ::game.evaluateCondition(cond)
+    return ::legacy.cond(::game.campaign(), cond)
 }
 
 local CHAR_TYPE = {
@@ -2533,56 +2533,56 @@ local function runCmd(op) {
 }
 
 local function runOp(c, op) {
-    switch (op.op) {
-        case "event":
-            // a notice popup inside a branch (HE_NEW_* / HE_TRAITOR_*): counter set, popup to the
-            // named factions that are alive, suppressed under the kill switch
-            local ids = []
-            if (op.factions != null) {
-                foreach (n in op.factions) {
-                    local f = null
-                    try { f = c.factionByName(n) } catch (_e) {}
-                    if (f != null && f.valid)
-                        ids.append(f.id)
-                }
+    if (op.op == "event") {
+        // a notice popup inside a branch (HE_NEW_* / HE_TRAITOR_*): counter set, popup to the
+        // named factions that are alive, suppressed under the kill switch
+        local ids = []
+        if (op.factions != null) {
+            foreach (n in op.factions) {
+                local f = null
+                try { f = c.factionByName(n) } catch (_e) {}
+                if (f != null && f.valid)
+                    ids.append(f.id)
             }
-            if (ids.len() == 0 || counter(c, POPUPS_OFF) > 0) {
-                c.setEventCounter(op.name, 1)
-                break
-            }
+        }
+        if (ids.len() == 0 || counter(c, POPUPS_OFF) > 0) {
+            c.setEventCounter(op.name, 1)
+        }
+        else {
             c.raiseEvent(op.name, op.title, op.body, false, -1, -1, ids)
-            break
-        case "army":
-            spawnArmyOp(c, op)
-            break
-        case "agent":
-            runCmd({ cmd = "spawn_character", via = "script", args = op.args })
-            break
-        case "unit":
-            runCmd({ cmd = "create_unit", via = "script", args = op.args })
-            break
-        case "console":
-            ::game.runConsoleCommand(op.cmd, op.args)
-            break
-        case "cmd":
-            runCmd(op)
-            break
-        case "camera":
-            ::game.runScriptCommand(op.cmd, op.args)
-            break
-        case "counter":
-            c.setEventCounter(op.name, op.value)
-            break
-        case "if":
-            local ok = true
-            foreach (cond in op.conds)
-                if (!condHolds(cond)) { ok = false; break }
-            if (ok)
-                foreach (sub in op.ops)
-                    runOp(c, sub)
-            break
-        default:
-            log("unknown op - " + op.op)
+        }
+    }
+    else if (op.op == "army") {
+        spawnArmyOp(c, op)
+    }
+    else if (op.op == "agent") {
+        runCmd({ cmd = "spawn_character", via = "script", args = op.args })
+    }
+    else if (op.op == "unit") {
+        runCmd({ cmd = "create_unit", via = "script", args = op.args })
+    }
+    else if (op.op == "console") {
+        ::game.runConsoleCommand(op.cmd, op.args)
+    }
+    else if (op.op == "cmd") {
+        runCmd(op)
+    }
+    else if (op.op == "camera") {
+        ::game.runScriptCommand(op.cmd, op.args)
+    }
+    else if (op.op == "counter") {
+        c.setEventCounter(op.name, op.value)
+    }
+    else if (op.op == "if") {
+        local ok = true
+        foreach (cond in op.conds)
+            if (!condHolds(cond)) { ok = false; break }
+        if (ok)
+            foreach (sub in op.ops)
+                runOp(c, sub)
+    }
+    else {
+        log("unknown op - " + op.op)
     }
 }
 

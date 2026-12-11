@@ -248,7 +248,7 @@ local function counter(c, name) {
 }
 
 local function condHolds(cond) {
-    return ::game.evaluateCondition(cond)
+    return ::legacy.cond(::game.campaign(), cond)
 }
 
 local CHAR_TYPE = {
@@ -344,39 +344,37 @@ local function raiseEvent(c, op, choice) {
 }
 
 local function runOp(c, op) {
-    switch (op.op) {
-        case "event":
-            raiseEvent(c, op, op.choice)
-            break
-        case "army":
-            spawnArmyOp(c, op)
-            break
-        case "unit":
-            runCmd({ cmd = "create_unit", via = "script", args = op.args })
-            break
-        case "console":
-            ::game.runConsoleCommand(op.cmd, op.args)
-            break
-        case "cmd":
-            runCmd(op)
-            break
-        case "camera":
-            ::game.runScriptCommand(op.cmd, op.args)
-            break
-        case "counter":
-            c.setEventCounter(op.name, op.value)
-            break
-        case "if": {
-            local ok = true
-            foreach (cond in op.conds)
-                if (!condHolds(cond)) { ok = false; break }
-            if (ok)
-                foreach (sub in op.ops)
-                    runOp(c, sub)
-            break
-        }
-        default:
-            log("unknown op - " + op.op)
+    if (op.op == "event") {
+        raiseEvent(c, op, op.choice)
+    }
+    else if (op.op == "army") {
+        spawnArmyOp(c, op)
+    }
+    else if (op.op == "unit") {
+        runCmd({ cmd = "create_unit", via = "script", args = op.args })
+    }
+    else if (op.op == "console") {
+        ::game.runConsoleCommand(op.cmd, op.args)
+    }
+    else if (op.op == "cmd") {
+        runCmd(op)
+    }
+    else if (op.op == "camera") {
+        ::game.runScriptCommand(op.cmd, op.args)
+    }
+    else if (op.op == "counter") {
+        c.setEventCounter(op.name, op.value)
+    }
+    else if (op.op == "if") {
+        local ok = true
+        foreach (cond in op.conds)
+            if (!condHolds(cond)) { ok = false; break }
+        if (ok)
+            foreach (sub in op.ops)
+                runOp(c, sub)
+    }
+    else {
+        log("unknown op - " + op.op)
     }
 }
 
@@ -397,7 +395,7 @@ local function runOps(c, ops) {
         //    the answer is in. The answer counters are NOT reset: the turn-112 block below
         //    still reads them, exactly as the old script did.
         foreach (e in ENTRIES) {
-            if (e.offer == null) continue
+            if (!("offer" in e)) continue
             if (counter(c, PENDING + e.key) == 0) continue
             if (counter(c, e.offer.name + "_accepted") > 0) {
                 runOps(c, e.offer.accept)
@@ -430,7 +428,7 @@ local function runOps(c, ops) {
             }
             // the SWISS_HELP offer: finer-grained seeding - popup raised but unanswered in
             // a pre-move save seeds the pending state, so the answer still resolves
-            if (e.offer != null) {
+            if ("offer" in e) {
                 local raised = counter(c, e.offer.name) > 0
                 local answered = counter(c, e.offer.name + "_accepted") > 0
                     || counter(c, e.offer.name + "_declined") > 0

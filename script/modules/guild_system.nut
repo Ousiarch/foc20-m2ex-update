@@ -6,7 +6,7 @@
 // only ever upgrades that one (legacy single-pointer). This module adds what the engine cannot:
 //
 //   1. Trade-resource seeds. The stock engine resolves EDG `resource` seeds as hidden resources
-//      only, so the slaves/paper/sugar/gold/salt/dates seeds cannot live in the EDG. On campaign
+//      only, so the slaves/paper/gold/salt/dates seeds cannot live in the EDG. On campaign
 //      load the module walks the map regions: each region with one of those TRADE resource nodes
 //      gets the seed added straight into guild standing (setGuildStanding). No hidden-resource
 //      bits are involved: idempotency comes from the standing itself (a region's applicable seed
@@ -35,28 +35,28 @@ const PROCESS_TURNS = true       // spawn/upgrade pass on FactionTurnStart
 const CHARGE_COSTS = true        // charge the EDB level cost from the treasury
 const RHODES_GUILD_PURSE = true  // hospitaller chapters abroad feed the Order's kings purse
 const PURSE_PER_SITE = 6          // purse per turn per foreign chapter site (24/yr, the old yearly weight)
-const FONDACO_PAY = true          // fondaco tribute: every fondaco building pays its patron each turn
+// 2026-12-09 FONDACO_PAY removed: no fondaco tribute exists - only the hospitaller
+// commanderies feed their patron, through the rhodes purse below.
 const BANK_SPAWN = true          // home-bank self-heal: (re)create each republic's bank in its capital
 
 // saved with the campaign: the module's counters
 local persistent = require("game.persistent")
 
-// EDG block order (0-based) - fallback when ::EDB.getGuildByName is unavailable.
+// EDG block order (0-based) - fallback when ::EDB.getGuildByName is unavailable. 2026-12-10: renumbered, sugar_guild left the set.
 local GIDX = {
-    glassmakers_guild = 0, silk_guild = 1, wool_guild = 2, sugar_guild = 3, armourers_guild = 4,
-    slave_market_guild = 5, bell_foundry_guild = 6, paper_guild = 7, ahi_brotherhood_guild = 8,
-    gold_road_guild = 9, franciscans_guild = 10, dominicans_guild = 11, hospitallers_guild = 12,
-    hesychasts_guild = 13, sufis_guild = 14, venetian_fondaco = 15, genoese_fondaco = 16,
-    ragusan_fondaco = 17, fugger_bank = 18, medici_bank = 19, san_giorgio_bank = 20,
-    boromei_bank = 21, imprestiti_bank = 22
+    glassmakers_guild = 0, silk_guild = 1, wool_guild = 2, armourers_guild = 3,
+    slave_market_guild = 4, bell_foundry_guild = 5, paper_guild = 6, ahi_brotherhood_guild = 7,
+    gold_road_guild = 8, franciscans_guild = 9, dominicans_guild = 10, hospitallers_guild = 11,
+    hesychasts_guild = 12, sufis_guild = 13, venetian_fondaco = 14, genoese_fondaco = 15,
+    ragusan_fondaco = 16, fugger_bank = 17, medici_bank = 18, san_giorgio_bank = 19,
+    boromei_bank = 20, imprestiti_bank = 21
 }
 
-// The 23 guilds. cat: industry / orders / fondaco / bank. gm: world-unique or per-faction HQ.
+// The 22 guilds. cat: industry / orders / fondaco / bank. gm: world-unique or per-faction HQ.
 local GUILDS = [
     { g = "glassmakers_guild",     chain = "guild_glassmakers",     cat = "industry", gm = "world",   levels = ["glassmakers", "m_glassmakers", "gm_glassmakers"] },
     { g = "silk_guild",            chain = "guild_silk",            cat = "industry", gm = "world",   levels = ["silk_guild", "m_silk_guild", "gm_silk_guild"] },
     { g = "wool_guild",            chain = "guild_wool",            cat = "industry", gm = "world",   levels = ["wool_guild", "m_wool_guild", "gm_wool_guild"] },
-    { g = "sugar_guild",            chain = "guild_sugar",           cat = "industry", gm = "world",   levels = ["sugar_guild", "m_sugar_guild", "gm_sugar_guild"] },
     { g = "armourers_guild",        chain = "guild_armourers",       cat = "industry", gm = "world",   levels = ["armourers_guild", "m_armourers_guild", "gm_armourers_guild"] },
     { g = "slave_market_guild",    chain = "guild_slave_market",    cat = "industry", gm = "world",   levels = ["slave_market", "m_slave_market", "gm_slave_market"] },
     { g = "bell_foundry_guild",    chain = "guild_bell_foundry",    cat = "industry", gm = "faction", levels = ["bell_foundry", "cannon_foundry", "great_cannon_foundry"] },
@@ -78,15 +78,8 @@ local GUILDS = [
     { g = "imprestiti_bank",        chain = "guild_imprestiti_bank", cat = "bank",     gm = "world",   levels = ["imprestiti_bank", "m_imprestiti_bank", "gm_imprestiti_bank"] }
 ]
 
-// Fondaco tribute (moved 2026-12-06 from campaign_script.txt): the patron republic each
-// fondaco chain serves, its building levels and the per-turn payment per level. Whoever
-// holds the settlement pays - AI hosts too. The level is matched by levelName, not by
-// b.level, so an absolute EDB level base cannot skew the index.
-local FONDACO_PATRONS = [
-    { f = "venice", chain = "guild_venetian_fondaco", levels = ["venetian_fondaco", "m_venetian_fondaco", "gm_venetian_fondaco"], pays = [40, 80, 150] },
-    { f = "genoa",  chain = "guild_genoese_fondaco",  levels = ["genoese_fondaco",  "m_genoese_fondaco",  "gm_genoese_fondaco"],  pays = [40, 80, 150] },
-    { f = "ragusa", chain = "guild_ragusan_fondaco",  levels = ["ragusan_fondaco",  "m_ragusan_fondaco",  "gm_ragusan_fondaco"],  pays = [30, 60, 110] }
-]
+// 2026-12-09 FONDACO_PATRONS removed with the tribute: the fondaci are host-side guild
+// offers, nobody pays the patron for holding them. The home banks below stay.
 
 // Republic home banks (moved 2026-12-06 from campaign_script.txt): the folded `bank` chain
 // level each merchant republic holds in its capital, and the capital's settlement name
@@ -113,13 +106,19 @@ local LEGACY_CHAINS = ["guild_thiefs_guild", "guild_assassins_guild", "guild_ass
 local TRADE_SEEDS = [
     { rt = 24, res = "slaves", g = "slave_market_guild", pts = 40 },
     { rt = 51, res = "paper",  g = "paper_guild",       pts = 30 },
-    { rt = 59, res = "sugar",  g = "sugar_guild",       pts = 20 },
     { rt = 0,  res = "gold",   g = "gold_road_guild",   pts = 30 },
     { rt = 19, res = "salt",   g = "gold_road_guild",   pts = 20 },
     { rt = 49, res = "dates",  g = "gold_road_guild",   pts = 10 },
     // Gunfounder seeds (2026-12-07): iron for the guns, tin for the bell metal
     { rt = 2,  res = "iron",   g = "bell_foundry_guild", pts = 20 },
-    { rt = 45, res = "tin",    g = "bell_foundry_guild", pts = 30 }
+    { rt = 45, res = "tin",    g = "bell_foundry_guild", pts = 30 },
+    // Ragusan metals (2026-12-09): the ragusan guild is the inland metal broker - every
+    // metal node in a region feeds ragusan standing there, unlike the venetian and genoese
+    // maritime chains whose points come from the port and trade lines (EDG 0330-0334)
+    { rt = 1,  res = "silver", g = "ragusan_fondaco", pts = 30 },
+    { rt = 0,  res = "gold",   g = "ragusan_fondaco", pts = 20 },
+    { rt = 2,  res = "iron",   g = "ragusan_fondaco", pts = 15 },
+    { rt = 45, res = "tin",    g = "ragusan_fondaco", pts = 10 }
 ]
 
 local THRESH = [100, 250, 500]   // standing for level 1 / 2 / 3
@@ -643,63 +642,6 @@ if (RHODES_GUILD_PURSE) {
     })
 }
 
-// Fondaco tribute: each fondaco building in the world pays its patron republic every turn,
-// whoever holds the settlement (AI hosts pay too, as the old campaign_script monitors did).
-// The pass runs on the patron's own PreFactionTurnStart - the same slot as the responsion
-// above - so the tribute is in the treasury before income, queue purchases and the AI's
-// turn-start decisions. If the patron is destroyed the event never fires and the tribute
-// stops by itself (the old I_NumberOfSettlements guard).
-if (FONDACO_PAY) {
-    ::events.on("PreFactionTurnStart", function(e) {
-        try {
-            if (e == null || e.faction == null)
-                return
-            local f = e.faction
-            if (!f.valid)
-                return
-            local patron = null
-            for (local pi = 0; pi < FONDACO_PATRONS.len(); pi++) {
-                if (f.name == FONDACO_PATRONS[pi].f) {
-                    patron = FONDACO_PATRONS[pi]
-                    break
-                }
-            }
-            if (patron == null)
-                return
-            local pay = 0
-            local n = 0
-            for (local fi = 0; fi < ::game.factionCount(); fi++) {
-                local hf = ::game.faction(fi)
-                if (hf == null || !hf.valid)
-                    continue
-                for (local si = 0; si < hf.settlementCount; si++) {
-                    local s = null
-                    try { s = hf.settlement(si) } catch (_e) {}
-                    if (s == null || !s.valid)
-                        continue
-                    local b = null
-                    try { b = s.buildingOfChain(patron.chain) } catch (_e) {}
-                    if (b == null)
-                        continue
-                    for (local li = 0; li < patron.levels.len(); li++) {
-                        if (b.levelName == patron.levels[li]) {
-                            pay = pay + patron.pays[li]
-                            n++
-                            break
-                        }
-                    }
-                }
-            }
-            if (n > 0) {
-                f.money = f.money + pay
-                if (LOG) println("guild_system: " + f.name + " fondaco tribute +" + pay + " (" + n + " fondaco buildings)")
-            }
-        }
-        catch (err) {
-            println("guild_system: fondaco tribute FAILED - " + err)
-        }
-    })
-}
 
 // Home-bank spawn (moved 2026-12-06 from campaign_script.txt): each merchant republic keeps
 // one home bank of the folded `bank` chain in its capital, self-healing exactly like the old
@@ -792,4 +734,4 @@ if (!("EX" in getroottable()))
     }
 }
 
-println("guild_system: module ready (23 guilds, 4 categories, data-only redesign)")
+println("guild_system: module ready (22 guilds, 4 categories, data-only redesign)")

@@ -76,8 +76,8 @@
          <pip_min value="0"/>
          <pip_max value="20"/>
       </factor>
-      <factor name="SOF_TAX_BONUS">
-         <pip_modifier value="1.2"/>
+      <factor name="SOF_TAX_BONUS">				;2026-12-08: 1.2->1.0, the low-tax order bonus was the last pip_modifier over 1 in the bonus list; pairs with the 100% religious unrest cap
+         <pip_modifier value="1.0"/>
       </factor>
       <factor name="SOF_TRIUMPH">
          <pip_modifier value="1.0"/>
@@ -128,11 +128,11 @@
       <factor name="SOF_BLOCKADED">
          <pip_modifier value="5.0"/>
       </factor>
-      <factor name="SOF_RELIGIOUS_UNREST">			;0.275->0.5->1.0, castle 0.2->0.5, pip_max 12->16->25->40->60 2026-12-08: religious conquest unrest too weak (Rhodes steamrolls Anatolia)
-						;2026-12-08 late: pip_max 60->14 = hard 70% unrest cap, now BINDS (raw max was ~18): pairs with religion_unrest_modifier 28 in descr_campaign_db.xml; design: a freshly taken 0%-own-religion city needs gov buildings + police garrison to stay above riot, see sim foc_order_sim
+      <factor name="SOF_RELIGIOUS_UNREST">			;0.275->0.5->1.0, castle 0.2->0.5, pip_max 12->16->25->40->60->14->18->20 2026-12-08: religious conquest unrest too weak (Rhodes steamrolls Anatolia)
+						;2026-12-08 late: 60->14 = 70% cap, 14->18 = 90%, 18->20 = hard 100% unrest cap: no order bonus stack can hide a 0%-own-religion conquest, only conversion + gov buildings + police garrison calm it; pairs with religion_unrest_modifier 28 in descr_campaign_db.xml; design: see sim foc_order_sim
          <pip_modifier value="1.0"/>
          <castle_modifier value="0.5"/>
-         <pip_max value="14"/>
+         <pip_max value="20"/>
       </factor>
       <factor name="SOF_EXCOMMUNICATION">
          <pip_modifier value="2.0"/>
@@ -140,17 +140,17 @@
 		 <city_modifier value="1.5"/>
       </factor>
 ;-----------------------------------------------------------------------------------------------------------------------
-      <factor name="SIF_FARMS">			;EDB farms				 		0.6  |  0.636 -> 0.509, baseline farm cut -20% 2026-12-05; settled states offset via +25 farm_income_bonus in EDB government chain |  0.509 -> 0.60, +18% to pay for the hinterland_farms winter malus: with -75 applying only in winter the 4-turn average is ~0.855 of a no-winter year, x1.18 ~ 1.0 2026-12-05
-         <pip_modifier value="0.60"/>
+      <factor name="SIF_FARMS">			;EDB farms				 		0.6  |  0.636 -> 0.509, baseline farm cut -20% 2026-12-05; settled states offset via +25 farm_income_bonus in EDB government chain |  0.509 -> 0.60, +18% to pay for the hinterland_farms winter malus: with -75 applying only in winter the 4-turn average is ~0.855 of a no-winter year, x1.18 ~ 1.0 2026-12-05  |  0.60 -> 0.65, one notch up for campaign money supply, now just above the pre-cut 0.636 baseline; pairs with the -68 winter malus 2026-12-09  |  0.65 -> 0.624, Paul: +4% instead of the +8% notch (0.60 x 1.04; -50 malus same day)  |  0.624 -> 0.78, +25% farms: agriculture-over-taxes rebalance so farming leads the income mix again; money supply kept flat by the SIF_TAXES cut the same day; winter malus -50 kept on purpose (Paul likes the seasonal oscillation) 2026-12-09
+         <pip_modifier value="0.78"/>
       </factor>
-      <factor name="SIF_TAXES">			;Taxes				 			0.75
-         <pip_modifier value="0.2"/>
+      <factor name="SIF_TAXES">			;Taxes				 			0.75  |  0.2 -> 0.4, doubled to raise campaign money supply for more AI armies/battles 2026-12-09  |  0.4 -> 0.33, tax ratio cut back halfway toward the old 0.2: measured effect of the doubling was a 34/65 tax-led faction map (vs 9 before) and no treasury gain (AI converts all extra income to upkeep); pairs with SIF_FARMS 0.624 -> 0.78 same day 2026-12-09
+         <pip_modifier value="0.33"/>
       </factor>
       <factor name="SIF_MINING">		;EDB Mines
          <pip_modifier value="2.0"/>
       </factor>
-      <factor name="SIF_TRADE">			;?							1.25/1.0  |  1.8 -> 2.25, +25% global trade to recover from the 2026-12-05 resource halving; ottoman customs thresholds and nomad / turkoman trade bonuses are trading_income_bonus faction_capability lines in the EDB government chain 2026-12-05
-         <pip_modifier value="2.25"/>
+      <factor name="SIF_TRADE">			;?							1.25/1.0  |  1.8 -> 2.25, +25% global trade to recover from the 2026-12-05 resource halving; ottoman customs thresholds and nomad / turkoman trade bonuses are trading_income_bonus faction_capability lines in the EDB government chain 2026-12-05  |  2.25 -> 2.5, slight trade raise for campaign money supply 2026-12-09
+         <pip_modifier value="2.5"/>
       </factor>
       <factor name="SIF_BUILDINGS">		;EDB income_bonus
          <pip_modifier value="1.0"/>

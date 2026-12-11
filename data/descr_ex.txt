@@ -1,0 +1,39 @@
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+; Extended settings
+; Override any game parameters here.
+; This file is optional — delete it to use defaults.
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+; Sound — rolloff controls 3D distance attenuation
+; Lower values = sounds carry further
+; OG: 0.4 (designed for a zoomed-in camera)
+rolloff_factor 0.25
+
+; Strategy map sound rolloff (same scale as above)
+stratmap_rolloff_factor 0.25
+
+; Doppler pitch-shift from camera movement (0 = off, 1 = realistic)
+doppler_factor 0.3
+
+; Maximum number of factions (default in M2: 31, RTW: 21)
+; Increase to support more factions in mods
+max_factions 99
+
+; Unit replenishment (2026-12-08): units below full strength refill in the field, at the start of
+; each round, only while the army stands on own or allied soil, is not at sea, is not laying siege
+; and is not besieged. Bodyguards keep their vanilla regeneration; units queued for retrain in a
+; settlement are skipped (the queue is already paying for the men).
+; 5% of full strength per turn; fractions carry over between turns.
+unit_replenish_rate 5
+
+; Per-man price as a share of the pro-rata recruitment cost: 1.0 = the same price a settlement
+; retrain charges. A faction with treasury <= 0 gets no men and banks no fraction; a faction that
+; cannot afford all the men owed gets a partial top-up for what it can pay. Keeps the mod's
+; desertion system intact: arrears desertion (below -5k/-10k) never overlaps with refills.
+unit_replenish_cost 1.0
+; Subject relations (2026-12-09): descr_strat's client_of token is only parsed when this is on.
+; A client kingdom is the lighter subject tier: it keeps its own AI, is dragged into its
+; suzerain's wars by the engine's war cascade, cannot form alliances of its own, and shares
+; the suzerain's tribute. Protectorates (protectorate_of) parse without this switch and stay
+; invasion-disarmed by default (protectorate_invasions_enable deliberately left unset).
+client_status_enable true

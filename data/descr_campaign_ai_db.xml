@@ -467,14 +467,21 @@
 			<decision_entry>
 				<!-- very start of game, target not human >>> minimal defense -->
 				<min_entry	num_settlements="1"/>
-				<max_entry	stance="Neutral" turn_number="3" target_human="false"/>
+				<max_entry	stance="Neutral" turn_number="10" target_human="false"/>
 				<faction_attitude	defense="defend_minimal"/>
 			</decision_entry>
 
 			<decision_entry>
-				<!-- not our neighbour, at war, not trusted ally enemy >>> end the distant war -->
+				<!-- not our neighbour, start of game >>> minimal defense -->
+				<min_entry	num_settlements="1"/>
+				<max_entry	stance="Neutral" is_neighbour="false" turn_number="30"/>
+				<faction_attitude	defense="defend_minimal"/>
+			</decision_entry>
+
+			<decision_entry>
+				<!-- not our neighbour, at war, not trusted ally enemy, not human >>> end the distant war (keep human naval wars alive) -->
 				<min_entry	num_settlements="1" stance="AtWar"/>
-				<max_entry	is_neighbour="false" trusted_ally_enemy="false"/>
+				<max_entry	is_neighbour="false" trusted_ally_enemy="false" target_human="false"/>
 				<faction_attitude	want_peace="true" defense="defend_minimal"/>
 			</decision_entry>
 
@@ -486,9 +493,16 @@
 			</decision_entry>
 
 			<decision_entry>
-				<!-- at war, borders all, catastrophically outmatched >>> deep defense, sue for peace -->
+				<!-- at war, borders all, catastrophically outmatched, not shadow >>> deep defense, sue for peace (never vassalize) -->
 				<min_entry	stance="AtWar" borders_all_our_regions="true"/>
 				<max_entry	frontline_balance="0.3" free_strength_balance="0.3" production_balance="0.5" target_is_shadow="false"/>
+				<faction_attitude	defense="defend_deep" want_peace="true" alliance_against="7"/>
+			</decision_entry>
+
+			<decision_entry>
+				<!-- at war, borders all, outmatched 2:1, not shadow >>> deep defense, sue for peace -->
+				<min_entry	stance="AtWar" borders_all_our_regions="true"/>
+				<max_entry	frontline_balance="0.5" free_strength_balance="0.5" target_is_shadow="false"/>
 				<faction_attitude	defense="defend_deep" want_peace="true" alliance_against="7"/>
 			</decision_entry>
 
@@ -500,7 +514,7 @@
 			</decision_entry>
 
 			<decision_entry>
-				<!-- at war, outmatched on this front but free strength ok >>> dig in with forts -->
+				<!-- at war, outmatched on this front but free strength ok >>> dig in with forts, garrison up -->
 				<min_entry	stance="AtWar" free_strength_balance="1.0"/>
 				<max_entry	frontline_balance="0.75"/>
 				<faction_attitude	defense="defend_fortified" alliance_against="7"/>
@@ -514,16 +528,25 @@
 			</decision_entry>
 
 			<decision_entry>
-				<!-- at war, roughly matched on this front >>> hold the line with forts -->
+				<!-- at war, roughly matched on this front >>> hold the line with forts, garrison up -->
 				<min_entry	stance="AtWar"/>
 				<max_entry	frontline_balance="1.0"/>
 				<faction_attitude	defense="defend_fortified" alliance_against="4"/>
 			</decision_entry>
 
 			<decision_entry>
-				<!-- at war fallback, winning on this front >>> frontline defense -->
+				<!-- 2026-12-09: lowered defense threshold for the dominant case - even a
+				     war front that outmatches the enemy holds with forts and garrisons.
+				     Their size vs the neighbours was a license to defend nothing; it no
+				     longer is: the threshold drops from "losing" to "at war, period" -->
+				<min_entry	stance="AtWar" frontline_balance="1.0"/>
+				<faction_attitude	defense="defend_fortified" alliance_against="7"/>
+			</decision_entry>
+
+			<decision_entry>
+				<!-- at war fallback, winning on this front >>> hold with forts even vs weak enemies -->
 				<min_entry	stance="AtWar"/>
-				<faction_attitude	defense="defend_frontline"/>
+				<faction_attitude	defense="defend_fortified"/>
 			</decision_entry>
 
 			<decision_entry>
@@ -533,9 +556,9 @@
 			</decision_entry>
 
 			<decision_entry>
-				<!-- not at war, but we are fighting 2+ enemies >>> guard every border -->
+				<!-- not at war, but we are fighting 2+ enemies >>> guard every border with forts -->
 				<min_entry	num_enemies="2"/>
-				<faction_attitude	defense="defend_frontline"/>
+				<faction_attitude	defense="defend_fortified"/>
 			</decision_entry>
 
 			<decision_entry>
@@ -546,10 +569,10 @@
 			</decision_entry>
 
 			<decision_entry>
-				<!-- not at war, we are their weakest neighbour, nobody fighting >>> frontline defense -->
+				<!-- not at war, we are their weakest neighbour, nobody fighting >>> fortified defense -->
 				<min_entry	target_weakest_neighbour="true"/>
 				<max_entry	target_num_enemies="0" num_enemies="0"/>
-				<faction_attitude	defense="defend_frontline"/>
+				<faction_attitude	defense="defend_fortified"/>
 			</decision_entry>
 
 			<decision_entry>
@@ -559,8 +582,8 @@
 			</decision_entry>
 
 			<decision_entry>
-				<!-- DEFAULT: normal defense (garrison properly) -->
-				<faction_attitude	defense="defend_normal"/>
+				<!-- DEFAULT: fortified defense (forts everywhere) -->
+				<faction_attitude	defense="defend_fortified"/>
 			</decision_entry>
 
 		</defend_decisions>
@@ -1569,6 +1592,205 @@
 			</decision_entry>
 		</defend_decisions>
 
+	</faction_ai_label>
+	<!--
+	/////////////////////////////////////////////////////////////
+	// NOMAD AI PARAMS (2026-12-09) - added by Paul's request
+	//
+	// The ai_label "nomad" is carried by 10 factions in descr_strat:
+	//   al_fadl, al_mughamis, awlad_sulaym, banu_uqba, dabbab,
+	//   dhawwawuda, hawwara, horde, tatars, touggourt
+	// and was previously UNDEFINED, so all of them silently ran the
+	// "default" label - cautious, garrison-first behaviour. Result:
+	// the desert shaykhs and steppe khanates sat on their villages
+	// and never raided (economy log: al_mughamis banked 44.6k with
+	// 4 villages and did nothing).
+	//
+	// This label makes them raiders:
+	// - defence: defend_minimal - armies stay in the field, not
+	//   garrisoned; defend_deep only when catastrophically outmatched
+	// - diplomacy: weaker backstab protection (0.85 instead of 0.95),
+	//   fewer standing-based skips - tribal opportunists
+	// - neutral targets: raiding at 1.1x frontline (default needs
+	//   1.5-3x and caps priority at 300), opportunistic invasion of
+	//   weak neighbours
+	// - at war: invade_raids is the DEFAULT stance from 0.8 frontline,
+	//   not something reserved for overwhelming superiority
+	// - rebels: high priority - grab undefended villages early
+	/////////////////////////////////////////////////////////////
+	-->
+
+	<faction_ai_label name="nomad">
+	
+		<defend_decisions>
+		
+			<decision_entry>
+				<!-- special case the slaves faction -->
+				<min_entry	target_faction="slave"/>
+				<max_entry	target_faction="slave"/>
+				<faction_attitude	at_war="true" defense="defend_minimal"/>
+			</decision_entry>
+
+			<decision_entry>
+				<!-- at war, catastrophically outmatched, borders all >>> deep defense, sue for peace - even raiders know when the khan's host is gone -->
+				<min_entry	stance="AtWar" borders_all_our_regions="true"/>
+				<max_entry	frontline_balance="0.3" free_strength_balance="0.3" production_balance="0.5"/>
+				<faction_attitude	defense="defend_deep" want_peace="true" alliance_against="5"/>
+			</decision_entry>
+
+			<decision_entry>
+				<!-- at war, badly outmatched on this front >>> deep defense -->
+				<min_entry	stance="AtWar"/>
+				<max_entry	frontline_balance="0.5"/>
+				<faction_attitude	defense="defend_deep"/>
+			</decision_entry>
+
+			<decision_entry>
+				<!-- everything else: minimal defense. Nomad armies live in the saddle, not on walls -->
+				<min_entry	num_settlements="1"/>
+				<faction_attitude	defense="defend_minimal"/>
+			</decision_entry>
+		
+		</defend_decisions>
+	
+		<invasion_decisions>
+		
+			<!--
+				DIPLOMATIC AGREEMENT AND FACTION STANDING ANALYSIS
+				Raiders: much weaker protection than default. Trusted allies
+				still mostly safe, casual friendships are not.
+			-->
+		
+			<decision_entry>
+				<!-- trusted ally: 85% chance to skip (default: 95%) - blood oaths bind, tribute pacts less so -->
+				<min_entry	trusted_ally="true"/>
+				<max_entry	rand="0.85"/>
+				<faction_attitude	can_force_invade="false"/>
+			</decision_entry>
+		
+			<decision_entry>
+				<!-- allied, short duration: skip, cannot force invade -->
+				<max_entry	num_turns_allied="3" stance="Allied"/>
+				<faction_attitude	can_force_invade="false"/>
+			</decision_entry>
+		
+			<decision_entry>
+				<!-- ceasefire short duration: skip, cannot force invade -->
+				<min_entry	num_turns_ceasfire="0" stance="Neutral"/>
+				<max_entry	num_turns_ceasfire="3" stance="Neutral"/>
+				<faction_attitude	can_force_invade="false"/>
+			</decision_entry>
+		
+			<decision_entry>
+				<!-- allied, like them a lot: 50% skip (default: 85%) -->
+				<min_entry	faction_standing="0.5" global_standing="-0.1"/>
+				<max_entry	stance="Allied" rand="0.50"/>
+				<faction_attitude	can_force_invade="false"/>
+			</decision_entry>
+		
+			<decision_entry>
+				<!-- neutral, like them a lot: 40% skip (default: 80%) - water and pasture are shared, wealth is not -->
+				<min_entry	faction_standing="0.5" stance="Neutral"/>
+				<max_entry	stance="Neutral" rand="0.40"/>
+				<faction_attitude	can_force_invade="false"/>
+			</decision_entry>
+		
+			<decision_entry>
+				<!-- not our neighbour: skip (raiders stay in their range) -->
+				<max_entry	is_neighbour="false"/>
+			</decision_entry>
+		
+			<!--
+				REBEL AND AT WAR TARGETS
+			-->
+		
+			<decision_entry>
+				<!-- slave faction early game: grab undefended villages -->
+				<min_entry	target_faction="slave"/>
+				<max_entry	turn_number="20" target_faction="slave"/>
+				<faction_attitude	invade="invade_immediate" invade_priority="1000"/>
+			</decision_entry>
+		
+			<decision_entry>
+				<!-- slave faction fallback -->
+				<min_entry	target_faction="slave"/>
+				<max_entry	target_faction="slave"/>
+				<faction_attitude	invade="invade_opportunistic" invade_priority="800"/>
+			</decision_entry>
+		
+			<decision_entry>
+				<!-- at war, 3x frontline >>> invade immediate -->
+				<min_entry	stance="AtWar" frontline_balance="3.0"/>
+				<faction_attitude	invade="invade_immediate" invade_priority="900"/>
+			</decision_entry>
+		
+			<decision_entry>
+				<!-- at war, 2x frontline >>> invade immediate -->
+				<min_entry	stance="AtWar" frontline_balance="2.0"/>
+				<faction_attitude	invade="invade_immediate" invade_priority="850"/>
+			</decision_entry>
+		
+			<decision_entry>
+				<!-- at war, 1.2x frontline >>> invade raids - press the enemy -->
+				<min_entry	stance="AtWar" frontline_balance="1.2"/>
+				<faction_attitude	invade="invade_raids" invade_priority="750" alliance_against="8"/>
+			</decision_entry>
+		
+			<decision_entry>
+				<!-- at war, 0.8 frontline >>> invade opportunistic - even without superiority -->
+				<min_entry	stance="AtWar" frontline_balance="0.8"/>
+				<faction_attitude	invade="invade_opportunistic" invade_priority="650" alliance_against="6"/>
+			</decision_entry>
+		
+			<decision_entry>
+				<!-- at war fallback (outmatched) >>> keep raiding, do not sit in the villages -->
+				<min_entry	stance="AtWar"/>
+				<faction_attitude	invade="invade_raids" invade_priority="500" alliance_against="4"/>
+			</decision_entry>
+		
+			<!--
+				NEUTRAL TARGETS - THE RAIDER SIGNATURE
+				Default label needs 1.5-3x frontline and caps priority at 300.
+				Nomads raid from parity: 1.1x frontline is enough, and a
+				soft neighbour with enemies of his own is a standing target.
+			-->
+		
+			<decision_entry>
+				<!-- neutral, 2x frontline, no other wars >>> invade immediate - take his villages -->
+				<min_entry	frontline_balance="2.0" num_enemies="0"/>
+				<faction_attitude	invade="invade_immediate" invade_priority="400"/>
+			</decision_entry>
+		
+			<decision_entry>
+				<!-- neutral, 1.5x frontline, no other wars >>> invade opportunistic -->
+				<min_entry	frontline_balance="1.5" num_enemies="0"/>
+				<faction_attitude	invade="invade_opportunistic" invade_priority="330"/>
+			</decision_entry>
+		
+			<decision_entry>
+				<!-- neutral, 1.1x frontline, target busy elsewhere >>> raid his herds and caravans -->
+				<min_entry	frontline_balance="1.1" target_num_enemies="1"/>
+				<faction_attitude	invade="invade_raids" invade_priority="280" alliance_against="2"/>
+			</decision_entry>
+		
+			<decision_entry>
+				<!-- neutral, 1.1x frontline, no other wars >>> raid -->
+				<min_entry	frontline_balance="1.1" num_enemies="0"/>
+				<faction_attitude	invade="invade_raids" invade_priority="240"/>
+			</decision_entry>
+		
+			<decision_entry>
+				<!-- neutral, weak neighbour on the steppe, our strength is idle >>> opportunistic -->
+				<min_entry	frontline_balance="0.9" free_strength_balance="1.5"/>
+				<faction_attitude	invade="invade_opportunistic" invade_priority="160" alliance_against="1"/>
+			</decision_entry>
+		
+			<decision_entry>
+				<!-- DEFAULT: invade_none -->
+			</decision_entry>
+		
+		</invasion_decisions>
+	
 	</faction_ai_label>
 	
 </root>

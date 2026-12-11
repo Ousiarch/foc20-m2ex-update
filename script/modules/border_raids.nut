@@ -30,6 +30,17 @@
 // famine beyond firing the character famine trigger. Raiders starve like everyone else.
 // Winter (2026-12-07): in the true winter round every settlement without a granary loses
 // WINTER_FAMINE_FACTOR times its famine deaths - the stored surplus is the counterplay.
+// BREAD RIOTS (2026-12-10). A city too big to feed itself off its fields buys its bread, so
+// famine hits its streets before its granaries: a city-sized, granary-less settlement under
+// famine (threat 3+) takes extra turmoil on top of the famine hold - more under extortionate
+// taxes, less under cheap ones, less again while grain comes in - a point for a market's overland
+// carts, a point for an unblockaded port's grain fleet, the trade that fed Florence and Dijon;
+// a hostile fleet picketing the port cuts the sea-borne point (2026-12-10, same day: the EDB
+// granary chain's Grain Harbor tier is the stored counterpart, and like any granary it holds
+// even under blockade). Turmoil is the whole lever: the engine's own order and
+// riot mechanics turn it into rioting and decide what burns. Rarely, when the pressure is real,
+// the mob takes the streets outright: BREAD_REVOLT_CHANCE schedules the engine's scripted
+// rebellion and the game itself runs the revolt. A granary is full immunity, as against winter.
 //
 // Lives at <mod>/script/modules/border_raids.nut.
 
@@ -97,6 +108,33 @@ const HARVEST_YEAR_COUNTER = "harvest_bias_year"   // event counter: the year th
 const WINTER_FAMINE_FACTOR = 4.0     // famine deaths in a settlement with no granary, winter only
 const GRANARY_CHAIN = "granary"
 local WINTER_TURN = 2                // same turn-derived seasons as desertion.nut
+
+// ---- tuning: bread riots (2026-12-10) ------------------------------------------------------------
+// Cities under real famine (threat 3-4) that have no granary take extra turmoil, re-applied
+// while the famine lasts: the counter counts down one turn each round, so a passing famine
+// fades and a lasting one holds. BREAD_TURMOIL_CAP keeps a long famine from piling it without
+// end. The grain trade absorbs one point per source - the market's overland carts, and the
+// port's grain fleet while no hostile fleet pickets it - capped at BREAD_IMPORT_MAX; low taxes
+// absorb one; extortionate taxes add one. BREAD_REVOLT_CHANCE is the rare spark: per turn of
+// real pressure (2+ points after relief), the engine's own scripted rebellion is scheduled,
+// and the game's revolt mechanics run it and decide what burns.
+const BREAD_CITY_POP = 3000             // people: a settlement this size must buy its bread
+local BREAD_TURMOIL = [0, 0, 0, 1, 2]   // per famineThreat: extra turmoil a hungry city takes
+const BREAD_IMPORT_MAX = 2              // import relief cap: one point per source (market, port)
+const BREAD_TURMOIL_CAP = 6             // do not pile the counter higher than this
+const BREAD_REVOLT_CHANCE = 4            // % per turn of real pressure: schedule the revolt
+const MARKET_CHAIN = "market"
+
+// ---- tuning: port blockade (2026-12-10) ---------------------------------------------------------
+// The port_blocked hidden resource is declared in export_descr_buildings.txt (this engine's
+// master list lives there, unlike vanilla's descr_regions) but no region carries it in
+// descr_regions: it exists only at runtime. Region.setHiddenResource writes the live mask the
+// EDB's hidden_resource conditions read, so a blockading fleet cuts the Grain Harbor's trade
+// and flips its comfort to panic in pure data, with no script-side bookkeeping of effects.
+// Not saved: rebuilt every faction's turn and at campaign/reload, before anyone builds or
+// collects. Region-granular (one city per region here); the bread-riot import relief above
+// keeps its own settlement-precise Port.isBlockaded read.
+const PORT_BLOCKED_HR = "port_blocked"
 
 // Europe: regions carrying one of these core_/aor_ resources (the European halves of the trad_*
 // aliases in export_descr_buildings.txt), plus the untagged European regions in EUROPE_EXTRA.
@@ -313,6 +351,52 @@ local function hasGranary(s) {
     return b != null
 }
 
+// The grain trade: a market of any level, or a port. Same defensive walk as hasGranary.
+local function hasChainBuilt(s, chain) {
+    local b = null
+    try { b = s.buildingOfChain(chain) } catch (_e) { b = null }
+    return b != null
+}
+
+// The grain fleet's fate: a fleet on the dock or an army picketing the land section, straight
+// from the engine's own port state (Port.isBlockaded). Defensive, as hasGranary.
+local function portBlockaded(s) {
+    local p = null
+    try { p = s.port } catch (_e) { p = null }
+    return p != null && p.isBlockaded
+}
+
+// 2026-12-10: write the live port_blocked mask for the EDB. One city per region here, so the
+// settlement's own port decides its region's flag; a region with no port is never touched, and
+// the flag cannot go stale (a port never disappears - capture only changes whose turn rewrites it).
+// Per faction, before that faction builds or collects; the all-faction pass below covers loads.
+local function syncPortBlocked(faction) {
+    for (local i = 0; i < faction.settlementCount; i++) {
+        local s = faction.settlement(i)
+        if (s == null || !s.valid)
+            continue
+        local hasPort = false
+        try { hasPort = s.hasPort } catch (_e) { hasPort = false }
+        if (!hasPort)
+            continue
+        local r = ::stratMap.region(s.regionId)
+        if (r == null)
+            continue
+        try { r.setHiddenResource(PORT_BLOCKED_HR, portBlockaded(s)) } catch (_e) { }
+    }
+}
+
+local function syncAllPortBlocked() {
+    local n = 0
+    try { n = ::game.factionCount() } catch (_e) { return }
+    for (local i = 0; i < n; i++) {
+        local f = null
+        try { f = ::game.faction(i) } catch (_e) { f = null }
+        if (f != null)
+            syncPortBlocked(f)
+    }
+}
+
 local function famineFaction(faction) {
     local isLocal = faction.id == ::game.localFactionId()
     local winter = isWinter()
@@ -340,6 +424,42 @@ local function famineFaction(faction) {
             t = FAMINE_LOSS.len() - 1
         if (FAMINE_TURMOIL[t] > 0 && s.turmoil < FAMINE_TURMOIL[t])
             s.turmoil = FAMINE_TURMOIL[t]
+
+        // 2026-12-10 bread riots: urban hunger turns to street pressure before it kills. The
+        // engine's own riot mechanics do the rest - scriptRebel only lights the fuse.
+        if (t >= 3 && !s.isCastle && s.population >= BREAD_CITY_POP && !hasGranary(s)) {
+            local bread = BREAD_TURMOIL[t]
+            local cut = s.hasPort && portBlockaded(s)    // a fleet strangles the grain route
+            local relief = 0
+            if (hasChainBuilt(s, MARKET_CHAIN))
+                relief += 1                          // overland carts keep coming
+            if (s.hasPort && !cut)
+                relief += 1                          // the grain fleet is in
+            if (relief > BREAD_IMPORT_MAX)
+                relief = BREAD_IMPORT_MAX
+            bread -= relief
+            if (s.taxLevel >= 3)
+                bread += 1                          // a loaf at a day's wage
+            else if (s.taxLevel == 0)
+                bread -= 1                          // cheap bread calms the crowd
+            if (bread > 0) {
+                if (s.turmoil < BREAD_TURMOIL_CAP)
+                    s.turmoil = s.turmoil + bread
+                if (isLocal)
+                    lines.append(s.displayName + ": bread riots - the crowds demand grain"
+                                 + (s.taxLevel >= 3 ? ", priced out by the tax" : "")
+                                 + (cut ? ", the port is blockaded" : ""))
+                if (bread >= 2 && (math.rand() % 100) < BREAD_REVOLT_CHANCE) {
+                    s.scriptRebel = 1               // the engine runs the revolt, and the burning
+                    if (isLocal)
+                        lines.append(s.displayName + ": the mob has taken the streets")
+                    println("bread riots: " + faction.name + " - revolt in " + s.displayName)
+                }
+            }
+        }
+        else if (s.scriptRebel != 0)
+            s.scriptRebel = 0                       // the famine passed: withdraw the request
+
         if (FAMINE_LOSS[t] <= 0.0)
             continue
         local loss = FAMINE_LOSS[t]
@@ -505,6 +625,13 @@ local function processFaction(faction) {
         println("famine: FAILED - " + err)
     }
     try {
+        if (f != null)
+            syncPortBlocked(f)   // slave too: a rebel port can be picketed, the mask should not lie
+    }
+    catch (err) {
+        println("port blocked: FAILED - " + err)
+    }
+    try {
         if (f != null && f.id == ::game.localFactionId()) {
             turnReport.report("raids", lines)
             turnReport.report("famine", famine)
@@ -515,4 +642,9 @@ local function processFaction(faction) {
     }
 })
 
-println("border raids: ready (with harvests and famine)")
+// Not saved: the mask is rebuilt from descr_regions at every load, so re-derive it before the
+// first faction acts (campaignMapLoaded: new campaign and saved-game loads, GameReloaded: same).
+::events.on("campaignMapLoaded", function(_e) { syncAllPortBlocked() })
+::events.on("GameReloaded", function(_e) { syncAllPortBlocked() })
+
+println("border raids: ready (with harvests, famine and blockades)")

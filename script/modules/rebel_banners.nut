@@ -303,6 +303,63 @@ local function apply() {
 ::events.on("GameReloaded", function(_e) { apply() })
 ::events.on("campaignMapLoaded", function(_e) { apply() })
 
+// ---------------------------------------------------------------------------
+// Banner symbols (2026-12-10) - per-rebel-faction standard icons.
+//
+// The engine (WP3.12) draws these: game.models.addBanner(name, path, l, t, r, b)
+// registers a rectangle of a .tga - the path is relative to the mod data folder,
+// the same convention descr_standards.txt uses for its banners/*.tga sheets, and
+// the four coordinates are fractions 0-1. rebels.setBannerSymbol(style, name)
+// then names it on one faction. The standard display swaps the whole texture+rect
+// at draw time, beating the culture's crossed-swords sheet (the rebels_factions
+// quadrants of banners/symbols14-15.tga are 64x64, so icons are square RGBA with
+// a transparent background; a full-frame icon uses 0,0,1,1).
+//
+// Same lifetime rules as the colours: the registry is transient, never saved,
+// re-applied on campaignMapLoaded / GameReloaded. addBanner and setBannerSymbol
+// are order-independent - the name is resolved when a standard is drawn, not when
+// it is set. A faction without an entry here keeps its culture's rebel symbol;
+// re-registering a name rewrites its slot, so repeated apply passes are safe.
+
+local SYMBOLS = {
+    // 2026-12-10: entries staged as Paul's prepared icons are copied in, e.g.
+    // ["Duchy_of_Piombino_Rebels"] = "banners/rebel_symbols/duchy_of_piombino.tga",
+}
+
+local function applySymbols() {
+    if (!("rebels" in getroottable())) return
+    if (!("game" in getroottable()) || !("models" in ::game)) {
+        println("rebel symbols: game.models table missing - engine build predates WP3.12")
+        return
+    }
+    if (SYMBOLS.len() == 0) return
+    local set = 0
+    local failed = []
+    for (local i = 0; i < ::rebels.count(); i++) {
+        local f = ::rebels.at(i)
+        if (!alive(f)) continue
+        local nm = ::rebels.name(f)
+        if (!(nm in SYMBOLS)) continue
+        local style = ::rebels.styleOf(f)
+        if (!alive(style)) continue
+        local reg = "rebsym_" + nm
+        if (!::game.models.addBanner(reg, SYMBOLS[nm], 0.0, 0.0, 1.0, 1.0)) {
+            failed.append(SYMBOLS[nm])
+            continue
+        }
+        if (::rebels.setBannerSymbol(style, reg)) set++
+    }
+    println("rebel symbols: " + set + " standard symbols set")
+    if (failed.len() > 0) {
+        local s = ""
+        foreach (p in failed) s += p + " "
+        println("rebel symbols: texture failed to load: " + s)
+    }
+}
+
+::events.on("GameReloaded", function(_e) { applySymbols() })
+::events.on("campaignMapLoaded", function(_e) { applySymbols() })
+
 // Console handles.
 if (!("EX" in getroottable()))
     ::EX <- {}
@@ -325,7 +382,9 @@ if (!("EX" in getroottable()))
                 local want = (c == null) ? "default" : (c[0] + "," + c[1] + "," + c[2])
                 local have = (packed < 0) ? "default"
                     : (((packed >> 16) & 0xFF) + "," + ((packed >> 8) & 0xFF) + "," + (packed & 0xFF))
-                println("rebel banners: " + nm + " - want [" + want + "], live [" + have + "]")
+                local sym = ""
+                try { sym = ::rebels.bannerSymbol(style) } catch (_e) { sym = "?" }
+                println("rebel banners: " + nm + " - want [" + want + "], live [" + have + "], symbol [" + sym + "]")
             }
         }
         catch (err) {
@@ -335,4 +394,6 @@ if (!("EX" in getroottable()))
 }
 
 apply()
-println("rebel banners: ready (heraldic palette, " + COLOURS.len() + " named entries)")
+applySymbols()
+println("rebel banners: ready (heraldic palette, " + COLOURS.len() + " named entries, "
+    + SYMBOLS.len() + " symbols)")

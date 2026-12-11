@@ -1,0 +1,326 @@
+;==============================================================================================
+; descr_aerial_map_ex.txt  (M2EX)
+; Campaign map: roads, cliffs, high mountains and trade wagons per climate, trade boats per faction
+;==============================================================================================
+;
+; This file is optional. Without it the campaign map looks exactly as before:
+;   - roads use data/terrain/aerial_map/roads/road_*.tga
+;   - cliffs and high mountains use the models of the tile models file
+;   - trade wagons and boats are the base game's
+;
+; The file as shipped only repeats the game's own files in the "default" blocks, so it changes
+; nothing until you add climates (or factions) of your own. Changes show the next time a
+; campaign is loaded.
+;
+;----------------------------------------------------------------------------------------------
+; How it works
+;----------------------------------------------------------------------------------------------
+; Four sections: roads, cliffs, mountains, trade. Each holds one block per climate (the trade
+; section also holds one block per faction for its boats, see below):
+;
+;     climate <name>
+;     {
+;         <key>   <summer file>   [winter file]
+;     }
+;
+; - <name> is a climate of descr_climates.txt (the colours of map_climates.tga), or "default".
+; - In roads, cliffs and mountains, lines written straight in the section (outside any climate
+;   block) are "default" lines.
+; - A climate without a block uses "default"; a line left out of a climate's block comes from
+;   "default"; whatever "default" leaves out is the game's own.
+; - [winter file] is optional. With only one file, the same file is used all year.
+; - Paths are relative to the data folder (a leading data/ is allowed). A mod's copy of a file wins
+;   over the base game's. No spaces in paths.
+; - Lines starting with ; are comments.
+;
+; Climates of the base game (check your descr_climates.txt):
+;   mediterranean, sandy_desert, rocky_desert, steppe, temperate_deciduous_forest,
+;   temperate_coniferous_forest, highland, alpine, tropical, semi_arid
+;
+;----------------------------------------------------------------------------------------------
+; roads
+;----------------------------------------------------------------------------------------------
+; A region's road level (building capability road_level) picks the road:
+;   1 = dirt, 2 = stone, 3 = highway
+; Each road has four textures:
+;   <road>     straight pieces
+;   <road>_x   crossroads
+;   <road>_t   T junctions
+;   <road>_e   the end of a road that stops at nothing (HD roads only, "lines smooth" in
+;              descr_toggles_ex.txt): the straight piece rounded off. Its left edge must match the
+;              straight piece's; the road runs left to right, and the rounded end should be gone by
+;              about 80% of the width (the last eighth is never drawn). Without it (the file
+;              missing, or "none") the road narrows to a point instead. A climate that gives its own
+;              straight piece but no _e gets no cap (not the default's), so a sandy road never ends
+;              in a muddy cap.
+; Every piece of road takes the climate of the ground it lies on. Where a road crosses into a
+; climate with other road textures, the two fade into each other over "blend" tiles.
+;
+;   road_end  <model.cas>  [winter model.cas]
+;             HD roads only: the model standing where a road stops at nothing, facing along the road
+;             (+Z), like the trade wagons (a .cas with node animation keys plays in a loop). Hidden
+;             under the fog of war. Default: the milestone below; "none" = no model. Any climate
+;             block may set its own.
+;
+; Read in the default climate only:
+;   width     road width in tiles: dirt stone highway (default 0.2 0.2 0.2, the game's own)
+;   blend     tiles over which two climates' roads fade into each other (default 2, 0 = hard switch)
+;
+;----------------------------------------------------------------------------------------------
+; cliffs
+;----------------------------------------------------------------------------------------------
+;   models    folder with this climate's cliff .cas files: the same file names (cliffs.cas) and the
+;             same mesh names as the tile models file lists for its cliffs set, since every piece is
+;             found by its name. Keep the pieces' edges where the vanilla ones are, or gaps open
+;             between the cliff and the ground and between neighbouring pieces.
+;   texture   <texture named in the .cas>  <summer file>  [winter file]
+;             swaps one texture of the cliff models in this climate. Any number of these lines.
+;
+;----------------------------------------------------------------------------------------------
+; mountains
+;----------------------------------------------------------------------------------------------
+; The high mountain models (tiles painted high mountains in map_ground_types.tga). Same keys as
+; cliffs:
+;   models    folder with this climate's mountain .cas files (mountain_tile_set.cas, the same mesh
+;             names as the tile models file lists for its mountains set). A piece must cover the same
+;             tiles as the vanilla one; the campaign lighting reads the vanilla shapes.
+;   texture   <texture named in the .cas>  <summer file>  [winter file]
+; Every tile takes its own climate's models, so a range crossing a climate border switches there,
+; tile by tile: keep the edges where the vanilla pieces meet each other.
+; The ground texture under the mountains stays in descr_aerial_map_ground_types.txt
+; (mountains_high).
+;
+; HD mountains (descr_toggles_ex 'terrain procedural': the mountains are drawn as relief, without
+; the models). Ground textures are layered on the relief: rock going up and on steep faces, the
+; peak over the upper part of the mountain, and snow over the top, faded in across the snowline.
+; Each layer names a ground type of descr_aerial_map_ground_types.txt (the file of the active
+; campaign terrain configuration) and takes that climate's texture for it, its winter one in
+; winter, at the ground's own tiling.
+;   hd_rock       <ground type>                  the rock (default mountains_low)
+;   hd_peak       <ground type>                  the upper part of the mountain (default mountains_high)
+;   hd_snow       <ground type>                  the snow above the snowline (default snow; a
+;                                                climate without 'snow' in the ground types file
+;                                                uses its winter mountains_high texture)
+;   hd_snowline   <summer>  [winter]             where the snow starts: a fraction of the map's
+;                                                tallest mountain (0 to 1; more than 1 = never)
+;   hd_snowline   none                           no snow at all
+;
+; The shape of the HD mountains, per climate like the layers (a climate's line wins over the
+; default's; values shown are the built-in shape). Neighbouring climates blend into each other.
+;   hd_height           1.0    the height: times the height of the mountain models (0 to 10)
+;   hd_sharpness        1.0    above 1: narrower, pointier peaks with wider valleys between them;
+;                              below 1: rounder (0.25 to 8)
+;   hd_base             0.3    how much of the height all of a range keeps, the valleys included;
+;                              0 = valleys down to the ground (0 to 1)
+;   hd_ridge_frequency  0.55   ridges per tile: higher = more, smaller peaks (0.05 to 4)
+;   hd_ridge_stretch    1.5    how much longer than wide a ridge gets along a range: 0 = round
+;                              peaks, higher = long ridges following the range (0 to 8)
+;   hd_detail           3      noise layers, each twice as fine: more = rougher ridges. Above 3
+;                              the finest is smaller than the terrain mesh can show (1 to 5)
+;
+;----------------------------------------------------------------------------------------------
+; trade
+;----------------------------------------------------------------------------------------------
+; Wagons are chosen per climate, boats per faction:
+;   climate <name> { wagon ... }    the wagons of settlements in that climate
+;   faction <name> { ship ... }     the boats of ports that faction owns (a faction of
+;                                   descr_sm_factions.txt, or "default" for every faction without
+;                                   its own block; "slave" is the rebels)
+; A wagon looks like the climate of its HOME settlement for its whole trip: on a road between a
+; desert city and a forest city, the desert city's wagons and the forest city's wagons are both on
+; the road, each with its own model. A boat looks like the faction that owned its HOME port when it
+; set out; a port that changes hands sends its new owner's boats from then on.
+; When climates have different wagons (or factions different boats), a settlement keeps the
+; foreign ones that reach it and sends them back the way they came, one on each of its next
+; wagons or boats on that road or route (first come, first sent). So a desert caravan reaches the
+; forest city and later returns home. Not kept in saves. With the same wagon (or boat) everywhere
+; this is off.
+;
+;   wagon     <model.cas>  [winter model.cas]          (climate blocks)
+;             Your own trade wagon instead of the base game's trade_wagon1..20.cas frames. One line
+;             per .cas, up to 4, all drawn together as ONE wagon (e.g. a cart and the horse pulling
+;             it); the horse faces +Z. A .cas with node animation keys plays its animation in a loop,
+;             at its own speed, each wagon at its own point of the loop, and casts no shadow; a .cas
+;             without keys draws still (its shadow: road_wagon_shadows in descr_ex.txt).
+;   ship      <model.cas>  [winter model.cas]          (faction blocks)
+;             Your own boat for the sea trade routes instead of the base game's
+;             terrain/aerial_map/ships/trade_boat.cas (bow towards +Z). A .cas with node animation
+;             keys plays its animation in a loop, each boat at its own point of the loop, and casts
+;             no shadow; a .cas without keys draws still with the base game's shadow.
+;   vanilla   in place of the file: the base game's wagon or boat
+; A port's owner is the owner of the region of the land next to it.
+;
+;==============================================================================================
+
+roads
+{
+    climate default
+    {
+        dirt          terrain/aerial_map/roads/road_dirt.tga
+        dirt_x        terrain/aerial_map/roads/road_dirt_X.tga
+        dirt_t        terrain/aerial_map/roads/road_dirt_T.tga
+        stone         terrain/aerial_map/roads/road_stone.tga
+        stone_x       terrain/aerial_map/roads/road_stone_X.tga
+        stone_t       terrain/aerial_map/roads/road_stone_T.tga
+        highway       terrain/aerial_map/roads/road_highway.tga
+        highway_x     terrain/aerial_map/roads/road_highway_X.tga
+        highway_t     terrain/aerial_map/roads/road_highway_T.tga
+        dirt_e        terrain/aerial_map/roads/road_dirt_E.tga
+        stone_e       terrain/aerial_map/roads/road_stone_E.tga
+        highway_e     terrain/aerial_map/roads/road_highway_E.tga
+        road_end      terrain/aerial_map/road_ends/milestone.cas
+
+        ; dirt stone highway
+        width         0.2   0.2   0.2
+        blend         2
+    }
+
+    ; Example: sandy roads in the desert, a snowy version in winter
+    ; climate sandy_desert
+    ; {
+    ;     dirt        terrain/aerial_map/roads/desert/road_dirt.tga     terrain/aerial_map/roads/desert/road_dirt_winter.tga
+    ;     dirt_x      terrain/aerial_map/roads/desert/road_dirt_X.tga
+    ;     dirt_t      terrain/aerial_map/roads/desert/road_dirt_T.tga
+    ;     ; stone and highway not listed: they come from "default"
+    ; }
+}
+
+cliffs
+{
+    models        terrain/aerial_map/tile_models/cliffs/
+
+    ; Example: grey granite cliffs in the north, snow on them in winter
+    ; climate alpine
+    ; {
+    ;     models      terrain/aerial_map/tile_models/cliffs_north/
+    ;     texture     cliffs.tga   terrain/aerial_map/tile_models/cliffs_north/granite.tga   terrain/aerial_map/tile_models/cliffs_north/granite_snow.tga
+    ; }
+}
+
+mountains
+{
+    models              terrain/aerial_map/tile_models/mountains/
+    hd_rock             mountains_low
+    hd_peak             mountains_high
+    hd_snow             snow
+    hd_snowline         0.7    0.45
+
+    hd_height           1.4
+    hd_sharpness        2.7
+    hd_base             0.1
+    hd_ridge_frequency  0.75
+    hd_ridge_stretch    1.5
+    hd_detail           3
+
+    ; the deserts' mountains_low / mountains_high are desert_mountains.tga (descr_aerial_map_ground_types.txt)
+    climate sandy_desert
+    {
+        hd_snowline   none
+    }
+
+    climate rocky_desert
+    {
+        hd_snowline   none
+    }
+
+    ; Example: desert mountains with their own rock texture
+    ; climate sandy_desert
+    ; {
+    ;     texture     mountains.tga   terrain/aerial_map/tile_models/mountains_desert/rock.tga
+    ; }
+    ; Example: high peaks with their own models, more snow in winter
+    ; climate alpine
+    ; {
+    ;     models      terrain/aerial_map/tile_models/mountains_alpine/
+    ;     texture     mountains.tga   terrain/aerial_map/tile_models/mountains_alpine/peaks.tga   terrain/aerial_map/tile_models/mountains_alpine/peaks_snow.tga
+    ; }
+}
+
+trade
+{
+    climate default
+    {
+        ; no lines = the base game wagon
+        ;wagon        terrain/aerial_map/wagons/my_cart.cas
+        ;wagon        terrain/aerial_map/wagons/my_horse.cas
+    }
+
+    faction default
+    {
+        ; no lines = the base game boat
+        ;ship         terrain/aerial_map/ships/my_boat.cas
+    }
+
+    ; Example: a camel caravan from desert cities
+    ; climate sandy_desert
+    ; {
+    ;     wagon       terrain/aerial_map/wagons/camel_load.cas
+    ;     wagon       terrain/aerial_map/wagons/camel.cas
+    ; }
+    ; Example: the cart turns into a sledge in winter, the horse stays
+    ; climate alpine
+    ; {
+    ;     wagon       terrain/aerial_map/wagons/my_cart.cas    terrain/aerial_map/wagons/sledge.cas
+    ;     wagon       terrain/aerial_map/wagons/my_horse.cas
+    ; }
+    ; Example: Venetian galleys from every port venice owns
+    ; faction venice
+    ; {
+    ;     ship        terrain/aerial_map/ships/venice_galley.cas
+    ; }
+}
+
+;----------------------------------------------------------------------------------------------
+; map_modes (optional): colours of the HD campaign map's map modes ('terrain procedural' only)
+;----------------------------------------------------------------------------------------------
+; Plain lines, no climate blocks. Every line is optional; the game has its own defaults.
+; Colours are r g b, 0..255.
+;
+;   religion_colour   <religion of descr_religions.txt>   r g b
+;   diplomatic_colour <self|protectorate|overlord|allied|at_war|military_access|trade_rights|neutral>   r g b
+;   ramp              <economy|population|growth>   r g b   r g b   [up to 8 colours, low to high]
+;   overlay_strength  0.9      ; how much of the ground a mode's colour covers, 0..1
+;   unknown_strength  0.55     ; the same for regions you know nothing about (drawn hatched)
+;   hatch_tiles       2        ; how many tiles one repeat of the unknown hatch spans
+;
+; Example:
+; map_modes
+; {
+;     religion_colour     catholic    200 170 60
+;     diplomatic_colour   at_war      220 30 30
+;     ramp                economy     60 20 20   200 120 40   250 240 150
+; }
+
+;----------------------------------------------------------------------------------------------
+; rivers (optional): the HD campaign map's rivers ('terrain procedural' only)
+;----------------------------------------------------------------------------------------------
+; Plain lines, no climate blocks, one number each. Every line is optional; the values below are
+; the game's own defaults. The rivers follow the river tiles of map_features.tga; under
+; 'terrain procedural' they are cut into the ground instead of using the river tile models.
+;
+;   width_source   0.15    ; water width where a river starts, in tiles
+;   width_mouth    0.3     ; water width of a river at full flow, in tiles
+;   full_flow      60      ; river tiles upstream at which a river reaches width_mouth
+;   bank           0.1     ; width of the sloping bank on either side, in tiles
+;   depth          0.03    ; how deep the bed lies under the lower bank at full flow (map height units)
+;   fill           0.5     ; how much of that depth is water, 0..0.95
+;   meander        0.15    ; how far a river may wander from its tiles' centres, in tiles (0..0.35)
+;
+; Example:
+; rivers
+; {
+;     width_mouth   0.8
+;     depth         0.04
+; }
+;
+; --- FoC: rivers retuned (added 2026-12-08): max meandering, thin at the source, widening kept
+; late - a river stays thin most of its course and only fattens up near the mouth (re-tuned
+; later on 2026-12-08: meander raised to the 0.35 cap, full flow pushed further downstream) ---
+;rivers
+rivers
+{
+    width_source   0.08    ; thinner where a river starts (default 0.15)
+    width_mouth    0.55    ; wider at full flow / the estuary (default 0.3)
+    full_flow      90      ; upstream tiles a river needs to reach width_mouth (default 60; raised 2026-12-09: a river's width fraction is sqrt((upstream tiles - 1)/(full_flow - 1)), so the HIGHER this is, the smaller a short river stays - 30 made a 10-tile river over half the estuary width)
+    meander        0.35    ; how far off the tile centres it may wander (default 0.15, capped at 0.35)
+}

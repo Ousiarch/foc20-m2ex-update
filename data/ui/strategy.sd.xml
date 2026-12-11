@@ -361,5 +361,6 @@
     <sprite name="FACTION_LOGO_AL_MUGHAMIS" x="300" y="150" w="75" h="75" alpha="1"/>
     <sprite name="FACTION_LOGO_BANU_UQBA" x="375" y="150" w="75" h="75" alpha="1"/>
     <sprite name="FACTION_LOGO_SAMTSKHE" x="0" y="225" w="75" h="75" alpha="1"/>
+    <sprite name="FACTION_LOGO_LANDSHUT" x="75" y="225" w="75" h="75" alpha="1"/>
 </page>
 </sprite_definitions>

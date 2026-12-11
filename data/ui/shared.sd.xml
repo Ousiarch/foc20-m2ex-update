@@ -386,6 +386,7 @@
     <sprite name="SMALL_FACTION_LOGO_AL_MUGHAMIS" x="155" y="124" w="31" h="31" alpha="1"/>
     <sprite name="SMALL_FACTION_LOGO_BANU_UQBA" x="0" y="155" w="31" h="31" alpha="1"/>
     <sprite name="SMALL_FACTION_LOGO_SAMTSKHE" x="31" y="155" w="31" h="31" alpha="1"/>
+    <sprite name="SMALL_FACTION_LOGO_LANDSHUT" x="62" y="155" w="31" h="31" alpha="1"/>
 </page>
   <page file="editor_shared01.tga" w="256" h="256">
   </page>

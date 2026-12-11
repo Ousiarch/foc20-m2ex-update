@@ -125,6 +125,7 @@ type				salt
 trade_value			6		; DONE (was 12, halved 2026-12-05)
 item				data/models_strat/resources/resource_salt.CAS;	Macamilus
 icon				data/ui/resources/resource_salt.tga
+has_mine			;2026-12-09 western feudal rebalance: salt now mineable via hinterland_mines (was salt-only salt_mines tree / dormant)
 
 type				livestock
 trade_value			5		; DONE (was 10, halved 2026-12-05)
@@ -258,6 +259,7 @@ type				saltpeter
 trade_value			7		; was 13, halved 2026-12-05
 item				data/models_strat/resources/resource_salt.CAS	; placeholder
 icon				data/ui/resources/resource_saltpeter.tga
+has_mine			;2026-12-09 western feudal rebalance: saltpeter now mineable via hinterland_mines (was salt-only salt_mines tree / dormant)
 
 ; Volcanic sulfur — Sicily, Aegean, Caucasus
 type				sulfur
@@ -360,6 +362,7 @@ type				alum
 trade_value			8		; was 16, halved 2026-12-05
 item				data/models_strat/resources/resource_luxury_goods.CAS	; placeholder
 icon				data/ui/resources/resource_alum.tga
+has_mine			;2026-12-10 alum mineable via hinterland_mines (Tolfa 1461 / Phocaea Maona / Kutahya)
 
 ; DO NOT ADD THE FOLLOWING RESOURCE TO THE CAMPAIGN MAP. GENERIC RESOURCE USED TO REPRESENT GENERIC TRADE PIP IN TRADE SCROLL
 type				generic

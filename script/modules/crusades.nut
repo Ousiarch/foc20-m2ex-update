@@ -28,6 +28,16 @@
 //   crusade_evt_<id>          1 once that event has fired
 //   crusade_script_start      turn the running scripted crusade was called, -1 when none
 //   crusade_script_last_end   turn the last scripted crusade ended (the gap between events)
+//
+// Frontier focus and the deep-Constantinople rule (2026-12-09). The first run showed the flaw:
+// BOTH scripted crusades (1454 and 1466) went to Constantinople the moment it fell, and the first
+// ran 48 turns - a twelve-year dogpile at the most fragile point of the Ottoman rise. Now a
+// target qualifies only while it sits on the Christian-Muslim frontier: its region borders a
+// Christian-held region by land (islands count as frontier by nature - the sea is their border).
+// The single exception is Constantinople, on DEEP_TARGETS: the recovery crusade is called only
+// once the city lies deep inside the empire, with no Christian-held region within DEEP_HOPS land
+// hops of it. A fresh conquest on the frontier does not get it; a capital the empire has swallowed
+// does. Both tests are evaluated live every round, so no new state is kept.
 
 // ---- tuning -------------------------------------------------------------------------------------
 const JOIN_WINDOW = 8          // turns to join (the engine's own calls use 10); 4 turns = 1 year
@@ -38,6 +48,14 @@ const LOG = true
 // Owner religions a crusade may be called against. Anything else (every Christian confession,
 // judaism, old_faith) is never a target.
 local TARGET_RELIGIONS = { islam = true, shia = true, sufi = true, ibadi = true }
+
+// The frontier rules (2026-12-09):
+//   - a normal target must border a Christian-held region by land; an island (no land
+//     neighbours at all) passes by definition, the sea is its frontier
+//   - a DEEP_TARGET inverts the rule: it qualifies only once no Christian-held region lies
+//     within DEEP_HOPS land hops - deep inside the empire, not fresh on the frontier
+const DEEP_HOPS = 3
+local DEEP_TARGETS = ["Constantinople_Region"]
 
 // The events. Checked once per round, on the papal faction's turn, in this order; at most one fires.
 //   id       counter suffix, never rename after release (saves key on it)
@@ -110,6 +128,71 @@ local function isTargetOwner(f, ev) {
     return ::game.religionName(f.religionId) in TARGET_RELIGIONS
 }
 
+// A Christian-held region: any live faction whose religion is not a target religion. Rebels
+// (slave) do not count - Christendom is held by its own crowns, or not at all.
+local function isChristianOwner(f) {
+    return f != null && f.valid && f.name != "slave" && f.settlementCount > 0
+        && !(::game.religionName(f.religionId) in TARGET_RELIGIONS)
+}
+
+local function ownerIsChristian(rid) {
+    local s = ::stratMap.region(rid)?.settlement
+    return s != null && isChristianOwner(s.owner)
+}
+
+// The frontier test (2026-12-09): the target region borders Christian-held land. Islands have
+// no land neighbours at all - for them the frontier is the sea, and they always pass.
+local function onFrontier(rid) {
+    local r = ::stratMap.region(rid)
+    if (r == null)
+        return false
+    if (r.neighbourCount == 0)
+        return true
+    for (local i = 0; i < r.neighbourCount; i++) {
+        local nb = r.neighbour(i)
+        if (nb != null && ownerIsChristian(nb.regionId))
+            return true
+    }
+    return false
+}
+
+// Is any Christian-held region reachable from rid within `hops` land steps? (Breadth-first,
+// through every region whatever its owner - the question is distance, not passage.)
+local function christianWithin(rid, hops) {
+    local seen = {}
+    seen[rid] <- true
+    local frontier = [rid]
+    for (local d = 0; d < hops; d++) {
+        local next = []
+        foreach (cr in frontier) {
+            local r = ::stratMap.region(cr)
+            if (r == null)
+                continue
+            for (local i = 0; i < r.neighbourCount; i++) {
+                local nb = r.neighbour(i)
+                if (nb == null)
+                    continue
+                local nid = nb.regionId
+                if (nid in seen)
+                    continue
+                seen[nid] <- true
+                if (ownerIsChristian(nid))
+                    return true
+                next.append(nid)
+            }
+        }
+        frontier = next
+    }
+    return false
+}
+
+local function isDeepTarget(rname) {
+    foreach (n in DEEP_TARGETS)
+        if (n == rname)
+            return true
+    return false
+}
+
 // The first target of ev that currently qualifies, or null.
 local function pickTarget(ev) {
     foreach (rname in ev.targets) {
@@ -119,8 +202,17 @@ local function pickTarget(ev) {
             continue
         }
         local s = ::stratMap.region(rid).settlement
-        if (s != null && isTargetOwner(s.owner, ev))
-            return s
+        if (s == null || !isTargetOwner(s.owner, ev))
+            continue
+        // 2026-12-09: the frontier rules. Border regions only - and the deep targets
+        // (Constantinople) only once the empire has swallowed them.
+        if (isDeepTarget(rname)) {
+            if (christianWithin(rid, DEEP_HOPS))
+                continue
+        }
+        else if (!onFrontier(rid))
+            continue
+        return s
     }
     return null
 }
@@ -249,4 +341,4 @@ local function considerEvents(c, cr) {
     }
 })
 
-println("crusades: ready (" + EVENTS.len() + " events)")
+println("crusades: ready (" + EVENTS.len() + " events, frontier focus, deep Constantinople)")

@@ -36,15 +36,21 @@
 //       counter - set_event_counter, native
 //
 // Deliberate differences to the campaign_script blocks:
+//   - an army spawn for a dead faction is refused outright (see the deadStatus guard in
+//     spawnArmyOp): the engine would silently resurrect the faction and kill it off again
+//     the same turn for lack of a settlement, leaking the label for the comeback monitors.
+//     The campaign_script.txt faction_emerge monitors own resurrection; heroes only reinforce
+//     the living. Label-referencing follow-up ops of a skipped spawn are skipped quietly
 //   - campaign_wait is not ported: a Squirrel handler must never block the turn. The
 //     camera moves still run, back to back instead of paced
 //   - the popup respects the mod's scripted_events_disabled counter (popup only, the
 //     spawns and effects always run); the old blocks had no such switch at all
 //   - the popup goes only to the factions named in the event that are alive; an event
 //     with no factions clause went to the local player and still does
-//   - raiseEvent takes literal title/body strings, it does not look up event_strings.txt
-//     keys - the old popups showed raw keys where no text existed. The texts below are
-//     generated templates; edit any of them freely
+//   - the popup rides the engine's own historic_event command, so the scroll resolves
+//     the <name>_TITLE / <name>_BODY text out of historic_events.txt exactly as the old
+//     campaign_script blocks did; the entry's title/body templates are only the fallback
+//     (names in LITERAL_EVENTS and a refused command raise them as literal text instead)
 //   - a spawn's direction and battle_model are not ported (cosmetic only, the house API
 //     has no parameter for them)
 //
@@ -1190,15 +1196,9 @@ local ENTRIES = [
             { op = "event", name = "HUNGARIAN_ELECTION", title = "Hungarian Election", body = "The chronicle records the event.", choice = false, factions = ["hungary"] },
         ],
     },
-    {
-        key = "turn56",
-        turn = 56,
-        conds = ["not I_LocalFaction austria", "not I_LocalFaction hungary"],
-        ops = [
-            { op = "console", cmd = "remove_ancillary", args = "Friedrich_Habsburg1 crown_of_saint_stephen" },
-            { op = "console", cmd = "give_ancillary", args = "Matyas_Hunyadi1 crown_of_saint_stephen" },
-        ],
-    },
+    // (the turn-56 third-party crown transfer retired here, 9 Dec 2026: the AI-side
+    //  crown purchase in hungarian_civil_war.nut now settles third-party hands, rolled
+    //  from turn 56 on instead of scheduled)
     {
         key = "restore_achaea",
         turn = 16,
@@ -2902,23 +2902,38 @@ local function alreadyDone(c, entry) {
 }
 
 local function condHolds(cond) {
-    return ::game.evaluateCondition(cond)
+    return ::legacy.cond(::game.campaign(), cond)
 }
 
 // raise the popup, house style: only the named factions that are alive, popup suppressed when
-// the mod's kill switch is set (the counter is still written), no-faction events go local
+// the mod's kill switch is set (the counter is still written), no-faction events go local.
+// The popup itself rides the engine's own historic_event command, so the scroll resolves the
+// <name>_TITLE / <name>_BODY descriptions out of historic_events.txt exactly as the old
+// campaign_script blocks did - the entry's title/body is only the fallback (LITERAL_EVENTS
+// names and a refused command raise it as literal text instead).
+local LITERAL_EVENTS = {
+    [ "GIULIANO_MEDICI_RISING2" ] = true,     // no table entry of its own
+}
+
 local function raiseEvent(c, op) {
     local ids = []
+    local names = []
     if (op.factions != null) {
         foreach (n in op.factions) {
             local f = null
             try { f = c.factionByName(n) } catch (_e) {}
-            if (f != null && f.valid)
+            if (f != null && f.valid) {
                 ids.append(f.id)
+                names.append(n)
+            }
         }
     }
     else {
         ids.append(::game.localFactionId())
+        local lf = null
+        try { lf = ::game.localFaction() } catch (_e) {}
+        if (lf != null && lf.valid)
+            names.append(lf.name)
     }
     if (ids.len() == 0) {
         c.setEventCounter(op.name, 1)     // nobody alive to see it; counter still set
@@ -2927,6 +2942,17 @@ local function raiseEvent(c, op) {
     if (counter(c, POPUPS_OFF) > 0) {
         c.setEventCounter(op.name, 1)     // popups off; counter still set
         return
+    }
+    if (!(op.name in LITERAL_EVENTS)) {
+        local list = ""
+        local ok = true
+        foreach (n in names) {
+            if (n == "") { ok = false; break }
+            list = list + (list == "" ? "" : ", ") + n
+        }
+        if (ok && ::game.runScriptCommand("historic_event", op.name + " factions { " + list + ", }"))
+            return
+        log("event: " + op.name + " raised with the template text (the historic_event bridge said no)")
     }
     c.raiseEvent(op.name, op.title, op.body, op.choice, -1, -1, ids)
 }
@@ -2968,6 +2994,19 @@ local function spawnArmyOp(c, op, ctx) {
         log("army: faction " + op.faction + " not found, spawn skipped")
         return
     }
+    // Guard: spawning an army for a dead faction silently resurrects it
+    // (FACTION::spawned_army_resurrect_faction), and a resurrected faction with no
+    // settlement is killed off again the same turn - leaking the spawn label and
+    // poisoning the comeback monitors that own resurrection. Hero risings are for
+    // living factions only. deadStatus: 0 = ALIVE, >0 = any dead state.
+    local dead = 0
+    try { dead = f.deadStatus } catch (_e) {}
+    if (dead > 0) {
+        if (op.label != null)
+            ctx.skipped[op.label] <- true
+        log("army: faction " + op.faction + " is dead (status " + dead + "), spawn of " + op.name + " skipped")
+        return
+    }
     local subId = -1
     if (op.subFaction != null) {
         local sf = null
@@ -3004,9 +3043,9 @@ local function spawnArmyOp(c, op, ctx) {
         if (!rec.addTrait(tr[0], tr[1]))
             log("army: trait not applied - " + tr[0] + " " + tr[1] + " on " + op.name)
     }
-    if (op.father != null) {
+    if ("father" in op) {
         local ff = f
-        if (op.fatherFaction != null) {
+        if ("fatherFaction" in op) {
             local fff = null
             try { fff = c.factionByName(op.fatherFaction) } catch (_e) {}
             if (fff != null && fff.valid)
@@ -3044,33 +3083,63 @@ local function runCmd(op) {
         log("command refused - " + op.cmd + " " + op.args)
 }
 
+// When an army spawn was skipped (dead faction), the label-referencing follow-up ops in the
+// same entry (create_unit / give_trait / give_ancillary / kill_character by label) would only
+// log "character not found" noise - skip them quietly.
+local function firstToken(s) {
+    local t = ""
+    foreach (ch in s) {
+        if (ch == ',' || ch == ' ' || ch == '\t')
+            break
+        t += ch.tochar()
+    }
+    return t
+}
+
+local function onSkippedLabel(ctx, args) {
+    if (typeof args != "string")
+        return false
+    local t = firstToken(args)
+    return t != "" && (t in ctx.skipped)
+}
+
 local function runOp(c, op, ctx) {
-    switch (op.op) {
-        case "event":
-            raiseEvent(c, op)
-            break
-        case "army":
-            spawnArmyOp(c, op, ctx)
-            break
-        case "agent":
-        case "unit":
-            runCmd({ cmd = op.op == "agent" ? "spawn_character" : "create_unit",
-                     via = "script", args = op.args })
-            break
-        case "console":
-            ::game.runConsoleCommand(op.cmd, op.args)
-            break
-        case "cmd":
-            runCmd(op)
-            break
-        case "camera":
-            ::game.runScriptCommand(op.cmd, op.args)
-            break
-        case "counter":
-            c.setEventCounter(op.name, op.value)
-            break
-        default:
-            log("unknown op - " + op.op)
+    if (op.op == "event") {
+        raiseEvent(c, op)
+    }
+    else if (op.op == "army") {
+        spawnArmyOp(c, op, ctx)
+    }
+    else if (op.op == "agent" || op.op == "unit") {
+        if (op.op == "unit" && onSkippedLabel(ctx, op.args)) {
+            log("unit: spawn was skipped, create_unit skipped - " + op.args)
+            return
+        }
+        runCmd({ cmd = op.op == "agent" ? "spawn_character" : "create_unit",
+                 via = "script", args = op.args })
+    }
+    else if (op.op == "console") {
+        if (onSkippedLabel(ctx, op.args)) {
+            log("console: spawn was skipped, " + op.cmd + " skipped - " + op.args)
+            return
+        }
+        ::game.runConsoleCommand(op.cmd, op.args)
+    }
+    else if (op.op == "cmd") {
+        if (onSkippedLabel(ctx, op.args)) {
+            log("cmd: spawn was skipped, " + op.cmd + " skipped - " + op.args)
+            return
+        }
+        runCmd(op)
+    }
+    else if (op.op == "camera") {
+        ::game.runScriptCommand(op.cmd, op.args)
+    }
+    else if (op.op == "counter") {
+        c.setEventCounter(op.name, op.value)
+    }
+    else {
+        log("unknown op - " + op.op)
     }
 }
 
@@ -3090,7 +3159,7 @@ local function runOp(c, op, ctx) {
                 foreach (cond in entry.conds)
                     if (!condHolds(cond)) { ok = false; break }
             if (!ok) continue                           // the turn passes unrewarded, as before
-            local ctx = { labels = {} }
+            local ctx = { labels = {}, skipped = {} }
             foreach (op in entry.ops)
                 runOp(c, op, ctx)
             c.setEventCounter(PREFIX + entry.key, 1)

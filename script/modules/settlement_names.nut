@@ -18,6 +18,12 @@
 // Latin column (epirus/rhodes) matches on Veszprem (Scarbantia) and Senj (Segna). Remaining doubtful
 // cells are flagged in the lookup workbook for review, not silently changed.
 //
+// 2026-12-09 restamp pass. Two gaps closed: (1) strat-map stamps are rebuilt every time the map
+// opens (returning from battle included), so renames now re-apply on campaignMapLoaded, not just
+// GameReloaded; (2) ownership flips that no capture event covers - revolts, faction death - now
+// rename at once via CityRebels/GovernorCityRebels/SackSettlement/FactionDestroyed, the same event
+// family frontier/repair_guard watch. The once-a-round turn sweep stays as the catch-all.
+//
 // Lives at <mod>/script/modules/settlement_names.nut.
 
 local NAMES = {
@@ -134,7 +140,7 @@ local NAMES = {
     ["Veszprem"] = { ["hungary"] = "Veszprém", ["croatia"] = "Odenburg", ["bosnia"] = "Veszprém", ["ragusa"] = "Scarbantia", ["serbia"] = "Veszprém", ["albania"] = "Veszprém", ["wallachia"] = "Veszprém", ["moldova"] = "Veszprém", ["byzantium"] = "Veszprém", ["poland"] = "Veszprém", ["epirus"] = "Scarbantia", ["rhodes"] = "Scarbantia", ["ottoman"] = "Veszprém", ["aydin"] = "Veszprém", ["karaman"] = "Veszprém", ["tatars"] = "Veszprém", ["venice"] = "Scarbantia", ["milan"] = "Scarbantia", ["genoa"] = "Scarbantia", ["florence"] = "Scarbantia", ["papal_states"] = "Scarbantia", ["trinacria"] = "Scarbantia", ["bohemia"] = "Odenburg", ["austria"] = "Odenburg", ["bavaria"] = "Odenburg", ["switzerland"] = "Odenburg", ["slave"] = "Veszprém" },
     ["Qirim"] = { ["hungary"] = "Solkhad", ["croatia"] = "Solkhad", ["bosnia"] = "Qirim", ["ragusa"] = "Solkhad", ["serbia"] = "Solkhad", ["albania"] = "Solkhad", ["wallachia"] = "Stary Krym", ["moldova"] = "Stary Krym", ["byzantium"] = "Phoullai", ["poland"] = "Solkhad", ["epirus"] = "Solkhad", ["rhodes"] = "Solkhad", ["ottoman"] = "Qirim", ["aydin"] = "Qirim", ["karaman"] = "Qirim", ["tatars"] = "Qirim", ["venice"] = "Solkhad", ["milan"] = "Solkhad", ["genoa"] = "Solkhad", ["florence"] = "Solkhad", ["papal_states"] = "Solkhad", ["trinacria"] = "Solkhad", ["bohemia"] = "Solkhad", ["austria"] = "Solkhad", ["bavaria"] = "Solkhad", ["switzerland"] = "Solkhad", ["slave"] = "Qirim" },
     ["Firenze"] = { ["hungary"] = "Fiorenza", ["croatia"] = "Florenz", ["bosnia"] = "Firenca", ["ragusa"] = "Fiorenza", ["serbia"] = "Firenca", ["albania"] = "Fiorenza", ["wallachia"] = "Florenta", ["moldova"] = "Florenta", ["byzantium"] = "Florentia", ["poland"] = "Fiorenza", ["epirus"] = "Fiorenza", ["rhodes"] = "Fiorenza", ["ottoman"] = "Floransa", ["aydin"] = "Floransa", ["karaman"] = "Floransa", ["tatars"] = "Floransa", ["venice"] = "Fiorenza", ["milan"] = "Fiorenza", ["genoa"] = "Fiorenza", ["florence"] = "Fiorenza", ["papal_states"] = "Fiorenza", ["trinacria"] = "Fiorenza", ["bohemia"] = "Florencie", ["austria"] = "Florenz", ["bavaria"] = "Florenz", ["switzerland"] = "Florenz", ["slave"] = "Fiorenza" },
-    ["Theodoro"] = { ["hungary"] = "Doros", ["croatia"] = "Doros", ["bosnia"] = "Doros", ["ragusa"] = "Doros", ["serbia"] = "Doros", ["albania"] = "Doros", ["wallachia"] = "Doros", ["moldova"] = "Doros", ["byzantium"] = "Doros", ["poland"] = "Doros", ["epirus"] = "Doros", ["rhodes"] = "Doros", ["ottoman"] = "Mangup", ["aydin"] = "Mangup", ["karaman"] = "Mangup", ["tatars"] = "Mangup", ["venice"] = "Doros", ["milan"] = "Doros", ["genoa"] = "Doros", ["florence"] = "Doros", ["papal_states"] = "Doros", ["trinacria"] = "Doros", ["bohemia"] = "Doros", ["austria"] = "Doros", ["bavaria"] = "Doros", ["switzerland"] = "Doros", ["slave"] = "Doros" },
+    ["Theodoro"] = { ["hungary"] = "Doros", ["croatia"] = "Doros", ["bosnia"] = "Doros", ["ragusa"] = "Doros", ["serbia"] = "Doros", ["albania"] = "Doros", ["wallachia"] = "Doros", ["moldova"] = "Doros", ["byzantium"] = "Doros", ["trebizond"] = "Doros", ["poland"] = "Doros", ["epirus"] = "Doros", ["rhodes"] = "Doros", ["ottoman"] = "Mangup", ["aydin"] = "Mangup", ["karaman"] = "Mangup", ["tatars"] = "Mangup", ["venice"] = "Doros", ["milan"] = "Doros", ["genoa"] = "Doros", ["florence"] = "Doros", ["papal_states"] = "Doros", ["trinacria"] = "Doros", ["bohemia"] = "Doros", ["austria"] = "Doros", ["bavaria"] = "Doros", ["switzerland"] = "Doros", ["slave"] = "Doros" },
     ["Pozsony"] = { ["hungary"] = "Pozsony", ["croatia"] = "Pressburg", ["bosnia"] = "Pozun", ["ragusa"] = "Pozsony", ["serbia"] = "Pozun", ["albania"] = "Pozsony", ["ferrara"] = "Presburgo", ["wallachia"] = "Pojon", ["moldova"] = "Pojon", ["byzantium"] = "Istropolis", ["poland"] = "Pozsony", ["epirus"] = "Posonium", ["rhodes"] = "Posonium", ["ottoman"] = "Pozsony", ["aydin"] = "Pozsony", ["karaman"] = "Pozsony", ["tatars"] = "Pozsony", ["venice"] = "Presburgo", ["milan"] = "Presburgo", ["genoa"] = "Presburgo", ["florence"] = "Presburgo", ["papal_states"] = "Presburgo", ["trinacria"] = "Presburgo", ["bohemia"] = "Prespurk", ["austria"] = "Pressburg", ["bavaria"] = "Pressburg", ["switzerland"] = "Pressburg", ["slave"] = "Pozsony" },
     ["Isparta"] = { ["hungary"] = "Polydorion", ["croatia"] = "Polydorion", ["bosnia"] = "Polydorion", ["ragusa"] = "Polydorion", ["serbia"] = "Polydorion", ["albania"] = "Polydorion", ["wallachia"] = "Polydorion", ["moldova"] = "Polydorion", ["byzantium"] = "Polydorion", ["poland"] = "Polydorion", ["epirus"] = "Polydorion", ["rhodes"] = "Polydorion", ["ottoman"] = "Isparta", ["aydin"] = "Isparta", ["karaman"] = "Isparta", ["tatars"] = "Isparta", ["venice"] = "Polydorion", ["milan"] = "Polydorion", ["genoa"] = "Polydorion", ["florence"] = "Polydorion", ["papal_states"] = "Polydorion", ["trinacria"] = "Polydorion", ["bohemia"] = "Polydorion", ["austria"] = "Polydorion", ["bavaria"] = "Polydorion", ["switzerland"] = "Polydorion", ["slave"] = "Isparta" },
     // 2026-12-07 new provinces: Elba, Menorca, Adjabiya. Display defaults come from the names
@@ -178,7 +184,8 @@ local function safeApply(why) {
     }
 }
 
-foreach (ev in ["GeneralCaptureSettlement", "OccupySettlement", "GiveSettlement"]) {
+foreach (ev in ["GeneralCaptureSettlement", "OccupySettlement", "GiveSettlement", "CityRebels",
+                "GovernorCityRebels", "SackSettlement", "FactionDestroyed"]) {
     local name = ev
     ::events.on(name, function(_e) { safeApply(name) })
 }
@@ -199,6 +206,8 @@ local lastTurn = null
     }
 })
 ::events.on("GameReloaded", function(_e) { safeApply("GameReloaded") })
+// 2026-12-09: strat-map stamps are rebuilt on every map open (incl. return from battle); re-apply here.
+::events.on("campaignMapLoaded", function(_e) { safeApply("campaignMapLoaded") })
 
 safeApply("load")
 println("settlement names: ready (" + NAMES.len() + " settlements)")

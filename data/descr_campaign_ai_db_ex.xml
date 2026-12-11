@@ -942,6 +942,15 @@
 			</decision_entry>
 
 			<decision_entry>
+				<!-- 2026-12-09: lowered defense threshold for the dominant case - even a
+				     war front that outmatches the enemy holds with forts and garrisons.
+				     Their size vs the neighbours was a license to defend nothing; it no
+				     longer is: the threshold drops from "losing" to "at war, period" -->
+				<min_entry	stance="AtWar" frontline_balance="1.0"/>
+				<faction_attitude	defense="defend_fortified" alliance_against="7"/>
+			</decision_entry>
+
+			<decision_entry>
 				<!-- at war fallback, winning on this front >>> hold with forts even vs weak enemies -->
 				<min_entry	stance="AtWar"/>
 				<faction_attitude	defense="defend_fortified"/>
@@ -1436,6 +1445,15 @@
 			about as long as the pasture: only fresh alliances and short
 			ceasefires stay the riders.
 			-->
+
+			<decision_entry>
+				<!-- 2026-12-10: Trebizond is off the steppe menu - Pontic trade
+					outweighs pasture. The tatars and the horde sue for peace with
+					the empire and never raid it (ends the perpetual border war) -->
+				<min_entry	target_faction="trebizond"/>
+				<max_entry	target_faction="trebizond"/>
+				<faction_attitude	invade="invade_none" invade_priority="0" want_peace="true" can_force_invade="false"/>
+			</decision_entry>
 
 			<decision_entry>
 				<!-- trusted ally: 70% skip (nomads keep fewer scruples than most) -->
@@ -5047,6 +5065,146 @@
 			
 		</invasion_decisions>
 	</faction_ai_label>
-	
-	
+
+
+	<!--
+	/////////////////////////////////////////////////////////////////////////////////
+	// TREBIZOND AI PARAMS (2026-12-10) - added at Paul's request
+	//
+	// Trebizond ran the generic "default" label and kept attacking the
+	// tatars while being raided by them in return. This label makes the
+	// empire what it was: a small fortified trading state on the Pontic
+	// coast whose ambitions point at Anatolia, never at the steppe.
+	//
+	// - north closed: tatars, horde and georgia get invade_none,
+	//   want_peace and no forced invasions - wars there end, not start
+	// - Anatolia open: the beyliks (ottoman, aydin, karaman, dulkadirs,
+	//   ramadanids, aq_qoyunlu, qara_qoyunlu) are opportunistic targets
+	//   while the local front favours Trebizond
+	// - everyone else: invade_none - no wars of ambition overseas
+	// - defence: fortified baseline (ports and castles), deep defence
+	//   and peace feelers when outmatched
+	/////////////////////////////////////////////////////////////////////////////////
+	-->
+
+	<faction_ai_label name="trebizond">
+
+		<defend_decisions>
+
+			<decision_entry>
+				<!-- special case the slaves faction -->
+				<min_entry	target_faction="slave"/>
+				<max_entry	target_faction="slave"/>
+				<faction_attitude	at_war="true" defense="defend_minimal"/>
+			</decision_entry>
+
+			<decision_entry>
+				<!-- distant war, not a trusted ally's enemy >>> end it -->
+				<min_entry	num_settlements="1" stance="AtWar"/>
+				<max_entry	is_neighbour="false" trusted_ally_enemy="false" target_human="false"/>
+				<faction_attitude	want_peace="true" defense="defend_minimal"/>
+			</decision_entry>
+
+			<decision_entry>
+				<!-- at war, outmatched on this front >>> deep defence, sue for peace -->
+				<min_entry	stance="AtWar"/>
+				<max_entry	frontline_balance="0.5"/>
+				<faction_attitude	defense="defend_deep" want_peace="true" alliance_against="4"/>
+			</decision_entry>
+
+			<decision_entry>
+				<!-- every other front, war or peace >>> hold the walls -->
+				<min_entry	num_settlements="1"/>
+				<faction_attitude	defense="defend_fortified" alliance_against="4"/>
+			</decision_entry>
+
+		</defend_decisions>
+
+		<invasion_decisions>
+
+			<decision_entry>
+				<!-- the steppe khanates: the northern front is closed -->
+				<min_entry	target_faction="tatars"/>
+				<max_entry	target_faction="tatars"/>
+				<faction_attitude	invade="invade_none" invade_priority="0" want_peace="true" can_force_invade="false"/>
+			</decision_entry>
+
+			<decision_entry>
+				<min_entry	target_faction="horde"/>
+				<max_entry	target_faction="horde"/>
+				<faction_attitude	invade="invade_none" invade_priority="0" want_peace="true" can_force_invade="false"/>
+			</decision_entry>
+
+			<decision_entry>
+				<!-- georgia: orthodox neighbour, not a target -->
+				<min_entry	target_faction="georgia"/>
+				<max_entry	target_faction="georgia"/>
+				<faction_attitude	invade="invade_none" invade_priority="0" can_force_invade="false"/>
+			</decision_entry>
+
+			<decision_entry>
+				<!-- trusted ally: 95% skip, no forced invasions -->
+				<min_entry	trusted_ally="true"/>
+				<max_entry	rand="0.95"/>
+				<faction_attitude	can_force_invade="false"/>
+			</decision_entry>
+
+			<decision_entry>
+				<!-- ottoman front, local superiority >>> opportunistic (the great enemy) -->
+				<min_entry	target_faction="ottoman" frontline_balance="1.1"/>
+				<max_entry	target_faction="ottoman"/>
+				<faction_attitude	invade="invade_opportunistic" invade_priority="500"/>
+			</decision_entry>
+
+			<decision_entry>
+				<!-- aydin front, local superiority >>> opportunistic -->
+				<min_entry	target_faction="aydin" frontline_balance="1.1"/>
+				<max_entry	target_faction="aydin"/>
+				<faction_attitude	invade="invade_opportunistic" invade_priority="450"/>
+			</decision_entry>
+
+			<decision_entry>
+				<!-- karaman front, local superiority >>> opportunistic -->
+				<min_entry	target_faction="karaman" frontline_balance="1.1"/>
+				<max_entry	target_faction="karaman"/>
+				<faction_attitude	invade="invade_opportunistic" invade_priority="450"/>
+			</decision_entry>
+
+			<decision_entry>
+				<!-- aq_qoyunlu front, local superiority >>> opportunistic (the rival of tomorrow) -->
+				<min_entry	target_faction="aq_qoyunlu" frontline_balance="1.1"/>
+				<max_entry	target_faction="aq_qoyunlu"/>
+				<faction_attitude	invade="invade_opportunistic" invade_priority="450"/>
+			</decision_entry>
+
+			<decision_entry>
+				<!-- qara_qoyunlu front, local superiority >>> opportunistic -->
+				<min_entry	target_faction="qara_qoyunlu" frontline_balance="1.1"/>
+				<max_entry	target_faction="qara_qoyunlu"/>
+				<faction_attitude	invade="invade_opportunistic" invade_priority="450"/>
+			</decision_entry>
+
+			<decision_entry>
+				<!-- dulkadirs front, local superiority >>> opportunistic -->
+				<min_entry	target_faction="dulkadirs" frontline_balance="1.1"/>
+				<max_entry	target_faction="dulkadirs"/>
+				<faction_attitude	invade="invade_opportunistic" invade_priority="400"/>
+			</decision_entry>
+
+			<decision_entry>
+				<!-- ramadanids front, local superiority >>> opportunistic -->
+				<min_entry	target_faction="ramadanids" frontline_balance="1.1"/>
+				<max_entry	target_faction="ramadanids"/>
+				<faction_attitude	invade="invade_opportunistic" invade_priority="400"/>
+			</decision_entry>
+
+			<decision_entry>
+				<!-- DEFAULT: invade_none - no wars of ambition elsewhere -->
+			</decision_entry>
+
+		</invasion_decisions>
+
+	</faction_ai_label>
+
+
 </root>

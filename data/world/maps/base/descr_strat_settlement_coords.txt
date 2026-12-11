@@ -535,7 +535,7 @@ San_Severo_Region,San_Severo,170,273
 Sandomierz_Region,Sandomierz,273,447
 Sankt_Polten_Region,Sankt_Polten,185,402
 Sankt_Veit_Region,Sankt_Veit,163,372
-Sansepolcro_Region,Sansepolcro,127,312
+Citta_di_Castello_Region,Citta_di_Castello,127,312
 Sarai_Berke_Region,Sarai_Berke,609,399
 Saray_Region,Saray,634,376
 Sarkisla_Region,Sarkisla,495,225
@@ -713,9 +713,9 @@ Andreville_Region,255,198
 Andros_Region,313,196
 Angelokastro_Region,258,207
 Annaba_Region,49,171
-Arles_Region,17,312
+Arles_Region,20,312 ; moved 17,312 -> 20,312 by rivers_fix (2026-12-08)
 Arta_Region,252,221
-Astrakhan_Region,636,361
+Astrakhan_Region,638,358 ; moved 636,361 -> 638,358 by rivers_fix (2026-12-08)
 At_Tur_Region,450,13
 Athens_Region,295,198
 Azov_Region,504,387
@@ -749,7 +749,7 @@ Castello_Caetani_Region,133,268
 Catania_Region,160,179
 Cembalo_Region,434,329
 Cephalonia_Region,243,203
-Cetatea_Alba_Region,385,365
+Cetatea_Alba_Region,387,363 ; moved 385,365 -> 387,363 by rivers_fix (2026-12-08)
 Cherkasy_Region,413,425
 Chilia_Region,374,350
 Chio_Region,334,207
@@ -893,8 +893,8 @@ Samos_Region,346,196
 Samothrace_Region,324,250
 Samsun_Region,488,264
 San_Severo_Region,177,271
-Sarai_Berke_Region,612,399
-Saray_Region,635,375
+;Sarai_Berke_Region,612,399 ; port deleted by rivers_fix (2026-12-08): no water within 5 tiles
+;Saray_Region,635,375 ; port deleted by rivers_fix (2026-12-08): no water within 5 tiles
 Sarzano_Region,89,326
 Sassari_Region,72,259
 Savona_Region,66,324

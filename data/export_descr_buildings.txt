@@ -6,7 +6,10 @@
 
 
 
-hidden_resources non-existent unique_city regional_capital urban bishopric free_city saxon_quarter provveditor constantinople prague krakow kiev pisa thesallonika venezia florence siena sardinia corsica crete treviso morea ionian_isles core_hungary core_poland core_croatia core_cilli core_bosnia core_ragusa core_serbia core_albania core_bulgaria core_romania core_tatar core_byzantine core_epirus core_rhodes core_turkish core_venice core_milan core_genoa core_florence core_papal core_ferrara core_trinacria core_swiss core_austria core_bavaria core_germany core_bohemia core_kiev core_anjou core_burgundy core_savoy core_france core_freiburg core_wurttemberg core_tyrol core_landshut core_frankish core_georgia core_trebizond core_circassia core_cyprus core_athens core_gattilusi core_frankopans core_archipelago core_siena core_qara_qoyunlu core_aq_qoyunlu core_dulkadirs core_ramadanids core_bitlis core_wallachia core_moldova core_horde core_hafsids core_mamluks core_tuscany core_turkmen core_alaiye aor_albania aor_transylvania aor_steppe aor_italy aor_dalmatia aor_poland aor_milan aor_suceava aor_anatolia aor_low_countries aor_rhine aor_alps aor_burgundy aor_provence aor_syria aor_levant aor_bedouin aor_mesopotamia aor_egypt aor_ifriqiya aor_berber aor_sahara aor_pontus aor_caucasus aor_caspian aor_zagros aor_northern_hungary aor_silesia aor_france aor_occitan mines coastal river_trade maritime_colony steppe_pastures arid_pasture no_pirates no_roads silkroad saharan_trade naval_hub trade_route tolls hre crusader_states regime_commune regime_signoria regime_feudal crusade jihad horde_target teutonic_knights_chapter_house hospitaller_knights_chapter_house aor_cilicia frontier aor_wallonia aor_sinai aor_djerba warm_winter slaves paper sugar gold salt dates guild_seeded
+hidden_resources non-existent unique_city regional_capital urban bishopric free_city saxon_quarter provveditor constantinople prague krakow kiev pisa thesallonika venezia florence siena sardinia corsica crete treviso morea ionian_isles core_hungary core_poland core_croatia core_cilli core_bosnia core_ragusa core_serbia core_albania core_bulgaria core_romania core_tatar core_byzantine core_epirus core_rhodes core_turkish core_venice core_milan core_genoa core_florence core_papal core_ferrara core_trinacria core_swiss core_austria core_bavaria core_germany core_bohemia core_kiev core_anjou core_burgundy core_savoy core_france core_freiburg core_wurttemberg core_tyrol core_landshut core_frankish core_georgia core_trebizond core_circassia core_cyprus core_athens core_gattilusi core_frankopans core_archipelago core_siena core_qara_qoyunlu core_aq_qoyunlu core_dulkadirs core_ramadanids core_bitlis core_wallachia core_moldova core_horde core_hafsids core_mamluks core_tuscany core_turkmen core_alaiye aor_albania aor_transylvania aor_steppe aor_italy aor_dalmatia aor_poland aor_milan aor_suceava aor_anatolia aor_low_countries aor_rhine aor_alps aor_burgundy aor_provence aor_syria aor_levant aor_bedouin aor_mesopotamia aor_egypt aor_ifriqiya aor_berber aor_sahara aor_pontus aor_caucasus aor_caspian aor_zagros aor_northern_hungary aor_silesia aor_france aor_occitan mines coastal river_trade maritime_colony steppe_pastures arid_pasture no_pirates no_roads silkroad saharan_trade naval_hub trade_route tolls hre crusader_states regime_commune regime_signoria regime_feudal crusade jihad horde_target teutonic_knights_chapter_house hospitaller_knights_chapter_house aor_cilicia frontier aor_wallonia aor_sinai aor_djerba warm_winter slaves paper sugar gold salt dates guild_seeded port_blocked
+;2026-12-10 port_blocked: runtime-only hidden resource, never in descr_regions - border_raids.nut
+;sets/clears it per port settlement each turn and at campaign load (Region.setHiddenResource),
+;so a blockading fleet kills the Grain Harbor's trade and flips its comfort to panic in pure data.
 ;;; removed hidden_resources: sparta rome italy america atlantic arguin no_brigands explorers_guild swordsmiths_guild woodsmens_guild
 
 ; ---- government overhaul (4 Dec 2026): region traditions (gov_region_traditions.csv) and institution tests.
@@ -956,9 +959,14 @@ building government
             convert_to 1
             capability
             {
+                agent diplomat  0  requires factions { all, } ; 2026-12-09 universal envoy access: diplomats were landmark-court-only, so 37 of 66 factions (aq_qoyunlu, qara_qoyunlu, mamluks, kiev, trebizond, georgia, siena, ...) could never recruit one; every seat of government can now field an envoy
+                agent_limit diplomat 1 ; 2026-12-09 one envoy per government seat; the landmark courts keep their own limit 3 on top
                 law_bonus bonus -20 requires hidden_resource arid_pasture and not factions { tatars, horde, qara_qoyunlu, aq_qoyunlu, dulkadirs, ramadanids, touggourt, dabbab, al_fadl, banu_uqba, awlad_sulaym, dhawwawuda, hawwara, al_mughamis, circassia, } ; arid pasture: the desert shaykhs obey no charter (2026-12-08)
                 law_bonus bonus -15 requires hidden_resource steppe_pastures and not factions { tatars, horde, qara_qoyunlu, aq_qoyunlu, dulkadirs, ramadanids, touggourt, dabbab, al_fadl, banu_uqba, awlad_sulaym, dhawwawuda, hawwara, al_mughamis, circassia, } ; steppe pasture: war-bands beyond the charter (2026-12-08)
                 farm_income_bonus bonus 25 requires not factions { tatars, horde, touggourt, dabbab, al_fadl, banu_uqba, awlad_sulaym, dhawwawuda, hawwara, al_mughamis, circassia, venice, genoa, ragusa, florence, siena, } ; settled-states offset for descr_regions farm baseline cut 2026-12-05 - republics and nomads keep the cut
+                taxable_income_bonus bonus -30 requires factions { france, burgundy, anjou, savoy, tyrol, austria, bavaria, bohemia, landshut, freiburg, wurttemberg, switzerland, poland, hungary, } ;2026-12-09 western feudal corner rebalance: tax-to-farm swap for western feudals
+                farm_income_bonus bonus +30 requires factions { france, burgundy, anjou, savoy, tyrol, austria, bavaria, bohemia, landshut, freiburg, wurttemberg, switzerland, poland, hungary, } ;2026-12-09 western feudal corner rebalance: compensating farm offset
+                mine_income_bonus bonus +150 requires factions { france, burgundy, anjou, savoy, tyrol, austria, bavaria, bohemia, landshut, freiburg, wurttemberg, switzerland, poland, hungary, } ;2026-12-09 western feudal corner rebalance: feudal mining privileges amplifier
                 taxable_income_bonus bonus 10 requires factions { papal_states, } and is_capital ; papal capital bonus 2026-12-05
                 farm_income_bonus bonus 10 requires factions { papal_states, } and is_capital ; papal capital bonus 2026-12-05
                 law_bonus bonus 1
@@ -1912,6 +1920,8 @@ building government
             convert_to 2
             capability
             {
+                agent diplomat  0  requires factions { all, } ; 2026-12-09 universal envoy access: diplomats were landmark-court-only, so 37 of 66 factions (aq_qoyunlu, qara_qoyunlu, mamluks, kiev, trebizond, georgia, siena, ...) could never recruit one; every seat of government can now field an envoy
+                agent_limit diplomat 1 ; 2026-12-09 one envoy per government seat; the landmark courts keep their own limit 3 on top
                 law_bonus bonus -20 requires hidden_resource arid_pasture and not factions { tatars, horde, qara_qoyunlu, aq_qoyunlu, dulkadirs, ramadanids, touggourt, dabbab, al_fadl, banu_uqba, awlad_sulaym, dhawwawuda, hawwara, al_mughamis, circassia, } ; arid pasture: the desert shaykhs obey no charter (2026-12-08)
                 law_bonus bonus -15 requires hidden_resource steppe_pastures and not factions { tatars, horde, qara_qoyunlu, aq_qoyunlu, dulkadirs, ramadanids, touggourt, dabbab, al_fadl, banu_uqba, awlad_sulaym, dhawwawuda, hawwara, al_mughamis, circassia, } ; steppe pasture: war-bands beyond the charter (2026-12-08)
                 law_bonus bonus 2
@@ -2662,6 +2672,8 @@ building government
             convert_to 3
             capability
             {
+                agent diplomat  0  requires factions { all, } ; 2026-12-09 universal envoy access: diplomats were landmark-court-only, so 37 of 66 factions (aq_qoyunlu, qara_qoyunlu, mamluks, kiev, trebizond, georgia, siena, ...) could never recruit one; every seat of government can now field an envoy
+                agent_limit diplomat 1 ; 2026-12-09 one envoy per government seat; the landmark courts keep their own limit 3 on top
                 law_bonus bonus -20 requires hidden_resource arid_pasture and not factions { tatars, horde, qara_qoyunlu, aq_qoyunlu, dulkadirs, ramadanids, touggourt, dabbab, al_fadl, banu_uqba, awlad_sulaym, dhawwawuda, hawwara, al_mughamis, circassia, } ; arid pasture: the desert shaykhs obey no charter (2026-12-08)
                 law_bonus bonus -15 requires hidden_resource steppe_pastures and not factions { tatars, horde, qara_qoyunlu, aq_qoyunlu, dulkadirs, ramadanids, touggourt, dabbab, al_fadl, banu_uqba, awlad_sulaym, dhawwawuda, hawwara, al_mughamis, circassia, } ; steppe pasture: war-bands beyond the charter (2026-12-08)
                 law_bonus bonus 3
@@ -3077,6 +3089,8 @@ building government
             convert_to 4
             capability
             {
+                agent diplomat  0  requires factions { all, } ; 2026-12-09 universal envoy access: diplomats were landmark-court-only, so 37 of 66 factions (aq_qoyunlu, qara_qoyunlu, mamluks, kiev, trebizond, georgia, siena, ...) could never recruit one; every seat of government can now field an envoy
+                agent_limit diplomat 1 ; 2026-12-09 one envoy per government seat; the landmark courts keep their own limit 3 on top
                 law_bonus bonus -20 requires hidden_resource arid_pasture and not factions { tatars, horde, qara_qoyunlu, aq_qoyunlu, dulkadirs, ramadanids, touggourt, dabbab, al_fadl, banu_uqba, awlad_sulaym, dhawwawuda, hawwara, al_mughamis, circassia, } ; arid pasture: the desert shaykhs obey no charter (2026-12-08)
                 law_bonus bonus -15 requires hidden_resource steppe_pastures and not factions { tatars, horde, qara_qoyunlu, aq_qoyunlu, dulkadirs, ramadanids, touggourt, dabbab, al_fadl, banu_uqba, awlad_sulaym, dhawwawuda, hawwara, al_mughamis, circassia, } ; steppe pasture: war-bands beyond the charter (2026-12-08)
                 law_bonus bonus 2
@@ -3203,6 +3217,8 @@ building government
             convert_to 5
             capability
             {
+                agent diplomat  0  requires factions { all, } ; 2026-12-09 universal envoy access: diplomats were landmark-court-only, so 37 of 66 factions (aq_qoyunlu, qara_qoyunlu, mamluks, kiev, trebizond, georgia, siena, ...) could never recruit one; every seat of government can now field an envoy
+                agent_limit diplomat 1 ; 2026-12-09 one envoy per government seat; the landmark courts keep their own limit 3 on top
                 law_bonus bonus -20 requires hidden_resource arid_pasture and not factions { tatars, horde, qara_qoyunlu, aq_qoyunlu, dulkadirs, ramadanids, touggourt, dabbab, al_fadl, banu_uqba, awlad_sulaym, dhawwawuda, hawwara, al_mughamis, circassia, } ; arid pasture: the desert shaykhs obey no charter (2026-12-08)
                 law_bonus bonus -15 requires hidden_resource steppe_pastures and not factions { tatars, horde, qara_qoyunlu, aq_qoyunlu, dulkadirs, ramadanids, touggourt, dabbab, al_fadl, banu_uqba, awlad_sulaym, dhawwawuda, hawwara, al_mughamis, circassia, } ; steppe pasture: war-bands beyond the charter (2026-12-08)
                 law_bonus bonus 2
@@ -3309,12 +3325,15 @@ building government
             convert_to 6
             capability
             {
+                agent diplomat  0  requires factions { all, } ; 2026-12-09 universal envoy access: diplomats were landmark-court-only, so 37 of 66 factions (aq_qoyunlu, qara_qoyunlu, mamluks, kiev, trebizond, georgia, siena, ...) could never recruit one; every seat of government can now field an envoy
+                agent_limit diplomat 1 ; 2026-12-09 one envoy per government seat; the landmark courts keep their own limit 3 on top
                 law_bonus bonus -20 requires hidden_resource arid_pasture and not factions { tatars, horde, qara_qoyunlu, aq_qoyunlu, dulkadirs, ramadanids, touggourt, dabbab, al_fadl, banu_uqba, awlad_sulaym, dhawwawuda, hawwara, al_mughamis, circassia, } ; arid pasture: the desert shaykhs obey no charter (2026-12-08)
                 law_bonus bonus -15 requires hidden_resource steppe_pastures and not factions { tatars, horde, qara_qoyunlu, aq_qoyunlu, dulkadirs, ramadanids, touggourt, dabbab, al_fadl, banu_uqba, awlad_sulaym, dhawwawuda, hawwara, al_mughamis, circassia, } ; steppe pasture: war-bands beyond the charter (2026-12-08)
                 law_bonus bonus 2
                 happiness_bonus bonus 12 ; 2026-12-08 patrimony (retain) vassal outsourcing: locals keep their own lords -> contentment, clearly above direct rule (10->12 late) - the price is the -15% income
                 order_bonus_fine bonus 5
                 free_upkeep_cavalry bonus 1
+                free_upkeep bonus 2 ; 2026-12-09 patrimony (retain): the retained lords keep their hearth-companies at their own cost - two militia companies ride free
                 taxable_income_bonus bonus -15
                 taxable_income_bonus bonus -5 requires governor_trait ClientRuler >= 2
                 taxable_income_bonus bonus -10 requires governor_trait ClientRuler >= 3
@@ -3732,12 +3751,15 @@ building government
             convert_to 7
             capability
             {
+                agent diplomat  0  requires factions { all, } ; 2026-12-09 universal envoy access: diplomats were landmark-court-only, so 37 of 66 factions (aq_qoyunlu, qara_qoyunlu, mamluks, kiev, trebizond, georgia, siena, ...) could never recruit one; every seat of government can now field an envoy
+                agent_limit diplomat 1 ; 2026-12-09 one envoy per government seat; the landmark courts keep their own limit 3 on top
                 law_bonus bonus -20 requires hidden_resource arid_pasture and not factions { tatars, horde, qara_qoyunlu, aq_qoyunlu, dulkadirs, ramadanids, touggourt, dabbab, al_fadl, banu_uqba, awlad_sulaym, dhawwawuda, hawwara, al_mughamis, circassia, } ; arid pasture: the desert shaykhs obey no charter (2026-12-08)
                 law_bonus bonus -15 requires hidden_resource steppe_pastures and not factions { tatars, horde, qara_qoyunlu, aq_qoyunlu, dulkadirs, ramadanids, touggourt, dabbab, al_fadl, banu_uqba, awlad_sulaym, dhawwawuda, hawwara, al_mughamis, circassia, } ; steppe pasture: war-bands beyond the charter (2026-12-08)
                 law_bonus bonus 2
                 happiness_bonus bonus 12 ; 2026-12-08 patrimony (retain) vassal outsourcing: locals keep their own lords -> contentment, clearly above direct rule (10->12 late) - the price is the -15% income
                 order_bonus_fine bonus 5
                 free_upkeep_cavalry bonus 1
+                free_upkeep bonus 2 ; 2026-12-09 patrimony (retain): the retained lords keep their hearth-companies at their own cost - two militia companies ride free
                 taxable_income_bonus bonus -15
                 taxable_income_bonus bonus -5 requires governor_trait ClientRuler >= 2
                 taxable_income_bonus bonus -10 requires governor_trait ClientRuler >= 3
@@ -4155,12 +4177,15 @@ building government
             convert_to 8
             capability
             {
+                agent diplomat  0  requires factions { all, } ; 2026-12-09 universal envoy access: diplomats were landmark-court-only, so 37 of 66 factions (aq_qoyunlu, qara_qoyunlu, mamluks, kiev, trebizond, georgia, siena, ...) could never recruit one; every seat of government can now field an envoy
+                agent_limit diplomat 1 ; 2026-12-09 one envoy per government seat; the landmark courts keep their own limit 3 on top
                 law_bonus bonus -20 requires hidden_resource arid_pasture and not factions { tatars, horde, qara_qoyunlu, aq_qoyunlu, dulkadirs, ramadanids, touggourt, dabbab, al_fadl, banu_uqba, awlad_sulaym, dhawwawuda, hawwara, al_mughamis, circassia, } ; arid pasture: the desert shaykhs obey no charter (2026-12-08)
                 law_bonus bonus -15 requires hidden_resource steppe_pastures and not factions { tatars, horde, qara_qoyunlu, aq_qoyunlu, dulkadirs, ramadanids, touggourt, dabbab, al_fadl, banu_uqba, awlad_sulaym, dhawwawuda, hawwara, al_mughamis, circassia, } ; steppe pasture: war-bands beyond the charter (2026-12-08)
                 law_bonus bonus 2
                 happiness_bonus bonus 12 ; 2026-12-08 patrimony (retain) vassal outsourcing: locals keep their own lords -> contentment, clearly above direct rule (10->12 late) - the price is the -15% income
                 order_bonus_fine bonus 5
                 free_upkeep_cavalry bonus 1
+                free_upkeep bonus 2 ; 2026-12-09 patrimony (retain): the retained lords keep their hearth-companies at their own cost - two militia companies ride free
                 taxable_income_bonus bonus -15
                 taxable_income_bonus bonus -5 requires governor_trait ClientRuler >= 2
                 taxable_income_bonus bonus -10 requires governor_trait ClientRuler >= 3
@@ -4578,12 +4603,15 @@ building government
             convert_to 9
             capability
             {
+                agent diplomat  0  requires factions { all, } ; 2026-12-09 universal envoy access: diplomats were landmark-court-only, so 37 of 66 factions (aq_qoyunlu, qara_qoyunlu, mamluks, kiev, trebizond, georgia, siena, ...) could never recruit one; every seat of government can now field an envoy
+                agent_limit diplomat 1 ; 2026-12-09 one envoy per government seat; the landmark courts keep their own limit 3 on top
                 law_bonus bonus -20 requires hidden_resource arid_pasture and not factions { tatars, horde, qara_qoyunlu, aq_qoyunlu, dulkadirs, ramadanids, touggourt, dabbab, al_fadl, banu_uqba, awlad_sulaym, dhawwawuda, hawwara, al_mughamis, circassia, } ; arid pasture: the desert shaykhs obey no charter (2026-12-08)
                 law_bonus bonus -15 requires hidden_resource steppe_pastures and not factions { tatars, horde, qara_qoyunlu, aq_qoyunlu, dulkadirs, ramadanids, touggourt, dabbab, al_fadl, banu_uqba, awlad_sulaym, dhawwawuda, hawwara, al_mughamis, circassia, } ; steppe pasture: war-bands beyond the charter (2026-12-08)
                 law_bonus bonus 2
                 happiness_bonus bonus 12 ; 2026-12-08 patrimony (retain) vassal outsourcing: locals keep their own lords -> contentment, clearly above direct rule (10->12 late) - the price is the -15% income
                 order_bonus_fine bonus 5
                 free_upkeep_cavalry bonus 1
+                free_upkeep bonus 2 ; 2026-12-09 patrimony (retain): the retained lords keep their hearth-companies at their own cost - two militia companies ride free
                 taxable_income_bonus bonus -15
                 taxable_income_bonus bonus -5 requires governor_trait ClientRuler >= 2
                 taxable_income_bonus bonus -10 requires governor_trait ClientRuler >= 3
@@ -4893,6 +4921,8 @@ building government
             convert_to 10
             capability
             {
+                agent diplomat  0  requires factions { all, } ; 2026-12-09 universal envoy access: diplomats were landmark-court-only, so 37 of 66 factions (aq_qoyunlu, qara_qoyunlu, mamluks, kiev, trebizond, georgia, siena, ...) could never recruit one; every seat of government can now field an envoy
+                agent_limit diplomat 1 ; 2026-12-09 one envoy per government seat; the landmark courts keep their own limit 3 on top
                 law_bonus bonus -20 requires hidden_resource arid_pasture and not factions { tatars, horde, qara_qoyunlu, aq_qoyunlu, dulkadirs, ramadanids, touggourt, dabbab, al_fadl, banu_uqba, awlad_sulaym, dhawwawuda, hawwara, al_mughamis, circassia, } ; arid pasture: the desert shaykhs obey no charter (2026-12-08)
                 law_bonus bonus -15 requires hidden_resource steppe_pastures and not factions { tatars, horde, qara_qoyunlu, aq_qoyunlu, dulkadirs, ramadanids, touggourt, dabbab, al_fadl, banu_uqba, awlad_sulaym, dhawwawuda, hawwara, al_mughamis, circassia, } ; steppe pasture: war-bands beyond the charter (2026-12-08)
                 law_bonus bonus 2
@@ -5643,6 +5673,8 @@ building government
             convert_to 11
             capability
             {
+                agent diplomat  0  requires factions { all, } ; 2026-12-09 universal envoy access: diplomats were landmark-court-only, so 37 of 66 factions (aq_qoyunlu, qara_qoyunlu, mamluks, kiev, trebizond, georgia, siena, ...) could never recruit one; every seat of government can now field an envoy
+                agent_limit diplomat 1 ; 2026-12-09 one envoy per government seat; the landmark courts keep their own limit 3 on top
                 law_bonus bonus -20 requires hidden_resource arid_pasture and not factions { tatars, horde, qara_qoyunlu, aq_qoyunlu, dulkadirs, ramadanids, touggourt, dabbab, al_fadl, banu_uqba, awlad_sulaym, dhawwawuda, hawwara, al_mughamis, circassia, } ; arid pasture: the desert shaykhs obey no charter (2026-12-08)
                 law_bonus bonus -15 requires hidden_resource steppe_pastures and not factions { tatars, horde, qara_qoyunlu, aq_qoyunlu, dulkadirs, ramadanids, touggourt, dabbab, al_fadl, banu_uqba, awlad_sulaym, dhawwawuda, hawwara, al_mughamis, circassia, } ; steppe pasture: war-bands beyond the charter (2026-12-08)
                 law_bonus bonus 2
@@ -6484,9 +6516,14 @@ building government
             convert_to 12
             capability
             {
+                agent diplomat  0  requires factions { all, } ; 2026-12-09 universal envoy access: diplomats were landmark-court-only, so 37 of 66 factions (aq_qoyunlu, qara_qoyunlu, mamluks, kiev, trebizond, georgia, siena, ...) could never recruit one; every seat of government can now field an envoy
+                agent_limit diplomat 1 ; 2026-12-09 one envoy per government seat; the landmark courts keep their own limit 3 on top
                 law_bonus bonus -20 requires hidden_resource arid_pasture and not factions { tatars, horde, qara_qoyunlu, aq_qoyunlu, dulkadirs, ramadanids, touggourt, dabbab, al_fadl, banu_uqba, awlad_sulaym, dhawwawuda, hawwara, al_mughamis, circassia, } ; arid pasture: the desert shaykhs obey no charter (2026-12-08)
                 law_bonus bonus -15 requires hidden_resource steppe_pastures and not factions { tatars, horde, qara_qoyunlu, aq_qoyunlu, dulkadirs, ramadanids, touggourt, dabbab, al_fadl, banu_uqba, awlad_sulaym, dhawwawuda, hawwara, al_mughamis, circassia, } ; steppe pasture: war-bands beyond the charter (2026-12-08)
                 farm_income_bonus bonus 25 requires not factions { tatars, horde, touggourt, dabbab, al_fadl, banu_uqba, awlad_sulaym, dhawwawuda, hawwara, al_mughamis, circassia, venice, genoa, ragusa, florence, siena, } ; settled-states offset for descr_regions farm baseline cut 2026-12-05 - republics and nomads keep the cut
+                taxable_income_bonus bonus -30 requires factions { france, burgundy, anjou, savoy, tyrol, austria, bavaria, bohemia, landshut, freiburg, wurttemberg, switzerland, poland, hungary, } ;2026-12-09 western feudal corner rebalance: tax-to-farm swap for western feudals
+                farm_income_bonus bonus +30 requires factions { france, burgundy, anjou, savoy, tyrol, austria, bavaria, bohemia, landshut, freiburg, wurttemberg, switzerland, poland, hungary, } ;2026-12-09 western feudal corner rebalance: compensating farm offset
+                mine_income_bonus bonus +150 requires factions { france, burgundy, anjou, savoy, tyrol, austria, bavaria, bohemia, landshut, freiburg, wurttemberg, switzerland, poland, hungary, } ;2026-12-09 western feudal corner rebalance: feudal mining privileges amplifier
                 taxable_income_bonus bonus 10 requires factions { papal_states, } and is_capital ; papal capital bonus 2026-12-05
                 farm_income_bonus bonus 10 requires factions { papal_states, } and is_capital ; papal capital bonus 2026-12-05
                 law_bonus bonus 2
@@ -6568,6 +6605,11 @@ building government
                 taxable_income_bonus bonus 5 requires factions { ottoman, } and not gov_malikane and not region_religion islam 40 ; ottoman jizya surtax (taxation as state core)
                 taxable_income_bonus bonus 5 requires factions { ottoman, } and not gov_malikane and not region_religion islam 20 ; ottoman jizya surtax (taxation as state core)
                 happiness_bonus bonus 7 ; 2026-12-08 global order offset for the raised religious unrest cap (gov_2+ levels) ; 10->7 late: patrimony (retain) becomes the clear stability-over-income pick
+                happiness_bonus bonus 2 requires factions { hungary, } and hidden_resource core_hungary and region_religion orthodox 10 ; 2026-12-09 Hungarian core-lands tolerance (Unio trium nationum): the orthodox Saxons/Szeklers/Romanians of the king's own lands keep their rites; only hungary has a mixed-faith core, conquests outside core_hungary stay unrestful by design
+                happiness_bonus bonus 2 requires factions { hungary, } and hidden_resource core_hungary and region_religion orthodox 25 ; 2026-12-09 (stacks with the 10 line: +4 where the orthodox share passes a quarter)
+                happiness_bonus bonus 2 requires factions { hungary, } and hidden_resource core_hungary and region_religion hussite 10 ; 2026-12-09 Compactata of Jihlava: Utraquist worship is legal in the kingdom
+                happiness_bonus bonus 1 requires factions { hungary, } and hidden_resource core_hungary and region_religion taborite 5 ; 2026-12-09 the taborite remnant is covered by the compact
+                happiness_bonus bonus 1 requires factions { hungary, } and hidden_resource core_hungary and region_religion judaism 8 ; 2026-12-09 royal protection of the Jewish quarters (Buda, Sopron)
                 happiness_bonus bonus 2 requires ai_controlled
                 taxable_income_bonus bonus 50 requires factions { qara_qoyunlu, aq_qoyunlu, } ; turkoman kharaj on the cities of the east (folded from trade_levies.nut 2026-12-05)
                 recruit_pool "Hungarian Town Guard"  1 0.125 2 0 requires building_present government and factions { hungary, } and hidden_resource core_hungary
@@ -7749,9 +7791,14 @@ building government
             convert_to 13
             capability
             {
+                agent diplomat  0  requires factions { all, } ; 2026-12-09 universal envoy access: diplomats were landmark-court-only, so 37 of 66 factions (aq_qoyunlu, qara_qoyunlu, mamluks, kiev, trebizond, georgia, siena, ...) could never recruit one; every seat of government can now field an envoy
+                agent_limit diplomat 1 ; 2026-12-09 one envoy per government seat; the landmark courts keep their own limit 3 on top
                 law_bonus bonus -20 requires hidden_resource arid_pasture and not factions { tatars, horde, qara_qoyunlu, aq_qoyunlu, dulkadirs, ramadanids, touggourt, dabbab, al_fadl, banu_uqba, awlad_sulaym, dhawwawuda, hawwara, al_mughamis, circassia, } ; arid pasture: the desert shaykhs obey no charter (2026-12-08)
                 law_bonus bonus -15 requires hidden_resource steppe_pastures and not factions { tatars, horde, qara_qoyunlu, aq_qoyunlu, dulkadirs, ramadanids, touggourt, dabbab, al_fadl, banu_uqba, awlad_sulaym, dhawwawuda, hawwara, al_mughamis, circassia, } ; steppe pasture: war-bands beyond the charter (2026-12-08)
                 farm_income_bonus bonus 25 requires not factions { tatars, horde, touggourt, dabbab, al_fadl, banu_uqba, awlad_sulaym, dhawwawuda, hawwara, al_mughamis, circassia, venice, genoa, ragusa, florence, siena, } ; settled-states offset for descr_regions farm baseline cut 2026-12-05 - republics and nomads keep the cut
+                taxable_income_bonus bonus -30 requires factions { france, burgundy, anjou, savoy, tyrol, austria, bavaria, bohemia, landshut, freiburg, wurttemberg, switzerland, poland, hungary, } ;2026-12-09 western feudal corner rebalance: tax-to-farm swap for western feudals
+                farm_income_bonus bonus +30 requires factions { france, burgundy, anjou, savoy, tyrol, austria, bavaria, bohemia, landshut, freiburg, wurttemberg, switzerland, poland, hungary, } ;2026-12-09 western feudal corner rebalance: compensating farm offset
+                mine_income_bonus bonus +150 requires factions { france, burgundy, anjou, savoy, tyrol, austria, bavaria, bohemia, landshut, freiburg, wurttemberg, switzerland, poland, hungary, } ;2026-12-09 western feudal corner rebalance: feudal mining privileges amplifier
                 taxable_income_bonus bonus 10 requires factions { papal_states, } and is_capital ; papal capital bonus 2026-12-05
                 farm_income_bonus bonus 10 requires factions { papal_states, } and is_capital ; papal capital bonus 2026-12-05
                 law_bonus bonus 3
@@ -7834,6 +7881,11 @@ building government
                 taxable_income_bonus bonus 5 requires factions { ottoman, } and not gov_malikane and not region_religion islam 40 ; ottoman jizya surtax (taxation as state core)
                 taxable_income_bonus bonus 5 requires factions { ottoman, } and not gov_malikane and not region_religion islam 20 ; ottoman jizya surtax (taxation as state core)
                 happiness_bonus bonus 7 ; 2026-12-08 global order offset for the raised religious unrest cap (gov_2+ levels) ; 10->7 late: patrimony (retain) becomes the clear stability-over-income pick
+                happiness_bonus bonus 2 requires factions { hungary, } and hidden_resource core_hungary and region_religion orthodox 10 ; 2026-12-09 Hungarian core-lands tolerance (Unio trium nationum): the orthodox Saxons/Szeklers/Romanians of the king's own lands keep their rites; only hungary has a mixed-faith core, conquests outside core_hungary stay unrestful by design
+                happiness_bonus bonus 2 requires factions { hungary, } and hidden_resource core_hungary and region_religion orthodox 25 ; 2026-12-09 (stacks with the 10 line: +4 where the orthodox share passes a quarter)
+                happiness_bonus bonus 2 requires factions { hungary, } and hidden_resource core_hungary and region_religion hussite 10 ; 2026-12-09 Compactata of Jihlava: Utraquist worship is legal in the kingdom
+                happiness_bonus bonus 1 requires factions { hungary, } and hidden_resource core_hungary and region_religion taborite 5 ; 2026-12-09 the taborite remnant is covered by the compact
+                happiness_bonus bonus 1 requires factions { hungary, } and hidden_resource core_hungary and region_religion judaism 8 ; 2026-12-09 royal protection of the Jewish quarters (Buda, Sopron)
                 happiness_bonus bonus 3 requires ai_controlled
                 taxable_income_bonus bonus 50 requires factions { qara_qoyunlu, aq_qoyunlu, } ; turkoman kharaj on the cities of the east (folded from trade_levies.nut 2026-12-05)
                 recruit_pool "Hungarian Town Guard"  1 0.125 2 0 requires building_present government and factions { hungary, } and hidden_resource core_hungary
@@ -9191,8 +9243,8 @@ building government
                 recruit_pool "Schiopettieri Arquebusiers"  0 0.091 1 0 requires building_present government and factions { ferrara, } and not hidden_resource core_ferrara
                 recruit_pool "Provisionati Pikemen"  1 0.125 2 0 requires building_present government and factions { ferrara, } and hidden_resource core_ferrara and event_counter ITALIAN_PIKEMEN 1
                 recruit_pool "Provisionati Pikemen"  0 0.091 1 0 requires building_present government and factions { ferrara, } and not hidden_resource core_ferrara and event_counter ITALIAN_PIKEMEN 1
-                recruit_pool "Mounted Arquebusiers"  1 0.125 2 0 requires building_present government and factions { gattilusi, milan, } and hidden_resource core_milan and event_counter MOUNTED_ARQUEBUSIERS 1
-                recruit_pool "Mounted Arquebusiers"  0 0.091 1 0 requires building_present government and factions { gattilusi, milan, } and not hidden_resource core_milan and event_counter MOUNTED_ARQUEBUSIERS 1
+                recruit_pool "Mounted Arquebusiers"  1 0.125 2 0 requires building_present government and factions { milan, } and hidden_resource core_milan and event_counter MOUNTED_ARQUEBUSIERS 1 ; 2026-12-09 gattilusi removed, not an EDU owner of this unit
+                recruit_pool "Mounted Arquebusiers"  0 0.091 1 0 requires building_present government and factions { milan, } and not hidden_resource core_milan and event_counter MOUNTED_ARQUEBUSIERS 1 ; 2026-12-09 gattilusi removed, not an EDU owner of this unit
                 recruit_pool "Milanese Arquebusiers"  1 0.125 2 0 requires building_present government and factions { milan, } and hidden_resource core_milan and event_counter MATCHLOCK 1
                 recruit_pool "Milanese Arquebusiers"  0 0.091 1 0 requires building_present government and factions { milan, } and not hidden_resource core_milan and event_counter MATCHLOCK 1
                 recruit_pool "Schiopettieri Arquebusiers"  1 0.125 2 0 requires building_present government and factions { milan, } and hidden_resource core_milan
@@ -9436,9 +9488,14 @@ building government
             convert_to 14
             capability
             {
+                agent diplomat  0  requires factions { all, } ; 2026-12-09 universal envoy access: diplomats were landmark-court-only, so 37 of 66 factions (aq_qoyunlu, qara_qoyunlu, mamluks, kiev, trebizond, georgia, siena, ...) could never recruit one; every seat of government can now field an envoy
+                agent_limit diplomat 1 ; 2026-12-09 one envoy per government seat; the landmark courts keep their own limit 3 on top
                 law_bonus bonus -20 requires hidden_resource arid_pasture and not factions { tatars, horde, qara_qoyunlu, aq_qoyunlu, dulkadirs, ramadanids, touggourt, dabbab, al_fadl, banu_uqba, awlad_sulaym, dhawwawuda, hawwara, al_mughamis, circassia, } ; arid pasture: the desert shaykhs obey no charter (2026-12-08)
                 law_bonus bonus -15 requires hidden_resource steppe_pastures and not factions { tatars, horde, qara_qoyunlu, aq_qoyunlu, dulkadirs, ramadanids, touggourt, dabbab, al_fadl, banu_uqba, awlad_sulaym, dhawwawuda, hawwara, al_mughamis, circassia, } ; steppe pasture: war-bands beyond the charter (2026-12-08)
                 farm_income_bonus bonus 25 requires not factions { tatars, horde, touggourt, dabbab, al_fadl, banu_uqba, awlad_sulaym, dhawwawuda, hawwara, al_mughamis, circassia, venice, genoa, ragusa, florence, siena, } ; settled-states offset for descr_regions farm baseline cut 2026-12-05 - republics and nomads keep the cut
+                taxable_income_bonus bonus -30 requires factions { france, burgundy, anjou, savoy, tyrol, austria, bavaria, bohemia, landshut, freiburg, wurttemberg, switzerland, poland, hungary, } ;2026-12-09 western feudal corner rebalance: tax-to-farm swap for western feudals
+                farm_income_bonus bonus +30 requires factions { france, burgundy, anjou, savoy, tyrol, austria, bavaria, bohemia, landshut, freiburg, wurttemberg, switzerland, poland, hungary, } ;2026-12-09 western feudal corner rebalance: compensating farm offset
+                mine_income_bonus bonus +150 requires factions { france, burgundy, anjou, savoy, tyrol, austria, bavaria, bohemia, landshut, freiburg, wurttemberg, switzerland, poland, hungary, } ;2026-12-09 western feudal corner rebalance: feudal mining privileges amplifier
                 taxable_income_bonus bonus 10 requires factions { papal_states, } and is_capital ; papal capital bonus 2026-12-05
                 farm_income_bonus bonus 10 requires factions { papal_states, } and is_capital ; papal capital bonus 2026-12-05
                 law_bonus bonus 5
@@ -9521,6 +9578,11 @@ building government
                 taxable_income_bonus bonus 5 requires factions { ottoman, } and not gov_malikane and not region_religion islam 40 ; ottoman jizya surtax (taxation as state core)
                 taxable_income_bonus bonus 5 requires factions { ottoman, } and not gov_malikane and not region_religion islam 20 ; ottoman jizya surtax (taxation as state core)
                 happiness_bonus bonus 7 ; 2026-12-08 global order offset for the raised religious unrest cap (gov_2+ levels) ; 10->7 late: patrimony (retain) becomes the clear stability-over-income pick
+                happiness_bonus bonus 2 requires factions { hungary, } and hidden_resource core_hungary and region_religion orthodox 10 ; 2026-12-09 Hungarian core-lands tolerance (Unio trium nationum): the orthodox Saxons/Szeklers/Romanians of the king's own lands keep their rites; only hungary has a mixed-faith core, conquests outside core_hungary stay unrestful by design
+                happiness_bonus bonus 2 requires factions { hungary, } and hidden_resource core_hungary and region_religion orthodox 25 ; 2026-12-09 (stacks with the 10 line: +4 where the orthodox share passes a quarter)
+                happiness_bonus bonus 2 requires factions { hungary, } and hidden_resource core_hungary and region_religion hussite 10 ; 2026-12-09 Compactata of Jihlava: Utraquist worship is legal in the kingdom
+                happiness_bonus bonus 1 requires factions { hungary, } and hidden_resource core_hungary and region_religion taborite 5 ; 2026-12-09 the taborite remnant is covered by the compact
+                happiness_bonus bonus 1 requires factions { hungary, } and hidden_resource core_hungary and region_religion judaism 8 ; 2026-12-09 royal protection of the Jewish quarters (Buda, Sopron)
                 happiness_bonus bonus 3 requires ai_controlled
                 order_bonus_fine bonus 5
                 taxable_income_bonus bonus 50 requires factions { qara_qoyunlu, aq_qoyunlu, } ; turkoman kharaj on the cities of the east (folded from trade_levies.nut 2026-12-05)
@@ -11015,7 +11077,7 @@ building government
 building rural_estates
 {
     convert_to rural_estates
-    levels estate_survey grant_hereditary farm_malikane domain_hereditary grant1 magnate_fiefs peasants colonisation domain1 farm_auctioned cadastre ;2026-12-07 domain1 moved before cadastre: EDB upgrades must point forward in the levels list; 2026-12-07 cadastre moved after farm_auctioned likewise, so the reform edge farm_auctioned->cadastre points forward
+    levels estate_survey iqta grant_hereditary farm_malikane domain_hereditary grant1 magnate_fiefs peasants colonisation domain1 farm_auctioned cadastre ;2026-12-10 iqta inserted at index 1, all later levels' convert_to shifted +1; 2026-12-07 domain1 moved before cadastre: EDB upgrades must point forward in the levels list; 2026-12-07 cadastre moved after farm_auctioned likewise, so the reform edge farm_auctioned->cadastre points forward
     {
         estate_survey requires factions { all, } and building_present government and ( ( factions { ottoman, } and ( not gov_patrimony_retained_nonbey or event_counter gov_never_built 1 ) ) or ( not factions { ottoman, } and ( not gov_patrimony_retained or event_counter gov_never_built 1 ) ) )
         {
@@ -11032,17 +11094,39 @@ building rural_estates
             upgrades
             {
                 grant_hereditary requires event_counter gov_never_built 1
-                farm_malikane requires factions { ottoman, mamluks, hafsids, bejaia, } and event_counter gov_never_built 1 ;2026-12-07 malikane restricted to eastern bureaucratic empires
+                farm_malikane requires factions { ottoman, hafsids, bejaia, } and event_counter gov_never_built 1 ;2026-12-07 malikane restricted to eastern bureaucratic empires; 2026-12-10 mamluks rerouted through iqta
+                iqta requires factions { mamluks, karaman, aydin, alaiye, ramadanids, dulkadirs, bitlis, qara_qoyunlu, aq_qoyunlu, } and event_counter gov_never_built 1 ;2026-12-10 iqta: service-tenure path for the muslim powers
                 domain_hereditary requires event_counter gov_never_built 1
-                grant1
+                grant1 requires factions { ottoman, hafsids, bejaia, byzantium, trebizond, epirus, albania, bosnia, serbia, hungary, croatia, sava, wallachia, moldova, bohemia, cyprus, rhodes, venice, touggourt, dabbab, al_fadl, banu_uqba, awlad_sulaym, dhawwawuda, hawwara, al_mughamis, circassia, } ;2026-12-10 service-tier restriction: only states with a genuine revocable service tenure build military grants directly; the 9 iqta powers reach this level only by re-imposing it on entrenched grants (see grant_hereditary rollback), the fief world and the steppe never
                 peasants
                 domain1 requires factions { hungary, poland, croatia, bosnia, sava, serbia, wallachia, moldova, bohemia, bratrici, austria, tyrol, freiburg, france, burgundy, savoy, anjou, bavaria, landshut, wurttemberg, trinacria, kiev, epirus, acciaiuoli, archipelago, gattilusi, frankopans, cyprus, karaman, aydin, alaiye, dulkadirs, ramadanids, bitlis, qara_qoyunlu, aq_qoyunlu, }
                 colonisation requires factions { poland, hungary, kiev, bohemia, } and population < 2000
             }
         }
-        grant_hereditary requires event_counter gov_never_built 1
+        iqta requires factions { mamluks, karaman, aydin, alaiye, ramadanids, dulkadirs, bitlis, qara_qoyunlu, aq_qoyunlu, } and event_counter gov_never_built 1 ;2026-12-10 iqta: revocable revenue grant held for cavalry service; pools fall silent under a weak ruler (Authority < 4), no transformation, the grant simply stagnates
         {
             convert_to 1
+            capability
+            {
+                taxable_income_bonus bonus -30 ;2026-12-10 revenue assigned to the grantee in lieu of salary; service owed while the ruler can enforce the summons
+                recruit_pool "Musellem Cavalry"  1 0.09 2 0 requires building_present government and factions { mamluks, karaman, aydin, alaiye, ramadanids, dulkadirs, bitlis, qara_qoyunlu, aq_qoyunlu, } and faction_leader_attribute Authority >= 4
+                recruit_pool "Beglik Nokeri Lancers"  1 0.056 1 0 requires building_present government and factions { karaman, aydin, alaiye, } and faction_leader_attribute Authority >= 4
+                recruit_pool "Faris Lancers"  1 0.063 1 0 requires building_present government and factions { mamluks, } and faction_leader_attribute Authority >= 4
+            }
+            material wooden
+            destroy_on_conquest 1.0
+            construction  2
+            cost  600
+            settlement_min village
+            upgrades
+            {
+                farm_malikane requires factions { mamluks, } and event_counter gov_never_built 1 ;2026-12-10 mamluk cash-out: when service can no longer be enforced, sell the revenue as a lifetime tax farm
+                domain1 requires factions { karaman, aydin, alaiye, ramadanids, dulkadirs, bitlis, qara_qoyunlu, aq_qoyunlu, } ;2026-12-10 beylik reform exit
+            }
+        }
+        grant_hereditary requires event_counter gov_never_built 1
+        {
+            convert_to 2
             capability
             {
                 law_bonus bonus 2
@@ -11628,12 +11712,12 @@ building rural_estates
             settlement_min village
             upgrades
             {
-                grant1 requires ( ( factions { venice, genoa, ragusa, florence, siena, milan, ferrara, papal_states, } and faction_leader_attribute Management >= 6 ) or ( factions { ottoman, mamluks, hafsids, bejaia, karaman, aydin, alaiye, dulkadirs, ramadanids, bitlis, qara_qoyunlu, aq_qoyunlu, tatars, horde, touggourt, dabbab, al_fadl, banu_uqba, awlad_sulaym, dhawwawuda, hawwara, al_mughamis, circassia, byzantium, trebizond, georgia, samtskhe, hungary, poland, croatia, bosnia, sava, serbia, wallachia, moldova, bohemia, bratrici, austria, tyrol, freiburg, france, burgundy, savoy, anjou, bavaria, landshut, wurttemberg, trinacria, kiev, epirus, acciaiuoli, archipelago, gattilusi, frankopans, cyprus, switzerland, albania, rhodes, } and faction_leader_attribute Authority >= 6 ) ) or ai_controlled
+                grant1 requires ( ( factions { venice, } and faction_leader_attribute Management >= 6 ) or ( factions { ottoman, mamluks, hafsids, bejaia, karaman, aydin, alaiye, dulkadirs, ramadanids, bitlis, qara_qoyunlu, aq_qoyunlu, touggourt, dabbab, al_fadl, banu_uqba, awlad_sulaym, dhawwawuda, hawwara, al_mughamis, circassia, byzantium, trebizond, epirus, albania, bosnia, serbia, hungary, croatia, sava, wallachia, moldova, bohemia, cyprus, rhodes, } and faction_leader_attribute Authority >= 6 ) ) or ai_controlled ;2026-12-10 rollback restricted to service-tenure states: a strong ruler re-imposes the grant (timar/iqta'/pronoia/banderium/manstvi); the fief world has no revocable form to restore, tatars/horde excluded (soyurghal is not revocable)
             }
         }
         farm_malikane requires factions { ottoman, mamluks, hafsids, bejaia, } and event_counter gov_never_built 1 ;2026-12-07 malikane restricted to eastern bureaucratic empires
         {
-            convert_to 2
+            convert_to 3
             capability
             {
                 income_bonus bonus 150
@@ -12634,7 +12718,7 @@ building rural_estates
         }
         domain_hereditary requires event_counter gov_never_built 1
         {
-            convert_to 3
+            convert_to 4
             capability
             {
                 farm_income_bonus bonus -10
@@ -12649,9 +12733,9 @@ building rural_estates
                 domain1 requires ( ( factions { venice, genoa, ragusa, florence, siena, milan, ferrara, papal_states, } and faction_leader_attribute Management >= 6 ) or ( factions { ottoman, mamluks, hafsids, bejaia, karaman, aydin, alaiye, dulkadirs, ramadanids, bitlis, qara_qoyunlu, aq_qoyunlu, tatars, horde, touggourt, dabbab, al_fadl, banu_uqba, awlad_sulaym, dhawwawuda, hawwara, al_mughamis, circassia, byzantium, trebizond, georgia, samtskhe, hungary, poland, croatia, bosnia, sava, serbia, wallachia, moldova, bohemia, bratrici, austria, tyrol, freiburg, france, burgundy, savoy, anjou, bavaria, landshut, wurttemberg, trinacria, kiev, epirus, acciaiuoli, archipelago, gattilusi, frankopans, cyprus, switzerland, albania, rhodes, } and faction_leader_attribute Authority >= 6 ) ) or ai_controlled
             }
         }
-        grant1
+        grant1 requires factions { ottoman, mamluks, hafsids, bejaia, karaman, aydin, alaiye, dulkadirs, ramadanids, bitlis, qara_qoyunlu, aq_qoyunlu, touggourt, dabbab, al_fadl, banu_uqba, awlad_sulaym, dhawwawuda, hawwara, al_mughamis, circassia, byzantium, trebizond, epirus, albania, bosnia, serbia, hungary, croatia, sava, wallachia, moldova, bohemia, cyprus, rhodes, venice, } ;2026-12-10 service-tier factions only (the 27 direct builders + the 9 iqta powers via rollback); fief world and steppe barred
         {
-            convert_to 4
+            convert_to 5
             capability
             {
                 taxable_income_bonus bonus -10
@@ -13244,7 +13328,7 @@ building rural_estates
         }
         magnate_fiefs requires factions { poland, hungary, byzantium, } ;2026-12-07 byzantium added to magnate estates (decay of pronoia/grant, dynatoi class)
         {
-            convert_to 5
+            convert_to 6
             capability
             {
                 recruit_pool "Polish Knights"  1 0.077 1 0 requires building_present government and factions { poland, }
@@ -13274,7 +13358,7 @@ building rural_estates
         }
         peasants requires not factions { poland, hungary, kiev, bohemia, }
         {
-            convert_to 6
+            convert_to 7
             capability
             {
                 farm_income_bonus bonus 10
@@ -14275,7 +14359,7 @@ building rural_estates
         }
         colonisation requires factions { poland, hungary, kiev, bohemia, } and population < 2000
         {
-            convert_to 7
+            convert_to 8
             capability
             {
                 population_growth_bonus bonus 1
@@ -14421,7 +14505,7 @@ building rural_estates
         }
         domain1 requires factions { hungary, poland, croatia, bosnia, sava, serbia, wallachia, moldova, bohemia, bratrici, austria, tyrol, freiburg, france, burgundy, savoy, anjou, bavaria, landshut, wurttemberg, trinacria, kiev, epirus, acciaiuoli, archipelago, gattilusi, frankopans, cyprus, karaman, aydin, alaiye, dulkadirs, ramadanids, bitlis, qara_qoyunlu, aq_qoyunlu, }
         {
-            convert_to 8
+            convert_to 9
             capability
             {
                 farm_income_bonus bonus 30
@@ -14499,7 +14583,7 @@ building rural_estates
         }
         farm_auctioned
         {
-            convert_to 9
+            convert_to 10
             capability
             {
                 income_bonus bonus 150
@@ -15502,7 +15586,7 @@ building rural_estates
         }
         cadastre
         {
-            convert_to 10
+            convert_to 11
             capability
             {
                 farm_income_bonus bonus -10 ;2026-12-07 cadastre marketisation: retire farm reliance, extract via tax instead (was +15)
@@ -17645,7 +17729,8 @@ building hinterland_landmarks_religion
 }
 building hinterland_landmarks_economy
 {
-    levels unique_ragusas_port hagios_demetrios heptapyrgion vawel_castle saint_marys_basilica alte_schloss arta_castle
+;2026-12-10 heptapyrgion and saint_marys_basilica moved to their own one-level chains below (Paul: both landmarks per city): one building per chain per settlement made the engine drop the second.
+    levels unique_ragusas_port hagios_demetrios vawel_castle alte_schloss arta_castle
     {
         unique_ragusas_port requires factions { ragusa, } and hidden_resource non-existent
         {
@@ -17677,25 +17762,6 @@ building hinterland_landmarks_economy
             settlement_min town
             upgrades
             {
-				heptapyrgion
-            }
-        }
-		heptapyrgion requires factions { byzantium, trebizond, } and hidden_resource non-existent
-        {
-            capability
-            {
-				recruit_pool "Englinovarangoi Guard"  0 0.1 0.99 0 requires building_present government and factions { byzantium, trebizond, }
-				recruit_pool "Siphonatores"  0 0.1 0.99 0 requires building_present government and factions { byzantium, trebizond, }
-                law_bonus bonus 1
-				recruits_exp_bonus bonus 1
-
-            }
-            material stone
-            construction  1
-            cost  0
-            settlement_min town
-            upgrades
-            {
 				vawel_castle
             }
         }
@@ -17710,24 +17776,6 @@ building hinterland_landmarks_economy
                 agent diplomat  0  requires factions { all, }
 				recruit_pool "Princess"  0 0.1 1 0 requires building_present government and factions { poland, } and not ai_controlled
                 agent_limit diplomat 3
-            }
-            material stone
-            construction  1
-            cost  0
-            settlement_min town
-            upgrades
-            {
-				saint_marys_basilica
-            }
-        }
-		saint_marys_basilica requires factions { poland, } and hidden_resource non-existent
-        {
-            capability
-            {
-                religion_level bonus 2 requires factions { northern_european, southern_european, mediterranean, bosnia, }
-                happiness_bonus bonus 2
-                population_health_bonus bonus 4
-
             }
             material stone
             construction  1
@@ -17769,6 +17817,61 @@ building hinterland_landmarks_economy
 				recruit_pool "Signori Noble Cavalry"  1 0.077 1 0 requires building_present government and factions { epirus, acciaiuoli, archipelago, gattilusi, }
 				recruit_pool "Princess"  0 0.1 1 0 requires building_present government and factions { epirus, acciaiuoli, archipelago, gattilusi, } and not ai_controlled
                 agent_limit diplomat 3
+            }
+            material stone
+            construction  1
+            cost  0
+            settlement_min town
+            upgrades
+            {
+            }
+        }
+    }
+    plugins
+    {
+    }
+}
+;2026-12-10 saint_marys_basilica moved here from hinterland_landmarks_economy: Krakow holds both vawel_castle
+;2026-12-10 and the basilica now, so the second landmark needs its own chain. Icons are per level name, unchanged.
+building hinterland_landmark_basilica
+{
+    levels saint_marys_basilica
+    {
+        saint_marys_basilica requires factions { poland, } and hidden_resource non-existent
+        {
+            capability
+            {
+                religion_level bonus 2 requires factions { northern_european, southern_european, mediterranean, bosnia, }
+                happiness_bonus bonus 2
+                population_health_bonus bonus 4
+            }
+            material stone
+            construction  1
+            cost  0
+            settlement_min town
+            upgrades
+            {
+            }
+        }
+    }
+    plugins
+    {
+    }
+}
+;2026-12-10 heptapyrgion moved here from hinterland_landmarks_economy: Salonica holds both hagios_demetrios
+;2026-12-10 and the heptapyrgion now (one building per chain per settlement).
+building hinterland_landmark_fortress
+{
+    levels heptapyrgion
+    {
+        heptapyrgion requires factions { byzantium, trebizond, } and hidden_resource non-existent
+        {
+            capability
+            {
+                recruit_pool "Englinovarangoi Guard"  0 0.1 0.99 0 requires building_present government and factions { byzantium, trebizond, }
+                recruit_pool "Siphonatores"  0 0.1 0.99 0 requires building_present government and factions { byzantium, trebizond, }
+                law_bonus bonus 1
+                recruits_exp_bonus bonus 1
             }
             material stone
             construction  1
@@ -18833,8 +18936,8 @@ building barracks
 ;				recruit_pool "Dalmatian Crossbow Militia"  1   0.112   2  0  requires factions { ferrara, } and building_present_min_level ferrara_settlement_policy ferrara_autonomy2 and hidden_resource aor_dalmatia
 
 ; MILAN (CITY BARRACKS) TIER 5
-                recruit_pool "Mounted Arquebusiers"  1 0.125 2 0 requires building_present_min_level government gov_resident and factions { gattilusi, milan, } and hidden_resource core_milan and event_counter MOUNTED_ARQUEBUSIERS 1
-				recruit_pool "Mounted Arquebusiers"  0 0.091 1 0 requires building_present_min_level government gov_resident and factions { gattilusi, milan, } and not hidden_resource core_milan and event_counter MOUNTED_ARQUEBUSIERS 1
+                recruit_pool "Mounted Arquebusiers"  1 0.125 2 0 requires building_present_min_level government gov_resident and factions { milan, } and hidden_resource core_milan and event_counter MOUNTED_ARQUEBUSIERS 1 ; 2026-12-09 gattilusi removed, not an EDU owner of this unit
+				recruit_pool "Mounted Arquebusiers"  0 0.091 1 0 requires building_present_min_level government gov_resident and factions { milan, } and not hidden_resource core_milan and event_counter MOUNTED_ARQUEBUSIERS 1 ; 2026-12-09 gattilusi removed, not an EDU owner of this unit
                 recruit_pool "Milanese Arquebusiers"  1 0.125 2 0 requires building_present_min_level government gov_resident and factions { milan, } and hidden_resource core_milan and event_counter MATCHLOCK 1
 				recruit_pool "Milanese Arquebusiers"  0 0.091 1 0 requires building_present_min_level government gov_resident and factions { milan, } and not hidden_resource core_milan and event_counter MATCHLOCK 1
                 recruit_pool "Schiopettieri Arquebusiers"  1 0.125 2 0 requires building_present_min_level government gov_resident and factions { milan, } and hidden_resource core_milan
@@ -20701,7 +20804,7 @@ building mercenary_barracks
 				recruit_pool "Turkmen Tribal Horsemen"  0   0.1   0.99  0  requires factions { all, } and not factions { tatars, horde, dulkadirs, ramadanids, touggourt, dabbab, al_fadl, banu_uqba, awlad_sulaym, dhawwawuda, hawwara, al_mughamis, }
 				; gunfounder exception (2026-12-07): the bell-foundry-less realms buy their bombards here
 				recruit_pool "ME Bombard"  1   0.1   1  0  requires factions { al_fadl, al_mughamis, alaiye, aq_qoyunlu, awlad_sulaym, dhawwawuda, aydin, banu_uqba, bitlis, dabbab, dulkadirs, hawwara, horde, karaman, mamluks, qara_qoyunlu, ramadanids, tatars, touggourt, }
-				recruit_pool "ME Grand Bombard"  1   0.1   1  0  requires factions { mamluks, }
+;				recruit_pool "ME Grand Bombard"  1   0.1   1  0  requires factions { mamluks, } ; 2026-12-09 dead entry disabled: mamluks not an EDU owner (unit owned by ottoman, aydin, tatars)
 				recruit_pool "Syrian Axemen"  0   0.1   0.99  0  requires factions { karaman, aydin, }
 				recruit_pool "Landwehr Pikemen"  0   0.1   0.99  0  requires factions { all, }
 				recruit_pool "Landwehr Halberdiers"  0   0.1   0.99  0  requires factions { all, }
@@ -21629,6 +21732,7 @@ building market
             {
 				population_growth_bonus bonus 2		; urban provisioning (population rework v11)
                 agent merchant  0  requires factions { ragusa, venice, genoa, florence, aydin, }
+                agent merchant  0  requires factions { acciaiuoli, al_fadl, al_mughamis, alaiye, anjou, aq_qoyunlu, archipelago, awlad_sulaym, banu_uqba, bejaia, bitlis, bratrici, burgundy, circassia, cyprus, dabbab, dhawwawuda, dulkadirs, france, frankopans, freiburg, gattilusi, georgia, hafsids, hawwara, horde, landshut, mamluks, qara_qoyunlu, ramadanids, samtskhe, sava, savoy, siena, touggourt, trebizond, tyrol, } ; 2026-12-09 universal merchant access: these 37 factions had no merchant source at all, parity with the six covered groups
                 trade_base_income_bonus bonus 1
 
 				
@@ -21655,6 +21759,7 @@ building market
                 agent merchant  0  requires factions { serbia, bosnia, albania, croatia, }
                 agent merchant  0  requires factions { wallachia, moldova, kiev, byzantium, }
                 agent merchant  0  requires factions { switzerland, bavaria, wurttemberg, austria, bohemia, poland, hungary, }
+                agent merchant  0  requires factions { acciaiuoli, al_fadl, al_mughamis, alaiye, anjou, aq_qoyunlu, archipelago, awlad_sulaym, banu_uqba, bejaia, bitlis, bratrici, burgundy, circassia, cyprus, dabbab, dhawwawuda, dulkadirs, france, frankopans, freiburg, gattilusi, georgia, hafsids, hawwara, horde, landshut, mamluks, qara_qoyunlu, ramadanids, samtskhe, sava, savoy, siena, touggourt, trebizond, tyrol, } ; 2026-12-09 universal merchant access: these 37 factions had no merchant source at all, parity with the six covered groups above
                 trade_base_income_bonus bonus 2
 
 				
@@ -21681,6 +21786,7 @@ building market
                 agent merchant  0  requires factions { serbia, bosnia, albania, croatia, }
                 agent merchant  0  requires factions { wallachia, moldova, kiev, byzantium, }
                 agent merchant  0  requires factions { switzerland, bavaria, wurttemberg, austria, bohemia, poland, hungary, }
+                agent merchant  0  requires factions { acciaiuoli, al_fadl, al_mughamis, alaiye, anjou, aq_qoyunlu, archipelago, awlad_sulaym, banu_uqba, bejaia, bitlis, bratrici, burgundy, circassia, cyprus, dabbab, dhawwawuda, dulkadirs, france, frankopans, freiburg, gattilusi, georgia, hafsids, hawwara, horde, landshut, mamluks, qara_qoyunlu, ramadanids, samtskhe, sava, savoy, siena, touggourt, trebizond, tyrol, } ; 2026-12-09 universal merchant access: these 37 factions had no merchant source at all, parity with the six covered groups above
                 trade_base_income_bonus bonus 3
 
 				
@@ -21707,6 +21813,7 @@ building market
                 agent merchant  0  requires factions { serbia, bosnia, albania, croatia, }
                 agent merchant  0  requires factions { wallachia, moldova, kiev, byzantium, }
                 agent merchant  0  requires factions { switzerland, bavaria, wurttemberg, austria, bohemia, poland, hungary, }
+                agent merchant  0  requires factions { acciaiuoli, al_fadl, al_mughamis, alaiye, anjou, aq_qoyunlu, archipelago, awlad_sulaym, banu_uqba, bejaia, bitlis, bratrici, burgundy, circassia, cyprus, dabbab, dhawwawuda, dulkadirs, france, frankopans, freiburg, gattilusi, georgia, hafsids, hawwara, horde, landshut, mamluks, qara_qoyunlu, ramadanids, samtskhe, sava, savoy, siena, touggourt, trebizond, tyrol, } ; 2026-12-09 universal merchant access: these 37 factions had no merchant source at all, parity with the six covered groups above
                 trade_base_income_bonus bonus 4
 
 				
@@ -21732,6 +21839,7 @@ building market
                 agent merchant  0  requires factions { serbia, bosnia, albania, croatia, }
                 agent merchant  0  requires factions { wallachia, moldova, kiev, byzantium, }
                 agent merchant  0  requires factions { switzerland, bavaria, wurttemberg, austria, bohemia, poland, hungary, }
+                agent merchant  0  requires factions { acciaiuoli, al_fadl, al_mughamis, alaiye, anjou, aq_qoyunlu, archipelago, awlad_sulaym, banu_uqba, bejaia, bitlis, bratrici, burgundy, circassia, cyprus, dabbab, dhawwawuda, dulkadirs, france, frankopans, freiburg, gattilusi, georgia, hafsids, hawwara, horde, landshut, mamluks, qara_qoyunlu, ramadanids, samtskhe, sava, savoy, siena, touggourt, trebizond, tyrol, } ; 2026-12-09 universal merchant access: these 37 factions had no merchant source at all, parity with the six covered groups above
 ;				taxable_income_bonus bonus 25
                 income_bonus bonus 2000
                 trade_base_income_bonus bonus 6
@@ -21758,6 +21866,7 @@ building market
                 agent merchant  0  requires factions { serbia, bosnia, albania, croatia, }
                 agent merchant  0  requires factions { wallachia, moldova, kiev, byzantium, }
                 agent merchant  0  requires factions { switzerland, bavaria, wurttemberg, austria, bohemia, poland, hungary, }
+                agent merchant  0  requires factions { acciaiuoli, al_fadl, al_mughamis, alaiye, anjou, aq_qoyunlu, archipelago, awlad_sulaym, banu_uqba, bejaia, bitlis, bratrici, burgundy, circassia, cyprus, dabbab, dhawwawuda, dulkadirs, france, frankopans, freiburg, gattilusi, georgia, hafsids, hawwara, horde, landshut, mamluks, qara_qoyunlu, ramadanids, samtskhe, sava, savoy, siena, touggourt, trebizond, tyrol, } ; 2026-12-09 universal merchant access: these 37 factions had no merchant source at all, parity with the six covered groups above
 ;				taxable_income_bonus bonus 25
                 trade_base_income_bonus bonus 6
 				law_bonus bonus -2
@@ -22020,7 +22129,7 @@ building hinterland_farms
             capability
             {
                 farming_level 1
-                farm_income_bonus bonus -75 requires event_counter season_winter 1 and not hidden_resource warm_winter ; warm_winter exemption 2026-12-05: Egypt, Levant, Ifriqiya, Berber, Mesopotamia and Jazira farm through mild winters
+                farm_income_bonus bonus -50 requires event_counter season_winter 1 and not hidden_resource warm_winter ; warm_winter exemption 2026-12-05: Egypt, Levant, Ifriqiya, Berber, Mesopotamia and Jazira farm through mild winters ;2026-12-09 malus -75 -> -68, weather penalty cut 10%; then -68 -> -50 per Paul, winter farm income 50% of summer 2026-12-09
             }
             material wooden
             construction  3
@@ -22037,7 +22146,7 @@ building hinterland_farms
             capability
             {
                 farming_level 2
-                farm_income_bonus bonus -75 requires event_counter season_winter 1 and not hidden_resource warm_winter ; warm_winter exemption 2026-12-05: Egypt, Levant, Ifriqiya, Berber, Mesopotamia and Jazira farm through mild winters
+                farm_income_bonus bonus -50 requires event_counter season_winter 1 and not hidden_resource warm_winter ; warm_winter exemption 2026-12-05: Egypt, Levant, Ifriqiya, Berber, Mesopotamia and Jazira farm through mild winters ;2026-12-09 malus -75 -> -68, weather penalty cut 10%; then -68 -> -50 per Paul, winter farm income 50% of summer 2026-12-09
             }
             material wooden
             construction  4
@@ -22054,7 +22163,7 @@ building hinterland_farms
             capability
             {
                 farming_level 3
-                farm_income_bonus bonus -75 requires event_counter season_winter 1 and not hidden_resource warm_winter ; warm_winter exemption 2026-12-05: Egypt, Levant, Ifriqiya, Berber, Mesopotamia and Jazira farm through mild winters
+                farm_income_bonus bonus -50 requires event_counter season_winter 1 and not hidden_resource warm_winter ; warm_winter exemption 2026-12-05: Egypt, Levant, Ifriqiya, Berber, Mesopotamia and Jazira farm through mild winters ;2026-12-09 malus -75 -> -68, weather penalty cut 10%; then -68 -> -50 per Paul, winter farm income 50% of summer 2026-12-09
             }
             material wooden
             construction  5
@@ -22071,7 +22180,7 @@ building hinterland_farms
             capability
             {
                 farming_level 4
-                farm_income_bonus bonus -75 requires event_counter season_winter 1 and not hidden_resource warm_winter ; warm_winter exemption 2026-12-05: Egypt, Levant, Ifriqiya, Berber, Mesopotamia and Jazira farm through mild winters
+                farm_income_bonus bonus -50 requires event_counter season_winter 1 and not hidden_resource warm_winter ; warm_winter exemption 2026-12-05: Egypt, Levant, Ifriqiya, Berber, Mesopotamia and Jazira farm through mild winters ;2026-12-09 malus -75 -> -68, weather penalty cut 10%; then -68 -> -50 per Paul, winter farm income 50% of summer 2026-12-09
             }
             material wooden
             construction  6
@@ -23712,7 +23821,7 @@ building temple_muslim
     religion islam
     levels small_masjid masjid minareted_masjid jama great_jama
     {
-        small_masjid city requires factions { tatars, ottoman, aydin, karaman,  }
+        small_masjid city requires factions { middle_eastern, north_african, }
 		
 		
 	
@@ -23720,7 +23829,7 @@ building temple_muslim
             convert_to 0
             capability
             {
-                agent priest  0  requires factions { tatars, ottoman, aydin, karaman,  }
+                agent priest  0  requires factions { middle_eastern, north_african, }
                 happiness_bonus bonus 1
                 religion_level bonus 1
                 agent_limit priest 1
@@ -23735,12 +23844,12 @@ building temple_muslim
                 masjid
             }
         }
-        masjid city requires factions { tatars, ottoman, aydin, karaman,  }
+        masjid city requires factions { middle_eastern, north_african, }
         {
             convert_to 1
             capability
             {
-                agent priest  0  requires factions { tatars, ottoman, aydin, karaman,  }
+                agent priest  0  requires factions { middle_eastern, north_african, }
                 happiness_bonus bonus 2
                 religion_level bonus 1
                 agent_limit priest 1
@@ -23755,11 +23864,11 @@ building temple_muslim
                 minareted_masjid
             }
         }
-        minareted_masjid city requires factions { tatars, ottoman, aydin, karaman,  }
+        minareted_masjid city requires factions { middle_eastern, north_african, }
         {
             capability
             {
-                agent priest  0  requires factions { tatars, ottoman, aydin, karaman,  }
+                agent priest  0  requires factions { middle_eastern, north_african, }
                 happiness_bonus bonus 2
                 religion_level bonus 2
                 agent_limit priest 1
@@ -23774,11 +23883,11 @@ building temple_muslim
                 jama
             }
         }
-        jama city requires factions { tatars, ottoman, aydin, karaman,  }
+        jama city requires factions { middle_eastern, north_african, }
         {
             capability
             {
-                agent priest  0  requires factions { tatars, ottoman, aydin, karaman,  }
+                agent priest  0  requires factions { middle_eastern, north_african, }
                 happiness_bonus bonus 2
                 religion_level bonus 2
                 agent_limit priest 2
@@ -23793,11 +23902,11 @@ building temple_muslim
                 great_jama
             }
         }
-        great_jama city requires factions { tatars, ottoman, aydin, karaman,  }
+        great_jama city requires factions { middle_eastern, north_african, }
         {
             capability
             {
-                agent priest  0  requires factions { tatars, ottoman, aydin, karaman,  }
+                agent priest  0  requires factions { middle_eastern, north_african, }
                 happiness_bonus bonus 3
                 religion_level bonus 3
                 agent_limit priest 2
@@ -23822,12 +23931,12 @@ building temple_muslim_castle
     religion islam
     levels c_small_masjid c_masjid c_large_masjid
     {
-        c_small_masjid castle requires factions { tatars, ottoman, aydin, karaman,  }
+        c_small_masjid castle requires factions { middle_eastern, north_african, }
         {
             convert_to 0
             capability
             {
-                agent priest  0  requires factions { tatars, ottoman, aydin, karaman,  }
+                agent priest  0  requires factions { middle_eastern, north_african, }
                 happiness_bonus bonus 1
                 religion_level bonus 1
                 agent_limit priest 1
@@ -23842,12 +23951,12 @@ building temple_muslim_castle
                 c_masjid
             }
         }
-        c_masjid castle requires factions { tatars, ottoman, aydin, karaman,  }
+        c_masjid castle requires factions { middle_eastern, north_african, }
         {
             convert_to 1
             capability
             {
-                agent priest  0  requires factions { tatars, ottoman, aydin, karaman,  }
+                agent priest  0  requires factions { middle_eastern, north_african, }
                 happiness_bonus bonus 2
                 religion_level bonus 1
                 agent_limit priest 1
@@ -23862,12 +23971,12 @@ building temple_muslim_castle
                 c_large_masjid
             }
         }
-        c_large_masjid castle requires factions { tatars, ottoman, aydin, karaman, }
+        c_large_masjid castle requires factions { middle_eastern, north_african, }
         {
             convert_to 2
             capability
             {
-                agent priest  0  requires factions { tatars, ottoman, aydin, karaman, }
+                agent priest  0  requires factions { middle_eastern, north_african, }
                 happiness_bonus bonus 2
                 religion_level bonus 2
                 agent_limit priest 1
@@ -23892,13 +24001,15 @@ building monastery_catholic
     religion catholic
 	levels monastic_foundation
     {
-        monastic_foundation requires factions { southern_european, northern_european, mediterranean, bosnia, albania, } 
+        monastic_foundation requires factions { southern_european, northern_european, mediterranean, bosnia, albania, sava, } 
         {
 			convert_to 0
             capability
             {
                 ; Capabilities for Monastery Foundation
-                religion_level bonus 1 requires factions { southern_european, northern_european, mediterranean, bosnia, albania, }
+                religion_level bonus 1 requires factions { southern_european, northern_european, mediterranean, bosnia, albania, sava, }
+                agent priest  0  requires factions { southern_european, northern_european, mediterranean, bosnia, albania, sava, } ; 2026-12-09 universal priest access: france, burgundy, savoy, anjou, tyrol, freiburg, landshut, siena, acciaiuoli, archipelago, gattilusi, frankopans, cyprus and sava are locked out of the temple_catholic tree, so the monastery is their only priest source
+                agent_limit priest 1
                 happiness_bonus bonus 1
                 law_bonus bonus -1
             }
@@ -25613,6 +25724,7 @@ building madrassa
         }
         great_madrassa city requires factions { middle_eastern, north_african, }
         {
+            convert_to 1 ; 2026-12-09 missing conversion level restored (log: target building level not specified)
             capability
             {
                 religion_level bonus 2 requires factions { middle_eastern, north_african, }
@@ -25656,6 +25768,7 @@ building c_madrassa
         }
         c_great_madrassa castle requires factions { middle_eastern, north_african, }
         {
+            convert_to 1 ; 2026-12-09 missing conversion level restored (log: target building level not specified)
             capability
             {
                 religion_level bonus 2 requires factions { middle_eastern, north_african, }
@@ -25865,7 +25978,6 @@ building ragusan_trade
 				trade_base_income_bonus bonus 1 requires event_counter peace_with_ragusan 1
 				trade_fleet 1 requires event_counter peace_with_ragusan 1
 				law_bonus bonus -1
-				population_growth_bonus bonus 1
 				recruit_pool "Ragusan Arquebusiers"  1 0.1 1 0 requires building_present government and factions { all, }	; and event_counter peace_with_ragusan 1
             }
             material wooden
@@ -25884,7 +25996,6 @@ building ragusan_trade
 				trade_base_income_bonus bonus 2 requires event_counter peace_with_ragusan 1
 				trade_fleet 2 requires event_counter peace_with_ragusan 1
 				law_bonus bonus -2
-				population_growth_bonus bonus 2
 				recruit_pool "Ragusan Arquebusiers"  1 0.112 1 1 requires building_present government and factions { all, }	; and event_counter peace_with_ragusan 1
             }
             material wooden
@@ -25903,7 +26014,7 @@ building ragusan_trade
 				trade_base_income_bonus bonus 4 requires event_counter peace_with_ragusan 1
 				trade_fleet 3 requires event_counter peace_with_ragusan 1
 				law_bonus bonus -3
-				population_growth_bonus bonus 3
+				population_growth_bonus bonus 1
 				recruit_pool "Ragusan Arquebusiers"  1 0.125 2 1 requires building_present government and factions { all, }	; and event_counter peace_with_ragusan 1
             }
             material wooden
@@ -25932,7 +26043,6 @@ building jewish_trade
             {
 				trade_base_income_bonus bonus 1
 				law_bonus bonus -1
-				population_growth_bonus bonus 1
                 religion_level_bonus judaism 1
             }
             material wooden
@@ -25954,7 +26064,6 @@ building jewish_trade
 				
 
 				law_bonus bonus -2
-				population_growth_bonus bonus 2
                 religion_level_bonus judaism 2	
 			}
             material wooden
@@ -25975,7 +26084,7 @@ building jewish_trade
 
 				
 				law_bonus bonus -3
-				population_growth_bonus bonus 3
+				population_growth_bonus bonus 1
                 religion_level_bonus judaism 3
             }
             material wooden
@@ -26005,7 +26114,6 @@ building armenian_trade
 				trade_base_income_bonus bonus 1
 				law_bonus bonus -1 requires not factions { cyprus, byzantium, trebizond, }
 				happiness_bonus bonus -1 requires not factions { cyprus, }
-				population_growth_bonus bonus 1
 				religion_level_bonus armenian 1
             }
             material wooden
@@ -26028,7 +26136,6 @@ building armenian_trade
 				
 				law_bonus bonus -2 requires not factions { cyprus, byzantium, trebizond, }
 				happiness_bonus bonus -2 requires not factions { cyprus, }
-				population_growth_bonus bonus 2
 				religion_level_bonus armenian 2
             }
             material wooden
@@ -26051,7 +26158,7 @@ building armenian_trade
 				
 				law_bonus bonus -3 requires not factions { cyprus, byzantium, trebizond, }
 				happiness_bonus bonus -3 requires not factions { cyprus, }
-				population_growth_bonus bonus 3
+				population_growth_bonus bonus 1
 				religion_level_bonus armenian 1
             }
             material wooden
@@ -26079,7 +26186,6 @@ building frankish_trade
             {
 				trade_base_income_bonus bonus 1
 				law_bonus bonus -1
-				population_growth_bonus bonus 1
 				religion_level_bonus catholic 1
             }
             material wooden
@@ -26100,7 +26206,6 @@ building frankish_trade
 
 				
 				law_bonus bonus -2
-				population_growth_bonus bonus 2
 				religion_level_bonus catholic 2
             }
             material wooden
@@ -26120,7 +26225,7 @@ building frankish_trade
 				trade_base_income_bonus bonus 1
 
 				law_bonus bonus -3
-				population_growth_bonus bonus 3
+				population_growth_bonus bonus 1
 				religion_level_bonus catholic 1
             }
             material wooden
@@ -26148,7 +26253,6 @@ building saxon_trade
             {
 				trade_base_income_bonus bonus 1
 				law_bonus bonus -1
-				population_growth_bonus bonus 1
 				religion_level_bonus catholic 1
 
 				recruit_pool "Saxon Halberdiers"  1 0.1 1 0 requires building_present government and factions { all, } and not hidden_resource aor_northern_hungary
@@ -26173,7 +26277,6 @@ building saxon_trade
 			
 
 				law_bonus bonus -2
-				population_growth_bonus bonus 2
 				religion_level_bonus catholic 2
 				recruit_pool "Saxon Halberdiers"  1 0.1 2 0 requires building_present government and factions { all, } and not hidden_resource aor_northern_hungary
 				recruit_pool "Saxon Gunners"  1 0.1 1 0 requires building_present government and factions { all, }
@@ -26196,7 +26299,7 @@ building saxon_trade
 				trade_base_income_bonus bonus 1
 
 				law_bonus bonus -3
-				population_growth_bonus bonus 3
+				population_growth_bonus bonus 1
 				religion_level_bonus catholic 1
 
 				recruit_pool "Saxon Halberdiers"  1 0.112 2 1 requires building_present government and factions { all, } and not hidden_resource aor_northern_hungary
@@ -26362,9 +26465,84 @@ building ragusan_colony
     }
 }
 
+building stradiot_trade
+{
+    convert_to stradiot_trade
+    levels stradiot_camp stradiot_colony stradiot_quarter
+    {
+        stradiot_camp requires hidden_resource aor_italy or hidden_resource core_byzantine or hidden_resource core_athens or hidden_resource core_epirus or hidden_resource core_trebizond or hidden_resource core_cyprus or hidden_resource core_archipelago or hidden_resource core_gattilusi or hidden_resource core_rhodes or hidden_resource morea or hidden_resource ionian_isles or hidden_resource thesallonika or hidden_resource crete or hidden_resource constantinople and factions { venice, trinacria, epirus, } and event_counter stradiot_diaspora 1 and not building_present_min_level armenian_trade armenian_village and not building_present_min_level frankish_trade frankish_village and not building_present_min_level jewish_trade jewish_suburb and not building_present_min_level saxon_trade saxon_village
+        {
+            convert_to 0
+            capability
+            {
+				income_bonus bonus 75
+				trade_base_income_bonus bonus 1
+				law_bonus bonus -1
+				religion_level_bonus orthodox 1
+				; 2026-12-09: factions { all, } -> explicit owner gate matching stradiot_camp level line + EDU ownership; { all, } kept pools live for conquering factions and fired settlement.cpp(4346) ownership asserts ~9k/run. Backup: export_descr_buildings.txt.bak-20261209-pre_stradiot_gates
+recruit_pool "Stradiots"  1 0.1 1 0 requires building_present government and factions { venice, trinacria, epirus, }
+            }
+            material wooden
+            construction  3
+            cost  1200
+            settlement_min town
+            upgrades
+            {
+				stradiot_colony
+            }
+        }
+        stradiot_colony requires hidden_resource aor_italy or hidden_resource core_byzantine or hidden_resource core_athens or hidden_resource core_epirus or hidden_resource core_trebizond or hidden_resource core_cyprus or hidden_resource core_archipelago or hidden_resource core_gattilusi or hidden_resource core_rhodes or hidden_resource morea or hidden_resource ionian_isles or hidden_resource thesallonika or hidden_resource crete or hidden_resource constantinople and factions { venice, trinacria, epirus, } and event_counter stradiot_diaspora 1 and not building_present_min_level armenian_trade armenian_village and not building_present_min_level frankish_trade frankish_village and not building_present_min_level jewish_trade jewish_suburb and not building_present_min_level saxon_trade saxon_village
+        {
+            convert_to 1
+            capability
+            {
+				income_bonus bonus 150
+				trade_base_income_bonus bonus 1
+				law_bonus bonus -2
+				religion_level_bonus orthodox 2
+				; 2026-12-09: factions { all, } -> venice, trinacria, epirus (see stradiot_camp note above)
+recruit_pool "Stradiots"  1 0.112 2 1 requires building_present government and factions { venice, trinacria, epirus, }
+            }
+            material wooden
+            construction  4
+            cost  2400
+            settlement_min large_town
+            upgrades
+            {
+				stradiot_quarter
+            }
+        }
+        stradiot_quarter requires hidden_resource aor_italy or hidden_resource core_byzantine or hidden_resource core_athens or hidden_resource core_epirus or hidden_resource core_trebizond or hidden_resource core_cyprus or hidden_resource core_archipelago or hidden_resource core_gattilusi or hidden_resource core_rhodes or hidden_resource morea or hidden_resource ionian_isles or hidden_resource thesallonika or hidden_resource crete or hidden_resource constantinople and factions { venice, trinacria, epirus, } and event_counter stradiot_diaspora 1 and not building_present_min_level armenian_trade armenian_village and not building_present_min_level frankish_trade frankish_village and not building_present_min_level jewish_trade jewish_suburb and not building_present_min_level saxon_trade saxon_village
+        {
+            convert_to 2
+            capability
+            {
+				income_bonus bonus 250
+				trade_base_income_bonus bonus 1
+				law_bonus bonus -3
+				religion_level_bonus orthodox 2
+				population_growth_bonus bonus 1
+				; 2026-12-09: factions { all, } -> venice, trinacria, epirus (see stradiot_camp note above)
+recruit_pool "Stradiots"  1 0.125 3 1 requires building_present government and factions { venice, trinacria, epirus, }
+				recruit_pool "Arvanite Heavy Lancers"  1 0.1 1 0 requires building_present government and factions { venice, epirus, }
+            }
+            material wooden
+            construction  5
+            cost  4000
+            settlement_min city
+            upgrades
+            {
+            }
+        }
+    }
+    plugins
+    {
+    }
+}
+
 building granary
 {
-    levels granary_small
+    levels granary_small granary_grain_harbor
 
     {
         granary_small requires factions { all, }
@@ -26383,6 +26561,38 @@ building granary
 
             upgrades
             {
+                granary_grain_harbor
+            }
+        }
+        ;2026-12-10 Grain Harbor: the granary grows into a harbor granary - wharves, weighing
+        ;houses and grain factors buying wheat from Sicily, the Aegean and the Black Sea (the
+        ;trade that fed Constantinople, Florence and Dijon). Only the realms of the maritime grain
+        ;trade, and only where a port stands. Any level still counts as a granary to the famine
+        ;script (border_raids.nut), so the stored surplus holds even under blockade - it is the
+        ;PORT import relief there that a blockading fleet cuts, not the stores.
+        ;2026-12-10 Blockade: a fleet at the mouth (border_raids.nut sets the port_blocked
+        ;hidden resource on the region each turn, and at campaign load) kills the harbor's
+        ;trade, its imported-grain growth and its comfort; panic takes their place. The stored
+        ;surplus of the granary itself is untouched: any level still fends off bread riots.
+        granary_grain_harbor requires port and factions { venice, genoa, ragusa, gattilusi, archipelago, trinacria, epirus, rhodes, cyprus, byzantium, trebizond, mamluks, hafsids, ottoman, }
+        {
+            capability
+            {
+                population_growth_bonus bonus 1 requires not hidden_resource port_blocked
+                population_growth_bonus bonus 1 requires resource grain
+                population_growth_bonus bonus 2 requires faction_merchant_trade_resource grain 1 and not hidden_resource port_blocked
+                trade_base_income_bonus bonus 1 requires port and not hidden_resource port_blocked
+                happiness_bonus bonus 1 requires not hidden_resource port_blocked
+                happiness_bonus bonus -2 requires hidden_resource port_blocked
+            }
+
+            material wooden
+            construction 3
+            cost 3200
+            settlement_min town
+
+            upgrades
+            {
             }
         }
     }
@@ -26394,7 +26604,7 @@ building granary
 
 
 ; Current Building Tree Lines
-; 123 Building Trees in Use
+; 124 Building Trees in Use
 ;
 ; building core_building
 ; building core_castle_building
@@ -26519,6 +26729,7 @@ building granary
 ; building genoese_colony
 ; building venetian_colony
 ; building ragusan_colony
+; building stradiot_trade  (unlocked by event_counter stradiot_diaspora, set by script/modules/quarter_settlers.nut when albania or byzantium is destroyed)
 ; Guild system redesign additions, LIVE, 2026-12-06
 ; EDB additions: 23 guild chains + folded republic bank chain.
 ;
@@ -26715,62 +26926,79 @@ building guild_wool
     }
 }
 
-building guild_sugar
+building sugar_works
 {
-    ; Cane lands only: crete, cyprus, trinacria PLUS the Mamluk
-    ; re-aim (2026-12-06): aor_egypt / aor_levant, since Mamluk
-    ; Egypt and the Levant were the medieval sugarhouse of Europe.
-    ; The EDG `resource 20 sugar` seed (P6) steers offers to the
-    ; cane regions themselves, so whoever holds them (mamluks, or a
-    ; republic that takes Cairo) can host the refineries.
-    levels sugar_guild m_sugar_guild gm_sugar_guild
+    ; 2026-12-10 sugar guild retired: sugar is now a normal, resource-gated
+    ; state monopoly chain (Paul Drouot), mirroring salt_mines. Any holder of a
+    ; cane region (resource sugar) can build. Slave-trade multiplier (2026-12-10):
+    ; +50% of the level's income per distinct slave market traded by the faction's
+    ; own merchants, cap 3, expressed in EDB terms (faction_merchant_trade_resource,
+    ; the granary condition family) - script/modules/sugar_estates.nut is retired.
+    ; The old guild_sugar EDB/EDG wiring is gone.
+    ; Labour penalty (2026-12-10): happiness -1/-2/-3 by level, cane is labour-heavy.
+    convert_to sugar_works
+    levels sugar_works sugar_works+1 sugar_works+2
     {
-        sugar_guild city requires factions { all, } and hidden_resource crete or hidden_resource core_cyprus or hidden_resource core_trinacria or hidden_resource aor_egypt or hidden_resource aor_levant
+        sugar_works requires factions { all, } and resource sugar
         {
+            convert_to 0
             capability
             {
+                income_bonus bonus 150
+                happiness_bonus bonus -1 ;2026-12-10 cane labour: workforce resentment
                 trade_base_income_bonus bonus 1
+                income_bonus bonus 75 requires faction_merchant_trade_resource slaves 1
+                income_bonus bonus 75 requires faction_merchant_trade_resource slaves 2
+                income_bonus bonus 75 requires faction_merchant_trade_resource slaves 3
             }
             material wooden
-            construction  1
-            cost  1000
-            settlement_min city
+            construction  3
+            cost  2400
+            settlement_min town
             upgrades
             {
-                m_sugar_guild
+                sugar_works+1
             }
         }
-        m_sugar_guild city requires factions { all, } and hidden_resource crete or hidden_resource core_cyprus or hidden_resource core_trinacria or hidden_resource aor_egypt or hidden_resource aor_levant
+        sugar_works+1 requires factions { all, } and resource sugar
         {
+            convert_to 1
             capability
             {
+                income_bonus bonus 300
+                happiness_bonus bonus -2 ;2026-12-10 cane labour: workforce resentment
                 trade_base_income_bonus bonus 2
                 agent_limit merchant 1
+                income_bonus bonus 150 requires faction_merchant_trade_resource slaves 1
+                income_bonus bonus 150 requires faction_merchant_trade_resource slaves 2
+                income_bonus bonus 150 requires faction_merchant_trade_resource slaves 3
             }
             material wooden
-            construction  2
-            cost  2000
-            settlement_min large_city
+            construction  4
+            cost  3600
+            settlement_min large_town
             upgrades
             {
-                gm_sugar_guild
+                sugar_works+2
             }
         }
-        gm_sugar_guild city requires factions { all, } and hidden_resource crete or hidden_resource core_cyprus or hidden_resource core_trinacria or hidden_resource aor_egypt or hidden_resource aor_levant
+        sugar_works+2 requires factions { all, } and resource sugar
         {
+            convert_to 2
             capability
             {
+                happiness_bonus bonus -3 ;2026-12-10 cane labour: workforce resentment
+                income_bonus bonus 450
                 trade_base_income_bonus bonus 3
                 agent_limit merchant 1
-            }
-            faction_capability
-            {
-                trade_base_income_bonus bonus 1
+                income_bonus bonus 225 requires faction_merchant_trade_resource slaves 1
+                income_bonus bonus 225 requires faction_merchant_trade_resource slaves 2
+                income_bonus bonus 225 requires faction_merchant_trade_resource slaves 3
             }
             material stone
-            construction  3
-            cost  4000
-            settlement_min large_city
+            construction  6
+            cost  6400
+            settlement_min city
             upgrades
             {
             }
@@ -26950,7 +27178,7 @@ building guild_bell_foundry
                 recruit_pool "ME Trebuchet"  1 0.1 1 0 requires building_present government and factions { ottoman, }
                 recruit_pool "Mangonel"  1 0.1 1 0 requires building_present government and factions { byzantium, trebizond, }
                 recruit_pool "ME Mangonel"  1 0.1 1 0 requires building_present government and factions { bejaia, hafsids, }
-                recruit_pool "NE Catapult"  1 0.112 1 0 requires building_present government and factions { acciaiuoli, albania, archipelago, freiburg, gattilusi, landshut, sava, siena, tyrol, hungary, poland, croatia, bosnia, ragusa, serbia, wallachia, moldova, kiev, byzantium, epirus, rhodes, venice, milan, ferrara, genoa, florence, papal_states, trinacria, bohemia, austria, bavaria, wurttemberg, }
+                recruit_pool "NE Catapult"  1 0.112 1 0 requires building_present government and factions { acciaiuoli, albania, freiburg, gattilusi, landshut, sava, siena, tyrol, hungary, poland, croatia, bosnia, ragusa, serbia, wallachia, moldova, kiev, byzantium, epirus, rhodes, venice, milan, ferrara, genoa, florence, papal_states, trinacria, bohemia, austria, bavaria, wurttemberg, } ; 2026-12-09 archipelago removed, not an EDU owner of NE Catapult
                 recruit_pool "ME Catapult"  1 0.112 1 0 requires building_present government and factions { bejaia, hafsids, ottoman, }
                 recruit_pool "NE Ballista"  1 0.125 1 0 requires building_present government and factions { acciaiuoli, albania, freiburg, gattilusi, landshut, sava, siena, tyrol, bosnia, serbia, wallachia, moldova, kiev, byzantium, epirus, venice, milan, ferrara, genoa, papal_states, trinacria, bohemia, austria, bavaria, switzerland, wurttemberg, }
 ; ===== ROSTER V2b (2 Dec 2026) siege/siege_works -> bell_foundry =====
@@ -26994,7 +27222,7 @@ building guild_bell_foundry
                 recruit_pool "ME Basilisk"  1 0.1 1 0 requires building_present government and factions { ottoman, } and event_counter science_da_vinci_ornithopter 1
                 recruit_pool "ME Monster Bombard"  1 0.1 1 0 requires building_present government and factions { ottoman, }   ; cast bronze, the monster bombard
                 recruit_pool "NE Culverin"  1 0.1 1 0 requires building_present government and factions { acciaiuoli, archipelago, bratrici, freiburg, gattilusi, landshut, sava, siena, tyrol, hungary, poland, croatia, bosnia, ragusa, serbia, albania, wallachia, moldova, epirus, venice, milan, ferrara, genoa, florence, papal_states, trinacria, bohemia, austria, bavaria, wurttemberg, switzerland, byzantium, }
-                recruit_pool "NE Cannon"  1 0.1 1 0 requires building_present government and factions { acciaiuoli, archipelago, freiburg, gattilusi, landshut, sava, siena, tyrol, hungary, poland, croatia, bosnia, ragusa, serbia, albania, wallachia, moldova, kiev, byzantium, epirus, rhodes, venice, milan, ferrara, genoa, florence, papal_states, trinacria, bohemia, austria, bavaria, switzerland, wurttemberg, }
+                recruit_pool "NE Cannon"  1 0.1 1 0 requires building_present government and factions { acciaiuoli, freiburg, gattilusi, landshut, sava, siena, tyrol, hungary, poland, croatia, bosnia, ragusa, serbia, albania, wallachia, moldova, kiev, byzantium, epirus, rhodes, venice, milan, ferrara, genoa, florence, papal_states, trinacria, bohemia, austria, bavaria, switzerland, wurttemberg, } ; 2026-12-09 archipelago removed, not an EDU owner of NE Cannon
                 recruit_pool "NE Serpentine"  1 0.1 1 0 requires building_present government and factions { acciaiuoli, archipelago, freiburg, gattilusi, landshut, siena, tyrol, hungary, poland, croatia, ragusa, wallachia, moldova, kiev, epirus, milan, ferrara, genoa, venice, florence, papal_states, trinacria, bohemia, austria, bavaria, switzerland, wurttemberg, }
                 recruit_pool "ME Cannon"  1 0.1 1 0 requires building_present government and factions { middle_eastern, north_african, }
                 ; france bronze core supply (V2b)
@@ -27035,7 +27263,7 @@ building guild_bell_foundry
                 recruit_pool "ME Basilisk"  1 0.15 1 0 requires building_present government and factions { ottoman, } and event_counter science_da_vinci_ornithopter 1
                 recruit_pool "ME Monster Bombard"  1 0.15 1 0 requires building_present government and factions { ottoman, }
                 recruit_pool "NE Culverin"  1 0.15 1 0 requires building_present government and factions { acciaiuoli, archipelago, bratrici, freiburg, gattilusi, landshut, sava, siena, tyrol, hungary, poland, croatia, bosnia, ragusa, serbia, albania, wallachia, moldova, epirus, venice, milan, ferrara, genoa, florence, papal_states, trinacria, bohemia, austria, bavaria, wurttemberg, switzerland, byzantium, }
-                recruit_pool "NE Cannon"  1 0.15 1 0 requires building_present government and factions { acciaiuoli, archipelago, freiburg, gattilusi, landshut, sava, siena, tyrol, hungary, poland, croatia, bosnia, ragusa, serbia, albania, wallachia, moldova, kiev, byzantium, epirus, rhodes, venice, milan, ferrara, genoa, florence, papal_states, trinacria, bohemia, austria, bavaria, switzerland, wurttemberg, }
+                recruit_pool "NE Cannon"  1 0.15 1 0 requires building_present government and factions { acciaiuoli, freiburg, gattilusi, landshut, sava, siena, tyrol, hungary, poland, croatia, bosnia, ragusa, serbia, albania, wallachia, moldova, kiev, byzantium, epirus, rhodes, venice, milan, ferrara, genoa, florence, papal_states, trinacria, bohemia, austria, bavaria, switzerland, wurttemberg, } ; 2026-12-09 archipelago removed, not an EDU owner of NE Cannon
                 recruit_pool "NE Serpentine"  1 0.15 1 0 requires building_present government and factions { acciaiuoli, archipelago, freiburg, gattilusi, landshut, siena, tyrol, hungary, poland, croatia, ragusa, wallachia, moldova, kiev, epirus, milan, ferrara, genoa, venice, florence, papal_states, trinacria, bohemia, austria, bavaria, switzerland, wurttemberg, }
                 recruit_pool "ME Cannon"  1 0.15 1 0 requires building_present government and factions { middle_eastern, north_african, }
                 ; france bronze core supply (V2b, +50% replenish)
@@ -27434,8 +27662,8 @@ building guild_hospitallers
                 population_health_bonus bonus 1
                 happiness_bonus bonus 2
                 agent_limit priest 1
-                recruit_pool "Hospitaller Sergeants"  1 0.07 2 0 requires building_present government
-                recruit_pool "Dismounted Hospitaller Brothers-in-Arms"  1 0.05 1 0 requires building_present government
+                recruit_pool "Hospitaller Sergeants"  1 0.07 2 0 requires building_present government and factions { northern_european, southern_european, mediterranean, albania, bosnia, cyprus, sava, } ; 2026-12-09 added factions clause matching EDU ownership
+                recruit_pool "Dismounted Hospitaller Brothers-in-Arms"  1 0.05 1 0 requires building_present government and factions { northern_european, southern_european, mediterranean, albania, bosnia, sava, rhodes, cyprus, } ; 2026-12-09 added factions clause matching EDU ownership
             }
             material stone
             construction  1
@@ -27454,8 +27682,8 @@ building guild_hospitallers
                 happiness_bonus bonus 3
                 law_bonus bonus 1
                 agent_limit priest 2
-                recruit_pool "Hospitaller Sergeants"  1 0.07 3 0 requires building_present government
-                recruit_pool "Hospitaller Brothers-in-Arms"  1 0.05 2 0 requires building_present government
+                recruit_pool "Hospitaller Sergeants"  1 0.07 3 0 requires building_present government and factions { northern_european, southern_european, mediterranean, albania, bosnia, cyprus, sava, } ; 2026-12-09 added factions clause matching EDU ownership
+                recruit_pool "Hospitaller Brothers-in-Arms"  1 0.05 2 0 requires building_present government and factions { northern_european, southern_european, mediterranean, } ; 2026-12-09 added factions clause matching EDU ownership
                 recruit_pool "Hospitaller Knights"  1 0.05 1 0 requires building_present government and factions { rhodes, cyprus, }
             }
             material stone
@@ -27475,8 +27703,8 @@ building guild_hospitallers
                 happiness_bonus bonus 4
                 law_bonus bonus 2
                 agent_limit priest 2
-                recruit_pool "Hospitaller Knights"  1 0.05 2 0 requires building_present government
-                recruit_pool "Dismounted Hospitaller Knights"  1 0.05 2 0 requires building_present government
+                recruit_pool "Hospitaller Knights"  1 0.05 2 0 requires building_present government and factions { northern_european, southern_european, mediterranean, albania, bosnia, } ; 2026-12-09 added factions clause matching EDU ownership
+                recruit_pool "Dismounted Hospitaller Knights"  1 0.05 2 0 requires building_present government and factions { rhodes, cyprus, } ; 2026-12-09 added factions clause matching EDU ownership
             }
             material stone
             construction  2

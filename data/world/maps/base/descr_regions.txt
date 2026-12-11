@@ -3,6 +3,9 @@
 ;	 mod rebuild, overhaul clean-up
 ;	 by dcadastro, 2017-2018
 ; 2026-12-07 mining survey: mines flag added to Srebrenica, Zvecan, Rudnik, Nagybanya, Schwaz, Bolzano, Colmar, Kapan (documented medieval mining districts)
+; 2026-12-09 western feudal rebalance: mines flag added to 26 regions with documented/decoded
+; resource nodes (Hungarian salt+copper belt, Alpine silver, Lorraine iron belt, Erzgebirge tin/silver,
+; Rhone-Alps iron, Wieliczka-adjacent, and rebel conquest targets).
 ;
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;; crusade or jihad targets (in the order of preference chosen by the IA) ;;;;;;;;;;;;;;;;;;;;;;;;;;;
@@ -772,9 +775,9 @@ Debrecen_Region
 	hungary
 	Hungarian_Rebels
 	219 54 227
-	core_hungary, regional_capital, steppe_pastures, no_pirates
+	core_hungary, regional_capital, steppe_pastures, no_pirates, mines
 	5
-	7
+	5
 	religions { catholic 96 orthodox 1 judaism 2 heretic 1 }
 Kassa_Region
 	Kassa
@@ -1057,8 +1060,8 @@ Poltava_Region
 	religions { orthodox 60 islam 15 old_faith 15 judaism 5 catholic 5 }
 Chortyca_Region
 	Chortyca
-	tatars
-	Ruthenian_Rebels
+	kiev
+	Kozak_Rebels
 	30 240 0 
 	core_tatar, aor_steppe, core_kiev, steppe_pastures, no_pirates
 	5
@@ -1307,10 +1310,11 @@ Grosetto_Region
 	5
 	2
 	religions { catholic 98 judaism 2 }
+;2026-12-10 rebel faction corrected: Piombino and Elba (Rio) are both Piombino-principality holdings (was Republic_of_Siena_Rebels, a leftover from the province's creation)
 Piombino_Region
 	Piombino
 	florence
-	Republic_of_Siena_Rebels
+	Duchy_of_Piombino_Rebels
 	240 0 240
 	core_florence, aor_italy, regional_capital, mines, coastal, regime_signoria
 	5
@@ -1334,8 +1338,8 @@ Arezzo_Region
 	5
 	4
 	religions { catholic 93 judaism 2 heretic 5 }
-Sansepolcro_Region
-	Sansepolcro
+Citta_di_Castello_Region
+	Citta_di_Castello
 	florence
 	Tuscan_Rebels
 	240 210 240
@@ -1807,7 +1811,7 @@ Phocea_Region
 	byzantium
 	Lordship_of_Lesbos_Rebels
 	60 240 210
-	coastal, core_gattilusi, core_frankish
+	coastal, core_gattilusi, core_frankish, mines	;2026-12-10 alum mining (Phocaea Maona / Tolfa papal monopoly)
 	5
 	2
 	religions { catholic 7 orthodox 18 islam 62 sufi 8 judaism 5 }
@@ -2482,7 +2486,7 @@ Aleppo_Region
 	mamluks
 	Syrian_Rebels
 	240 60 240
-	core_mamluks, aor_syria, no_pirates
+	core_mamluks, aor_syria, no_pirates, mines		;2026-12-10 mines HR added (mines package)
 	5
 	34
 	religions { armenian 3 melkite 7 jacobite 5 islam 72 sufi 5 judaism 8 }
@@ -3557,7 +3561,7 @@ Viterbo_Region
 	papal_states
 	Roman_Rebels
 	0 90 0
-	core_papal, aor_italy, coastal, regime_signoria
+	core_papal, aor_italy, coastal, regime_signoria, mines	;2026-12-10 alum mining (Phocaea Maona / Tolfa papal monopoly)
 	5
 	8
 	religions { catholic 98 judaism 2 }
@@ -3701,7 +3705,7 @@ Przemysl_Region
 	poland
 	Polish_Rebels
 	180 0 60
-	core_poland, aor_poland, no_pirates
+	core_poland, aor_poland, no_pirates, mines
 	5
 	5
 	religions { catholic 65 hussite 5 orthodox 18 judaism 8 heretic 4 }
@@ -3809,7 +3813,7 @@ Huszt_Region
 	hungary
 	Ruthenian_Rebels
 	90 180 240
-	core_hungary, river_trade, no_pirates
+	core_hungary, river_trade, no_pirates, mines
 	5
 	2
 	religions { catholic 88 hussite 5 orthodox 5 judaism 2 }
@@ -3827,7 +3831,7 @@ Eger_Region
 	hungary
 	Hungarian_Rebels
 	30 90 30
-	core_hungary, river_trade, no_pirates
+	core_hungary, river_trade, no_pirates, mines
 	5
 	7
 	religions { catholic 88 hussite 6 orthodox 3 judaism 2 heretic 1 }
@@ -3881,7 +3885,7 @@ Hunyavarad_Region
 	hungary
 	Transylvanian_Rebels
 	180 210 150
-	core_hungary, river_trade, no_pirates
+	core_hungary, river_trade, no_pirates, mines
 	5
 	2
 	religions { catholic 56 orthodox 34 hussite 6 judaism 4 }
@@ -3890,7 +3894,7 @@ Schasbrich_Region
 	hungary
 	Saxon_Rebels
 	30 240 60
-	core_hungary, river_trade, no_pirates
+	core_hungary, river_trade, no_pirates, mines
 	5
 	3
 	religions { catholic 58 hussite 5 orthodox 32 judaism 5 }
@@ -3899,7 +3903,7 @@ Balvanyosvar_Region
 	hungary
 	Transylvanian_Rebels
 	150 150 0
-	core_hungary, river_trade, no_pirates
+	core_hungary, river_trade, no_pirates, mines
 	5
 	1
 	religions { catholic 60 hussite 5 orthodox 30 judaism 5 }
@@ -3944,7 +3948,7 @@ Orsova_Region
 	hungary
 	Banate_of_Severin_Rebels
 	240 150 150
-	core_hungary, river_trade, no_pirates
+	core_hungary, river_trade, no_pirates, mines
 	5
 	1
 	religions { catholic 50 orthodox 44 hussite 4 judaism 2 }
@@ -4214,7 +4218,7 @@ Chomutov_Region
 	bohemia
 	Swabian_Rebels
 	120 210 240
-	core_bavaria, no_pirates
+	core_bavaria, no_pirates, mines
 	5
 	3
 	religions { catholic 94 judaism 6 }
@@ -4259,7 +4263,7 @@ Chemnitz_Region
 	wurttemberg
 	Swabian_Rebels
 	30 120 30
-	core_bavaria, no_pirates, core_wurttemberg
+	core_bavaria, no_pirates, core_wurttemberg, mines
 	5
 	3
 	religions { catholic 94 judaism 6 }
@@ -4277,7 +4281,7 @@ Ansbach_Region
 	wurttemberg
 	Swabian_Rebels
 	120 0 210
-	core_bavaria, no_pirates, core_wurttemberg
+	core_bavaria, no_pirates, core_wurttemberg, mines
 	5
 	2
 	religions { catholic 94 judaism 6 }
@@ -4367,7 +4371,7 @@ Wiener_Neustadt_Region
 	austria
 	Swabian_Rebels
 	120 240 60
-	core_bavaria, no_pirates
+	core_bavaria, no_pirates, mines
 	5
 	4
 	religions { catholic 94 judaism 6 }
@@ -4403,7 +4407,7 @@ Judenburg_Region
 	austria
 	Swabian_Rebels
 	60 120 240
-	core_bavaria, no_pirates
+	core_bavaria, no_pirates, mines
 	5
 	3
 	religions { catholic 94 judaism 6 }
@@ -4421,7 +4425,7 @@ Sterzing_Region
 	tyrol
 	Swabian_Rebels
 	210 30 60
-	core_bavaria, no_pirates, core_tyrol, aor_alps
+	core_bavaria, no_pirates, core_tyrol, aor_alps, mines
 	5
 	3
 	religions { catholic 94 judaism 6 }
@@ -4448,7 +4452,7 @@ Muhldorf_Region
 	bavaria
 	Swabian_Rebels
 	150 210 30
-	core_bavaria, no_pirates
+	core_bavaria, no_pirates, mines
 	5
 	3
 	religions { catholic 94 judaism 6 }
@@ -4898,7 +4902,7 @@ Grenoble_Region
 	france
 	Provencal_Rebels
 	210 120 180
-	no_pirates, core_france, aor_alps
+	no_pirates, core_france, aor_alps, mines		;2026-12-10 mines HR added (mines package)
 	5
 	6
 	religions { catholic 87 heretic 13 }
@@ -4907,7 +4911,7 @@ St_Etienne_Region
 	france
 	Languedoc_Rebels
 	30 210 90
-	no_pirates, core_france
+	no_pirates, core_france, mines
 	5
 	11
 	religions { catholic 94 judaism 2 heretic 4 }
@@ -4925,7 +4929,7 @@ Chambery_Region
 	savoy
 	Savoyard_Rebels
 	60 30 120
-	no_pirates, core_savoy, aor_alps
+	no_pirates, core_savoy, aor_alps, mines
 	5
 	4
 	religions { catholic 92 heretic 8 }
@@ -4979,7 +4983,7 @@ Ivrea_Region
 	savoy
 	Savoyard_Rebels
 	90 60 60
-	no_pirates, core_savoy
+	no_pirates, core_savoy, mines
 	5
 	2
 	religions { catholic 92 heretic 8 }
@@ -5051,7 +5055,7 @@ Dole_Region
 	burgundy
 	Burgundian_Rebels
 	30 180 150
-	no_pirates, core_burgundy, aor_burgundy
+	no_pirates, core_burgundy, aor_burgundy, mines		;2026-12-10 mines HR added (mines package)
 	5
 	4
 	religions { catholic 94 judaism 4 heretic 2 }
@@ -5105,7 +5109,7 @@ Nancy_Region
 	anjou
 	Rhenish_Rebels
 	0 150 120
-	no_pirates, core_anjou, aor_rhine
+	no_pirates, core_anjou, aor_rhine, mines
 	5
 	4
 	religions { catholic 93 judaism 5 heretic 2 }
@@ -5114,7 +5118,7 @@ Metz_Region
 	france
 	Rhenish_Rebels
 	90 180 30
-	no_pirates, core_france, aor_rhine
+	no_pirates, core_france, aor_rhine, mines
 	5
 	10
 	religions { catholic 91 judaism 4 heretic 5 }
@@ -5123,7 +5127,7 @@ Verdun_Region
 	france
 	Rhenish_Rebels
 	210 90 180
-	no_pirates, core_france, aor_rhine
+	no_pirates, core_france, aor_rhine, mines
 	5
 	3
 	religions { catholic 94 judaism 4 heretic 2 }
@@ -5141,7 +5145,7 @@ Trier_Region
 	france
 	Rhenish_Rebels
 	210 60 180
-	no_pirates, core_france, aor_rhine
+	no_pirates, core_france, aor_rhine, mines
 	5
 	7
 	religions { catholic 91 judaism 4 heretic 5 }
@@ -5150,7 +5154,7 @@ Luxembourg_Region
 	burgundy
 	Walloon_Rebels
 	210 120 60
-	no_pirates, core_burgundy, aor_wallonia
+	no_pirates, core_burgundy, aor_wallonia, mines		;2026-12-10 mines HR added (mines package)
 	5
 	3
 	religions { catholic 94 judaism 3 heretic 3 }
@@ -5240,7 +5244,7 @@ Bar_le_Duc_Region
 	anjou
 	Rhenish_Rebels
 	60 90 180
-	no_pirates, core_anjou
+	no_pirates, core_anjou, mines
 	5
 	4
 	religions { catholic 93 judaism 5 heretic 2 }
@@ -5258,7 +5262,7 @@ Saarbrucken_Region
 	france
 	Rhenish_Rebels
 	120 210 120
-	no_pirates, core_france, aor_rhine
+	no_pirates, core_france, aor_rhine, mines
 	5
 	3
 	religions { catholic 93 judaism 4 heretic 3 }
@@ -5267,7 +5271,7 @@ Aosta_Region
 	milan
 	Savoyard_Rebels
 	30 180 120
-	no_pirates, core_savoy, aor_alps
+	no_pirates, core_savoy, aor_alps, mines
 	5
 	2
 	religions { catholic 92 heretic 8 }
@@ -5276,7 +5280,7 @@ Cairo_Region
 	mamluks
 	Egyptian_Rebels
 	150 180 30
-	core_mamluks, aor_egypt, no_pirates, warm_winter
+	core_mamluks, aor_egypt, no_pirates, warm_winter, mines		;2026-12-10 mines HR added (mines package)
 	5
 	104
 	religions { coptic 15 islam 77 judaism 8 }
@@ -5321,7 +5325,7 @@ Alexandria_Region
 	mamluks
 	Egyptian_Rebels
 	150 180 150
-	coastal, core_mamluks, aor_egypt, warm_winter
+	coastal, core_mamluks, aor_egypt, warm_winter, mines		;2026-12-10 mines HR added (mines package)
 	5
 	14
 	religions { orthodox 4 coptic 19 islam 69 judaism 8 }
@@ -5348,7 +5352,7 @@ At_Tur_Region
 	mamluks
 	Sinai_Rebels
 	150 30 180
-	coastal, aor_sinai, arid_pasture
+	coastal, aor_sinai, arid_pasture, mines		;2026-12-10 mines HR added (mines package)
 	5
 	1
 	religions { orthodox 2 coptic 3 islam 92 judaism 2 old_faith 1 }
@@ -5483,7 +5487,7 @@ Siwa_Oasis_Region
 	mamluks
 	Saharan_Rebels
 	150 60 90
-	no_pirates, aor_sahara, arid_pasture
+	no_pirates, aor_sahara, arid_pasture, mines		;2026-12-10 mines HR added (mines package)
 	5
 	1
 	religions { coptic 8 islam 78 judaism 5 old_faith 9 }
@@ -5771,7 +5775,7 @@ Sion_Region
 	switzerland
 	Swiss_Rebels
 	60 120 150
-	no_pirates, aor_alps
+	no_pirates, aor_alps, mines
 	5
 	3
 	religions { catholic 90 judaism 2 heretic 8 }

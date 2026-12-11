@@ -58,6 +58,7 @@ local NAMES = {
 }
 local MANAGEMENT_FACTIONS = { venice = 1, genoa = 1, ragusa = 1, florence = 1, siena = 1, milan = 1, ferrara = 1, papal_states = 1 }
 
+local math = require("math")
 local turnReport = require("turn_report")
 turnReport.expect("rural", "The countryside", 3, "tsardoms_desertion")
 

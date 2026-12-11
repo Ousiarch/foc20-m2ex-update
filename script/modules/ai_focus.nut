@@ -156,6 +156,106 @@ local PLANS = {
             { targets = ["slave", "horde", "georgia", "samtskhe", "trebizond"], priority = 1500, insist = true },
         ]
     },
+    // Poland (2026-12-08): the crown's wars are the rebel duchies and the Black Sea march, not
+    // Bohemia or Hungary. Stage 1, until 1460: the slave target is at war from turn 0, so the 1500
+    // priority lands straight on the desire of every rebel border region (the army auction), and
+    // the nearest rebel ground is Silesia - Oswiecim, Cieszyn, Ratibor and Nysa all sit on the
+    // frontier (Oswiecim was bought from its Piast duke in 1457). Stage 2: the Black Sea drive.
+    // The slave target never dies, so the same at-war desire walks the Wild Fields - Bratzlav,
+    // Krzemieniec, Chortyca, Odesa, Ozu-Cale - to the coast, while Moldova (the 1455 homage paid
+    // to Casimir) and the Crimean Tatars are insisted on from the day the stage wakes: those wars
+    // go hot when Polish borders reach them. suppressOthers parks Hungary, Bohemia and everyone
+    // else we are not at war with at "do not invade", so no new war opens west or south while
+    // the crown looks east.
+    poland = {
+        suppressOthers = true,
+        stages = [
+            { targets = ["slave"], priority = 1500, insist = true, until = 1460 },
+            { targets = ["slave", "moldova", "tatars"], priority = 1500, insist = true },
+        ]
+    },
+    // The Tyrolean patrimony (2026-12-09): Sigismund the Rich's wars are the Habsburg and the
+    // Swiss, not the Terraferma - but the XML opportunist reads rich Venice across the pass every
+    // pass, and the armies ride south instead. The plan pins the goal director to the German
+    // sphere: Austria (at war from turn 0, the inheritance feud over the Further Austrian lands),
+    // the Swiss (the win condition to outlive them) and the rebels (Salzburg and Chur both sit
+    // rebel-held on Tyrol's borders and feed the same drive). suppressOthers parks Venice, Milan
+    // and everyone else at do-not-invade, so no new war opens over the Brenner while Sigismund
+    // settles his own house.
+    tyrol = {
+        suppressOthers = true,
+        stages = [
+            { targets = ["slave", "austria", "switzerland"], priority = 1500, insist = true },
+        ]
+    },
+    // The Habsburg regency (2026-12-09): Frederick V rules for Ladislaus Postumus, whose crowns
+    // are Bohemia and Hungary - but his own house comes first. Stage 1 to 1452: the splinter war,
+    // Tyrol and Freiburg (both at war from turn 0, the Further Austria inheritance feud) plus the
+    // rebel prince-bishoprics (Salzburg). From 1452 the dynastic claims wake - Bohemia (Ladislaus
+    // was crowned there in 1453) and Hungary (Frederick's 1452 campaign for the regency), with the
+    // splinter targets kept in the list so any front still running stays hot. Bavaria, the Swiss,
+    // Venice and the rest stay parked at do-not-invade, which is what keeps the armies off the
+    // Terraferma and leaves Hungary free for the Ottoman front until the claim comes due.
+    austria = {
+        suppressOthers = true,
+        stages = [
+            { targets = ["slave", "tyrol", "freiburg"], priority = 1500, insist = true, until = 1452 },
+            { targets = ["slave", "tyrol", "freiburg", "bohemia", "hungary"], priority = 1500, insist = true },
+        ]
+    },
+    // The steppe war (2026-12-09): the Great Horde's real enemy is the breakaway Crimea
+    // (-1.0 both ways, the khanate the Horde never stopped claiming), and the rebel belt
+    // between the Volga and the Dnieper feeds the same drive. Left to the XML opportunist,
+    // Kuchuk Muhammad rides west instead and eats Kiev off the map before 1452 - which
+    // cancels the Polish-Lithuanian union (poland_lithuania.nut waits for a living kiev at
+    // turn 16). The plan pins the Horde to its own civil war: the tatars are insisted on
+    // from turn 0, the slave target never dies, and everyone else - Kiev's Ruthenian lands
+    // included - stays parked at do-not-invade, so the principality stands to hand its
+    // towns to the crown at the union.
+    horde = {
+        suppressOthers = true,
+        stages = [
+            { targets = ["slave", "tatars"], priority = 1500, insist = true },
+        ]
+    },
+    // The Ruthenian patrimony (2026-12-09): Kiev's war is the rebel Grand Duchy belt
+    // (Cherkasy sits on its own border), not a Jagiellon feud or a Hungarian adventure.
+    // The plan keeps the principality quiet until the union: everything it holds at turn
+    // 16 passes to the crown of Poland (poland_lithuania.nut), so a Kiev that spends the
+    // 1440s taking its own rebel towns strengthens the union instead of dying first.
+    kiev = {
+        suppressOthers = true,
+        stages = [
+            { targets = ["slave"], priority = 1500, insist = true },
+        ]
+    },
+    // The merchant republic's ledger (2026-12-09): Ragusa's business is the salt trade
+    // and the Balkan caravan tolls, not the Dalmatian hills. Left to the XML ladder, the
+    // -1.0 Venetian grudge reads as an expansion licence and the republic rides out of its
+    // walls. The plan parks everyone - Venice included - at do-not-invade: the republic
+    // clears the rebel camps on its own marches, keeps the trade fleets sailing, and lets
+    // the Hungarian guarantee carry the walls. A turtle with a ledger.
+    ragusa = {
+        suppressOthers = true,
+        stages = [
+            { targets = ["slave"], priority = 1500, insist = true },
+        ]
+    },
+    // The other empire of Trebizond (2026-12-09): Trebizond's war is Aydin, the Jandarid
+    // corsair coast across the water (at_war_with both ways at turn 0, -0.6 standing,
+    // Black Sea piracy vs Pontic commerce). Left alone the AI ignores it and wanders into
+    // the Crimea instead, where the Perateia marches (Theodoro) touch the Tatar khanate
+    // and the Genoese concessions: it breaks its own Genoese alliance (genoa allied_to
+    // trebizond at turn 0) and dies sieging Qirim or Caffa. The plan parks the tatars,
+    // Genoa and everyone else at do-not-invade and points the naval planner at the rebel
+    // camps and at Aydin. The Black Sheep clientage (client_of qara_qoyunlu) is untouched:
+    // vassal_wars.nut carries the lord's wars.
+    trebizond = {
+        suppressOthers = true,
+        stages = [
+            { targets = ["slave", "aydin"], priority = 1500, insist = true },
+        ]
+    },
 }
 
 // ---- helpers ------------------------------------------------------------------------------------

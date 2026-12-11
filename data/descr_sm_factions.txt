@@ -149,7 +149,7 @@ culture						eastern_european
 religion					orthodox
 symbol						models_strat/symbols/symbol_moldova.cas
 rebel_symbol				models_strat/symbols/symbol_moldova_rebels.cas
-primary_colour				red 166, green 1, blue 7
+primary_colour				red 204, green 102, blue 0
 secondary_colour			red 218, green 164, blue 0
 loading_logo				loading_screen/symbols/symbol128_moldova.tga
 standard_index				7
@@ -352,8 +352,10 @@ primary_colour				red 128, green 192, blue 255
 secondary_colour			red 0, green 128, blue 255
 loading_logo				loading_screen/symbols/symbol128_bulgaria.tga
 standard_index				29
-logo_index					FACTION_LOGO_BAVARIA
-small_logo_index			SMALL_FACTION_LOGO_BAVARIA
+;2026-12-09 landshut UI: own logo sprites (added to strategy.sd.xml and shared.sd.xml
+;2026-12-09 by add_symbol.py earlier today); was reusing bavaria until now
+logo_index					FACTION_LOGO_LANDSHUT
+small_logo_index			SMALL_FACTION_LOGO_LANDSHUT
 triumph_value				5
 custom_battle_availability	no
 can_sap						no
@@ -1078,8 +1080,8 @@ culture						middle_eastern
 religion					islam
 symbol						models_strat/symbols/symbol_ramadanids.cas
 rebel_symbol				models_strat/symbols/symbol_islamic_rebels.cas
-primary_colour 				red 200, green 150, blue 0
-secondary_colour 			red 100, green 100, blue 100
+primary_colour 				red 235, green 110, blue 10
+secondary_colour 			red 150, green 70, blue 0
 loading_logo				loading_screen/symbols/symbol128_karaman.tga
 standard_index				34
 logo_index					FACTION_LOGO_RAMADANIDS
@@ -1100,8 +1102,8 @@ culture						middle_eastern
 religion					islam
 symbol						models_strat/symbols/symbol_dulkadirs.cas
 rebel_symbol				models_strat/symbols/symbol_islamic_rebels.cas
-primary_colour 				red 215, green 215, blue 200
-secondary_colour 			red 0, green 130, blue 60
+primary_colour 				red 30, green 175, blue 60
+secondary_colour 			red 0, green 80, blue 40
 loading_logo				loading_screen/symbols/symbol128_karaman.tga
 standard_index				33
 logo_index					FACTION_LOGO_DULKADIRS
@@ -1526,8 +1528,8 @@ culture						greek
 religion					georgian
 symbol						models_strat/symbols/symbol_georgia.cas
 rebel_symbol				models_strat/symbols/symbol_byzantium_rebels.cas
-primary_colour				red 170, green 130, blue 40
-secondary_colour			red 70, green 20, blue 30
+primary_colour				red 230, green 85, blue 120
+secondary_colour			red 140, green 45, blue 75
 loading_logo				loading_screen/symbols/symbol128_byzantium.tga
 standard_index				43
 logo_index					FACTION_LOGO_SAMTSKHE

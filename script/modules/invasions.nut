@@ -2,12 +2,19 @@
 // into two programs sharing the single global jihad slot; native jihads stay switched off and
 // this module calls the jihad (renamed "Invasion" in the text tables) itself:
 //
-//   1. Ottoman campaigns - unchanged behaviour: fixed, date-gated campaigns against Christian
-//      neighbours of the Ottoman state, tried bordering-first in list order.
+//   1. Ottoman campaigns - date-gated campaigns against Christian neighbours of the Ottoman
+//      state, drawn bordering-first, randomly among the due ones. Alongside the historical
+//      windows sit the situational campaigns (see header (e)): reconquest of the Muslim
+//      heartland, the Christian holdings of Greece and the Aegean, and Vienna once the
+//      frontier reaches it - so every Christian province in the Ottoman vicinity is a
+//      potential target, whoever holds it.
 //   2. Tatar raids - at random, against a random settlement of Moldova, Wallachia, Poland or
-//      Kiev. A raid that takes its target does NOT keep the town: on the next Tatar turn the
-//      settlement is handed to the slave faction with a fresh rebel garrison (the sack loot and
-//      the jihad reward are kept by the raiders). Raids burn out the border rather than reshape it.
+//      Kiev. Like the campaigns the draw is bordering-first: a candidate on the Tatar frontier
+//      is drawn before any distant one, and the pick inside the tier is random. A raid that
+//      takes its target does NOT keep the town: on the next Tatar turn the
+//      settlement is handed to the slave faction with a fresh rebel garrison, and the sack pays
+//      the horde per head of the town's people (the jihad reward adds its own). Raids burn out
+//      the border rather than reshape it.
 //
 // The jihad machinery gives the marching armies doubled movement for the
 // marching armies (descr_campaign_db movement_points_modifier), the AI crusade controller driving
@@ -36,6 +43,22 @@
 // AI_CRUSADE_CONTROLLER::pr_can_attack_army will not engage Muslim field armies, and the strat UI
 // refuses a human jihad army's attack on a Muslim faction (TMT_JIHAD_CANNOT_ATTACK_MUSLIM). Karaman
 // and the other beyliks are steered through ai_focus.nut (the Ottoman long-term goal director) instead.
+//
+// (f) War to the death (2026-12-09). The Ottomans historically ground their small neighbours down,
+// but the AI sued for peace the moment the balance tipped and the loser rebuilt: the 2026-12-09
+// run left karaman a one-settlement zombie for 60+ turns. The engine's forever-war mask
+// (DIPLOMACY_MANAGER::setForeverWar, src/game/faction_diplomacy.cpp) blocks every path to peace,
+// alliance and protectorate for a locked pair - AI missions (pr_mission_valid), script
+// setDipStance, all of it - while the war itself stays a normal war that can still go quiet.
+// Each Ottoman turn the warlock sweeps the locked set: factions that died or lost their last
+// settlement are unlocked (a stale mask on a removed faction is inert), and every at-war
+// neighbour that qualifies is locked. Qualifying = at war, not human, not slave, not the
+// Ottomans' protectorate, not moldova (a scripted vassal answer), and either on WAR_TO_DEATH
+// (rhodes, karaman, aydin, gattilusi, at any size) or small (at most WARLOCK_MAX_SETTLEMENTS
+// settlements) AND bordering the Ottomans. Big peers like venice stay negotiable - wars
+// between peers must be able to end. A campaign target's owner is locked the moment the
+// campaign starts, under the same test. Serbia is deliberately NOT exempt: locked on first war.
+// truce.nut needs no change: it already detects forever war and stands down.
 //
 // The slot is single and global: one invasion of either kind runs at a time. The global gap
 // (MIN_GAP_TURNS after the last one ended) rests the slot for both programs; raids additionally
@@ -95,13 +118,46 @@
 //   stripped before its AI moves at all, so it never spends a turn on the doubled movement or the
 //   crusade controller. The re-closure logs whenever it actually had to close an open window:
 //   that line is the diagnostic for whatever reopened it.
+//
+// 2026-12-08 (d): the target draw is random and the drumbeat slower. The scripted order put
+//   Constantinople first, so every campaign opened as a race to the Golden Horn and the conquests
+//   read as one scripted westward march instead of the AI's own rhythm. Changes:
+//   - The Constantinople campaign is gone. The Ottomans take the city when they are ready, with
+//     no scripted incentive; the frontier pressure (any non-Muslim neighbour) can still pick it
+//     up the ordinary way once it borders Ottoman land.
+//   - The first jihad can fall on the Gattilusi isles, Serbia, Morea or Rhodes with equal odds:
+//     all four open in 1449, and among the due campaigns the pick is a RANDOM one of the
+//     bordering tier (failing that, of the distant tier) instead of the list's first entry.
+//   - Cadence: MIN_GAP_TURNS 6 -> 12 (3 years between invasions) and the per-round chances
+//     trimmed, so an invasion lands roughly every third year at best even in a busy decade.
+//   - The first INVASIONS_FROM_TURN turns (20 = summer 1453) are invasion-free, campaigns and
+//     raids alike: the Ottoman AI sets up its economy and priorities in tranquility before any
+//     holy war redirects its treasury and its stacks.
+//
+// 2026-12-08 (e): the choice is situational, not only historical. Three campaigns were added so
+//   the jihad answers the map as it actually stands, not just the script of 1448-1530:
+//   - retake: the Muslim heartland of Anatolia, the beylik lands included. At the start every
+//     region in its list is Muslim-owned and therefore ineligible (targets are never Muslim),
+//     so the campaign sleeps - until Rhodes, a crusading player or anyone else takes one of
+//     those regions; from that moment the Ottomans come back at the holding until the land is
+//     recovered. A standing reconquest cause, not a date.
+//   - greece: every Christian holding of mainland Greece and the Aegean outside the named
+//     campaigns' windows - the Byzantine Morea, the Acciaioli duchy, Epirus, the Archipelago,
+//     the Venetian stations, the Hospitallers' islands. Constantinople stays deliberately out.
+//   - vienna: borderOnly - asleep until the Ottoman frontier actually touches a Habsburg town,
+//     then the first of Wien / Wiener Neustadt / St. Polten / Sopron it borders is the target.
+//   With the standing frontier pressure (any non-Muslim bordering neighbour) these cover every
+//   Christian province in the Ottoman vicinity; which one is called still depends on who holds
+//   what, checked anew every round the slot is free.
 
 // ---- tuning -------------------------------------------------------------------------------------
 const OTTOMAN = "ottoman"
 const TATARS = "tatars"
 const SLAVE = "slave"
 const RAID_FACTIONS = ["moldova", "wallachia", "poland", "kiev"]   // whose towns get raided
-const MIN_GAP_TURNS = 6          // turns between the end of one invasion and the next call (4 = a year)
+const MIN_GAP_TURNS = 12         // turns between the end of one invasion and the next call (4 = a year; 2026-12-08 6 -> 12 = 3 years)
+const INVASIONS_FROM_TURN = 20   // 2026-12-08: no scripted invasion before this turn - the Ottoman AI sets up
+                                 // its economy and priorities in tranquility first (turn 20 = summer 1453)
 const LEVY_ARMIES = 2            // Ottoman campaigns: 2026-12-07 3 -> 2, enough pressure without draining
 const RAID_ARMIES = 3            // raids: massive hosts, three stacks
 const LEVY_MIN_UNITS = 8         // smallest stack sent (the engine's own join rule is 8)
@@ -111,11 +167,31 @@ const RAID_FROM = 1450           // raid years, inclusive
 const RAID_TO = 1530
 const RAID_CHANCE = 25           // percent per round, once a candidate target exists
 const RAID_GAP = 10              // turns between two raids
+const RAID_SACK_PER_HEAD = 8     // the sack pays this per soul of the taken town (border_raids' captive price)
+const RAID_SACK_MIN = 4000       // a village is worth the ride
+const RAID_SACK_MAX = 20000      // a great city cannot break the treasury
 const JOIN_WINDOW_HUMAN = 8      // join window when the invader is player-controlled
 const NO_PROGRESS_KICK = 10     // 2026-12-08: caller AI stacks this many turns stalled are dismissed
 const LOG = true
 
-// Campaigns, in priority order within each tier (bordering first, then the rest).
+// War to the death (2026-12-09 f). The Ottomans never let a small neighbour off the table: while a
+// qualifying faction is at war with them, the pair is locked in the engine's forever-war mask
+// (faction_diplomacy.cpp): the AI can neither sue for peace nor accept it, the target cannot
+// submit as a protectorate, and the engine re-opens the war if anything drags the pair apart. The
+// mask is saved with the campaign; only the target's death lifts it (warlockSweep).
+//   - the WAR_TO_DEATH list: locked the moment a war starts, whatever their size
+//   - any other neighbour: borders Ottoman land and holds at most WARLOCK_MAX_SETTLEMENTS towns
+//   - never locked: the slave faction, player factions, Ottoman protectorates (the vassalage
+//     design stays open - wallachia) and WARLOCK_EXEMPT (moldova: the vassal answer)
+//   - a big campaign target (venice over Smyrna) is NOT locked: wars with peers stay negotiable
+const WAR_TO_DEATH = ["rhodes", "karaman", "aydin", "gattilusi"]
+const WARLOCK_MAX_SETTLEMENTS = 8
+const WARLOCK_EXEMPT = ["moldova"]
+
+// Campaigns. 2026-12-08 (d): order in this list no longer matters - among the due, eligible ones
+// the pick is a random campaign of the bordering tier, then of the distant tier (see the draw in
+// considerCampaigns). Constantinople is deliberately absent (see header (d)): the frontier
+// pressure can still target it once it borders Ottoman land, the ordinary way.
 //   id        counter suffix, never rename after release (saves key on it)
 //   from/to   campaign years, inclusive
 //   chance    percent per round once the campaign is the one picked
@@ -123,21 +199,57 @@ const LOG = true
 //   owners    no `targets`: any eligible settlement of these factions bordering Ottoman land, the one
 //             closest to an Ottoman field stack. "*" = any non-Muslim owner (rebels included).
 //   repeat    turns before the same campaign may be called again; absent = once only
+//   borderOnly present: only a target bordering Ottoman land is eligible - the campaign
+//             sleeps until the frontier actually reaches it (vienna)
 local CAMPAIGNS = [
-    { id = "constantinople", from = 1449, to = 1460, chance = 40, targets = ["Constantinople_Region"] },
-    { id = "serbia",         from = 1454, to = 1465, chance = 30, targets = ["Smederovo_Region", "Novo_Brdo_Region"] },
-    { id = "belgrade",       from = 1455, to = 1475, chance = 20, targets = ["Nandorfehervar_Region"] },
-    { id = "morea",          from = 1458, to = 1466, chance = 30, targets = ["Mystras_Region", "Corinth_Region", "Athens_Region"] },
-    { id = "trebizond",      from = 1460, to = 1470, chance = 30, targets = ["Trebizond_Region"] },
-    { id = "wallachia",      from = 1461, to = 1470, chance = 25, targets = ["Targoviste_Region"] },
-    { id = "bosnia",         from = 1462, to = 1470, chance = 30, targets = ["Bobovac_Region", "Jajce_Region"] },
-    { id = "albania",        from = 1466, to = 1480, chance = 25, targets = ["Kruje_Region"] },
-    { id = "moldavia",       from = 1475, to = 1490, chance = 25, targets = ["Cetatea_Alba_Region", "Chilia_Region"] },
-    { id = "negroponte",     from = 1469, to = 1476, chance = 25, targets = ["Negroponte_Region"] },
-    { id = "rhodes",         from = 1479, to = 1490, chance = 25, targets = ["Rhodes_Region"] },
-    { id = "otranto",        from = 1479, to = 1485, chance = 20, targets = ["Otranto_Region"] },
+    // 2026-12-08 (d): the four openings, all live from 1449, the first jihad falls on one of them
+    { id = "gattilusi",      from = 1449, to = 1480, chance = 20, targets = ["Mytilene_Region", "Ainos_Region", "Imbros_Region", "Samothrace_Region", "Molyvos_Region"] },
+    { id = "serbia",         from = 1449, to = 1465, chance = 20, targets = ["Smederovo_Region", "Novo_Brdo_Region"] },
+    { id = "morea",          from = 1449, to = 1466, chance = 20, targets = ["Mystras_Region", "Corinth_Region", "Athens_Region"] },
+    { id = "rhodes",         from = 1453, to = 1490, chance = 20, targets = ["Petronium_Region", "Rhodes_Region"] },   // 2026-12-08: Petronium first - the Hospitallers' mainland castle, taking it blocks Rhodian incursions into Anatolia; Rhodes falls once the mainland footing is gone. Starts 20 turns in (1453), not with the 1449 openings
+    { id = "belgrade",       from = 1455, to = 1475, chance = 15, targets = ["Nandorfehervar_Region"] },
+    { id = "trebizond",      from = 1460, to = 1470, chance = 20, targets = ["Trebizond_Region"] },
+    { id = "wallachia",      from = 1461, to = 1470, chance = 20, targets = ["Targoviste_Region"] },
+    { id = "bosnia",         from = 1462, to = 1470, chance = 20, targets = ["Bobovac_Region", "Jajce_Region"] },
+    { id = "negroponte",     from = 1469, to = 1476, chance = 20, targets = ["Negroponte_Region"] },
+    { id = "albania",        from = 1466, to = 1480, chance = 20, targets = ["Kruje_Region"] },
+    { id = "moldavia",       from = 1475, to = 1490, chance = 20, targets = ["Cetatea_Alba_Region", "Chilia_Region"] },
+    { id = "otranto",        from = 1479, to = 1485, chance = 15, targets = ["Otranto_Region"] },
     // Standing frontier pressure once the named campaigns are spent or not yet due.
-    { id = "frontier",       from = 1450, to = 1530, chance = 20, owners = ["*"], repeat = 12 },
+    { id = "frontier",       from = 1450, to = 1530, chance = 15, owners = ["*"], repeat = 16 },
+    // 2026-12-08 (e): the situational campaigns. retake: every region below is Muslim-owned in
+    // 1448, so the campaign has no target until somebody - Rhodes, a crusading player, anyone -
+    // actually takes one of them; then it answers, and goes on answering until the land is back.
+    { id = "retake",         from = 1449, to = 1530, chance = 25, repeat = 12, targets = [
+        // the Ottoman west and south coast first, then the interior
+        "Smyrna_Region", "Ephesus_Region", "Manisa_Region", "Bergama_Region", "Edremit_Region",
+        "Edincik_Region", "Alasehir_Region", "Usak_Region", "Mugla_Region", "Milas_Region",
+        "Marmaris_Region", "Adalia_Region", "Elmali_Region", "Finike_Region", "Mangavat_Region",
+        "Isparta_Region", "Uluborlu_Region", "Beysehir_Region", "Seydisehir_Region",
+        "Kutahya_Region", "Kisehir_Region", "Guzelhisar_Region", "Balik_Hisar_Region",
+        "Kara_Hissar_Region", "Sivrihisar_Region", "Eskisehir_Region", "Angora_Region",
+        "Bolu_Region", "Iznik_Region", "Iznikmid_Region", "Bursa_Region", "Corum_Region",
+        "Amasya_Region", "Merzifon_Region", "Ladik_Region", "Tokat_Region", "Samsun_Region",
+        "Pontoheraklea_Region", "Siwas_Region", "Sarkisla_Region",
+        // the beylik lands: Karamanid and Candarid Anatolia
+        "Alaiye_Region", "Silfike_Region", "Ermenak_Region", "Karaman_Region", "Konya_Region",
+        "Aksehir_Region", "Aksaray_Region", "Nigde_Region", "Kayseri_Region", "Yozgat_Region",
+        "Tarsus_Region", "Adana_Region", "Gulek_Region", "Daranda_Region", "Elbistan_Region",
+        "Sinop_Region", "Kastamonu_Region", "Boyabat_Region", "Kangri_Region" ] },
+    // greece: the Christian holdings of mainland Greece and the Aegean beyond the named windows
+    // (Morea, Attica, Epirus, the Archipelago, the Venetian stations, the Hospitallers' islands).
+    { id = "greece",         from = 1450, to = 1530, chance = 20, repeat = 16, targets = [
+        "Mystras_Region", "Monemvasia_Region", "Corinth_Region", "Patras_Region",
+        "Kalamata_Region", "Athens_Region", "Livadeia_Region", "Thiva_Region",
+        "Negroponte_Region", "Arta_Region", "Angelokastro_Region", "Lepanto_Region",
+        "Cephalonia_Region", "Lefkada_Region", "Zakynthos_Region", "Kythira_Region",
+        "Modon_Region", "Napflio_Region", "Corfu_Region", "Durazzo_Region",
+        "Nasso_Region", "Andros_Region", "Milos_Region", "Paros_Region", "Santorini_Region",
+        "Skyros_Region", "Palaiokastro_Region", "Andreville_Region",
+        "Rhodes_Region", "Petronium_Region", "Kos_Region", "Leros_Region" ] },
+    // vienna: asleep until the Ottoman frontier touches a Habsburg town; Wien first, as history.
+    { id = "vienna",         from = 1450, to = 1530, chance = 20, repeat = 24, borderOnly = true,
+        targets = ["Wien_Region", "Wiener_Neustadt_Region", "Sankt_Polten_Region", "Sopron_Region"] },
 ]
 
 // The two programs. id doubles as the invasion_owner counter value.
@@ -311,6 +423,83 @@ local function bordersFaction(regionId, f) {
     return false
 }
 
+// ---- war to the death (2026-12-09 f) -------------------------------------------------------------
+
+local function isAliveF(f) {
+    return f != null && f.valid && f.status == 0 && f.settlementCount > 0
+}
+
+// Does x hold any settlement in a region that borders Ottoman land?
+local function bordersOttoman(x, otto) {
+    local n = ::stratMap.regionCount()
+    for (local rid = 0; rid < n; rid++) {
+        local s = ::stratMap.region(rid)?.settlement
+        if (s == null || s.owner == null || s.owner.id != x.id)
+            continue
+        if (bordersFaction(rid, otto))
+            return true
+    }
+    return false
+}
+
+// A war the Ottomans may never end: the named exterminations at any size, any other small
+// bordering neighbour otherwise. Protectorates, humans and the exempt list stay negotiable.
+local function warlockCandidate(c, otto, x) {
+    if (!isAliveF(x) || x.name == SLAVE || x.name == OTTOMAN)
+        return false
+    if (isHuman(x))
+        return false
+    foreach (n in WARLOCK_EXEMPT)
+        if (n == x.name)
+            return false
+    if (!c.checkStance(::Enum.DiplomaticRelation.war, otto, x))
+        return false
+    if (c.checkStance(::Enum.DiplomaticRelation.suzerain, x, otto))
+        return false                       // our protectorate: the vassalage path stays open
+    foreach (n in WAR_TO_DEATH)
+        if (n == x.name)
+            return true
+    return x.settlementCount <= WARLOCK_MAX_SETTLEMENTS && bordersOttoman(x, otto)
+}
+
+// Lock every qualifying war, once per Ottoman turn. Idempotent: the mask is the saved state.
+local function warlockLatch(c, otto) {
+    for (local i = 0; i < ::game.factionCount(); i++) {
+        local x = ::game.faction(i)
+        if (!warlockCandidate(c, otto, x))
+            continue
+        try {
+            if (c.isForeverWar(otto, x))
+                continue
+            c.setForeverWar(otto, x, true)
+            say("war to the death: " + x.name + " is locked - no peace while it stands")
+        }
+        catch (_e) {}
+    }
+}
+
+// Lift the locks whose target has fallen. A faction removed from the world entirely can no longer
+// be referenced: its mask is inert while it is gone and only a re-emergence would wake it.
+local function warlockSweep(c, otto) {
+    for (local i = 0; i < ::game.factionCount(); i++) {
+        local x = ::game.faction(i)
+        if (x == null || !x.valid)
+            continue
+        try {
+            if (!c.isForeverWar(otto, x))
+                continue
+        }
+        catch (_e) { continue }
+        if (isAliveF(x) && x.settlementCount > 0)
+            continue
+        try {
+            c.setForeverWar(otto, x, false)
+            say("war to the death over: " + x.name + " has fallen, the mask is lifted")
+        }
+        catch (_e) {}
+    }
+}
+
 // Field stacks eligible for a levy: led by a general, on land, not in a settlement or fort, big
 // enough, not already marching. Each entry carries its tile for distance tests.
 local function fieldStacks(f) {
@@ -350,12 +539,15 @@ local function reachable(stacks, human, s, range) {
 // The target one campaign would use now, or null.
 local function targetFor(c, ev, otto, stacks, human) {
     if ("targets" in ev) {
+        local gate = ("borderOnly" in ev)
         foreach (rname in ev.targets) {
             local rid = regionIdByName(rname)
             if (rid < 0) {
                 say("campaign '" + ev.id + "': unknown region " + rname)
                 continue
             }
+            if (gate && !bordersFaction(rid, otto))
+                continue                   // borderOnly: asleep until the frontier touches it
             local s = ::stratMap.region(rid).settlement
             if (s != null && eligibleOwner(c, s.owner, otto) && reachable(stacks, human, s, LEVY_MAX_TILES))
                 return { s = s, rid = rid }
@@ -427,6 +619,8 @@ local function levy(f, target, maxArmies, range) {
 local function considerCampaigns(c, otto, jh) {
     if (c.turnNumber < 1)
         return                                   // the window trick needs startTurn - 1
+    if (c.turnNumber < INVASIONS_FROM_TURN)      // 2026-12-08: tranquility first
+        return
     if (c.turnNumber - counter("ottoman_jihad_last_end", -1000) < MIN_GAP_TURNS)
         return
     local human = isHuman(otto)
@@ -449,7 +643,9 @@ local function considerCampaigns(c, otto, jh) {
         else
             far.append({ ev = ev, t = t })
     }
-    local pick = near.len() > 0 ? near[0] : (far.len() > 0 ? far[0] : null)
+    // 2026-12-08 (d): random draw within the tier, not the list's first entry
+    local pool = near.len() > 0 ? near : far
+    local pick = pool.len() > 0 ? pool[math.rand() % pool.len()] : null
     if (pick == null)
         return
     local ev = pick.ev
@@ -466,6 +662,19 @@ local function considerCampaigns(c, otto, jh) {
         return
     }
     ::game.setEventCounter("ottoman_evt_" + ev.id, c.turnNumber)
+    // 2026-12-09 (f): the campaign target's owner locks at once if it qualifies as a small
+    // neighbour (or is on the WAR_TO_DEATH list); a big target (venice over Smyrna) stays
+    // negotiable - wars with peers must be able to end.
+    if (target.owner != null && warlockCandidate(c, otto, target.owner)) {
+        try {
+            if (!c.isForeverWar(otto, target.owner))
+                c.setForeverWar(otto, target.owner, true)
+            say("war to the death: campaign target owner " + target.owner.name + " is locked")
+        }
+        catch (err) {
+            say("setForeverWar FAILED - " + err)
+        }
+    }
     local tier = near.len() > 0 ? "bordering" : "distant"
     if (!human) {
         local n = levy(otto, target, LEVY_ARMIES, LEVY_MAX_TILES)
@@ -482,11 +691,14 @@ local function considerCampaigns(c, otto, jh) {
 // ---- tatar raids --------------------------------------------------------------------------------
 
 // A raid is a jihad against one random settlement of the raid factions. Nothing is scripted about
-// which town or when: every eligible, reachable candidate goes in, one is drawn at random, and the
-// whole thing only happens if the chance roll passes. The host is levied like a campaign host.
+// which town or when: every eligible, reachable candidate goes in, and the draw mirrors the
+// campaign draw - bordering candidates first, then the distant tier, a random pick inside either.
+// The whole thing only happens if the chance roll passes. The host is levied like a campaign host.
 local function considerRaid(c, tat, jh) {
     if (c.turnNumber < 1)
         return                                   // the window trick needs startTurn - 1
+    if (c.turnNumber < INVASIONS_FROM_TURN)      // 2026-12-08: the opening quiet applies to raids too
+        return
     if (c.turnNumber - counter("ottoman_jihad_last_end", -1000) < MIN_GAP_TURNS)
         return                                   // the slot rests after any invasion
     if (c.turnNumber - counter("tatar_raid_last", -1000) < RAID_GAP)
@@ -499,7 +711,9 @@ local function considerRaid(c, tat, jh) {
     if (!human && stacks.len() == 0)
         return                                   // nothing to send: the jihad would fail at once
 
-    local cands = []
+    // collect, bordering-first like the campaign draw
+    local near = []
+    local far = []
     local n = ::stratMap.regionCount()
     for (local rid = 0; rid < n; rid++) {
         local s = ::stratMap.region(rid)?.settlement
@@ -510,8 +724,12 @@ local function considerRaid(c, tat, jh) {
             continue
         if (!eligibleOwner(c, own, tat) || !reachable(stacks, human, s, RAID_MAX_TILES))
             continue
-        cands.append({ s = s, rid = rid })
+        if (bordersFaction(rid, tat))
+            near.append({ s = s, rid = rid })
+        else
+            far.append({ s = s, rid = rid })
     }
+    local cands = near.len() > 0 ? near : far
     if (cands.len() == 0)
         return
     if (math.rand() % 100 >= RAID_CHANCE)
@@ -519,6 +737,7 @@ local function considerRaid(c, tat, jh) {
 
     local pick = cands[math.rand() % cands.len()]
     local target = pick.s
+    local tier = near.len() > 0 ? "bordering" : "distant"
     ::game.setEventCounter("ottoman_jihad_active", 1)   // before start: CrusadeCalled fires inside it
     ::game.setEventCounter("invasion_owner", 2)
     if (!jh.start(target, human ? JOIN_WINDOW_HUMAN : 1, null)) {
@@ -532,11 +751,11 @@ local function considerRaid(c, tat, jh) {
         local n2 = levy(tat, target, RAID_ARMIES, RAID_MAX_TILES)
         jh.joinWindow = 0                        // close it: no one else can join from here on
         jh.startTurn = c.turnNumber - 1
-        say("raid against " + target.name + " (" + target.owner.name + "), year " + year
+        say("raid against " + target.name + " (" + target.owner.name + ", " + tier + "), year " + year
             + ", " + n2 + " armies sent")
     }
     else
-        say("raid against " + target.name + " (" + target.owner.name + "), year " + year
+        say("raid against " + target.name + " (" + target.owner.name + ", " + tier + "), year " + year
             + ", player joins by hand")
 }
 
@@ -577,6 +796,27 @@ local function tryHandover(c) {
         say("raid aftermath skipped: no slave faction found")
         return
     }
+
+    // the sack pays: a taken town's captives and herds are worth the mod's per-head
+    // captive price, floored and ceilinged so a village is worth the ride and a great
+    // city cannot break the treasury. Historically the drives fed the slave markets
+    // of the coast (Kaffa above all), which is why the horde leaves with money, not land.
+    local pop = 0
+    try { pop = s.population } catch (_e) {}
+    local take = pop * RAID_SACK_PER_HEAD
+    if (take < RAID_SACK_MIN) take = RAID_SACK_MIN
+    if (take > RAID_SACK_MAX) take = RAID_SACK_MAX
+    local tat = factionByName(TATARS)
+    if (tat != null) {
+        try {
+            tat.money = tat.money + take
+            say("raid aftermath: the sack of " + s.name + " pays the horde " + take + " florins")
+        }
+        catch (err) {
+            println("invasions: FAILED (sack pay " + s.name + ") - " + err)
+        }
+    }
+
     s.owner = slave                              // real capture path: garrison evacuated, triggers fire
     try {
         s.createGarrisonArmy()
@@ -618,6 +858,13 @@ local function tryHandover(c) {
         if (f == null)
             return
         local c = ::game.campaign()
+        // 2026-12-09 (f): war to the death - lift the fallen, then lock the new wars. Runs before
+        // the jihad guards: a war that starts between two invasions must be locked the same turn,
+        // not at the next campaign. Only needs the Ottoman turn, not an active jihad.
+        if (f.name == OTTOMAN && f.settlementCount > 0) {
+            warlockSweep(c, f)
+            warlockLatch(c, f)
+        }
         local jh = c.jihad
         if (jh == null)
             return
@@ -745,4 +992,4 @@ local function tryHandover(c) {
 })
 
 println("invasions: ready (" + CAMPAIGNS.len() + " ottoman campaigns, tatar raids "
-    + RAID_FROM + "-" + RAID_TO + ")")
+    + RAID_FROM + "-" + RAID_TO + ", war to the death)")

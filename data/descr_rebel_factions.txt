@@ -2397,3 +2397,18 @@ unit				Fityan Braves
 unit				Foot Askari
 unit				Arab Auxiliaries
 
+
+;Kozak rebels of the lower Dnieper wild fields (Chortyca region) - added 2026-12-09
+
+rebel_type			Kozak_Rebels
+category			peasant_revolt
+chance				3
+description			Kozak_Rebels
+unit			Rus Bodyguard
+unit			Cossack Marauders
+unit			Cossack Marauders
+unit			Rus Horse Archers
+unit			Rus Javelinmen
+unit			Rus Javelinmen
+unit			Luchniki Militia
+unit			Ruthenian Peasants

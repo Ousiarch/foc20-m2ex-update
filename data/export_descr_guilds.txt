@@ -10,7 +10,7 @@
 ;     Additional category guilds are spawned/upgraded by the module
 ;     when standing crosses the thresholds, honouring the EDB
 ;     "requires" gates via canConstruct.
-;   - Trade-resource seeds (slaves/paper/sugar/gold/salt/dates):
+;   - Trade-resource seeds (slaves/paper/gold/salt/dates):
 ;     the stock engine folds EDG resource seeds in at world init,
 ;     before scripts run, so the module adds these seed scores
 ;     directly via setGuildStanding on campaign load, and mirrors
@@ -52,16 +52,8 @@ Guild wool_guild
     levels  100 250 500
     resource 40 core_florence
 
-Guild sugar_guild
-    building guild_sugar
-    levels  100 250 500
-    ; Cane lands: island plantations plus the Mamluk re-aim.
-    ; Egypt and the Levant were Europe's sugarhouse (Cairo, Qus);
-    ; the EDB gates add aor_egypt / aor_levant. The TRADE seed
-    ; (20 per sugar node) is applied by the guild module.
-    resource 30 crete
-    resource 20 core_cyprus
-    resource 20 core_trinacria
+;2026-12-10 sugar_guild removed: sugar is now the resource-gated state chain sugar_works in
+;the EDB; the slave-trade multiplier lives in script/modules/sugar_estates.nut.
 
 Guild armourers_guild
     building guild_armourers
@@ -161,7 +153,7 @@ Guild genoese_fondaco
 Guild ragusan_fondaco
     building guild_ragusan_fondaco
     levels  100 250 500
-    resource 20 coastal
+;2026-12-09 coastal seed removed: the ragusan guild is the inland metal broker, its standing is fed by the mines + trade_route seeds below, the module metal-node seeds (silver/gold/iron/tin) and trigger 0338
     resource 15 mines
     resource 15 trade_route
 
@@ -231,7 +223,6 @@ Trigger 0300_Market_Industry
     Guild slave_market_guild s  8
     Guild silk_guild s  8
     Guild wool_guild s  8
-    Guild sugar_guild s  8
     Guild paper_guild s  8
     Guild armourers_guild s  8
 
@@ -243,7 +234,6 @@ Trigger 0301_Fairground_Industry
     Guild slave_market_guild s  10
     Guild silk_guild s  10
     Guild wool_guild s  10
-    Guild sugar_guild s  10
     Guild paper_guild s  10
     Guild armourers_guild s  10
 
@@ -255,7 +245,6 @@ Trigger 0302_Great_Market_Industry
     Guild slave_market_guild s  12
     Guild silk_guild s  12
     Guild wool_guild s  12
-    Guild sugar_guild s  12
     Guild paper_guild s  12
     Guild armourers_guild s  12
 
@@ -267,7 +256,6 @@ Trigger 0303_Merchants_Quarter_Industry
     Guild slave_market_guild s  15
     Guild silk_guild s  15
     Guild wool_guild s  15
-    Guild sugar_guild s  15
     Guild paper_guild s  15
     Guild armourers_guild s  15
 
@@ -403,7 +391,6 @@ Trigger 0330_Port_Built
     Guild venetian_fondaco s  10
     Guild slave_market_guild s  10
     Guild genoese_fondaco s  10
-    Guild ragusan_fondaco s  10
 
 Trigger 0331_Shipwright_Built
     WhenToTest BuildingCompleted
@@ -412,7 +399,6 @@ Trigger 0331_Shipwright_Built
     Guild venetian_fondaco s  12
     Guild slave_market_guild s  12
     Guild genoese_fondaco s  14
-    Guild ragusan_fondaco s  10
 
 Trigger 0332_Merchants_Wharf_Built
     WhenToTest BuildingCompleted
@@ -421,7 +407,6 @@ Trigger 0332_Merchants_Wharf_Built
     Guild venetian_fondaco s  15
     Guild slave_market_guild s  15
     Guild genoese_fondaco s  15
-    Guild ragusan_fondaco s  15
 
 Trigger 0333_Warehouse_Built
     WhenToTest BuildingCompleted
@@ -430,10 +415,8 @@ Trigger 0333_Warehouse_Built
     Guild venetian_fondaco s  20
     Guild slave_market_guild s  20
     Guild genoese_fondaco s  20
-    Guild ragusan_fondaco s  20
     Guild venetian_fondaco o  2
     Guild genoese_fondaco o  2
-    Guild ragusan_fondaco o  2
 
 Trigger 0334_Docklands_Built
     WhenToTest BuildingCompleted
@@ -442,10 +425,8 @@ Trigger 0334_Docklands_Built
     Guild venetian_fondaco s  25
     Guild slave_market_guild s  25
     Guild genoese_fondaco s  25
-    Guild ragusan_fondaco s  25
     Guild venetian_fondaco o  5
     Guild genoese_fondaco o  5
-    Guild ragusan_fondaco o  5
 
 ; Saxon cross-feed: Saxons dig, Ragusans buy
 
@@ -466,6 +447,14 @@ Trigger 0337_Saxon_Quarter_Built
     Condition SettlementBuildingFinished = saxon_quarter
 
     Guild ragusan_fondaco s  20
+
+
+;2026-12-09 new: the ragusan guild buys the inland dig - mines construction feeds it
+Trigger 0338_Mines_Built_Ragusan
+    WhenToTest BuildingCompleted
+    Condition SettlementBuildingFinished = mines
+
+    Guild ragusan_fondaco s  15
 
 ;------------------------------------------
 ;--- banks: markets and wealth ---

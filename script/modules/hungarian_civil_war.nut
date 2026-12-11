@@ -13,7 +13,8 @@
 //   - historical_heroes.nut owns the Rise-of-Heroes beats: the turn-2 third-party
 //     BATTLE_OF_KOSOVO notice, MATYAS_HUNYADI_RISING,
 //     the death of Ladislaus V (the turn-38 spawns, the turn-39 kills) and the
-//     HUNGARIAN_ELECTION notice, and the turn-56 third-party crown transfer.
+//     HUNGARIAN_ELECTION notice. (Its turn-56 third-party crown transfer is retired,
+//     9 Dec 2026: the AI-side crown purchase below now settles third-party hands.)
 //   - campaign_script.txt keeps: the turn-0 off-map parking of Ladislaus Habsburg
 //     and Laszlo Luxemburgi, the trait-driven coronation events (they set the
 //     Hungarian_King_coronation counter this module reads), and the generic
@@ -22,8 +23,14 @@
 //     HUNYADI_CAPTURED ransom, the king's custody beats and the phase machine,
 //     the dynamic leader titles, the crown choice events, the hungary-facing
 //     historic deaths, the baronial rebellion, the hussite rising in Upper
-//     Hungary, the Black Army captains (moved in from historical_heroes.nut) and
-//     Jiskra's capitainty folding into the crown (1462).
+//     Hungary, the Black Army captains (moved in from historical_heroes.nut),
+//     Jiskra's capitainty folding into the crown (1462), the Cilli inheritance
+//     settling with the crown question (1463), the Cilli regency: a croatia
+//     player who breaks the Hunyadis in war inherits hungary itself - its land,
+//     treasury, maps, UI colours and very name - and the Frankopan question:
+//     after the crown settles, the banate weighs the king's suzerainty at random,
+//     the answer graded by Matthias's own authority - annexation, the sworn Banate
+//     of Croatia, or refusal.
 //
 // Calendar: 4 turns per year, turn 0 = 1448. The local battle of Kosovo plays as
 // the opening beat of a hungary or ottoman campaign (first local turn, as in the
@@ -32,6 +39,21 @@
 // V (the kills live in historical_heroes.nut); this module reacts on turn 40 with
 // the vacancy fork. Turn 48 = the austria-side crown settlement. Turn 56 = 1462,
 // the capitainty of the Brethren folds into the crown, Spis alone staying out.
+// Turn 60 = 1463, the Wiener Neustadt table settles the Cilli lands with the crown:
+// the kingdom-side returns to the crown while the house stands, an extinct house
+// falling to the Habsburgs. Only the count's hereditary land ever moves - conquests
+// beyond it stay where they are - and the turn-60 default fires only where hungary
+// is AI and nobody plays the Cilli house; a hungary player settles it at the crown
+// asks instead, a Cilli player keeps the house's fate in their own hand. That fate
+// can be the regency itself: a croatia player who has been at war with hungary while
+// a Hunyadi stood, and who leaves no Hunyadi alive, is offered the regency of the
+// kingdom - accepting inherits the whole realm (the land, the purse, the maps, the
+// colours and the name of hungary), and the engine then retires the crown by its own
+// elimination path. And once the crown settles anywhere (the kingdom stands and
+// Matthias stands with it), the Frankopan banate weighs his suzerainty at random,
+// the answer graded by the king's own authority: at six or better the banate is
+// annexed outright, at three it swears vassalage and is named the Banate of Croatia,
+// below that the counts refuse - and the crown asks again in time.
 //
 // House conventions: no blocking while-loops. A choice popup is raised at the beat
 // and the answer counters are read at the next turn boundary; a pending ask older
@@ -50,8 +72,9 @@
 //     respawn did - the title layer below keeps the regency legible).
 //
 // TODO (design agreed, stubs at the bottom):
-//   the Frankopan banate loyalty and the Kingdom of Croatia unlock; a Hungary
-//   election drawing on elective_succession.
+//   the Frankopan banate-office loyalty system and the Kingdom of Croatia unlock
+//   (the banate's suzerainty question above is delivered); a Hungary election
+//   drawing on elective_succession.
 
 // ---- tuning ---------------------------------------------------------------------------------------
 
@@ -68,6 +91,7 @@ local KING_NAME = "King Matyas Hunyadi"
 // ---- state ----------------------------------------------------------------------------------------
 
 local persistent = require("game.persistent")
+local math = require("math")           // math.rand() below: bare math is not a known variable at compile time
 local campaign = ::game.campaign()
 
 local function log(line) {
@@ -79,6 +103,11 @@ local function log(line) {
 //   king:    vienna (Ladislaus V a hostage) -> returned (1452) -> dead (1457)
 //   hunyadi: field -> captive (Kosovo lost) -> ransomed | executed -> dead
 //   authority: the legitimacy ledger, a stub - adjusted at the beats, shown in the report
+//   cilliWarSeen: the house (a croatia player) has been at war with hungary while a
+//                 Hunyadi still stood - the swordwork half of the regency claim
+//   cilliRegent:  the house has taken the regency and inherited the kingdom
+//   regentName:   the display name the house took with the regency, re-stamped on reload
+//   frankopanBanate: the banate swore vassalage and is named the Banate of Croatia
 local function cw() {
     if (!("hungarianCivilWar" in persistent)) persistent.hungarianCivilWar <- {}
     local st = persistent.hungarianCivilWar
@@ -86,6 +115,10 @@ local function cw() {
     if (!("king" in st)) st.king <- "vienna"
     if (!("hunyadi" in st)) st.hunyadi <- "field"
     if (!("authority" in st)) st.authority <- 0
+    if (!("cilliWarSeen" in st)) st.cilliWarSeen <- false
+    if (!("cilliRegent" in st)) st.cilliRegent <- false
+    if (!("frankopanBanate" in st)) st.frankopanBanate <- false
+    if (!("regentName" in st)) st.regentName <- ""
     return st
 }
 
@@ -97,7 +130,7 @@ local function counter(c, name) {
 }
 
 local function condHolds(cond) {
-    return ::game.evaluateCondition(cond)
+    return ::legacy.cond(::game.campaign(), cond)
 }
 
 local function faction(c, name) {
@@ -206,7 +239,59 @@ local function raise(c, ev, choice) {
 // Laszlo Luxemburgi) are parked off-map by campaign_script.txt and live only for a
 // turn around their deaths (historical_heroes.nut), so they are not stamped.
 
+// the Cilli regent stamp (8 Dec 2026): when the house has taken the regency, its
+// leader is the regent of Hungary. The display name is rebuilt from the record's
+// own name parts - the engine may rebuild display names around leader moves, so
+// the stamp is reapplied wherever stampHungary runs. The faction's own display
+// name is re-stamped too: the record's name is not guaranteed to survive a save
+// cycle (setBannerFrom's colours ARE saved, the name is re-applied here).
+local function stampCilliRegent(c) {
+    local st = cw()
+    if (!st.cilliRegent) return
+    local k = faction(c, "croatia")
+    if (k == null) return
+    if (st.regentName != "" && k.displayName != st.regentName) {
+        k.displayName = st.regentName
+        log("titles: the house re-stamped as " + st.regentName)
+    }
+    local lead = null
+    try { lead = k.leader } catch (_e) {}
+    if (lead == null || !lead.valid || !lead.isAlive) return
+    local first = ""
+    local last = ""
+    try { first = lead.displayFirstName } catch (_e) {}
+    try { last = lead.displayLastName } catch (_e) {}
+    local target = "Regent " + first
+    if (last != "") target = target + " " + last
+    if (lead.displayName != target) {
+        lead.displayName = target
+        log("titles: the regent stamped as " + target)
+    }
+    try {
+        if (!lead.hasAncillary("regent_of_hungary")) lead.acquireAncillary("regent_of_hungary", true)
+    } catch (_e) {}
+}
+
+// the Banate of Croatia stamp (9 Dec 2026): once the banate swears vassalage to the
+// crown, the faction is re-named for the crown's gift. The engine may rebuild display
+// names around map loads and leader moves, so the stamp is reapplied wherever
+// stampHungary runs - the same contract as the Cilli regent's name above.
+local FRANKO_BANATE_NAME = "Banate of Croatia"
+
+local function stampFrankopans(c) {
+    local st = cw()
+    if (!("frankopanBanate" in st) || !st.frankopanBanate) return
+    local f = faction(c, "frankopans")
+    if (f == null || f.status != 0) return
+    if (f.displayName != FRANKO_BANATE_NAME) {
+        f.displayName = FRANKO_BANATE_NAME
+        log("titles: the banate re-stamped as " + FRANKO_BANATE_NAME)
+    }
+}
+
 local function stampHungary(c) {
+    stampCilliRegent(c)     // layer zero: the Cilli regent, whenever the house took the crown
+    stampFrankopans(c)     // layer zero and a half: the sworn banate's new name, whenever it swore
     local f = faction(c, "hungary")
     if (f == null) return
     local st = cw()
@@ -296,6 +381,21 @@ local FRONTIER_TILES = {                         // known-good southern tiles, t
     Jan_Svehla1 = "234, 395",
 }
 
+// 2026-12-08: the FALLBACK garrison, seated only when a surrendered town has no
+// Brethren garrison left to convert, or when the engine refuses to install the
+// converted stack (settlement.army checks faction match, empty garrison slot and
+// room for the units). The primary path converts the local garrison in place; see
+// jiskraSurrender. The handover itself boots the old garrison out ("Reason -
+// DIPLOMACY" in the log); with no army inside, the town gets +30 on the revolt
+// roll and flips to the rebels (Cremnicia did exactly that in the 1448 test run).
+// Four units restore the garrison order bonus and remove that +30. create_unit
+// takes the settlement by internal name (s.name), the same form as the hussite
+// rising's Kassa and Cremnicia calls below.
+local JISKRA_GARRISON = [
+    "Hungarian Spear Militia, num 2, exp 0, arm 0, wep 0",
+    "Hungarian Pavise Crossbowmen, num 2, exp 0, arm 0, wep 0",
+]
+
 local function spisRegionIds(c) {
     local ids = {}
     foreach (n in SPIS_NAMES) {
@@ -329,6 +429,92 @@ local function jiskraWorthAsking(c) {
     return false
 }
 
+// a town handover shared by the surrenders: every settlement the source faction
+// holds, except the regions named, passes to the destination faction. An `only`
+// list, when given, narrows the rule further - no region outside it moves, so
+// conquests far from the beat stay where the flag that took them planted it.
+local function handOverTowns(c, b, h, except, tag, tokenMilitia, nothingMsg, only = null) {
+    if (b == null) return
+    local toMove = []
+    for (local i = 0; i < b.settlementCount; i++) {
+        local s = b.settlement(i)
+        if (s == null || !s.valid) continue
+        if (s.regionId in except) continue
+        if (only != null && !(s.regionId in only)) continue
+        toMove.append(s)
+    }
+    foreach (s in toMove) {
+        // the garrison stack and everyone inside, read before the handover empties the town
+        local garrison = null
+        local residents = []
+        try { garrison = s.army } catch (_e) {}
+        try {
+            local n = s.characterCount
+            for (local i = 0; i < n; i++) {
+                local ch = null
+                try { ch = s.character(i) } catch (_e) {}
+                if (ch != null) residents.append(ch)
+            }
+        } catch (_e) {}
+
+        if (!s.changeOwner(h, false)) {
+            log(tag + ": " + s.name + " refused the handover")
+            continue
+        }
+        log(tag + ": " + s.name + " handed over")
+
+        // 2026-12-08: the handover evacuates the old garrison ("Reason - DIPLOMACY"
+        // in the log), and an empty town riots and flips to the rebels within
+        // rounds (Cremnicia: order 91 -> 38 one turn after the handover, revolt
+        // to slave two rounds later). So the local garrison does what loyalist
+        // rebels did in Rome: everyone the evacuation moved out takes the king's
+        // shilling - characterRecord.faction runs the engine's full factionSwitch,
+        // which keeps the stack - and the same army is then installed straight
+        // back into the garrison slot, which the engine allows exactly because
+        // its faction now matches the new owner. The token militia below fires
+        // only as the fallback: no garrison to convert, or the install refused.
+        local converted = 0
+        foreach (ch in residents) {
+            local rec = null
+            try { rec = ch.record } catch (_e) {}
+            if (rec == null) rec = ch
+            if (rec == null) continue
+            local alive = true
+            try { alive = rec.valid && rec.isAlive } catch (_e) {}
+            if (!alive) continue
+            local cur = null
+            try { cur = rec.faction } catch (_e) {}
+            if (cur == null || cur.id != b.id) continue   // only the handing side's men take the shilling
+            try { rec.faction = h } catch (_e) {}
+            local nf = null
+            try { nf = rec.faction } catch (_e) {}
+            if (nf != null && nf.id == h.id) converted++
+        }
+        if (converted > 0)
+            log(tag + ": " + converted + " of the " + s.name + " garrison took the king's shilling")
+
+        local installed = false
+        if (garrison != null && converted > 0) {
+            try { s.army = garrison } catch (_e) {}
+            local now = null
+            try { now = s.army } catch (_e) {}
+            installed = now != null
+        }
+        if (installed) {
+            log(tag + ": " + s.name + " keeps its garrison")
+        } else {
+            if (garrison != null)
+                log(tag + ": " + s.name + " garrison install refused, token militia seated")
+            else
+                log(tag + ": " + s.name + " had no garrison, token militia seated")
+            foreach (u in tokenMilitia)
+                con("create_unit", s.name + ", " + u)
+        }
+    }
+    if (toMove.len() == 0)
+        log(tag + ": " + nothingMsg)
+}
+
 // the surrender itself, shared by the hungary-local pardon and the historical default
 local function jiskraSurrender(c) {
     local h = faction(c, "hungary")
@@ -339,28 +525,10 @@ local function jiskraSurrender(c) {
     cmd(c, "add_money", "hungary -" + JISKRA_PRICE)
     cmd(c, "add_money", "bratrici " + JISKRA_PRICE)
 
-    // the whole of the capitainty's land surrenders, Spis alone excepted
-    local spis = spisRegionIds(c)
-    local b = faction(c, "bratrici")
-    if (b != null) {
-        local toMove = []
-        for (local i = 0; i < b.settlementCount; i++) {
-            local s = b.settlement(i)
-            if (s == null || !s.valid) continue
-            if (s.regionId in spis) continue
-            toMove.append(s)
-        }
-        foreach (s in toMove) {
-            if (s.changeOwner(h, false))
-                log("jiskra: " + s.name + " surrendered to the crown")
-            else
-                log("jiskra: " + s.name + " refused the handover")
-        }
-        if (toMove.len() == 0)
-            log("jiskra: the Brethren hold nothing beyond Spis to surrender")
-    }
-
-    // the captains take service under the Black Army and march for the frontier
+    // the captains take service under the Black Army and march for the frontier.
+    // 2026-12-08: this now runs BEFORE the town handover, so a captain caught
+    // garrisoning a surrendered town marches out with his stack first, and the
+    // handover below never has to uninstall him from a garrison it just seated.
     foreach (lbl in CAPTAIN_LABELS) {
         local rec = null
         try { rec = c.findCharacterByLabel(lbl) } catch (_e) {}
@@ -378,6 +546,413 @@ local function jiskraSurrender(c) {
             con("move_character", lbl + " " + spot)
         log("jiskra: " + lbl + " takes service under the Black Army")
     }
+
+    // the whole of the capitainty's land surrenders, Spis alone excepted
+    handOverTowns(c, faction(c, "bratrici"), h, spisRegionIds(c), "jiskra", JISKRA_GARRISON,
+        "the Brethren hold nothing beyond Spis to surrender")
+}
+
+// ---- the Cilli inheritance (1463, the Wiener Neustadt table) --------------------------------------
+// The crown question settles the count's lands with it (agreed design): while the
+// house of Cilli stands, the kingdom-side holdings - the banates of Croatia and
+// Slavonia - return to the crown and the imperial patrimony around Celje stays with
+// the house; an extinct house leaves its hereditary land to the Habsburgs, as the
+// 1443 pact wrote it. Fired by either crown purchase, and by the historical default
+// from 1463 on in campaigns where hungary is AI and nobody plays the Cilli house.
+// Only the hereditary regions below ever move: anything else croatia holds - Sankt
+// Veit and other conquests - is the house's own gain and settles with the house.
+
+local CILLI_TURN = 60                           // 1463, the Wiener Neustadt table
+local CILLI_HOUSE_ANC = "House_Cilli_1_von_Cilli"
+local CILLI_HOUSE_TRAIT = "House_Cilli_1_von_Cilli_t"
+local CILLI_KINGDOM = ["Zagreb", "Krupa", "Sisak", "Varasd"]   // the banates, same
+// patrimony + banates: the count's whole hereditary land, all that ever moves
+local CILLI_HEREDITY = ["Cilli", "Celje", "Zagreb", "Krupa", "Sisak", "Varasd"]
+local CILLI_GARRISON = [
+    "Hungarian Spear Militia, num 2, exp 0, arm 0, wep 0",
+    "Hungarian Pavise Crossbowmen, num 2, exp 0, arm 0, wep 0",
+]
+
+local function cilliRegionIds(c, names) {
+    local ids = {}
+    foreach (n in names) {
+        local s = null
+        try { s = c.settlementByName(n) } catch (_e) {}
+        if (s == null || !s.valid) continue
+        if (!(s.regionId in ids))
+            ids[s.regionId] <- true
+    }
+    return ids
+}
+
+// does the house still stand? Any living record wearing the house's colours - the
+// count's ancillary or the dynastic trait - keeps it alive. The markers only land
+// at sixteen (the ComesOfAge trigger), so a living child leader or heir keeps the
+// house standing too: his blood is the house, married-in adults are not.
+local function cilliHouseStands(k) {
+    local n = 0
+    try { n = k.characterRecordCount } catch (_e) {}
+    for (local i = 0; i < n; i++) {
+        local rec = null
+        try { rec = k.characterRecord(i) } catch (_e) {}
+        if (rec == null || !rec.valid || !rec.isAlive) continue
+        local ofHouse = false
+        try { ofHouse = rec.hasAncillary(CILLI_HOUSE_ANC) } catch (_e) {}
+        if (!ofHouse) {
+            local lvl = 0
+            try { lvl = rec.traitLevel(CILLI_HOUSE_TRAIT) } catch (_e) {}
+            ofHouse = lvl > 0
+        }
+        if (!ofHouse) {
+            local childBlood = false
+            try { childBlood = rec.isChild } catch (_e) {}
+            if (childBlood) {
+                local leads = false
+                try { leads = rec.isLeader() } catch (_e) {}
+                if (!leads) {
+                    try { leads = rec.isHeir() } catch (_e) {}
+                }
+                ofHouse = leads
+            }
+        }
+        if (ofHouse) return true
+    }
+    return false
+}
+
+// the settlement itself, shared by the crown purchases and the historical default
+local function cilliInheritance(c) {
+    local k = faction(c, "croatia")
+    if (k == null || k.status != 0) {
+        c.setEventCounter(PREFIX + "cilli", 1)
+        log("cilli: the house is gone, the inheritance is moot")
+        return
+    }
+    if (!cilliHouseStands(k)) {
+        local a = faction(c, "austria")
+        if (a == null || a.status != 0) {
+            c.setEventCounter(PREFIX + "cilli", 1)
+            log("cilli: the house is extinct and no Habsburg stands to inherit")
+            return
+        }
+        c.setEventCounter(PREFIX + "cilli", 1)
+        log("cilli: the house extinct, the count's hereditary land falls to the Habsburgs")
+        handOverTowns(c, k, a, {}, "cilli", CILLI_GARRISON, "the house holds nothing to inherit",
+            cilliRegionIds(c, CILLI_HEREDITY))
+        return
+    }
+    local h = faction(c, "hungary")
+    if (h == null || h.status != 0) {
+        log("cilli: no crown standing to receive the return")   // retried next turn
+        return
+    }
+    c.setEventCounter(PREFIX + "cilli", 1)
+    log("cilli: the house stands, the kingdom-side lands return to the crown")
+    handOverTowns(c, k, h, {}, "cilli", CILLI_GARRISON,
+        "the house holds no kingdom-side land to return", cilliRegionIds(c, CILLI_KINGDOM))
+}
+
+// the historical default: from the 1463 table on, any campaign where Matthias stands
+// crowned settles the count's lands, popup or no popup - but only where the table has
+// no player at it. A hungary player settles it through the crown asks (the purchases
+// fire the same settlement directly, so this never doubles), and a Cilli player keeps
+// the house's lands in their own hand: no script fiat takes their towns away.
+local function cilliWatch(c, turn) {
+    if (turn < CILLI_TURN) return
+    if (counter(c, PREFIX + "cilli") > 0) return
+    local ln = localName()
+    if (ln == "hungary" || ln == "croatia") return   // played hands settle the table
+    if (!condHolds("I_CharacterExists Matyas_Hunyadi1")) return
+    local st = cw()
+    if (st.phase != "kingdom" && !condHolds("I_EventCounter Hungarian_King_coronation > 0")) return
+    log("cilli: the crown settlement lands, the count's lands settle with it (turn " + turn + ")")
+    cilliInheritance(c)
+    if (counter(c, PREFIX + "cilli") > 0)
+        st.authority = st.authority + 2   // only when the table actually settled
+}
+
+// ---- the Cilli regency (new, 8 Dec 2026) -----------------------------------------------------------
+// A croatia player who breaks the Hunyadi regime by the sword can take its place:
+// once the house has been at war with hungary while a Hunyadi still stood, and no
+// Hunyadi is left alive, the estates offer the count the regency of the kingdom.
+// Accepting inherits the whole realm: every hungarian settlement (garrisons take
+// the shilling, as at the Jiskra surrender), the field characters with stack and
+// bodyguard, the treasury, the explored maps, hungary's banner/symbol/UI logos
+// (Faction.setBannerFrom) and hungary's own display name. The crown then dies by
+// the engine's own elimination path - a family-tree faction with zero
+// settlements and no horde is grant_deathwish'd at the next turn processing,
+// which fires FACTION_DESTROYED and leaves the faction dead-until-resurrected,
+// so the Buda re-emergence monitor keeps its vanilla behaviour. The 1463 Wiener
+// Neustadt table is moot once the house IS the crown (hcw_done_cilli set). A
+// Hunyadi that rises in the window between the offer and the answer (the turn-35
+// MATYAS_HUNYADI_RISING) dies with the regime at the application.
+
+local HUNYADI_LABELS = ["Janos_Hunyadi1", "Janos_Hunyadi2", "Laszlo_Hunyadi1", "Matyas_Hunyadi1"]
+
+local REG_GARRISON = [
+    "Hungarian Spear Militia, num 2, exp 0, arm 0, wep 0",
+    "Hungarian Pavise Crossbowmen, num 2, exp 0, arm 0, wep 0",
+]
+
+local function applyCilliRegency(c) {
+    local k = faction(c, "croatia")
+    local h = faction(c, "hungary")
+    if (k == null || k.status != 0) {
+        log("regency: no house standing to receive the crown")
+        return
+    }
+    if (h == null || h.status != 0) {
+        log("regency: no crown standing to inherit")
+        return
+    }
+
+    // 2026-12-09 the warlock's latch lifts with the crown: the regency's own scripted
+    // peace must not be held shut by the civil-war lock
+    try { c.setForeverWar(h, k, false) } catch (_e) {}
+    try { c.setForeverWar(k, h, false) } catch (_e) {}
+    local stw = cw()
+    if ("cilliWarlock" in stw) stw.cilliWarlock <- false
+
+    // a Hunyadi produced by the rising in the offer's window dies with the regime
+    foreach (lbl in HUNYADI_LABELS) {
+        if (condHolds("I_CharacterExists " + lbl)) {
+            cmd(c, "kill_character", "DET_EXECUTED " + lbl)
+            log("regency: " + lbl + " dies with the regime")
+        }
+    }
+
+    // the purse
+    local purse = 0
+    try { purse = h.money } catch (_e) {}
+    if (purse != 0) {
+        k.money = k.money + purse
+        h.money = 0
+        log("regency: the treasury of " + purse + " florins falls to the regent")
+    }
+
+    // the realm first: every hungarian settlement, garrisons taking the shilling
+    // in place exactly as at the Jiskra surrender (switching a garrisoned
+    // character's faction while his town still belongs to hungary would evict
+    // him from the garrison slot - the same lesson jiskraSurrender records)
+    handOverTowns(c, h, k, {}, "regency", REG_GARRISON, "the crown holds nothing to inherit")
+
+    // then the barons: every hungarian still on the field takes the regent's
+    // peace, stack and bodyguard included, so the crown dies holding nothing.
+    // Collected before the transfer empties the faction's character list.
+    local toJoin = []
+    local n = 0
+    try { n = h.characterCount } catch (_e) {}
+    for (local i = 0; i < n; i++) {
+        local ch = null
+        try { ch = h.character(i) } catch (_e) {}
+        if (ch == null || !ch.valid) continue
+        toJoin.append(ch)
+    }
+    local joined = 0
+    foreach (ch in toJoin) {
+        local rec = null
+        try { rec = ch.record } catch (_e) {}
+        if (rec == null) rec = ch
+        if (rec == null) continue
+        local alive = true
+        try { alive = rec.valid && rec.isAlive } catch (_e) {}
+        if (!alive) continue
+        local moved = true
+        try { rec.faction = k } catch (_e) { moved = false }
+        if (moved) joined++
+        else log("regency: a hungarian captain would not take the peace")
+    }
+    if (joined > 0)
+        log("regency: " + joined + " hungarians take the regent's peace")
+
+    // the maps, the colours, the name
+    try {
+        if (k.takeMapInfoFrom(h)) log("regency: the kingdom's maps fall to the regent")
+    } catch (_e) {}
+    if (k.setBannerFrom("hungary"))
+        log("regency: the house takes the kingdom's colours, banners and UI")
+    local hn = null
+    try { hn = h.displayName } catch (_e) {}
+    if (hn == null || hn == "") hn = "Hungary"
+    k.displayName = hn
+
+    // the man and the bookkeeping
+    local st = cw()
+    st.regentName = hn
+    st.cilliRegent = true
+    st.authority = st.authority + 10
+    c.setEventCounter(PREFIX + "cilli", 1)   // the 1463 table is moot: the house is the crown
+    stampCilliRegent(c)
+    raise(c, {
+        name = "CILLI_REGENT",
+        title = "The Regency Taken",
+        body = "The regent of Hungary rides through Buda. The crown lands, the treasury and the maps of the kingdom have passed to the house of Cilli, and its banners now fly the colours of the kingdom of St Stephen.",
+        factions = ["croatia"],
+    }, false)
+    log("regency: the house is proclaimed " + hn + "; the Hunyadi crown is the count's")
+}
+
+// ---- the Frankopan question (graded, 9 Dec 2026) --------------------------------------------------
+// Once the crown settles (phase kingdom, Matthias standing), the Frankopan banate -
+// Senj, Modrus, Trsat, Krk and Bihac - weighs the king's suzerainty. The question
+// comes at random (FRANKO_FIRE_CHANCE per hungary round, weighed at the crown's own
+// turn so it rolls once a round), and the answer is graded by the king's own
+// AUTHORITY - the character stat, the same number the UI shows, 0 through 10:
+//   at FRANKO_AUTH_ANNEX or better the banate is annexed outright: the five towns
+//     pass to the crown through the shared handover (garrisons converted in place
+//     and reinstalled), the field counts take the king's shilling, and the empty
+//     house folds on its own;
+//   at FRANKO_AUTH_BANATE (half the annexation grade) the banate swears vassalage -
+//     the engine's own make-protectorate transition (setStance(suzerain, vassal,
+//     suzerain); the banate keeps its land and law) - and is re-named for the
+//     crown's gift: the Banate of Croatia;
+//   below that the counts refuse - and the crown asks again, once its patience
+//     (FRANKO_RETRY rounds) and the king's authority have had time to grow.
+// A frankopan player answers a popup of his own: swearing binds the vassal banate
+// and its new name (the script never annexes a player's house out from under him),
+// a refusal stands for its rounds. A sworn AI banate stays armed for the upgrade:
+// once the king's authority grows to the annexation grade, the vassal house is
+// absorbed outright. A pair at war waits for the peace. The banate-office loyalty
+// system and the Croatia unlock of the old design stay stubbed below - this beat
+// settles the question itself.
+
+local FRANKO_FIRE_CHANCE = 25            // per hungary round, once the gates stand
+local FRANKO_AUTH_ANNEX = 6              // the king's authority that annexes the banate outright
+local FRANKO_AUTH_BANATE = 3             // half of it: the banate swears vassalage and takes its new name
+local FRANKO_RETRY = 8                   // rounds the crown waits before asking a refused banate again
+local FRANKO_LAND = ["Senj", "Modrus", "Trsat", "Krk", "Bihac"]   // internal descr_strat names, exact match
+
+// the token garrison, seated only where a handed-over town has no garrison left to
+// convert or the engine refuses the install - see handOverTowns and JISKRA_GARRISON
+local FRANKO_GARRISON = [
+    "Hungarian Spear Militia, num 2, exp 0, arm 0, wep 0",
+    "Hungarian Pavise Crossbowmen, num 2, exp 0, arm 0, wep 0",
+]
+
+local function frankopanRegionIds(c) {
+    local ids = {}
+    foreach (n in FRANKO_LAND) {
+        local s = null
+        try { s = c.settlementByName(n) } catch (_e) {}
+        if (s == null || !s.valid) continue
+        if (!(s.regionId in ids))
+            ids[s.regionId] <- true
+    }
+    return ids
+}
+
+// the outright annexation: the whole of the banate passes to the crown. The towns go
+// through the shared handover (the garrisons converted in place and reinstalled);
+// the field counts then take the king's shilling through characterRecord.faction,
+// the same full factionSwitch the Jiskra captains got - the records are read into a
+// list first, so the pass never walks a collection it is changing. A house left with
+// neither land nor men is done: the engine folds the empty faction on its own.
+local function frankopanAnnexation(c) {
+    local h = faction(c, "hungary")
+    local fr = faction(c, "frankopans")
+    if (h == null || h.status != 0 || fr == null || fr.status != 0) return
+    local st = cw()
+    handOverTowns(c, fr, h, {}, "frankopan", FRANKO_GARRISON,
+        "the banate holds nothing to annex", frankopanRegionIds(c))
+    local field = []
+    local n = 0
+    try { n = fr.characterRecordCount } catch (_e) {}
+    for (local i = 0; i < n; i++) {
+        local rec = null
+        try { rec = fr.characterRecord(i) } catch (_e) {}
+        if (rec == null || !rec.valid) continue
+        local alive = true
+        try { alive = rec.isAlive } catch (_e) {}
+        if (!alive) continue
+        field.append(rec)
+    }
+    local shillings = 0
+    foreach (rec in field) {
+        local cur = null
+        try { cur = rec.faction } catch (_e) {}
+        if (cur == null || cur.id != fr.id) continue   // already the king's man (a converted garrison)
+        try { rec.faction = h } catch (_e) {}
+        local nf = null
+        try { nf = rec.faction } catch (_e) {}
+        if (nf != null && nf.id == h.id) shillings++
+    }
+    if (shillings > 0)
+        log("frankopan: " + shillings + " of the house take the king's shilling")
+    st.authority = st.authority + 5
+    log("frankopans: the banate is annexed by the crown")
+    raise(c, {
+        name = "FRANKOPAN_ANSWER",
+        title = "The Frankopan Answer",
+        body = "The crown of St Stephen will no longer wait on the counts' pleasure: Senj, Modrus, Trsat, Krk and Bihac pass to the realm, their garrisons take the king's shilling, and the house of Frankopan folds into the kingdom.",
+        factions = ["hungary", "frankopans"],
+    }, false)
+}
+
+// the middle answer: the banate swears vassalage and takes the crown's name for it
+local function frankopanBanate(c) {
+    local h = faction(c, "hungary")
+    local f = faction(c, "frankopans")
+    if (h == null || h.status != 0 || f == null || f.status != 0) return false
+    local ok = false
+    try { ok = c.setStance(::Enum.DiplomaticRelation.suzerain, f, h) } catch (_e) {}
+    if (!ok) {
+        log("frankopans: the engine refused the suzerain stance")
+        return false
+    }
+    local st = cw()
+    st.frankopanBanate = true
+    st.authority = st.authority + 3
+    stampFrankopans(c)
+    log("frankopans: the banate swears fealty to the crown, the Banate of Croatia is proclaimed")
+    raise(c, {
+        name = "FRANKOPAN_ANSWER",
+        title = "The Frankopan Answer",
+        body = "The Frankopan counts bend the knee to Buda: the banate keeps its land and law, owing tribute and arms to the crown of St Stephen - and takes the crown's name for it, the Banate of Croatia.",
+        factions = ["hungary", "frankopans"],
+    }, false)
+    return true
+}
+
+// the refusal: the banate stands apart, and the crown asks again in FRANKO_RETRY rounds
+local function frankopanRefusal(c, turn) {
+    c.setEventCounter(PREFIX + "frankopans_retry", turn)
+    log("frankopans: the banate stands apart from the crown")
+    raise(c, {
+        name = "FRANKOPAN_ANSWER",
+        title = "The Frankopan Answer",
+        body = "The Frankopan banate refuses the crown's suzerainty: the counts of Senj and Modrus keep their own councils by the Adriatic.",
+        factions = ["hungary", "frankopans"],
+    }, false)
+}
+
+// the answer to the player's own popup: a frankopan player who swears keeps his
+// realm - vassalage and the banate's new name; a refusal stands, and the crown
+// asks again in time
+local function applyFrankopanFealty(c, accepted, turn) {
+    local h = faction(c, "hungary")
+    local f = faction(c, "frankopans")
+    if (h == null || h.status != 0) {
+        log("frankopans: no crown standing to swear to")
+        return
+    }
+    if (f == null || f.status != 0) {
+        log("frankopans: no banate standing to swear")
+        return
+    }
+    if (accepted)
+        frankopanBanate(c)
+    else
+        frankopanRefusal(c, turn)
+}
+
+// the king's authority, the weight of his claim
+local function matyasAuthority(c) {
+    local rec = null
+    try { rec = c.findCharacterByLabel("Matyas_Hunyadi1") } catch (_e) {}
+    if (rec == null || !rec.valid || !rec.isAlive) return 0
+    local auth = 0
+    try { auth = rec.authority } catch (_e) {}
+    return auth
 }
 
 // ---- the asks (choice popups) ---------------------------------------------------------------------
@@ -392,6 +967,8 @@ local ASKS = [
     { key = "crown", name = "HUNGARIAN_CROWN", def = false },
     { key = "crown2", name = "HUNGARIAN_CROWN2", def = false },
     { key = "jiskra_pardon", name = "JISKRA_PARDON", def = true },
+    { key = "cilli_regency", name = "CILLI_REGENCY", def = true },
+    { key = "frankopan_fealty", name = "FRANKOPAN_FEALTY", def = true },
 ]
 
 local function askOf(key) {
@@ -400,87 +977,104 @@ local function askOf(key) {
     return null
 }
 
-local function applyAsk(c, key, accepted) {
+local function applyAsk(c, key, accepted, turn) {
     local st = cw()
-    switch (key) {
-        case "hunyadi_captive":
-            if (accepted) {
-                cmd(c, "add_money", "hungary -8000")
-                cmd(c, "add_money", "serbia 8000")
-                spawnArmy(c, HUNYADI_RANSOM)
-                foreach (anc in HUNYADI_ANCS) giveAnc("Janos_Hunyadi1", anc)
-                cmd(c, "move_strat_camera", "187, 220")
-                cmd(c, "zoom_strat_camera", "0")
-                st.hunyadi = "ransomed"
-                st.authority = st.authority + 2
-                log("kosovo: Hunyadi ransomed (8000 florins to Serbia)")
-            }
-            else {
-                spawnArmy(c, HUNYADI_RANSOM)
-                cmd(c, "kill_character", "DET_EXECUTED Janos_Hunyadi1")
-                st.hunyadi = "executed"
-                st.authority = st.authority - 10
-                log("kosovo: ransom refused, Hunyadi executed")
-            }
-            c.setEventCounter(STAGE, 0)
-            break
-        case "death_hunyadi":
-            if (accepted) {
-                cmd(c, "kill_character", "DET_NATURAL Janos_Hunyadi1")
-                st.hunyadi = "dead"
-                log("historic death: Janos Hunyadi accepted")
-            }
-            break
-        case "death_laszlo":
-            if (accepted) {
-                cmd(c, "kill_character", "DET_EXECUTED Laszlo_Hunyadi1")
-                log("historic death: Laszlo Hunyadi accepted")
-            }
-            break
-        case "death_matthias":
-            if (accepted) {
-                cmd(c, "kill_character", "DET_NATURAL Matyas_Hunyadi1")
-                st.phase = "interregnum"
-                log("historic death: Matthias accepted, the throne stands empty")
-            }
-            break
-        case "crown":
+    if (key == "hunyadi_captive") {
+        if (accepted) {
             cmd(c, "add_money", "hungary -8000")
-            cmd(c, "add_money", "austria 8000")
-            if (condHolds("I_CharacterExists Matyas_Hunyadi1")) {
-                con("remove_ancillary", "Friedrich_Habsburg1 crown_of_saint_stephen")
-                giveAnc("Matyas_Hunyadi1", "crown_of_saint_stephen")
-                st.phase = "kingdom"
-                st.authority = st.authority + 5
-                log("crown: Hungary buys the Holy Crown back (8000 florins)")
-            }
-            else {
-                log("crown: paid, but Matthias is gone - the crown stays with Friedrich")
-            }
-            break
-        case "crown2":
-            cmd(c, "add_money", "austria 5000")
-            if (condHolds("I_CharacterExists Matyas_Hunyadi1")) {
-                con("remove_ancillary", "Friedrich_Habsburg1 crown_of_saint_stephen")
-                giveAnc("Matyas_Hunyadi1", "crown_of_saint_stephen")
-                st.phase = "kingdom"
-                st.authority = st.authority + 5
-                log("crown: Austria sells the Holy Crown (5000 florins)")
-            }
-            else {
-                log("crown: sold, but Matthias is gone - the crown stays with Friedrich")
-            }
-            break
-        case "jiskra_pardon":
-            if (accepted) {
-                jiskraSurrender(c)
-                st.authority = st.authority + 3
-                log("jiskra: the capitainty surrenders, the Brethren take the king's pay")
-            }
-            else {
-                log("jiskra: the pardon refused, the war in the upper lands goes on")
-            }
-            break
+            cmd(c, "add_money", "serbia 8000")
+            spawnArmy(c, HUNYADI_RANSOM)
+            foreach (anc in HUNYADI_ANCS) giveAnc("Janos_Hunyadi1", anc)
+            cmd(c, "move_strat_camera", "187, 220")
+            cmd(c, "zoom_strat_camera", "0")
+            st.hunyadi = "ransomed"
+            st.authority = st.authority + 2
+            log("kosovo: Hunyadi ransomed (8000 florins to Serbia)")
+        }
+        else {
+            spawnArmy(c, HUNYADI_RANSOM)
+            cmd(c, "kill_character", "DET_EXECUTED Janos_Hunyadi1")
+            st.hunyadi = "executed"
+            st.authority = st.authority - 10
+            log("kosovo: ransom refused, Hunyadi executed")
+        }
+        c.setEventCounter(STAGE, 0)
+    }
+    else if (key == "death_hunyadi") {
+        if (accepted) {
+            cmd(c, "kill_character", "DET_NATURAL Janos_Hunyadi1")
+            st.hunyadi = "dead"
+            log("historic death: Janos Hunyadi accepted")
+        }
+    }
+    else if (key == "death_laszlo") {
+        if (accepted) {
+            cmd(c, "kill_character", "DET_EXECUTED Laszlo_Hunyadi1")
+            log("historic death: Laszlo Hunyadi accepted")
+        }
+    }
+    else if (key == "death_matthias") {
+        if (accepted) {
+            cmd(c, "kill_character", "DET_NATURAL Matyas_Hunyadi1")
+            st.phase = "interregnum"
+            log("historic death: Matthias accepted, the throne stands empty")
+        }
+    }
+    else if (key == "crown") {
+        if (!accepted) {
+            log("crown: Hungary lets the Holy Crown stay in Vienna")
+            return
+        }
+        cmd(c, "add_money", "hungary -8000")
+        cmd(c, "add_money", "austria 8000")
+        if (condHolds("I_CharacterExists Matyas_Hunyadi1")) {
+            con("remove_ancillary", "Friedrich_Habsburg1 crown_of_saint_stephen")
+            giveAnc("Matyas_Hunyadi1", "crown_of_saint_stephen")
+            st.phase = "kingdom"
+            st.authority = st.authority + 5
+            log("crown: Hungary buys the Holy Crown back (8000 florins)")
+            cilliInheritance(c)   // the count's lands settle at the same table
+        }
+        else {
+            log("crown: paid, but Matthias is gone - the crown stays with Friedrich")
+        }
+    }
+    else if (key == "crown2") {
+        if (!accepted) {
+            log("crown: Austria keeps the Holy Crown")
+            return
+        }
+        cmd(c, "add_money", "austria 5000")
+        if (condHolds("I_CharacterExists Matyas_Hunyadi1")) {
+            con("remove_ancillary", "Friedrich_Habsburg1 crown_of_saint_stephen")
+            giveAnc("Matyas_Hunyadi1", "crown_of_saint_stephen")
+            st.phase = "kingdom"
+            st.authority = st.authority + 5
+            log("crown: Austria sells the Holy Crown (5000 florins)")
+            cilliInheritance(c)   // the count's lands settle at the same table
+        }
+        else {
+            log("crown: sold, but Matthias is gone - the crown stays with Friedrich")
+        }
+    }
+    else if (key == "jiskra_pardon") {
+        if (accepted) {
+            jiskraSurrender(c)
+            st.authority = st.authority + 3
+            log("jiskra: the capitainty surrenders, the Brethren take the king's pay")
+        }
+        else {
+            log("jiskra: the pardon refused, the war in the upper lands goes on")
+        }
+    }
+    else if (key == "cilli_regency") {
+        if (accepted)
+            applyCilliRegency(c)
+        else
+            log("regency: the regency refused, the house stays the house")
+    }
+    else if (key == "frankopan_fealty") {
+        applyFrankopanFealty(c, accepted, turn)
     }
 }
 
@@ -493,7 +1087,7 @@ local function ask(c, key, title, body, factions, turn) {
     if (!shown) {
         // popups off or nobody to ask: the historical default fires at once
         log("ask " + key + ": popup suppressed, defaulting (" + (a.def ? "accepted" : "declined") + ")")
-        applyAsk(c, key, a.def)
+        applyAsk(c, key, a.def, turn)
         c.setEventCounter(PENDING + key, 0)
     }
 }
@@ -510,9 +1104,155 @@ local function resolvePending(c, turn) {
         else accepted = a.def        // timed out
         if (acc == 0 && dec == 0)
             log("ask " + a.key + ": no answer in " + PATIENCE + " turns, defaulting")
-        applyAsk(c, a.key, accepted)
+        applyAsk(c, a.key, accepted, turn)
         c.setEventCounter(PENDING + a.key, 0)
         stampHungary(c)
+    }
+}
+
+// ---- the Cilli regency watch ----------------------------------------------------------------------
+
+// the swordwork ledger: the offer follows once the house has fought the Hunyadi
+// regime while a Hunyadi still stood AND no Hunyadi is left alive. A Hunyadi that
+// falls in another's war counts while the house's own war is on - the regime
+// collapsed under the regent's arms either way; one that dies in bed at peace
+// does not. AI croatia never gets the offer; a croatia campaign where hungary
+// dies before the Hunyadis do closes the question for good.
+local function cilliRegencyWatch(c, turn) {
+    if (localName() != "croatia") return
+    if (counter(c, PREFIX + "cilli_regency") > 0) return
+    local k = faction(c, "croatia")
+    if (k == null || k.status != 0) return
+    local h = faction(c, "hungary")
+    if (h == null || h.status != 0) {
+        c.setEventCounter(PREFIX + "cilli_regency", 1)
+        log("regency: the crown is gone, there is nothing to inherit")
+        return
+    }
+    local st = cw()
+    local anyHunyadi = false
+    foreach (lbl in HUNYADI_LABELS) {
+        if (condHolds("I_CharacterExists " + lbl)) { anyHunyadi = true; break }
+    }
+    if (anyHunyadi) {
+        local d = null
+        try { d = c.diplomacyWith(k.id, h.id) } catch (_e) {}
+        if (d != null && d.state >= 600 && !st.cilliWarSeen) {
+            st.cilliWarSeen = true
+            log("regency: the house is at war with the Hunyadi regime - the claim is being written in sword")
+        }
+        return
+    }
+    if (!st.cilliWarSeen) return      // they fell in another's war at peace, or in bed
+    c.setEventCounter(PREFIX + "cilli_regency", 1)
+    ask(c, "cilli_regency", "The Regency of Hungary",
+        "The Hunyadi cause is broken: no man of the raven's line stands against the house. The estates of the kingdom offer the count the regency of Hungary. Accept, and the crown lands, the treasury, the maps, the very banners and name of the kingdom pass to the house of Cilli; the barons and their banderia take the regent's peace. Refuse, and the house stays what it is.",
+        ["croatia"], turn)
+    log("regency: the estates offer the count the regency (turn " + turn + ")")
+}
+
+// ---- the Cilli warlock (2026-12-09) ----------------------------------------------------------------
+// The Cilli war is a civil war, and a civil war ends with one side squashed. A diplomacy
+// peace between the two houses freezes the question with both standing - and the regency
+// is the croatia player's table alone, so an AI-vs-AI peace resolves nothing at all. The
+// latch locks the war the moment it burns: forever-war both ways, and a peace that slips
+// through before the latch is re-declared and then locked. A human on either crown keeps
+// the war negotiable, the Ottoman warlock's own precedent (invasions.nut warlockCandidate).
+// The latch lifts with the crown itself: applyCilliRegency clears it before the handover.
+local function cilliWarlock(c, turn) {
+    local h = faction(c, "hungary")
+    if (h == null || h.status != 0) return
+    local k = faction(c, "croatia")
+    if (k == null || k.status != 0) return
+    local st = cw()
+    if ("cilliWarlock" in st && st.cilliWarlock) return     // latched: the flag is the saved state
+    local human = false
+    try { human = h.isPlayerControlled || k.isPlayerControlled } catch (_e) {}
+    if (!human) {
+        try { human = h.id == ::game.localFactionId() || k.id == ::game.localFactionId() } catch (_e) {}
+    }
+    if (human) return
+    local atWar = false
+    try { atWar = c.checkStance(::Enum.DiplomaticRelation.war, h, k) } catch (_e) {}
+    if (!atWar) {
+        // peaced away before the latch ever burned: the civil war is re-declared, then locked
+        try { c.setStance(::Enum.DiplomaticRelation.war, h, k) } catch (_e) {}
+        try { c.setStance(::Enum.DiplomaticRelation.war, k, h) } catch (_e) {}
+        log("warlock: a peace slipped the latch - the Cilli war is re-declared")
+    }
+    local ok = true
+    try { c.setForeverWar(h, k, true) } catch (_e) { ok = false }
+    try { c.setForeverWar(k, h, true) } catch (_e) { ok = false }
+    if (ok) {
+        st.cilliWarlock <- true
+        log("warlock: the Cilli war is locked - no peace while both houses stand")
+    }
+}
+
+// the Frankopan question's drumbeat: weighed once a round, at the crown's own turn,
+// so the random timing is per round and not per faction turn. The answer is graded
+// by the king's own authority - see the Frankopan question block above
+local function frankopanWatch(c, f, turn) {
+    if (f.name != "hungary") return
+    if (counter(c, PREFIX + "frankopans") > 0) return
+    local st = cw()
+    if (st.phase != "kingdom") return
+    if (!condHolds("I_CharacterExists Matyas_Hunyadi1")) return
+    local h = faction(c, "hungary")
+    local fr = faction(c, "frankopans")
+    if (h == null || h.status != 0) return
+    if (fr == null || fr.status != 0) {
+        c.setEventCounter(PREFIX + "frankopans", 1)
+        log("frankopans: the banate is gone, the question is moot")
+        return
+    }
+    // a refusal stands for its rounds: the crown waits before asking again
+    local retry = counter(c, PREFIX + "frankopans_retry")
+    if (retry > 0 && turn - retry < FRANKO_RETRY) return
+    local bound = false
+    try { bound = c.checkStance(::Enum.DiplomaticRelation.suzerain, fr, h) } catch (_e) {}
+    if (bound) {
+        // a sworn banate stays armed for the upgrade: once the king's authority grows
+        // to the annexation grade, the vassal house is absorbed outright. A player's
+        // own sworn realm is never annexed out from under him; any other binding
+        // (an engine-made protectorate) settles the question where it stands
+        if (("frankopanBanate" in st) && st.frankopanBanate) {
+            if (localName() != "frankopans" && matyasAuthority(c) >= FRANKO_AUTH_ANNEX) {
+                c.setEventCounter(PREFIX + "frankopans", 1)
+                frankopanAnnexation(c)
+                return
+            }
+            return          // sworn and standing: the question stays armed, quietly
+        }
+        c.setEventCounter(PREFIX + "frankopans", 1)
+        log("frankopans: the banate is already the crown's")
+        return
+    }
+    local d = null
+    try { d = c.diplomacyWith(h.id, fr.id) } catch (_e) {}
+    if (d != null && d.state >= 600) return     // at war: the question waits for the peace
+    if (math.rand() % 100 >= FRANKO_FIRE_CHANCE) return
+    local auth = matyasAuthority(c)
+    if (localName() == "frankopans") {
+        ask(c, "frankopan_fealty", "The Frankopan Question",
+            "The crown of St Stephen is settled on Matthias Hunyadi, and his envoys come to Senj: the king offers the banate his protection - land and law kept, tribute and arms owed to Buda, the banate to bear the crown's name for it. The king's authority stands at " + auth + ". Swear fealty?",
+            ["frankopans"], turn)
+        log("frankopans: the crown's offer reaches Senj (turn " + turn + ", authority " + auth + ")")
+        return
+    }
+    // the banate's answer, graded by the king's own authority: a commanding king is
+    // not refused, a weak one is not sworn to
+    if (auth >= FRANKO_AUTH_ANNEX) {
+        c.setEventCounter(PREFIX + "frankopans", 1)
+        frankopanAnnexation(c)
+    }
+    else if (auth >= FRANKO_AUTH_BANATE) {
+        // no done flag: the bound branch above stays armed for the upgrade
+        frankopanBanate(c)
+    }
+    else {
+        // no done flag: the crown asks again once its patience returns
+        frankopanRefusal(c, turn)
     }
 }
 
@@ -557,6 +1297,11 @@ local function kosovoStart(c, f, turn) {
     if (ln != "ottoman" && ln != "hungary") return
     if (counter(c, PREFIX + "kosovo") > 0) return
     if (counter(c, STAGE) > 0) return
+    // opening beat only (October 1448, turns 0-2): a mid-campaign switch into
+    // ottoman or hungary must not stage Kosovo decades late. The old script
+    // latched this by terminating at the campaign's first local turn whenever
+    // ottoman/hungary stood AI; here the latch is temporal instead.
+    if (turn > 2) return
 
     con("move_character", "Murad_II1 257, 289")
     con("move_character", "Janos_Hunyadi1 253, 292")
@@ -574,10 +1319,10 @@ local function kosovoStart(c, f, turn) {
     cmd(c, "disable_movie_view", "")
     cmd(c, "move_strat_camera", cam)
     cmd(c, "zoom_strat_camera", "0")
+    c.setEventCounter("hcw_kosovo_askturn", turn)   // the watchdog's clock, popup or not
 
     if (shown) {
         c.setEventCounter(STAGE, 1)
-        c.setEventCounter("hcw_kosovo_askturn", turn)
     }
     else {
         // popups suppressed: no message to close, engage at once
@@ -588,17 +1333,40 @@ local function kosovoStart(c, f, turn) {
 }
 
 local function kosovoWatchdog(c, turn) {
-    // the popup was raised but the battle never engaged (message lost)
-    if (counter(c, STAGE) == 1 && turn - counter(c, "hcw_kosovo_askturn") > PATIENCE) {
+    // the beat darkened the UI on the promise that PostBattle would light it again.
+    // When the message is lost (stage 1) or the engage never brings a battle
+    // (stage 2), that promise dies with the stage - so the UI comes back here
+    // instead of staying hidden for the rest of the campaign.
+    if (counter(c, STAGE) != 1 && counter(c, STAGE) != 2) return
+    if (turn - counter(c, "hcw_kosovo_askturn") <= PATIENCE) return
+    if (counter(c, STAGE) == 1)
         log("kosovo: no message closed in time, the beat is abandoned")
-        c.setEventCounter(STAGE, 0)
-    }
+    else
+        log("kosovo: no battle came of the engage, the beat is abandoned")
+    cmd(c, "show_ui", "")
+    c.setEventCounter(STAGE, 0)
 }
 
 local function kosovoOutcome(c) {
     local ln = localName()
     cmd(c, "show_ui", "")
 
+    // The old monitor's 'I_WonBattle ottoman', natively. The engage was Murad_II1 vs
+    // Janos_Hunyadi1, so the ottoman side won exactly when Murad's stack survived the
+    // battle and Janos's did not: a hungarian victory destroys Murad's stack, a withdrawal
+    // leaves both alive. Read BEFORE the blocks below move anyone off map.
+    local function stackAlive(label) {
+        local rec = null
+        try { rec = c.findCharacterByLabel(label) } catch (_e) {}
+        if (rec == null || !rec.valid || rec.deathType != 0) return false
+        local ch = null
+        try { ch = rec.character } catch (_e) {}
+        if (ch == null || !ch.valid) return false
+        local a = null
+        try { a = ch.army } catch (_e) {}
+        return a != null && a.valid && a.unitCount > 0
+    }
+    local ottomanWon = stackAlive("Murad_II1") && !stackAlive("Janos_Hunyadi1")
     if (ln == "ottoman") {
         // the old ottoman-local PostBattle: Hunyadi falls and returns as Janos_Hunyadi2
         if (condHolds("I_CharacterExists Janos_Hunyadi1")) {
@@ -619,7 +1387,7 @@ local function kosovoOutcome(c) {
             cmd(c, "send_character_off_map", "Murad_II1")
             spawnArmy(c, MURAD_RESPAWN)
         }
-        if (condHolds("I_WonBattle ottoman") && condHolds("I_CharacterExists Janos_Hunyadi1")) {
+        if (ottomanWon && condHolds("I_CharacterExists Janos_Hunyadi1")) {
             // the disaster: captivity in Serbia, the ransom question
             cmd(c, "send_character_off_map", "Janos_Hunyadi1")
             local st = cw()
@@ -658,7 +1426,17 @@ local function custodyBeats(c, turn) {
     // 1457/58 (turn 40, one turn after the historical_heroes kills): the vacancy fork
     if (turn >= 40 && st.king != "dead") {
         st.king = "dead"
-        if (condHolds("I_CharacterExists Matyas_Hunyadi1")) {
+        if (st.cilliRegent) {
+            // the house holds the regency: the throne stands empty, the regency does not
+            raise(c, {
+                name = "THE_EMPTY_THRONE",
+                title = "The Empty Throne",
+                body = "Ladislaus V is dead without an heir. The regent of Cilli holds the realm for the house; the throne stands empty, the regency does not.",
+                factions = ["croatia"],
+            }, false)
+            log("custody: the king is dead, the Cilli regent holds the realm")
+        }
+        else if (condHolds("I_CharacterExists Matyas_Hunyadi1")) {
             st.phase = "kingdom"
             raise(c, {
                 name = "THE_EMPTY_THRONE",
@@ -710,6 +1488,57 @@ local function crownOffers(c, turn) {
             "Frederick of Habsburg stands pressed on every side. Selling the Holy Crown to Matthias Corvinus would bring 5000 florins and peace on the Hungarian border.",
             ["austria"], turn)
     }
+}
+
+// ---- the AI-side crown purchase (new, 9 Dec 2026) --------------------------------------------------
+// The crown question is a player ask for hungary (the offer above) and austria (the
+// turn-48 sale). For an AI hungary the old turn-56 fixed-date ancillary transfer in
+// historical_heroes.nut settled it; that entry is retired and the deal now works for
+// the AI the way it works for a player, rolled instead of scheduled: from 1462 (turn
+// 56, the talks that closed at Wiener Neustadt in 1463) on, at hungary's own turn
+// start, Matthias presses Frederick once per turn with a chance that grows every
+// turn - 10% at turn 56, +5 points per turn, certain by turn 74 (1467). The roll
+// rides the saved math.rand() stream, so it replays identically from a reload. The
+// landed deal mirrors the hungary player's: 8000 florins to austria, the Holy Crown
+// to Buda, the kingdom phase, and the Cilli table settles with it.
+
+local AI_CROWN_TURN = 56                  // 1462, the talks before Wiener Neustadt
+
+local function aiCrownWatch(c, f, turn) {
+    if (f.name != "hungary") return       // hungary's diplomacy, hungary's own turn
+    if (counter(c, PREFIX + "ai_crown") > 0) return
+    // a save that already ran the old fixed-date transfer keeps its crown settled
+    if (counter(c, "hh_done_turn56") > 0) {
+        c.setEventCounter(PREFIX + "ai_crown", 1)
+        return
+    }
+    local ln = localName()
+    if (ln == "hungary" || ln == "austria") return   // played hands settle the crown themselves
+    if (turn < AI_CROWN_TURN) return
+    local st = cw()
+    if (st.phase != "kingdom" && !condHolds("I_EventCounter Hungarian_King_coronation > 0")) return
+    if (!condHolds("I_CharacterExists Matyas_Hunyadi1")) return
+    if (!condHolds("I_CharacterExists Friedrich_Habsburg1")) return
+
+    local chance = 10 + 5 * (turn - AI_CROWN_TURN)
+    if (chance > 100) chance = 100
+    if (math.rand() % 100 >= chance) return
+
+    c.setEventCounter(PREFIX + "ai_crown", 1)
+    cmd(c, "add_money", "hungary -8000")
+    cmd(c, "add_money", "austria 8000")
+    con("remove_ancillary", "Friedrich_Habsburg1 crown_of_saint_stephen")
+    giveAnc("Matyas_Hunyadi1", "crown_of_saint_stephen")
+    st.phase = "kingdom"
+    st.authority = st.authority + 5
+    cilliInheritance(c)   // the count's lands settle at the same table
+    raise(c, {
+        name = "HUNGARIAN_CROWN",
+        title = "The Holy Crown",
+        body = "Matthias Corvinus has bought the Holy Crown of Saint Stephen from Frederick of Habsburg for 8000 florins. The king is crowned with the realm's own crown at Buda.",
+        factions = null,      // the chronicle reaches whoever plays now
+    }, false)
+    log("ai crown: the Holy Crown lands in Buda (turn " + turn + ", the press stood at " + chance + "%)")
 }
 
 // ---- the historic deaths (ported) -----------------------------------------------------------------
@@ -864,24 +1693,21 @@ local function hussiteRising(c, turn) {
         con("create_unit", "Kassa, Hussite Pavise Crossbowmen, num 2, exp 1, arm 0, wep 0")
 
         con("move_character", "Jan_Talafus1 254, 413")
-        con("create_unit", "Jan_Talafus1, Lesser Knights, num 2, exp 1, arm 0, wep 0")
-        con("create_unit", "Jan_Talafus1, Hussite Halberdiers, num 2, exp 1, arm 0, wep 0")
-        con("create_unit", "Jan_Talafus1, Hungarian Mercenary Spearmen, num 2, exp 1, arm 0, wep 0")
-        con("create_unit", "Jan_Talafus1, Bohemian Macemen, num 3, exp 1, arm 0, wep 0")
-        con("create_unit", "Jan_Talafus1, Hussite Pavise Crossbowmen, num 2, exp 1, arm 0, wep 0")
-        con("create_unit", "Jan_Talafus1, Bohemian Archers, num 2, exp 1, arm 0, wep 0")
-        con("create_unit", "Jan_Talafus1, carrohus crew1, num 1, exp 1, arm 0, wep 0")
+        // 2026-12-08 trim: the rising once handed Talafus a 14-unit second army on top
+        // of his descr_strat stack. The Brethren are a problem for hungary as occupiers
+        // of the wealthy mining towns, not as invaders, so the reinforcement is now a
+        // token retinue of three units.
+        con("create_unit", "Jan_Talafus1, Lesser Knights, num 1, exp 1, arm 0, wep 0")
+        con("create_unit", "Jan_Talafus1, Bohemian Macemen, num 1, exp 1, arm 0, wep 0")
+        con("create_unit", "Jan_Talafus1, Hussite Pavise Crossbowmen, num 1, exp 1, arm 0, wep 0")
 
         // the old two-step walk of Jiskra into the Upper Hungarian hills
         con("move_character", "Jan_Jiskra1 225, 414")
         con("move_character", "Jan_Jiskra1 228, 407")
-        con("create_unit", "Jan_Jiskra1, Lesser Knights, num 2, exp 1, arm 0, wep 0")
-        con("create_unit", "Jan_Jiskra1, Hussite Halberdiers, num 2, exp 1, arm 0, wep 0")
-        con("create_unit", "Jan_Jiskra1, Hungarian Mercenary Spearmen, num 2, exp 1, arm 0, wep 0")
-        con("create_unit", "Jan_Jiskra1, Bohemian Flailmen, num 3, exp 1, arm 0, wep 0")
-        con("create_unit", "Jan_Jiskra1, Hussite Pavise Crossbowmen, num 3, exp 1, arm 0, wep 0")
-        con("create_unit", "Jan_Jiskra1, Bohemian Archers, num 2, exp 1, arm 0, wep 0")
-        con("create_unit", "Jan_Jiskra1, carrohus crew1, num 1, exp 1, arm 0, wep 0")
+        // 2026-12-08 trim: token retinue of three units, was a 15-unit second army
+        con("create_unit", "Jan_Jiskra1, Lesser Knights, num 1, exp 1, arm 0, wep 0")
+        con("create_unit", "Jan_Jiskra1, Bohemian Flailmen, num 1, exp 1, arm 0, wep 0")
+        con("create_unit", "Jan_Jiskra1, Hussite Pavise Crossbowmen, num 1, exp 1, arm 0, wep 0")
 
         con("create_unit", "Cremnicia, Mounted Sergeants, num 2, exp 0, arm 0, wep 0")
         con("create_unit", "Cremnicia, Pavise Spearmen, num 2, exp 0, arm 0, wep 0")
@@ -987,25 +1813,24 @@ local BLACK_ARMY_ENTRIES = [
 ]
 
 local function runBlackOp(c, op) {
-    switch (op.op) {
-        case "army":
-            spawnArmy(c, op)
-            break
-        case "unit":
-            if (!::game.runScriptCommand("create_unit", op.args))
-                log("black army: create_unit refused - " + op.args)
-            break
-        case "console":
+    if (op.op == "army") {
+        spawnArmy(c, op)
+    }
+    else if (op.op == "unit") {
+        if (!::game.runScriptCommand("create_unit", op.args))
+            log("black army: create_unit refused - " + op.args)
+    }
+    else if (op.op == "console") {
+        con(op.cmd, op.args)
+    }
+    else if (op.op == "cmd") {
+        if (op.via == "console")
             con(op.cmd, op.args)
-            break
-        case "cmd":
-            if (op.via == "console")
-                con(op.cmd, op.args)
-            else
-                cmd(c, op.cmd, op.args)
-            break
-        default:
-            log("black army: unknown op - " + op.op)
+        else
+            cmd(c, op.cmd, op.args)
+    }
+    else {
+        log("black army: unknown op - " + op.op)
     }
 }
 
@@ -1047,6 +1872,14 @@ local function blackArmyTurn(c, f, turn) {
         if (counter(c, STAGE) != 1) return
         if (counter(c, "BATTLE_OF_KOSOVO") == 0) return
         local ln = localName()
+        if (ln != "ottoman" && ln != "hungary") {
+            // the local hand changed while the popup stood open: abandon the
+            // beat rather than engage it from a third party's perspective
+            cmd(c, "show_ui", "")
+            c.setEventCounter(STAGE, 0)
+            log("kosovo: local hand changed before the message closed, the beat is abandoned")
+            return
+        }
         cmd(c, "engage_armies", ln == "ottoman" ? "Janos_Hunyadi1, Murad_II1" : "Murad_II1, Janos_Hunyadi1")
         c.setEventCounter(STAGE, 2)
         log("kosovo: the armies are engaged")
@@ -1080,9 +1913,14 @@ local function blackArmyTurn(c, f, turn) {
         kosovoWatchdog(c, turn)
         hussiteRising(c, turn)
         jiskraAbsorption(c, turn)
+        cilliWatch(c, turn)
+        cilliRegencyWatch(c, turn)
+        cilliWarlock(c, turn)
+        frankopanWatch(c, f, turn)
         blackArmyTurn(c, f, turn)
         historicDeaths(c, turn)
         crownOffers(c, turn)
+        aiCrownWatch(c, f, turn)
         baronialRebellion(c, f, turn)
         custodyBeats(c, turn)
         stampHungary(c)
@@ -1135,13 +1973,18 @@ if (!(("EX") in getroottable()))
         local st = cw()
         println("hungarian civil war: phase " + st.phase + ", king " + st.king + ", hunyadi " + st.hunyadi
             + ", authority " + st.authority)
+        if (st.cilliRegent) println("  the Cilli regent holds the crown of Hungary")
+        else if (st.cilliWarSeen) println("  the house has fought the Hunyadi regime, the claim stands")
+        if (("frankopanBanate" in st) && st.frankopanBanate)
+            println("  the banate is sworn: the Banate of Croatia (king's authority " + matyasAuthority(c) + ")")
         println("  kosovo stage " + counter(c, STAGE) + " (0 idle, 1 popup, 2 engaged, 3 ransom pending)")
         foreach (a in ASKS) {
             if (counter(c, PENDING + a.key) > 0)
                 println("  pending ask " + a.key + " (" + a.name + "), raised at turn " + counter(c, ASKTURN + a.key))
         }
         foreach (k in ["kosovo", "hussites_hun", "hussites_ai", "baronial", "crown", "crown2",
-                       "death_hunyadi", "death_laszlo", "death_matthias", "jiskra"]) {
+                       "death_hunyadi", "death_laszlo", "death_matthias", "jiskra", "cilli",
+                       "cilli_regency", "frankopans"]) {
             if (counter(c, PREFIX + k) > 0)
                 println("  done: " + k)
         }
@@ -1154,13 +1997,16 @@ if (!(("EX") in getroottable()))
 }
 
 // ---- stubs ---------------------------------------------------------------------------------------
-// The Frankopan banate (agreed design): frankopans start loyal to the Hunyadi
-// regency, keyed to a banate office ancillary; the Kingdom of Croatia unlock is
-// gated on the crown vacancy after 1457 and on beating the Cilli league and Venice.
+// The Frankopan banate (agreed design, partly delivered): the suzerainty question
+// above settles the banate's fate, graded by the king's authority - annexation, the
+// sworn Banate of Croatia, or refusal; what remains is the office layer - frankopans
+// loyal to the Hunyadi regency, keyed to a banate office ancillary - and the Kingdom
+// of Croatia unlock, gated on the crown vacancy after 1457 and on beating the Cilli
+// league and Venice.
 //
 // The Hungarian election (agreed design): extend elective_succession.nut with a
 // hungary method (the diet of 1458) so an AI or player vacancy after the king's
 // death draws Matthias instead of falling to the barons.
 
-println("hungarian civil war: ready (kosovo, ransom, custody, titles, crown, deaths, baronial, hussites, black army, jiskra)")
+println("hungarian civil war: ready (kosovo, ransom, custody, titles, crown, deaths, baronial, hussites, black army, jiskra, cilli, regency, frankopans)")
 
