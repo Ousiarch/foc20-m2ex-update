@@ -172,6 +172,22 @@ strat_model		srb_general
 strat_model		srb_general
 battle_model	srb_captain
 battle_equip	gladius, chainmail shirt helmet and rectangular shield
+;2026-12-13 zeta clone of the serbia group (non-playable Lordship of Zeta)
+faction			zeta
+dictionary		2
+strat_model		srb_general
+strat_model		srb_heir				    	      ; heir
+strat_model		srb_leader					          ; leader
+strat_model		srb_general
+strat_model		srb_general_3_noble_1_Brankovic
+strat_model		srb_general_3_noble_2_Vojinovic
+strat_model		srb_general_3_noble_3_Crnojevic
+strat_model		srb_general_3_noble_4_Jaksic
+strat_model		srb_general 
+strat_model		srb_general
+strat_model		srb_general
+battle_model	srb_captain
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
 
 faction			albania
 dictionary		2
@@ -1110,6 +1126,12 @@ dictionary		2
 strat_model		srb_captain
 battle_model	srb_captain
 battle_equip	gladius, chainmail shirt helmet and rectangular shield
+;2026-12-13 zeta clone of the serbia group (non-playable Lordship of Zeta)
+faction			zeta
+dictionary		2
+strat_model		srb_captain
+battle_model	srb_captain
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
 
 faction			albania
 dictionary		2
@@ -1513,6 +1535,10 @@ strat_model		machiavello_spy
 faction			serbia
 dictionary		2
 strat_model		euro_spy
+;2026-12-13 zeta clone of the serbia group (non-playable Lordship of Zeta)
+faction			zeta
+dictionary		2
+strat_model		euro_spy
 
 faction			albania
 dictionary		2
@@ -1796,6 +1822,10 @@ dictionary		15
 strat_model		machiavello_assassin
 
 faction			serbia
+dictionary		2
+strat_model		euro_assassin
+;2026-12-13 zeta clone of the serbia group (non-playable Lordship of Zeta)
+faction			zeta
 dictionary		2
 strat_model		euro_assassin
 
@@ -2082,6 +2112,10 @@ strat_model		italian_ambassador
 faction			serbia
 dictionary		2
 strat_model		blg_diplomat
+;2026-12-13 zeta clone of the serbia group (non-playable Lordship of Zeta)
+faction			zeta
+dictionary		2
+strat_model		blg_diplomat
 
 faction			albania
 dictionary		2
@@ -2365,6 +2399,10 @@ dictionary		15
 strat_model		macedon_admiral
 
 faction			serbia
+dictionary		2
+strat_model		macedon_admiral
+;2026-12-13 zeta clone of the serbia group (non-playable Lordship of Zeta)
+faction			zeta
 dictionary		2
 strat_model		macedon_admiral
 
@@ -2699,6 +2737,17 @@ strat_model		oim2_spainish_princess
 strat_model		oim2_spainish_princess
 
 faction			serbia
+dictionary		2
+strat_model		euro_princess
+strat_model		euro_princess
+strat_model		euro_princess
+strat_model		euro_princess
+strat_model		euro_princess
+strat_model		euro_princess
+strat_model		euro_princess
+strat_model		euro_princess
+;2026-12-13 zeta clone of the serbia group (non-playable Lordship of Zeta)
+faction			zeta
 dictionary		2
 strat_model		euro_princess
 strat_model		euro_princess
@@ -3403,6 +3452,10 @@ strat_model		machiavello_merchant
 faction			serbia
 dictionary		2
 strat_model		rus_merchant
+;2026-12-13 zeta clone of the serbia group (non-playable Lordship of Zeta)
+faction			zeta
+dictionary		2
+strat_model		rus_merchant
 
 faction			albania
 dictionary		2
@@ -3691,6 +3744,14 @@ strat_model		machiavello_vescovo					; medium level priest
 strat_model		machiavello_cardinale					; advanced priest
 
 faction			serbia
+dictionary		2
+strat_model		byz_priest_1_presbyter					; lvl 0
+strat_model		byz_priest_2_bishop					; lvl 1
+strat_model		byz_priest_3_archbishop					; lvl 2
+strat_model		byz_priest_4_metropolitan				; lvl 3
+strat_model		byz_priest_5_patriarch					; lvl 4
+;2026-12-13 zeta clone of the serbia group (non-playable Lordship of Zeta)
+faction			zeta
 dictionary		2
 strat_model		byz_priest_1_presbyter					; lvl 0
 strat_model		byz_priest_2_bishop					; lvl 1

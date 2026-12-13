@@ -977,17 +977,18 @@ unit				Condotta Handgunners
 unit				Italian Spear Militia
 unit				Italian Spear Militia
 
+;2026-12-11 generic north italian roster per Paul (was Excusati Guard veneto mix; 1696 duplicate deleted)
 rebel_type			Signoria_of_Vicenza_Rebels
 category			peasant_revolt
 chance				3
 description			Signoria_of_Vicenza_Rebels
-unit				Excusati Guard
 unit				Condottieri Heavy Cavalry
+unit				Italian Mounted Crossbowmen
+unit				Condotta Pikemen
 unit				Italian Pavise Spearmen
-unit				Ronconieri Militia
+unit				Provisionati Ronconieri
 unit				Italian Crossbow Militia
 unit				Condotta Handgunners
-unit				Italian Spear Militia
 unit				Italian Spear Militia
 
 rebel_type			Commune_of_Verona_Rebels
@@ -1684,19 +1685,6 @@ rebel_type			Duchy_of_Milan_Rebels
 category			peasant_revolt
 chance				3
 description			Duchy_of_Milan_Rebels
-unit				Late Famiglia Ducale
-unit				Condottieri Heavy Cavalry
-unit				Italian Pavise Spearmen
-unit				Ronconieri Milanesi
-unit				Italian Crossbow Militia
-unit				Condotta Handgunners
-unit				Italian Spear Militia
-unit				Italian Spear Militia
-
-rebel_type			Signoria_of_Vicenza_Rebels
-category			peasant_revolt
-chance				3
-description			Signoria_of_Vicenza_Rebels
 unit				Late Famiglia Ducale
 unit				Condottieri Heavy Cavalry
 unit				Italian Pavise Spearmen

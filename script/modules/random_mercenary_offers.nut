@@ -56,11 +56,20 @@ const PENDING = "rmo_pending_"      // offer standing, saved with the campaign
 const POPUPS_OFF = "scripted_events_disabled"
 const GATE = "mercenary_companies"  // the roller-fed counter the gates read
 
+// 2026-12-12 camp interface (Paul): the neighbourhood bands - French, Turk, Vlach, Albanian,
+// Hajduk, Serbian - muster through the mercenary camps now (EDB pools + mercenary_camps.nut
+// offering the buildings); their popups are retired here. The far-travelling Russian and
+// Tatar bands keep roaming, with the Hospitaller companies, the Imperial musters and Orban's
+// guns. A pending offer from an older save still resolves: only the offer side is switched off.
+// 2026-12-12 the band entries above (french/turk/vlach/albanian/hajduk/serbian) are tagged
+// retired = true in ENTRIES - no key prefix list is kept.
+
 // ---- the offers ----------------------------------------------------------------------
 
 local ENTRIES = [
     {
         key = "he_french_mercenaries_offer_switzerland",
+        retired = true,
         kind = "faction",            // faction | charturn | localpre
         faction = "switzerland",
         turn = null,
@@ -97,6 +106,7 @@ local ENTRIES = [
     },
     {
         key = "he_french_mercenaries_offer_wurttemberg",
+        retired = true,
         kind = "faction",            // faction | charturn | localpre
         faction = "wurttemberg",
         turn = null,
@@ -133,6 +143,7 @@ local ENTRIES = [
     },
     {
         key = "he_french_mercenaries_offer_bavaria",
+        retired = true,
         kind = "faction",            // faction | charturn | localpre
         faction = "bavaria",
         turn = null,
@@ -169,6 +180,7 @@ local ENTRIES = [
     },
     {
         key = "he_french_mercenaries_offer_austria",
+        retired = true,
         kind = "faction",            // faction | charturn | localpre
         faction = "austria",
         turn = null,
@@ -205,6 +217,7 @@ local ENTRIES = [
     },
     {
         key = "he_french_mercenaries_offer_genoa",
+        retired = true,
         kind = "faction",            // faction | charturn | localpre
         faction = "genoa",
         turn = null,
@@ -565,6 +578,7 @@ local ENTRIES = [
     },
     {
         key = "he_albanian_mercenaries_offer_byzantium",
+        retired = true,
         kind = "faction",            // faction | charturn | localpre
         faction = "byzantium",
         turn = null,
@@ -601,6 +615,7 @@ local ENTRIES = [
     },
     {
         key = "he_albanian_mercenaries_offer_ottoman",
+        retired = true,
         kind = "faction",            // faction | charturn | localpre
         faction = "ottoman",
         turn = null,
@@ -637,6 +652,7 @@ local ENTRIES = [
     },
     {
         key = "he_albanian_mercenaries_offer_epirus",
+        retired = true,
         kind = "faction",            // faction | charturn | localpre
         faction = "epirus",
         turn = null,
@@ -673,6 +689,7 @@ local ENTRIES = [
     },
     {
         key = "he_albanian_mercenaries_offer_trinacria",
+        retired = true,
         kind = "faction",            // faction | charturn | localpre
         faction = "trinacria",
         turn = null,
@@ -709,6 +726,7 @@ local ENTRIES = [
     },
     {
         key = "he_albanian_mercenaries_offer_ragusa",
+        retired = true,
         kind = "faction",            // faction | charturn | localpre
         faction = "ragusa",
         turn = null,
@@ -745,6 +763,7 @@ local ENTRIES = [
     },
     {
         key = "he_albanian_mercenaries_offer_serbia",
+        retired = true,
         kind = "faction",            // faction | charturn | localpre
         faction = "serbia",
         turn = null,
@@ -781,6 +800,7 @@ local ENTRIES = [
     },
     {
         key = "he_albanian_mercenaries_offer_venice",
+        retired = true,
         kind = "faction",            // faction | charturn | localpre
         faction = "venice",
         turn = null,
@@ -817,6 +837,7 @@ local ENTRIES = [
     },
     {
         key = "he_turk_mercenaries_offer_byzantium",
+        retired = true,
         kind = "faction",            // faction | charturn | localpre
         faction = "byzantium",
         turn = null,
@@ -852,6 +873,7 @@ local ENTRIES = [
     },
     {
         key = "he_turk_mercenaries_offer_serbia",
+        retired = true,
         kind = "faction",            // faction | charturn | localpre
         faction = "serbia",
         turn = null,
@@ -887,6 +909,7 @@ local ENTRIES = [
     },
     {
         key = "he_turk_mercenaries_offer_bosnia",
+        retired = true,
         kind = "faction",            // faction | charturn | localpre
         faction = "bosnia",
         turn = null,
@@ -922,6 +945,7 @@ local ENTRIES = [
     },
     {
         key = "he_turk_mercenaries_offer_ragusa",
+        retired = true,
         kind = "faction",            // faction | charturn | localpre
         faction = "ragusa",
         turn = null,
@@ -957,6 +981,7 @@ local ENTRIES = [
     },
     {
         key = "he_turk_mercenaries_offer_epirus",
+        retired = true,
         kind = "faction",            // faction | charturn | localpre
         faction = "epirus",
         turn = null,
@@ -992,6 +1017,7 @@ local ENTRIES = [
     },
     {
         key = "he_turk_mercenaries_offer_wallachia",
+        retired = true,
         kind = "faction",            // faction | charturn | localpre
         faction = "wallachia",
         turn = null,
@@ -1027,6 +1053,7 @@ local ENTRIES = [
     },
     {
         key = "he_turk_mercenaries_offer_moldova",
+        retired = true,
         kind = "faction",            // faction | charturn | localpre
         faction = "moldova",
         turn = null,
@@ -1062,6 +1089,7 @@ local ENTRIES = [
     },
     {
         key = "he_turk_mercenaries_offer_tatars",
+        retired = true,
         kind = "faction",            // faction | charturn | localpre
         faction = "tatars",
         turn = null,
@@ -1272,6 +1300,7 @@ local ENTRIES = [
     },
     {
         key = "he_hajduk_mercenaries_offer_wallachia",
+        retired = true,
         kind = "faction",            // faction | charturn | localpre
         faction = "wallachia",
         turn = null,
@@ -1307,6 +1336,7 @@ local ENTRIES = [
     },
     {
         key = "he_hajduk_mercenaries_offer_moldova",
+        retired = true,
         kind = "faction",            // faction | charturn | localpre
         faction = "moldova",
         turn = null,
@@ -1342,6 +1372,7 @@ local ENTRIES = [
     },
     {
         key = "he_hajduk_mercenaries_offer_albania",
+        retired = true,
         kind = "faction",            // faction | charturn | localpre
         faction = "albania",
         turn = null,
@@ -1377,6 +1408,7 @@ local ENTRIES = [
     },
     {
         key = "he_hajduk_mercenaries_offer_serbia",
+        retired = true,
         kind = "faction",            // faction | charturn | localpre
         faction = "serbia",
         turn = null,
@@ -1412,6 +1444,7 @@ local ENTRIES = [
     },
     {
         key = "he_hajduk_mercenaries_offer_bosnia",
+        retired = true,
         kind = "faction",            // faction | charturn | localpre
         faction = "bosnia",
         turn = null,
@@ -1447,6 +1480,7 @@ local ENTRIES = [
     },
     {
         key = "he_hajduk_mercenaries_offer_hungary",
+        retired = true,
         kind = "faction",            // faction | charturn | localpre
         faction = "hungary",
         turn = null,
@@ -1482,6 +1516,7 @@ local ENTRIES = [
     },
     {
         key = "he_vlach_mercenaries_offer_poland",
+        retired = true,
         kind = "faction",            // faction | charturn | localpre
         faction = "poland",
         turn = null,
@@ -1517,6 +1552,7 @@ local ENTRIES = [
     },
     {
         key = "he_vlach_mercenaries_offer_genoa",
+        retired = true,
         kind = "faction",            // faction | charturn | localpre
         faction = "genoa",
         turn = null,
@@ -1552,6 +1588,7 @@ local ENTRIES = [
     },
     {
         key = "he_vlach_mercenaries_offer_tatars",
+        retired = true,
         kind = "faction",            // faction | charturn | localpre
         faction = "tatars",
         turn = null,
@@ -1587,6 +1624,7 @@ local ENTRIES = [
     },
     {
         key = "he_vlach_mercenaries_offer_hungary",
+        retired = true,
         kind = "faction",            // faction | charturn | localpre
         faction = "hungary",
         turn = null,
@@ -1622,6 +1660,7 @@ local ENTRIES = [
     },
     {
         key = "he_vlach_mercenaries_offer_serbia",
+        retired = true,
         kind = "faction",            // faction | charturn | localpre
         faction = "serbia",
         turn = null,
@@ -1657,6 +1696,7 @@ local ENTRIES = [
     },
     {
         key = "he_vlach_mercenaries_offer_ottoman",
+        retired = true,
         kind = "faction",            // faction | charturn | localpre
         faction = "ottoman",
         turn = null,
@@ -1692,6 +1732,7 @@ local ENTRIES = [
     },
     {
         key = "he_vlach_mercenaries_offer_byzantium",
+        retired = true,
         kind = "faction",            // faction | charturn | localpre
         faction = "byzantium",
         turn = null,
@@ -1902,6 +1943,7 @@ local ENTRIES = [
     },
     {
         key = "serbian_mercs_offer_poland",
+        retired = true,
         kind = "faction",            // faction | charturn | localpre
         faction = "poland",
         turn = null,
@@ -1937,6 +1979,7 @@ local ENTRIES = [
     },
     {
         key = "serbian_mercs_offer_hungary",
+        retired = true,
         kind = "faction",            // faction | charturn | localpre
         faction = "hungary",
         turn = null,
@@ -1972,6 +2015,7 @@ local ENTRIES = [
     },
     {
         key = "serbian_mercs_offer_bosnia",
+        retired = true,
         kind = "faction",            // faction | charturn | localpre
         faction = "bosnia",
         turn = null,
@@ -2007,6 +2051,7 @@ local ENTRIES = [
     },
     {
         key = "serbian_mercs_offer_byzantium",
+        retired = true,
         kind = "faction",            // faction | charturn | localpre
         faction = "byzantium",
         turn = null,
@@ -2042,6 +2087,7 @@ local ENTRIES = [
     },
     {
         key = "serbian_mercs_offer_ragusa",
+        retired = true,
         kind = "faction",            // faction | charturn | localpre
         faction = "ragusa",
         turn = null,
@@ -2077,6 +2123,7 @@ local ENTRIES = [
     },
     {
         key = "serbian_mercs_offer_albania",
+        retired = true,
         kind = "faction",            // faction | charturn | localpre
         faction = "albania",
         turn = null,
@@ -2112,6 +2159,7 @@ local ENTRIES = [
     },
     {
         key = "serbian_mercs_offer_wallachia",
+        retired = true,
         kind = "faction",            // faction | charturn | localpre
         faction = "wallachia",
         turn = null,
@@ -2147,6 +2195,7 @@ local ENTRIES = [
     },
     {
         key = "serbian_mercs_offer_moldova",
+        retired = true,
         kind = "faction",            // faction | charturn | localpre
         faction = "moldova",
         turn = null,
@@ -2182,6 +2231,7 @@ local ENTRIES = [
     },
     {
         key = "serbian_mercs_offer_ottoman",
+        retired = true,
         kind = "faction",            // faction | charturn | localpre
         faction = "ottoman",
         turn = null,
@@ -2223,7 +2273,7 @@ local ENTRIES = [
         turnMax = null,
         conds = null,
         gateValue = null,
-        event = { name = "ORBAN_OFFER", title = "Orban Offer", body = "A mercenary company offers its services to ottoman. The price of the contract is 5000 florins.", factions = ["ottoman"] },
+        event = { name = "ORBAN_OFFER", title = "Urban the Master Gun-Founder", body = "Urban of Brassov, a master of bronze from Transylvania, offers the Sultan his services: he will cast the greatest bombard the world has ever seen, and forge the guns to breach the Theodosian walls. The price of the contract is 5000 florins.", factions = ["ottoman"] },
         resets = false,
         accept = [
             { op = "console", cmd = "add_money", args = "-5000" },
@@ -2749,6 +2799,17 @@ local function guardsHold(c, e) {
 }
 
 local function tryOffer(c, e) {
+    // 2026-12-12 retired: the neighbourhood bands come through the mercenary camps now.
+    // The retired entries are tagged retired = true in ENTRIES: M2EX Squirrel has no
+    // string.find (2026-12-12 log: "the index 'find' does not exist"), so the old
+    // key prefix match had to go. GOTCHA (2026-12-12 evening, log: "the index 'retired'
+    // (type='string') does not exist"): Squirrel THROWS on a missing table index (unlike
+    // Lua's nil), and only the 42 retired entries carry the field - the bare e.retired
+    // killed every FactionTurnStart/CharacterTurnStart pass on the first live entry
+    // (the roaming Russian/Tatar bands, the Hospitallers, the Imperial musters, Orban).
+    // Test the index first, never read a maybe-missing field.
+    if ("retired" in e && e.retired == true)
+        return
     if (counter(c, DONE + e.key) > 0) return
     if (counter(c, PENDING + e.key) > 0) return
     if (!guardsHold(c, e)) {
@@ -2817,6 +2878,48 @@ local function tryOffer(c, e) {
     }
     catch (err) {
         log("FAILED (PreFactionTurnStart) - " + err)
+    }
+})
+
+// 2026-12-12 (Paul): the great guns must reach an AI Mehmed as well - the monitor above is
+// FactionIsLocal, so an AI ottoman never saw the offer. Same turn-16 schedule, auto-accepted:
+// an AI cannot answer popups, so the contract is simply signed. add_money must name the
+// faction - the factionless form bills the local player - and the camera ops are skipped.
+::events.on("PreFactionTurnStart", function(ev) {
+    try {
+        local f = ev.faction
+        if (f == null || !f.valid) return
+        if (f.id == ::game.localFactionId()) return
+        if (!condHolds("I_IsFactionAIControlled " + f.name)) return
+        local c = ::game.campaign()
+        if (c == null || c.turnNumber < 0) return
+        foreach (e in ENTRIES) {
+            if (e.kind != "localpre") continue
+            if (e.faction != f.name) continue
+            if (c.turnNumber != e.turn) continue
+            if (counter(c, DONE + e.key) > 0) continue
+            // a pre-move save: the popup already showed to a human - the offer is done
+            if (counter(c, e.event.name) > 0) {
+                c.setEventCounter(DONE + e.key, 1)
+                continue
+            }
+            if (counter(c, POPUPS_OFF) > 0) {
+                c.setEventCounter(DONE + e.key, 1)
+                continue
+            }
+            c.setEventCounter(DONE + e.key, 1)
+            foreach (op in e.accept) {
+                if (op.op == "camera") continue
+                if (op.op == "console" && op.cmd == "add_money")
+                    ::game.runConsoleCommand(op.cmd, e.faction + ", " + op.args)
+                else
+                    runOp(c, op)
+            }
+            log(e.key + ": auto-accepted for the AI " + f.name + " (turn " + c.turnNumber + ")")
+        }
+    }
+    catch (err) {
+        log("FAILED (PreFactionTurnStart AI offers) - " + err)
     }
 })
 

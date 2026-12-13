@@ -48,9 +48,13 @@ local CT = ::Enum.CharacterType
 local MSL = ::Enum.MissionSuccessLevel
 
 // descr_sm_resources.txt type order (0-based), verified against guild_system's TRADE_SEEDS
+// 2026-12-11 wool fold: wool (12) stays defined in descr_sm_resources for index stability, all its
+// descr_strat nodes are now sheep (48); the wool factor targets sheep. Sheep's insertion at 48
+// shifted every later type +1: dates 50, paper 52, cotton 59, sugar 60, alum 61. silk = 4 added
+// (pre-existing omission, the silk factor could never pick a target).
 local RES = {
-    gold = 0, silver = 1, iron = 2, textiles = 11, wool = 12, salt = 19, slaves = 24,
-    glass = 25, tin = 45, dates = 49, paper = 51, cotton = 58, sugar = 59, alum = 60,
+    gold = 0, silver = 1, iron = 2, silk = 4, textiles = 11, sheep = 48, salt = 19, slaves = 24,
+    glass = 25, tin = 45, dates = 50, paper = 52, cotton = 59, sugar = 60, alum = 61,
 }
 
 // ---- base helpers (the house idioms: epirus_fate, turcoman_hegemony) ------------------------------
@@ -373,7 +377,7 @@ local MISSIONS = [
         "The silk is flowing",
         "A factor of the guild stands in the silk country and the first bales are moving west. The looms of " +
             "Lombardy will not stand empty this season, and the guild remembers who filled them."),
-    factor("wool", "FACTOR_WOOL", "guild_wool", "wool_guild", RES.wool, 2000, 40,
+    factor("wool", "FACTOR_WOOL", "guild_wool", "wool_guild", RES.sheep, 2000, 40,
         "The sacks of the wool road",
         "The looms of the cloth towns drink fleeces by the thousand sack, and the buyers abroad pay silver for " +
             "the finished bolt. Send a factor of the wool guild to ",

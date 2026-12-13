@@ -27,6 +27,13 @@
 // ships in every culture folder (the only Rhodes-themed eventpic in the mod).
 // Everything is logged with the "guild_missions:" prefix and nothing a single
 // API call can break is allowed to stop a turn.
+//
+// 2026-12-12 THE ANNALS. Every MissionFinished of the local faction is recorded (mission
+// name, outcome) into a persistent annals, and the guild icon on the faction summary scroll
+// (ui/missions_icon.nut, the ::uiTools mechanism) shows the ongoing mission count, the
+// standing Rhodes ask and the recent outcomes, with an unread badge. Native random missions
+// are offered to the human only, so all of this is local-faction business; the icon is not
+// vicinity-gated the way the Turkoman ledger is.
 
 const LOG = true
 const RHODES = "rhodes"
@@ -97,6 +104,58 @@ local function rhodes() {
     catch (_e) {}
     return (f != null && f.valid) ? f : null
 }
+
+// ---- the annals (2026-12-12) ----------------------------------------------------------------------
+
+local persistent = require("game.persistent")
+const ANNALS_CAP = 30
+
+local function gstate() {
+    if (!("guildAnnals" in persistent)) {
+        persistent.guildAnnals <- { entries = [], unread = 0 }
+        println("guild_missions: annals opened")
+    }
+    return persistent.guildAnnals
+}
+
+local function successLabel(level) {
+    try {
+        local E = ::Enum.MissionSuccessLevel
+        if (level == E.highlySuccessful) return "highly successful"
+        if (level == E.notSuccessful) return "failed"
+        if (level == E.partlySuccessful) return "partly successful"
+        if (level == E.slightlySuccessful) return "slightly successful"
+    }
+    catch (_e) {}
+    return "settled"
+}
+
+::events.on("MissionFinished", function(ev) {
+    try {
+        local c = ::game.campaign()
+        if (c == null || c.turnNumber < 0) return
+        local f = null
+        try { f = ev.faction } catch (_e) {}
+        if (f == null || !f.valid || f.id != ::game.localFactionId()) return
+        local md = null
+        try { md = ev.missionDetails } catch (_e) {}
+        local name = ""
+        if (md != null) {
+            try { name = md.missionName } catch (_e) {}
+        }
+        local level = -1
+        try { level = ev.missionSuccessLevel } catch (_e) {}
+        local st = gstate()
+        st.entries.append({ turn = c.turnNumber, name = (name != "" ? name : "a mission"), level = successLabel(level) })
+        while (st.entries.len() > ANNALS_CAP)
+            st.entries.remove(0)
+        st.unread = st.unread + 1
+        println("guild_missions: mission finished - " + name + " (" + successLabel(level) + ")")
+    }
+    catch (err) {
+        println("guild_missions: MissionFinished FAILED - " + err)
+    }
+})
 
 // The sale: Malta passes to the Order and the Order pays, in the same breath.
 // The caller has checked the ground; the pay is still capped at what the Order
@@ -246,6 +305,92 @@ if (!("EX" in getroottable()))
         }
         println("guild_missions: ask state reset")
     }
+}
+
+// ---- the guild icon (2026-12-12) -------------------------------------------------------------------
+//
+// ::uiTools (ui/tools.nut) calls frame() every frame; null hides icon and panel. The icon
+// sits on the faction summary scroll, left of the Turkoman ledger seal, and shows the
+// ongoing mission count, the standing Rhodes ask and the recent outcomes, newest first.
+// The engine exposes missionCount only - the NAMES of ongoing missions need the prepared
+// engine accessor (SqFaction mission reader) before the panel can list them.
+
+const MISSIONS_SCROLL = "faction_summary_scroll"
+const MISSIONS_PAGE = 4
+
+local function seasonLabel(turn) {
+    local seasons = ["summer", "autumn", "winter", "spring"]
+    return seasons[turn % 4] + " " + (1448 + turn / 4)
+}
+
+local MissionsCtl = {
+    open = false
+    page = 0        // 0 = the newest outcomes
+
+    function frame() {
+        local c = null
+        try { c = ::game.campaign() } catch (_e) {}
+        if (c == null || c.turnNumber < 0) return null
+        local scroll = null
+        try {
+            local e = ::ui.element(MISSIONS_SCROLL)
+            if (e != null && e.valid) scroll = e
+        }
+        catch (_e) {}
+        if (scroll == null) return null
+        local st = gstate()
+        local player = null
+        try { player = c.factionById(::game.localFactionId()) } catch (_e) {}
+        local ongoing = 0
+        if (player != null && player.valid) {
+            try { ongoing = player.missionCount } catch (_e) {}
+        }
+        local askPending = counter(c, PREFIX + "askturn") > 0
+        local n = st.entries.len()
+        local pages = n == 0 ? 1 : (n + MISSIONS_PAGE - 1) / MISSIONS_PAGE
+        if (this.page >= pages) this.page = pages - 1
+        if (this.page < 0) this.page = 0
+        local from = n - 1 - this.page * MISSIONS_PAGE
+        local entries = []
+        for (local i = from; i > from - MISSIONS_PAGE && i >= 0; i--)
+            entries.append({ label = seasonLabel(st.entries[i].turn), title = st.entries[i].name,
+                            body = "The mission was " + st.entries[i].level + "." })
+        return {
+            key = (this.open ? "open" : "shut") + "|" + st.unread + "|" + n + "|" + this.page +
+                  "|" + ongoing + "|" + (askPending ? 1 : 0) +
+                  "|" + scroll.screenX + "," + scroll.screenY + "," + scroll.screenWidth + "," + scroll.screenHeight,
+            sx = scroll.screenX, sy = scroll.screenY, sw = scroll.screenWidth, sh = scroll.screenHeight,
+            unread = st.unread,
+            open = this.open,
+            page = this.page, pages = pages,
+            ongoing = ongoing,
+            askPending = askPending,
+            reward = REWARD,
+            entries = entries
+        }
+    }
+
+    function toggle() {
+        this.open = !this.open
+        this.page = 0
+        if (this.open)
+            gstate().unread = 0
+    }
+
+    function turnPage(d) {
+        this.page = this.page + d
+    }
+}
+
+if (!("uiTools" in getroottable()))
+    ::uiTools <- {}
+::uiTools.guildMissions <- { module = "ui.missions_icon", ctl = MissionsCtl }
+
+try {
+    require("game.ui").hud.keepScene(true)
+}
+catch (e) {
+    println("guild_missions: the ui scene could not be kept - " + e)
 }
 
 println("guild_missions: module ready (rhodes donation as a yes/no ask; native missions in descr_missions.txt)")

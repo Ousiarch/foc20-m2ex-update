@@ -1,12 +1,12 @@
 music_type slavonic
 
 	regions Krupa_Region Knin_Region Ston_Region Blagaj_Region Jajce_Region
-	regions Doboj_Region Srebrenik_Region Bobovac_Region Skadar_Region
+	regions Doboj_Region Srebrenik_Region Bobovac_Region Skadar_Region Antivari_Region
 	regions Uzice_Region Ras_Region Prizren_Region Novo_Brdo_Region Nis_Region
 	regions Skopje_Region Ohrid_Region
 	regions Smederovo_Region Bdin_Region Sredets_Region Plovdiv_Region
 	regions Nikopol_Region Tarnovo_Region Drastar_Region
-	regions Varna_Region Nesebar_Region Cetinje_Region
+	regions Varna_Region Nesebar_Region Cetinje_Region Podgorica_Region
 	regions Konstanta_Region Kalliakra_Region Shumen_Region
 	regions Velbazhd_Region Harsova_Region Ormenio_Region Monastir_Region Stip_Region 
 	regions Giannitsa_Region Komotini_Region Ruse_Region Nevrokop_Region Dyrama_Region Pirot_Region 
@@ -39,7 +39,7 @@ music_type hungarian
 	regions Cremnicia_Region Zagreb_Region Nandorfehervar_Region Buda_Region Pest_Region
 	regions Pozsony_Region Sopron_Region Pecs_Region Ujlak_Region Temesvar_Region Szeged_Region
 	regions Varad_Region Debrecen_Region Kassa_Region Beszterce_Region Gyulafehervar_Region
-	regions Krakow_Region Lwow_Region Krzemieniec_Region Kyiv_Region Cherkasy_Region Pilzno_Region
+	regions Krakow_Region Lwow_Region Krzemieniec_Region Zhytomyr_Region Kyiv_Region Bila_Tserkva_Region Pereyaslav_Region Cherkasy_Region Zvenyhorodka_Region Pilzno_Region
 	regions Duvno_Region Trebinje_Region Trsat_Region Mitterburg_Region Gorz_Region Bihac_Region
 	regions Ratibor_Region Oswiecim_Region Cieszyn_Region Przemysl_Region Sandomierz_Region Nysa_Region Hradec_Kralove_Region Kutna_Hora_Region
 	regions Nowy_Targ_Region Biecz_Region Platamon_Region Trentsen_Region Lepanto_Region 
@@ -54,10 +54,10 @@ music_type hungarian
 
 music_type romanian
 
-	regions Fagaras_Region Kronstadt_Region Targu_Jiu_Region Craiova_Region Arges_Region
-	regions Targoviste_Region Bucuresti_Region Braila_Region Chilia_Region Cetatea_Alba_Region
-	regions Iasi_Region Targu_Neamt_Region Suceava_Region Hotin_Region
-	regions Halicz_Region Kamianets_Region Bacau_Region Bratzlav_Region Giurgiu_Region Turnu_Region
+	regions Sibiu_Region Fogaras_Region Kronstadt_Region Targu_Jiu_Region Craiova_Region Arges_Region
+	regions Targoviste_Region Bucuresti_Region Braila_Region Chilia_Region Cetatea_Alba_Region Tighina_Region
+	regions Iasi_Region Orhei_Region Targu_Neamt_Region Suceava_Region Tetina_Region Hotin_Region Soroca_Region
+	regions Halicz_Region Kolomyia_Region Kamianets_Region Bacau_Region Craciuna_Region Bratzlav_Region Giurgiu_Region Turnu_Region
 
 	factions wallachia moldova
 
@@ -74,7 +74,7 @@ music_type italian
 	regions Cagliari_Region Bonifacio_Region Sassari_Region Piombino_Region Oristano_Region Grosetto_Region Elba_Region
 	regions Reggio_Region Ascoli_Region Forli_Region
 	regions Bastia_Region Corte_Region Gallura_Region Catania_Region Malta_Region Caltanissetta_Region Menorca_Region
-	regions Krk_Region Hvar_Region Korcula_Region Makarska_Region Cres_Region Trieste_Region
+	regions Krk_Region Hvar_Region Makarska_Region Cres_Region Trieste_Region
 	regions Viterbo_Region Volterra_Region Gaeta_Region Lecce_Region Crotone_Region 
 	regions Benevento_Region Pescara_Region Termoli_Region Campobasso_Region Camerino_Region
 	regions Castello_Caetani_Region Otranto_Region Terni_Region

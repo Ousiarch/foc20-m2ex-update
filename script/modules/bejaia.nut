@@ -46,6 +46,11 @@ const BJ_GIVE_UP_TURN = 12                // 1451: no more maintain re-orders af
 const BJ_DEATH_TURN = 16                  // 1448 + 4 years = 1452, the betrayal
 const POPUPS_OFF = "scripted_events_disabled"
 
+// 2026-12-12 Paul's ruling on who hears scripted news: "keep it regional." The named audience of
+// each popup below stays as it was; a LOCAL faction outside it is added only when it is one of
+// these Maghrebin powers around the Hafsid world (Tunis's own tributaries and neighbours).
+const MAGHREB_SPHERE = ["touggourt", "dabbab", "dhawwawuda", "awlad_sulaym", "banu_uqba"]
+
 // ---- helpers --------------------------------------------------------------------------------------
 
 local function log(msg) {
@@ -69,8 +74,9 @@ local function cmd(c, name, args) {
     return false
 }
 
-// popup to the named factions plus the local player, honoring the kill switch; the counter is
-// set either way, as historical_spawns.nut does
+// popup to the named factions plus the local player when it is a regional power (2026-12-12
+// ruling, see MAGHREB_SPHERE), honoring the kill switch; the counter is set either way, as
+// historical_spawns.nut does
 local function popup(c, name, title, body, factionNames) {
     local ids = []
     foreach (n in factionNames) {
@@ -83,8 +89,16 @@ local function popup(c, name, title, body, factionNames) {
     foreach (i in ids)
         if (i == lf)
             seen = true
-    if (!seen && lf >= 0)
-        ids.append(lf)
+    if (!seen && lf >= 0) {
+        local me = null
+        try { me = c.factionById(lf) } catch (_e) {}
+        if (me != null && me.valid)
+            foreach (n in MAGHREB_SPHERE)
+                if (n == me.name) {
+                    ids.append(lf)
+                    break
+                }
+    }
     if (counter(c, POPUPS_OFF) > 0 || ids.len() == 0) {
         c.setEventCounter(name, 1)
         return

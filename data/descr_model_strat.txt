@@ -450,6 +450,7 @@ skeleton 			strat_named_with_army
 scale 				0.7
 indiv_range 		40
 texture 			serbia, models_strat/Agents/serbia/textures/srb_general_5_leader.tga
+texture 			zeta, models_strat/Agents/serbia/textures/srb_general_5_leader.tga
 texture 			albania, models_strat/Agents/serbia/textures/srb_general_5_leader.tga
 model_flexi_m 			models_strat/Agents/serbia/srb_general_5_leader.CAS, max
 shadow_model_flexi 		models_strat/shadow_sword.CAS, max
@@ -459,6 +460,7 @@ skeleton			strat_named_with_army
 scale				0.7
 indiv_range			40
 texture				serbia, models_strat/Agents/serbia/textures/srb_general_3_noble.tga
+texture				zeta, models_strat/Agents/serbia/textures/srb_general_3_noble.tga
 texture				albania, models_strat/Agents/serbia/textures/srb_general_3_noble.tga
 texture				slave, models_strat/Agents/serbia/textures/shadow_srb_general_3_noble.tga
 model_flexi_m			models_strat/Agents/serbia/srb_general_3_noble.cas, max
@@ -469,6 +471,7 @@ skeleton			strat_named_with_army
 scale				0.7
 indiv_range			40
 texture				serbia, models_strat/Agents/serbia/textures/srb_general_3_noble_1_Brankovic.tga
+texture				zeta, models_strat/Agents/serbia/textures/srb_general_3_noble_1_Brankovic.tga
 texture				albania, models_strat/Agents/serbia/textures/srb_general_3_noble_1_Brankovic.tga
 texture				slave, models_strat/Agents/serbia/textures/srb_general_3_noble_1_Brankovic.tga
 model_flexi_m			models_strat/Agents/serbia/srb_general_3_noble.cas, max
@@ -479,6 +482,7 @@ skeleton			strat_named_with_army
 scale				0.7
 indiv_range			40
 texture				serbia, models_strat/Agents/serbia/textures/srb_general_3_noble_2_Vojinovic.tga
+texture				zeta, models_strat/Agents/serbia/textures/srb_general_3_noble_2_Vojinovic.tga
 texture				albania, models_strat/Agents/serbia/textures/srb_general_3_noble_2_Vojinovic.tga
 texture				slave, models_strat/Agents/serbia/textures/srb_general_3_noble_2_Vojinovic.tga
 model_flexi_m			models_strat/Agents/serbia/srb_general_3_noble.cas, max
@@ -489,6 +493,7 @@ skeleton			strat_named_with_army
 scale				0.7
 indiv_range			40
 texture				serbia, models_strat/Agents/serbia/textures/srb_general_3_noble_3_Crnojevic.tga
+texture				zeta, models_strat/Agents/serbia/textures/srb_general_3_noble_3_Crnojevic.tga
 texture				albania, models_strat/Agents/serbia/textures/srb_general_3_noble_3_Crnojevic.tga
 texture				slave, models_strat/Agents/serbia/textures/srb_general_3_noble_3_Crnojevic.tga
 model_flexi_m			models_strat/Agents/serbia/srb_general_3_noble.cas, max
@@ -499,6 +504,7 @@ skeleton			strat_named_with_army
 scale				0.7
 indiv_range			40
 texture				serbia, models_strat/Agents/serbia/textures/srb_general_3_noble_4_Jaksic.tga
+texture				zeta, models_strat/Agents/serbia/textures/srb_general_3_noble_4_Jaksic.tga
 texture				albania, models_strat/Agents/serbia/textures/srb_general_3_noble_4_Jaksic.tga
 texture				slave, models_strat/Agents/serbia/textures/srb_general_3_noble_4_Jaksic.tga
 model_flexi_m			models_strat/Agents/serbia/srb_general_3_noble.cas, max
@@ -610,6 +616,7 @@ skeleton			strat_named_with_army
 scale				0.7
 indiv_range			40
 texture				serbia, models_strat/Agents/serbia/textures/srb_general_4_heir.tga
+texture				zeta, models_strat/Agents/serbia/textures/srb_general_4_heir.tga
 texture				albania, models_strat/Agents/serbia/textures/srb_general_4_heir.tga
 model_flexi_m			models_strat/Agents/bulgaria/bul_general_4_heir.cas, max
 shadow_model_flexi		models_strat/shadow_sword.CAS, max
@@ -619,6 +626,7 @@ skeleton			strat_named_with_army
 scale				0.7
 indiv_range			40
 texture				serbia, models_strat/Agents/serbia/textures/srb_general_4_heir.tga
+texture				zeta, models_strat/Agents/serbia/textures/srb_general_4_heir.tga
 texture				bosnia, models_strat/Agents/bosnia/textures/bsn_general_4_heir.tga
 texture				sava, models_strat/Agents/bosnia/textures/bsn_general_4_heir.tga
 texture				epirus, models_strat/Agents/epirus/textures/epi_general_4_heir.tga
@@ -1483,6 +1491,7 @@ skeleton			strat_named_with_army
 scale				0.7
 indiv_range			40
 texture				serbia, models_strat/Agents/serbia/textures/srb_captain.tga
+texture				zeta, models_strat/Agents/serbia/textures/srb_captain.tga
 texture				albania, models_strat/Agents/serbia/textures/srb_captain.tga
 texture				slave, models_strat/Agents/serbia/textures/shadow_srb_captain.tga
 model_flexi_m			models_strat/Agents/serbia/srb_captain.cas, max
@@ -1656,6 +1665,7 @@ skeleton			strat_diplomat
 scale				0.7
 indiv_range			40
 texture				serbia, models_strat/Agents/serbia/textures/rus_diplomat_serbia.tga
+texture				zeta, models_strat/Agents/serbia/textures/rus_diplomat_serbia.tga
 texture				kiev, models_strat/Agents/serbia/textures/rus_diplomat_albania.tga
 texture				albania, models_strat/Agents/serbia/textures/rus_diplomat_albania.tga
 model_flexi_m			models_strat/Agents/bulgaria/blg_diplomat.CAS, max
@@ -1828,6 +1838,7 @@ texture				frankopans, models_strat/Agents/croatia/textures/croatia_spy.tga
 texture				bosnia, models_strat/Agents/bosnia/textures/bosnia_spy.tga
 texture				sava, models_strat/Agents/bosnia/textures/bosnia_spy.tga
 texture				serbia, models_strat/Agents/serbia/textures/serbia_spy.tga
+texture				zeta, models_strat/Agents/serbia/textures/serbia_spy.tga
 texture				kiev, models_strat/Agents/kiev/textures/kiev_spy.tga
 texture				albania, models_strat/Agents/albania/textures/albania_spy.tga
 texture				rhodes, models_strat/Agents/rhodes/textures/rhodes_spy.tga
@@ -1940,6 +1951,7 @@ texture				frankopans, models_strat/Agents/croatia/textures/croatia_assassin.tga
 texture				bosnia, models_strat/Agents/bosnia/textures/bosnia_assassin.tga
 texture				sava, models_strat/Agents/bosnia/textures/bosnia_assassin.tga
 texture				serbia, models_strat/Agents/serbia/textures/serbia_assassin.tga
+texture				zeta, models_strat/Agents/serbia/textures/serbia_assassin.tga
 texture				kiev, models_strat/Agents/rhodes/textures/rhodes_assassin.tga
 texture				albania, models_strat/Agents/serbia/textures/serbia_assassin.tga
 texture				rhodes, models_strat/Agents/rhodes/textures/rhodes_assassin.tga
@@ -2080,6 +2092,7 @@ texture				bosnia, models_strat/Agents/bosnia/textures/bosnia_princess.tga
 texture				sava, models_strat/Agents/bosnia/textures/bosnia_princess.tga
 texture				kiev, models_strat/Agents/kiev/textures/rus_princess.tga
 texture				serbia, models_strat/Agents/serbia/textures/serbia_princess.tga
+texture				zeta, models_strat/Agents/serbia/textures/serbia_princess.tga
 texture				albania, models_strat/Agents/bosnia/textures/bosnia_princess.tga
 texture				rhodes, models_strat/Agents/rhodes/textures/rhodes_princess.tga
 texture				slave, models_strat/Agents/bosnia/textures/bosnia_princess.tga
@@ -2187,6 +2200,7 @@ texture				anjou, models_strat/textures/northen_european_merchant_france.tga
 texture				savoy, models_strat/textures/northen_european_merchant_france.tga
 texture				sava, models_strat/textures/northen_european_merchant_france.tga
 texture				serbia, models_strat/textures/northen_european_merchant_england.tga
+texture				zeta, models_strat/textures/northen_european_merchant_england.tga
 texture				albania, models_strat/textures/northen_european_merchant_england.tga
 texture				epirus, models_strat/textures/northen_european_merchant_england.tga
 texture				cyprus, models_strat/textures/northen_european_merchant_england.tga
@@ -2293,6 +2307,7 @@ scale				0.7
 indiv_range			40
 texture				kiev, models_strat/new_agents/textures/rus_merchant_kiyv_strat.tga
 texture				serbia, models_strat/new_agents/textures/rus_merchant_suz_strat.tga
+texture				zeta, models_strat/new_agents/textures/rus_merchant_suz_strat.tga
 texture				albania, models_strat/new_agents/textures/rus_merchant_kiyv_strat.tga
 texture				bosnia, models_strat/new_agents/textures/rus_merchant_nov_strat.tga
 texture				sava, models_strat/new_agents/textures/rus_merchant_nov_strat.tga
@@ -2370,6 +2385,7 @@ texture				georgia, models_strat/Agents/romans/textures/byz_priest_1_greek.tga
 texture				samtskhe, models_strat/Agents/romans/textures/byz_priest_1_greek.tga
 texture				circassia, models_strat/Agents/romans/textures/byz_priest_1_greek.tga
 texture				serbia, models_strat/Agents/romans/textures/byz_priest_1_serbia.tga
+texture				zeta, models_strat/Agents/romans/textures/byz_priest_1_serbia.tga
 texture				kiev, models_strat/Agents/romans/textures/byz_priest_1_serbia.tga
 texture				albania, models_strat/Agents/romans/textures/byz_priest_1_serbia.tga
 model_flexi_m			models_strat/Agents/romans/byz_priest_1_presbyter.cas, max
@@ -2385,6 +2401,7 @@ texture				georgia, models_strat/Agents/romans/textures/byz_priest_2_bishop.tga
 texture				samtskhe, models_strat/Agents/romans/textures/byz_priest_2_bishop.tga
 texture				circassia, models_strat/Agents/romans/textures/byz_priest_2_bishop.tga
 texture				serbia, models_strat/Agents/romans/textures/byz_priest_2_bishop.tga
+texture				zeta, models_strat/Agents/romans/textures/byz_priest_2_bishop.tga
 texture				kiev, models_strat/Agents/romans/textures/byz_priest_2_bishop.tga
 texture				albania, models_strat/Agents/romans/textures/byz_priest_2_bishop.tga
 model_flexi_m			models_strat/Agents/romans/byz_priest_2_bishop.cas, max
@@ -2400,6 +2417,7 @@ texture				georgia, models_strat/Agents/romans/textures/byz_priest_3_archbishop.
 texture				samtskhe, models_strat/Agents/romans/textures/byz_priest_3_archbishop.tga
 texture				circassia, models_strat/Agents/romans/textures/byz_priest_3_archbishop.tga
 texture				serbia, models_strat/Agents/romans/textures/byz_priest_3_archbishop.tga
+texture				zeta, models_strat/Agents/romans/textures/byz_priest_3_archbishop.tga
 texture				kiev, models_strat/Agents/romans/textures/byz_priest_3_archbishop.tga
 texture				albania, models_strat/Agents/romans/textures/byz_priest_3_archbishop.tga
 model_flexi_m			models_strat/Agents/romans/byz_priest_3_archbishop.cas, max
@@ -2415,6 +2433,7 @@ texture				georgia, models_strat/Agents/romans/textures/byz_priest_4_metropolita
 texture				samtskhe, models_strat/Agents/romans/textures/byz_priest_4_metropolitan.tga
 texture				circassia, models_strat/Agents/romans/textures/byz_priest_4_metropolitan.tga
 texture				serbia, models_strat/Agents/romans/textures/byz_priest_4_metropolitan.tga
+texture				zeta, models_strat/Agents/romans/textures/byz_priest_4_metropolitan.tga
 texture				kiev, models_strat/Agents/romans/textures/byz_priest_4_metropolitan.tga
 texture				albania, models_strat/Agents/romans/textures/byz_priest_4_metropolitan.tga
 model_flexi_m			models_strat/Agents/romans/byz_priest_4_metropolitan.cas, max
@@ -2430,6 +2449,7 @@ texture				georgia, models_strat/Agents/romans/textures/byz_priest_5_patriarch.t
 texture				samtskhe, models_strat/Agents/romans/textures/byz_priest_5_patriarch.tga
 texture				circassia, models_strat/Agents/romans/textures/byz_priest_5_patriarch.tga
 texture				serbia, models_strat/Agents/romans/textures/byz_priest_5_patriarch.tga
+texture				zeta, models_strat/Agents/romans/textures/byz_priest_5_patriarch.tga
 texture				kiev, models_strat/Agents/romans/textures/byz_priest_5_patriarch.tga
 texture				albania, models_strat/Agents/romans/textures/byz_priest_5_patriarch.tga
 model_flexi_m			models_strat/Agents/romans/byz_priest_5_patriarch.cas, max
@@ -2610,6 +2630,7 @@ texture 			bosnia, models_strat/textures/navy_blue.tga
 texture 			sava, models_strat/textures/navy_blue.tga
 texture 			ragusa, models_strat/textures/navy_galley.tga
 texture 			serbia, models_strat/textures/navy_yellow.tga
+texture 			zeta, models_strat/textures/navy_yellow.tga
 texture 			albania, models_strat/textures/navy_yellow.tga
 texture 			byzantium, models_strat/textures/navy_purple.tga
 texture 			trebizond, models_strat/textures/navy_purple.tga

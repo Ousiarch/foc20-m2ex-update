@@ -644,7 +644,7 @@ local function processFaction(faction) {
 
 // Not saved: the mask is rebuilt from descr_regions at every load, so re-derive it before the
 // first faction acts (campaignMapLoaded: new campaign and saved-game loads, GameReloaded: same).
-::events.on("campaignMapLoaded", function(_e) { syncAllPortBlocked() })
+::events.on("campaignMapLoaded", function() { syncAllPortBlocked() }) // 2026-12-11 hook passes no args (was function(_e))
 ::events.on("GameReloaded", function(_e) { syncAllPortBlocked() })
 
 println("border raids: ready (with harvests, famine and blockades)")

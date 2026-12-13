@@ -8,9 +8,11 @@
 // (Settlement.setReligion rescales the rest of the histogram, so the shares stay normalised.)
 //
 // The stradiot_trade tree itself is gated in export_descr_buildings by event counter
-// `stradiot_diaspora`, which this module sets when albania or byzantium is destroyed
-// (FactionDestroyed below), and re-asserts on map load for factions that died before
-// the module existed (saves made before 2026-12-09).
+// `stradiot_diaspora`, which this module sets when albania, byzantium or epirus is
+// destroyed (FactionDestroyed below), and re-asserts on map load for factions that died
+// before the module existed (saves made before 2026-12-09).
+// 2026-12-12: epirus added to the death triggers, and cyprus joined the gated builder
+// set in the EDB (Paul). Backup: quarter_settlers.nut.bak-20261212-pre_epirus_diaspora
 //
 // Save-safety: grants are tracked in the persistent store per settlement name and chain,
 // so a completed level never grants twice - not across BuildingCompleted plus the turn
@@ -45,7 +47,7 @@ local CHAINS = [
 local GRANTS = [250, 500, 750]
 
 local DIASPORA_COUNTER = "stradiot_diaspora"
-local DIASPORA_SOURCES = ["albania", "byzantium"]
+local DIASPORA_SOURCES = ["albania", "byzantium", "epirus"] // 2026-12-12 epirus added
 
 local faithIds = {}
 

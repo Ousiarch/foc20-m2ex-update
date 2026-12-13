@@ -73,6 +73,7 @@ nonplayable
 	al_fadl
 	awlad_sulaym
 	dhawwawuda
+	zeta
 	hawwara
 	al_mughamis
 	banu_uqba
@@ -122,7 +123,7 @@ resource	fish,	172, 326
 
 ;Split_Region
 resource	marble,	194, 308		;Pucisca, Brac Island
-resource	wool,	191, 314
+resource	sheep,	191, 314
 ;; tbd: olive oil
 
 ;Ston_Region
@@ -139,12 +140,12 @@ resource	weapons,	212, 297		;weapons
 
 ;Blagaj_Region
 resource	livestock,	211, 302		;livestock
-resource	wool,	200, 309
+resource	sheep,	200, 309
 resource	slaves,	202, 304
 
 ;Jajce_Region
 resource	timber,	198, 327
-resource	wool,	199, 335
+resource	sheep,	199, 335
 
 ;Doboj_Region
 resource	grain,	213, 341
@@ -168,6 +169,7 @@ resource	salt,	176, 322		;salt,	Pag
 
 ;Skadar_Region
 resource	fish,	231, 281
+;2026-12-13 Lezha fort line moved from here to the region Skadar_Region block: fort lines only parse inside region blocks (world.cpp:848); a fort line in the flat resource list ends the resource loop (world.cpp:3447) and the parse then aborts at "Expected faction"
 
 ;Uzice_Region
 resource	iron,	231, 311
@@ -190,7 +192,7 @@ resource	copper,	267, 329		;copper,	Majdanpek
 resource	wax,	240, 328		;honey & wax
 resource	grain,	243, 332
 resource	furs,	250, 332
-resource	wool,	232, 330
+resource	sheep,	232, 330
 
 ;Ujlak_Region
 resource	wine,	226, 346
@@ -204,7 +206,7 @@ resource	wax,	303, 286		;honey & wax
 
 ;Tsepina_Region
 resource	timber,	296, 274
-resource	wool,	295, 281
+resource	sheep,	295, 281
 
 ;Plovdiv_Region
 resource	grain,	328, 287
@@ -213,7 +215,7 @@ resource	wax,	316, 286		;honey & wax
 ;Lovets_Region
 resource	grain,	311, 308
 resource	timber,	312, 300
-resource	wool,	299, 300
+resource	sheep,	299, 300
 
 ;Nikopol_Region
 resource	textiles,	317, 312
@@ -257,7 +259,7 @@ resource	wine,	74, 333
 
 ;Bonifacio_Region
 resource	livestock,	81, 274		;livestock
-resource	wool,	76, 278
+resource	sheep,	76, 278
 
 ;Iznik_Region
 resource	grain,	383, 254
@@ -306,7 +308,7 @@ resource	iron, 270, 344
 resource	livestock, 240, 357
 
 ;Beszterce_Region
-resource	wool, 288, 403
+resource	sheep, 288, 403
 resource	silver, 292, 373
 resource	lead, 297, 404
 resource	gold, 291, 396
@@ -319,9 +321,9 @@ resource	gold, 294, 357
 resource	copper, 280, 357
 resource	marble, 306, 369
 
-;Fagaras_Region
+;Sibiu_Region
 resource	livestock, 310, 356
-resource	wool, 313, 355
+resource	sheep, 313, 355
 resource	furs, 316, 354
 
 ;Kronstadt_Region
@@ -336,7 +338,7 @@ resource	salt, 329, 356
 resource	iron, 284, 344
 resource	copper, 279, 340
 resource	salt, 299, 341
-resource	wool, 292, 342
+resource	sheep, 292, 342
 
 ;Craiova_Region
 resource	livestock, 298, 324
@@ -348,7 +350,7 @@ resource	livestock, 314, 346
 resource	grain, 313, 335
 
 ;Targoviste_Region
-resource	wool, 332, 343
+resource	sheep, 332, 343
 resource	livestock, 334, 333
 resource	salt, 321, 345
 resource	salt, 334, 351
@@ -385,7 +387,7 @@ resource	wax, 359, 394
 
 ;Targu_Neamt_Region
 resource	timber, 331, 370
-resource	wool, 346, 360
+resource	sheep, 346, 360
 resource	grain, 342, 370
 resource	salt, 336, 361
 resource	iron, 328, 384
@@ -398,7 +400,7 @@ resource	furs, 334, 396
 resource	wine, 328, 401
 
 ;Hotin_Region
-resource	wool, 339, 398
+resource	sheep, 339, 398
 resource	grain, 344, 412
 resource	timber, 349, 407
 
@@ -410,11 +412,11 @@ resource	weapons, 307, 423
 resource	iron, 291, 426
 
 ;Bratzlav_Region
-resource	wool, 384, 424
+resource	sheep, 384, 424
 resource	furs, 384, 424
 
 ;Cherkasy_Region
-resource	wool, 424, 419
+resource	sheep, 424, 419
 resource	grain, 405, 431
 resource	grain, 442, 436
 
@@ -529,7 +531,7 @@ resource	olive_oil, 295, 205
 resource	wine, 289, 207
 resource	grain, 288, 211
 resource	fish, 297, 197
-resource	wool, 284, 211
+resource	sheep, 284, 211
 resource	olive_oil, 298, 200
 
 ;Corinth_Region
@@ -582,12 +584,12 @@ resource	luxury_goods, 133, 349
 
 ;Padova_Region
 resource	textiles, 124, 348
-resource	wool, 120, 357
+resource	sheep, 120, 357
 
 ;Verona_Region
 resource	grain, 114, 353
 ;resource	dogs, 109, 351
-resource	wool, 112, 348
+resource	sheep, 112, 348
 resource	wine, 116, 347
 
 ;Mantova_Region
@@ -723,14 +725,14 @@ resource	wine, 179, 260
 resource	olive_oil, 184, 263
 
 ;Taranto_Region
-resource	wool, 197, 254
+resource	sheep, 197, 254
 resource	fish, 202, 254
 resource	wine, 202, 250
 
 ;Lecce_Region
 resource	livestock, 210, 242
 resource	fish, 213, 238
-resource	wool, 208, 249
+resource	sheep, 208, 249
 resource	olive_oil, 213, 245
 
 ;Potenza_Region
@@ -809,13 +811,13 @@ resource	timber, 86, 393
 
 ;Luzern_Region
 resource	grain, 78, 391
-resource	wool, 81, 387
+resource	sheep, 81, 387
 resource	iron, 83, 384
 
 ;Bern_Region
 resource	timber, 64, 378
 resource	livestock, 68, 383
-resource	wool, 66, 389
+resource	sheep, 66, 389
 resource	iron, 67, 392
 
 ;Straubing_Region Lower Bavaria
@@ -1165,7 +1167,7 @@ resource	grain,	320, 438
 resource	grain,	392, 440
 resource	slaves,	428, 422
 resource	furs, 413, 396
-resource	wool, 388, 435
+resource	sheep, 388, 435
 
 ;;;;;;;;;;;;;;;;;;;;;;; MONASTERIES ;;;;;;;;;;;;;;;;;;;;;;;
 
@@ -1468,10 +1470,10 @@ resource	salt,	466, 205		;Tuz Gölü salt
 resource	dates,	394, 36		;Fayyum oasis dates
 
 ;Al_Karak_Region
-resource	wool,	463, 62		;Moab plateau sheep
+resource	sheep,	463, 62		;Moab plateau sheep
 
 ;Al_Salt_Region
-resource	wool,	479, 83		;Transjordan pastoral wool
+resource	sheep,	479, 83		;Transjordan pastoral wool
 
 ;Aleppo_Region
 resource	saltpeter,	498, 165		;Syrian saltpeter — desert deposits
@@ -1512,7 +1514,7 @@ resource	horses,	302, 337		;Wallachian horses
 
 ;Arles_Region
 resource	grain,	22, 313		;Crau plain grain
-resource	wool,	20, 309		;Camargue sheep
+resource	sheep,	20, 309		;Camargue sheep
 
 ;Ascoli_Region
 resource	olive_oil,	140, 296		;Marche olives
@@ -1537,7 +1539,7 @@ resource	caviar,	501, 378		;Don estuary sturgeon
 resource	wine,	493, 130		;Beqaa valley wine — ancient viticulture
 
 ;Bacau_Region
-resource	salt,	343, 361		;Bacău salt mines
+resource	salt,	342, 361		;Bacău salt mines
 resource	potash,	327, 373		;Carpathian forest potash
 
 ;Baghdad_Region
@@ -1717,10 +1719,10 @@ resource	horses,	292, 331		;Wallachian horses
 resource	cheese,	92, 352		;Lombard hard cheese
 
 ;Cres_Region
-resource	wool,	161, 343		;Cres lamb — famous Adriatic breed
+resource	sheep,	161, 343		;Cres lamb — famous Adriatic breed
 
 ;Cuneo_Region
-resource	wool,	60, 329		;Cuneo Alpine sheep
+resource	sheep,	60, 329		;Cuneo Alpine sheep
 
 ;Damanhur_Region
 resource	natron,	387, 57		;Wadi Natrun — definitive natron source
@@ -1952,18 +1954,18 @@ resource	salt,	440, 203		;Tuz Gölü Salt Lake
 resource	cotton,	436, 191		;Konya plain cotton
 resource	horses,	424, 204		;Karamani/Seljuk horse tradition
 
-;Korcula_Region
+;Hvar_Region (island of Korcula; Korcula_Region merged into Split_Region 2026-12-13, island repainted to Hvar_Region paint same day; a resource line keeps its flat-section place, the engine takes the region from the tile)
 resource	shipbuilding,	192, 300		;Korčula oak — legendary Venetian shipbuilding timber
 
 ;Krak_Des_Chevaliers_Region
-resource	wool,	486, 135		;Homs Gap pastoral wool
+resource	sheep,	486, 135		;Homs Gap pastoral wool
 
 ;Krakow_Region
 resource	potash,	226, 449		;Polish potash — major export
 resource	wax,	229, 448		;Polish beeswax
 
 ;Krk_Region
-resource	wool,	165, 344		;Krk island sheep
+resource	sheep,	165, 344		;Krk island sheep
 
 ;Kronstadt_Region
 resource	salt,	320, 360		;Transylvanian salt trade
@@ -2076,7 +2078,7 @@ resource	horses,	452, 378		;Milky Waters steppe horses
 resource	wine,	26, 335		;Rhône valley wine
 
 ;Montpellier_Region
-resource	wool,	2, 319		;Languedoc sheep
+resource	sheep,	2, 319		;Languedoc sheep
 resource	dyes,	5, 319		;Montpellier dye/spice trade gateway
 
 ;Mosul_Region
@@ -2093,7 +2095,7 @@ resource	textiles,	62, 397		;Alsatian textiles
 resource	potash,	271, 416		;Subcarpathian potash
 
 ;Mus_Region
-resource	wool,	558, 214		;Mush plain wool
+resource	sheep,	558, 214		;Mush plain wool
 
 ;Mustair_Region
 resource	timber,	101, 374		;Engadin Alpine forests
@@ -2216,7 +2218,7 @@ resource	horses,	529, 391		;Don steppe horses
 resource	grain,	601, 216		;Urmia plain grain
 
 ;Saluzzo_Region
-resource	wool,	50, 333		;Piedmont transhumance sheep
+resource	sheep,	50, 333		;Piedmont transhumance sheep
 
 ;Samsun_Region
 resource	pitch,	481, 266		;Pontic coast tar
@@ -2246,7 +2248,7 @@ resource	salt,	79, 128		;Sfax salt
 resource	olive_oil,	72, 125		;Sfax olive groves
 
 ;Siirt_Region
-resource	wool,	572, 207		;Siirt mohair wool — famous Anatolian goat hair
+resource	sheep,	572, 207		;Siirt mohair wool — famous Anatolian goat hair
 
 ;Silfike_Region
 resource	salt,	443, 161		;Cilician coast salt pans
@@ -2470,6 +2472,10 @@ settlement castle
 	population 2400
 	plan_set default_set
 	faction_creator hungary
+	building
+	{
+		type mercenary_barracks mercenary_camp		;2026-12-12 pre-placed mercenary camp (Paul): generic-band interface; module offers further camps
+	}
 	building
 	{
 		type government gov_core
@@ -3490,7 +3496,7 @@ settlement castle
 settlement
 {
 	level large_town
-	region Fagaras_Region
+	region Sibiu_Region
 
 	year_founded 0
 	population 800
@@ -3660,6 +3666,14 @@ settlement
 	faction_creator moldova
 	building
 	{
+		type guild_genoese_fondaco genoese_fondaco		;2026-12-12 placed commission-channel fondaco (Paul): hulls while at peace with the patron
+	}
+	building
+	{
+		type hinterland_roads roads	;2026-12-11 Carpathian road corridor (Paul)
+	}
+	building
+	{
 		type temple_catholic abbey	; 2026-12-09 order pass
 	}
 	building
@@ -3689,10 +3703,6 @@ settlement
 	building
 	{
 		type hinterland_farm_system communal_farming
-	}
-	building
-	{
-		type hinterland_roads roads
 	}
 	building
 	{
@@ -5092,6 +5102,10 @@ settlement
 	faction_creator poland
 	building
 	{
+		type mercenary_barracks mercenary_camp		;2026-12-12 pre-placed mercenary camp (Paul): generic-band interface; module offers further camps
+	}
+	building
+	{
 		type government gov_core
 	}
 	building
@@ -5348,7 +5362,7 @@ settlement castle
 	}
 	building
 	{
-		type rural_estates grant1
+		type rural_estates magnate_fiefs
 	}
 }
 
@@ -5460,19 +5474,36 @@ settlement castle
 	{
 		type castle_barracks garrison_quarters
 	}
-	building
-	{
-		type missiles bowyer
-	}
-	building
-	{
-		type hinterland_castle_roads c_roads
-	}
+	;2026-12-11 bowyer level removed from the EDB (practice_range is the first level now): pre-placed building deleted here
 	building
 	{
 		type rural_estates grant1
 	}
 }
+;;; Soroca - 2026-12-11: permanent fort converted to a province (token wooden castle)
+settlement castle
+{
+	level wooden_castle
+	region Soroca_Region
+
+	year_founded 0
+	population 120
+	plan_set default_set
+	faction_creator moldova
+	building
+	{
+		type core_castle_building wooden_castle
+	}
+	building
+	{
+		type government gov_regional
+	}
+	building
+	{
+		type temple_catholic_castle small_chapel
+	}
+}
+
 settlement
 {
 	level town
@@ -5541,7 +5572,7 @@ settlement
 	}
 	building
 	{
-		type rural_estates grant1
+		type rural_estates magnate_fiefs
 	}
 }
 
@@ -6025,6 +6056,14 @@ settlement castle
 	faction_creator venice
 	building
 	{
+		type mercenary_barracks mercenary_camp		;2026-12-12 pre-placed mercenary camp (Paul): generic-band interface; module offers further camps
+	}
+	building
+	{
+		type guild_venetian_fondaco venetian_fondaco		;2026-12-12 placed commission-channel fondaco (Paul): hulls while at peace with the patron
+	}
+	building
+	{
 		type government gov_regional
 	}
 	building
@@ -6043,10 +6082,7 @@ settlement castle
 	{
 		type castle_barracks garrison_quarters
 	}
-	building
-	{
-		type missiles bowyer
-	}
+	;2026-12-11 bowyer level removed from the EDB (practice_range is the first level now): pre-placed building deleted here
 	building
 	{
 		type hinterland_castle_roads c_roads
@@ -6664,10 +6700,7 @@ settlement castle
 	{
 		type castle_barracks garrison_quarters
 	}
-	building
-	{
-		type missiles bowyer
-	}
+	;2026-12-11 bowyer level removed from the EDB (practice_range is the first level now): pre-placed building deleted here
 	building
 	{
 		type hinterland_castle_roads c_roads
@@ -6719,6 +6752,10 @@ settlement
 	faction_creator croatia
 	building
 	{
+		type guild_venetian_fondaco venetian_fondaco		;2026-12-12 placed commission-channel fondaco (Paul): hulls while at peace with the patron
+	}
+	building
+	{
 		type government gov_resident
 	}
 	building
@@ -6751,7 +6788,8 @@ settlement
 	}
 }
 
-character	Stepan Kosaca, named character, male, age 44, x 211, y 305, portrait Stepan_Kosaca
+;;; 2026-12-12 explicit leader token added (was engine auto-fallback, see heir fix note below).
+character	Stepan Kosaca, named character, male, leader, age 44, x 211, y 305, portrait Stepan_Kosaca
 traits 		Biography_Stepan_Kosaca 1 , Ethnic_Humlian 1 , BiologicalSon 1 , LoyaltyStarter 1 , ReligionStarter 1 , MilitaryInclination 1 , Western_Edu 3 , NaturalMilitarySkill 2 , InspiringSpeaker 2 , PoliticsSkill 3 , ExRebel 2 , Intelligent 2 , Disloyal 1 , GoodAdministrator 2 , GoodCommander 2 , StrategyChivalry 2 , Just 2 , GoodTaxman 2 , Xenophobia 1 , PublicFaith 2 , EthnoDetermined 1 , HaleAndHearty 6 , Loyalty_Bonus 2
 ancillaries	House_Bosnia_3_Kosaca, grand_voivode_of_hum, marshall_bosnia
 army
@@ -6771,6 +6809,21 @@ unit		Bosnian Crossbowmen				exp 1 armour 0 weapon_lvl 0
 unit		Bosnian Archers					exp 1 armour 0 weapon_lvl 0
 
 
+;;; 2026-12-12 sava heir fix: Stepan Kosaca was the faction's only named character, so the
+;;; faction would die with him. Added his historical second son Vlatko Hercegovic (b. 1428 per
+;;; the mod's own Biography_Vlatko_Kosaca text), explicit heir; the eldest son Vladislav Kosaca
+;;; is already a bosnia character. Vlatko shares Stepan's Blagaj city tile (211,305, verified
+;;; black city pixel in map_regions.tga): characters on a settlement tile garrison it as
+;;; separate armies, so no same-tile field-army parse abort.
+character	Vlatko Kosaca, named character, male, heir, age 20, x 211, y 305
+traits 		Biography_Vlatko_Kosaca 1 , Ethnic_Humlian 1 , BiologicalSon 1 , Factionheir 1 , LoyaltyStarter 1 , ReligionStarter 1 , GovernorInclination 1 , Western_Edu 1
+ancillaries	House_Bosnia_3_Kosaca
+army
+unit		Bosnian Bodyguard					exp 1 armour 0 weapon_lvl 0
+unit		Bosnian Spearmen						exp 0 armour 0 weapon_lvl 0
+unit		Bosnian Archers						exp 0 armour 0 weapon_lvl 0
+
+
 ;;; Milesevac garrison
 character	Djuradj, general, male, age 47, x 231, y 307
 army
@@ -6782,6 +6835,18 @@ character	Stepan, general, male, age 40, x 200, y 305
 army
 unit		Bosnian Light Lancers			exp 0 armour 0 weapon_lvl 0
 unit		Dalmatian Halberdiers			exp 0 armour 0 weapon_lvl 0
+
+;---------------------------------------------------------------------------------------------------------------;
+;SAVA - Family Tree (2026-12-12 added with the Vlatko heir fix)
+;---------------------------------------------------------------------------------------------------------------;
+;Stepan Kosaca's FAMILY: his 1st child Vladislav Kosaca is recorded in bosnia's tree (bosnia faction).
+;---------------------------
+character_record	Jelena od_Zete,	female,	age	38,	dead 0,	never_a_leader						;---MOTHER----   ;
+;character_record	Stepan Kosaca	(...alive, in the map...)							;---FATHER----   ;
+;character_record	Vlatko Kosaca	(...alive, in the map...)							;--2nd child--   ;
+
+relative	Stepan Kosaca,	Jelena od_Zete,	Vlatko Kosaca,	end
+
 
 faction	bosnia, trader alfonso opportunist
 ai_label		 default
@@ -6993,10 +7058,7 @@ settlement castle
 	{
 		type castle_barracks garrison_quarters
 	}
-	building
-	{
-		type missiles bowyer
-	}
+	;2026-12-11 bowyer level removed from the EDB (practice_range is the first level now): pre-placed building deleted here
 	building
 	{
 		type hinterland_castle_roads c_roads
@@ -7050,10 +7112,7 @@ settlement castle
 	{
 		type castle_barracks garrison_quarters
 	}
-	building
-	{
-		type missiles bowyer
-	}
+	;2026-12-11 bowyer level removed from the EDB (practice_range is the first level now): pre-placed building deleted here
 	building
 	{
 		type hinterland_castle_roads c_roads
@@ -7339,6 +7398,10 @@ settlement
 	population 1200
 	plan_set default_set
 	faction_creator bosnia
+	building
+	{
+		type mercenary_barracks mercenary_camp		;2026-12-12 pre-placed mercenary camp (Paul): generic-band interface; module offers further camps
+	}
 	building
 	{
 		type government gov_core
@@ -8005,66 +8068,7 @@ settlement
 ;	}
 }
 
-;-------------------------------------------------------;
-; NAME:  Cetinje										;
-;-------------------------------------------------------;
-; Coordinates:	299 191									;
-; Population:	3500									;
-; Type:			castle									;
-; Level:		Castle (ca2-large_town)					;
-; Culture:		slavic (serbia)							;
-; Admin. Org:	1										;
-; Church Org:	blg_parish								;
-; Owner:		serbia (Lordship of Zeta)				;
-; Governor:		1										;
-;-------------------------------------------------------;
 
-settlement castle
-{
-	level town
-	region Cetinje_Region
-
-	year_founded 0
-	population 200
-	plan_set default_set
-	faction_creator serbia
-	building
-	{
-		type government gov_resident
-	}
-	building
-	{
-		type core_castle_building wooden_castle
-	}
-	building
-	{
-		type hinterland_farms farms
-	}
-	building
-	{
-		type castle_barracks garrison_quarters
-	}
-	building
-	{
-		type missiles practice_range
-	}
-	building
-	{
-		type hinterland_castle_roads c_roads
-	}
-	building
-	{
-		type market market
-	}
-	building
-	{
-		type rural_estates grant1
-	}
-;	building
-;	{
-;		type temple_[RELIGION]_castle chapel
-;	}
-}
 
 settlement
 {
@@ -8294,17 +8298,7 @@ unit		Balkan Javelinmen					exp 0 armour 0 weapon_lvl 0
 unit		Balkan Javelinmen					exp 0 armour 0 weapon_lvl 0
 
 
-;;; Cetinje
-character	Stefan Crnojevic, named character, male, age 39, x 226, y 290, portrait Stefan_Crnojevic
-traits		Biography_Stefan_Crnojevic 1 , Ethnic_Duclian 1 , LoyaltyStarter 1 , ReligionStarter 1 , GovernorInclination 1 , Greek_Edu 2 , PoliticsSkill 2 , NaturalMilitarySkill 2 , GoodTrader 2 , GoodCommander 1 , StrategyChivalry 1 , House_Serbia_3_Crnojevic_t 1 , PublicFaith 2 , EthnoDetermined 1
-ancillaries	House_Serbia_3_Crnojevic, despot_of_zeta
-army
-unit		Serbian Bodyguard					exp 1 armour 0 weapon_lvl 0
-unit		Albanian Cavalry					exp 0 armour 0 weapon_lvl 0
-unit		Serbian Spearmen					exp 0 armour 0 weapon_lvl 0
-unit		Serbian Spearmen					exp 0 armour 0 weapon_lvl 0
-unit		Serbian Bowmen						exp 0 armour 0 weapon_lvl 0
-unit		Serbian Bowmen						exp 0 armour 0 weapon_lvl 0
+;2026-12-13 orphaned unit line removed with the Stefan Crnojevic move to zeta (was the 2nd Serbian Bowmen of his army, cut one line short)
 
 
 ;;; Rudnik PSF
@@ -8481,8 +8475,7 @@ character_record	Milica Brankovic,	female,	age	0,	alive, never_a_leader							;-
 ;Stefan Crnojevic's FAMILY:				   																				 ;
 ;---------------------------   																							 ;
 ;character_record	Stefan Crnojevic		(...alive, in the map...)									;---FATHER----   ;
-character_record	Mara Crnojevic,	female,	age	32,	alive,	never_a_leader								;---MOTHER----   ;
-character_record	Ivan Crnojevic,	male,	age	10,	alive												;--1st child--   ;
+;2026-12-13 Mara & Ivan character_records moved to the zeta block with the relative line (Zeta split)
 ;  																														 ;
 ;   															 														 ;
 ;Jaksa Jaksic's FAMILY:				   																					 ;
@@ -8511,12 +8504,124 @@ relative	Lazar Brankovic, Jelena Paleolog,	Mara Brankovic,	Milica Brankovic,	end
 ; OTHER NOBLES:
 
 
-relative	Stefan Crnojevic,	Mara Crnojevic,	Ivan Crnojevic,	end
+;2026-12-13 relative Stefan Crnojevic line moved to the zeta block (Zeta split)
 
 relative	Jaksa Jaksic, Danica,	Stefan Jaksic,	Dmitar Jaksic,	end
 
 relative	Marko Altomanovic, Jelena Altomanovic,	end
 
+
+;2026-12-13 ZETA split from serbia: non-playable Lordship of Zeta under Stefan Crnojević (allied serbia, at war with venice per the 1448 Bar/Ulcinj war; Ivan Crnojević spawns via historical_spawns ~1456)
+faction	zeta, trader saladin loyal
+ai_label	default
+denari 2500
+denari_kings_purse	1500
+
+;-------------------------------------------------------;
+; NAME:  Zabljak										;
+;-------------------------------------------------------;
+; Coordinates:	226 286									;
+; Population:	3500									;
+; Type:		castle									;
+; Level:		Castle (ca2-large_town)					;
+; Culture:		slavic (serbia)							;
+; Admin. Org:	1									;
+; Church Org:	blg_parish							;
+; Owner:		zeta (Lordship of Zeta)			;
+; Governor:		1									;
+;-------------------------------------------------------;
+;2026-12-13 Cetinje moved from the serbia block to zeta (faction_creator zeta: strat models follow creator)
+;2026-12-13 renamed Cetinje -> Zabljak (Paul moved the city pixel to 226,286; Zabljak Crnojevica, the historical Crnojevic seat on Lake Skadar)
+
+settlement castle
+{
+	level town
+	region Cetinje_Region
+
+	year_founded 0
+	population 200
+	plan_set default_set
+	faction_creator zeta
+	building
+	{
+		type government gov_resident
+	}
+	building
+	{
+		type core_castle_building wooden_castle
+	}
+	building
+	{
+		type hinterland_farms farms
+	}
+	building
+	{
+		type castle_barracks garrison_quarters
+	}
+	building
+	{
+		type missiles practice_range
+	}
+	building
+	{
+		type hinterland_castle_roads c_roads
+	}
+	building
+	{
+		type market market
+	}
+	building
+	{
+		type rural_estates grant1
+	}
+;	building
+;	{
+;		type temple_[RELIGION]_castle chapel
+;	}
+}
+;;; Podgorica - 2026-12-13: small castle carved from Cetinje_Region, settlement at 230,289 (old fort at 229,290)
+;2026-12-13 Podgorica moved from the serbia block to zeta (faction_creator zeta: strat models follow creator)
+settlement castle
+{
+	level wooden_castle
+	region Podgorica_Region
+
+	year_founded 0
+	population 120
+	plan_set default_set
+	faction_creator zeta
+	building
+	{
+		type core_castle_building wooden_castle
+	}
+}
+
+;;; Zabljak - seat of the Lordship of Zeta; 2026-12-13 Stefan moved here from the serbia block, made zeta leader (House_Zeta_Crnojevic per Paul 2026-12-13)
+character	Stefan Crnojevic, named character, male, leader, age 39, x 226, y 286, portrait Stefan_Crnojevic
+traits		Biography_Stefan_Crnojevic 1 , Ethnic_Duclian 1 , LoyaltyStarter 1 , ReligionStarter 1 , GovernorInclination 1 , Greek_Edu 2 , PoliticsSkill 2 , NaturalMilitarySkill 2 , GoodTrader 2 , GoodCommander 1 , StrategyChivalry 1 , House_Zeta_Crnojevic_t 1 , PublicFaith 2 , EthnoDetermined 1
+ancillaries	House_Zeta_Crnojevic, despot_of_zeta
+army
+unit		Serbian Bodyguard					exp 1 armour 0 weapon_lvl 0
+unit		Albanian Cavalry					exp 0 armour 0 weapon_lvl 0
+unit		Serbian Spearmen					exp 0 armour 0 weapon_lvl 0
+unit		Serbian Spearmen					exp 0 armour 0 weapon_lvl 0
+unit		Serbian Bowmen					exp 0 armour 0 weapon_lvl 0
+unit		Serbian Bowmen					exp 0 armour 0 weapon_lvl 0
+
+; OTHER NOBLES:
+
+;;; Podgorica - 2026-12-13 garrison for the second town under a non-dynasty voivode (Paul)
+character	Vukota, general, male, age 35, x 230, y 289
+traits		Ethnic_Duclian 1 , LoyaltyStarter 1 , ReligionStarter 1 , MilitaryInclination 1 , Greek_Edu 1 , Loyal 1 , NaturalMilitarySkill 1 , GoodCommander 1 , EthnoDetermined 1
+army
+unit		Serbian Spearmen					exp 0 armour 0 weapon_lvl 0
+unit		Serbian Spearmen					exp 0 armour 0 weapon_lvl 0
+unit		Serbian Bowmen					exp 0 armour 0 weapon_lvl 0
+unit		Serbian Bowmen					exp 0 armour 0 weapon_lvl 0
+
+character_record	Mara Crnojevic,	female,	age	32,	alive,	never_a_leader								;---MOTHER----   ;
+character_record	Ivan Crnojevic,	male,	age	10,	alive												;--1st child--   ;
+relative	Stefan Crnojevic, Mara Crnojevic, Ivan Crnojevic, end
 
 faction	albania, trader saladin loyal
 ai_label	default
@@ -8546,6 +8651,10 @@ settlement castle
 	population 400
 	plan_set default_set
 	faction_creator albania
+	building
+	{
+		type guild_venetian_fondaco venetian_fondaco		;2026-12-12 placed commission-channel fondaco (Paul): hulls while at peace with the patron
+	}
 	building
 	{
 		type government gov_core
@@ -8778,7 +8887,7 @@ unit		Albanian Archers						exp 0 armour 0 weapon_lvl 0
 ;ALBANIA - Agents
 ;---------------------------------------------------------------------------------------------------------------
 
-character	Gjon Gazulli, diplomat, male, age 48, x 235, y 275, portrait Gjon_Gazulli
+character	Gjon Gazulli, diplomat, male, age 48, x 235, y 274, portrait Gjon_Gazulli
 traits		Biography_Gjon_Gazulli 1 , Ethnic_Gheg 1 , AgentPiety 1 , Multilingual 1 , GoodDiplomat 3 , EthnoDetermined 1
 
 character	Pal Engjelli, priest, male, age 32, x 238, y 263, portrait Pal_Engjelli
@@ -8914,6 +9023,10 @@ settlement
 	faction_creator wallachia
 	building
 	{
+		type mercenary_barracks mercenary_camp		;2026-12-12 pre-placed mercenary camp (Paul): generic-band interface; module offers further camps
+	}
+	building
+	{
 		type government gov_core
 	}
 	building
@@ -8931,10 +9044,6 @@ settlement
 	building
 	{
 		type hinterland_farm_system crop_rotation
-	}
-	building
-	{
-		type hinterland_roads roads
 	}
 	building
 	{
@@ -8995,10 +9104,6 @@ settlement
 	}
 	building
 	{
-		type hinterland_roads roads
-	}
-	building
-	{
 		type temple_orthodox small_church_o
 	}
 	building
@@ -9022,6 +9127,30 @@ settlement
 		type rural_estates grant1
 	}
 }
+;;; Fagaras - 2026-12-11: permanent fort converted to a province (token wooden castle)
+settlement castle
+{
+	level wooden_castle
+	region Fogaras_Region
+
+	year_founded 0
+	population 120
+	plan_set default_set
+	faction_creator hungary
+	building
+	{
+		type core_castle_building wooden_castle
+	}
+	building
+	{
+		type government gov_regional
+	}
+	building
+	{
+		type temple_orthodox_castle small_chapel_o
+	}
+}
+
 
 ;-------------------------------------------------------;
 ; NAME:  Severin										;
@@ -9068,10 +9197,6 @@ settlement castle
 	}
 	building
 	{
-		type hinterland_castle_roads c_roads
-	}
-	building
-	{
 		type market corn_exchange
 	}
 	building
@@ -9109,6 +9234,10 @@ settlement
 	faction_creator wallachia
 	building
 	{
+		type guild_genoese_fondaco genoese_fondaco		;2026-12-12 placed commission-channel fondaco (Paul): hulls while at peace with the patron
+	}
+	building
+	{
 		type government gov_resident
 	}
 	building
@@ -9118,10 +9247,6 @@ settlement
 	building
 	{
 		type hinterland_farms farms+1
-	}
-	building
-	{
-		type hinterland_roads roads
 	}
 	building
 	{
@@ -9179,10 +9304,6 @@ settlement
 	building
 	{
 		type hinterland_farms farms
-	}
-	building
-	{
-		type hinterland_roads roads
 	}
 	building
 	{
@@ -9251,10 +9372,6 @@ settlement castle
 	}
 	building
 	{
-		type hinterland_castle_roads c_roads
-	}
-	building
-	{
 		type market corn_exchange
 	}
 	building
@@ -9269,6 +9386,32 @@ settlement castle
 ;	{
 ;		type temple_[RELIGION]_castle small_chapel
 ;	}
+}
+
+;-------------------------------------------------------;
+; NAME:  Craciuna	(Wallachia, moved from Moldova 2026-12-11 per Paul)	;
+;-------------------------------------------------------;
+settlement castle
+{
+	level wooden_castle
+	region Craciuna_Region
+
+	year_founded 0
+	population 120
+	plan_set default_set
+	faction_creator wallachia
+	building
+	{
+		type core_castle_building wooden_castle
+	}
+	building
+	{
+		type government gov_regional
+	}
+	building
+	{
+		type temple_orthodox_castle small_chapel_o
+	}
 }
 
 ;---------------------------------------------------------------------------------------------------------------
@@ -9578,6 +9721,10 @@ settlement
 	faction_creator moldova
 	building
 	{
+		type hinterland_roads roads	;2026-12-11 Carpathian road corridor (Paul)
+	}
+	building
+	{
 		type government gov_core
 	}
 	building
@@ -9595,10 +9742,6 @@ settlement
 	building
 	{
 		type hinterland_farms farms+1
-	}
-	building
-	{
-		type hinterland_roads roads
 	}
 	building
 	{
@@ -9630,6 +9773,58 @@ settlement
 		type hinterland_mines mines+2
 	}
 }
+;;; Tetina - 2026-12-11: permanent fort converted to a province (token wooden castle)
+settlement castle
+{
+	level wooden_castle
+	region Tetina_Region
+
+	year_founded 0
+	population 120
+	plan_set default_set
+	faction_creator moldova
+	building
+	{
+		type core_castle_building wooden_castle
+	}
+	building
+	{
+		type government gov_regional
+	}
+	building
+	{
+		type temple_orthodox_castle small_chapel_o
+	}
+}
+;;; Kolomyia - 2026-12-11: permanent fort converted to a province (token wooden castle)
+settlement castle
+{
+	level wooden_castle
+	region Kolomyia_Region
+
+	year_founded 0
+	population 120
+	plan_set default_set
+	faction_creator poland
+	building
+	{
+		type hinterland_castle_roads c_roads	;2026-12-11 Carpathian road corridor (Paul)
+	}
+	building
+	{
+		type core_castle_building wooden_castle
+	}
+	building
+	{
+		type government gov_resident
+	}
+	building
+	{
+		type temple_orthodox_castle small_chapel_o
+	}
+}
+
+
 
 ;-------------------------------------------------------;
 ; NAME:  Cetatea Alba									;
@@ -9656,6 +9851,10 @@ settlement castle
 	faction_creator moldova
 	building
 	{
+		type guild_genoese_fondaco genoese_fondaco		;2026-12-12 placed commission-channel fondaco (Paul): hulls while at peace with the patron
+	}
+	building
+	{
 		type government gov_regional
 	}
 	building
@@ -9677,10 +9876,6 @@ settlement castle
 	}
 	building
 	{
-		type hinterland_castle_roads c_roads
-	}
-	building
-	{
 		type market fairground
 	}
 	building
@@ -9696,6 +9891,30 @@ settlement castle
 		type rural_estates grant1
 	}
 }
+;;; Tighina - 2026-12-11: permanent fort converted to a province (token wooden castle)
+settlement castle
+{
+	level wooden_castle
+	region Tighina_Region
+
+	year_founded 0
+	population 120
+	plan_set default_set
+	faction_creator moldova
+	building
+	{
+		type core_castle_building wooden_castle
+	}
+	building
+	{
+		type government gov_regional
+	}
+	building
+	{
+		type temple_orthodox_castle small_chapel_o
+	}
+}
+
 
 ;-------------------------------------------------------;
 ; NAME:  Iasi											;
@@ -9722,6 +9941,10 @@ settlement
 	faction_creator moldova
 	building
 	{
+		type mercenary_barracks mercenary_camp		;2026-12-12 pre-placed mercenary camp (Paul): generic-band interface; module offers further camps
+	}
+	building
+	{
 		type government gov_core
 	}
 	building
@@ -9738,10 +9961,6 @@ settlement
 	}
 	building
 	{
-		type hinterland_roads roads
-	}
-	building
-	{
 		type barracks town_guard
 	}
 	building
@@ -9753,6 +9972,30 @@ settlement
 ;		type temple_[RELIGION] small_church
 ;	}
 }
+;;; Orhei - 2026-12-11: permanent fort converted to a province (token wooden castle)
+settlement castle
+{
+	level wooden_castle
+	region Orhei_Region
+
+	year_founded 0
+	population 120
+	plan_set default_set
+	faction_creator moldova
+	building
+	{
+		type core_castle_building wooden_castle
+	}
+	building
+	{
+		type government gov_regional
+	}
+	building
+	{
+		type temple_orthodox_castle small_chapel_o
+	}
+}
+
 
 ;-------------------------------------------------------;
 ; NAME:  Targu Neamt									;
@@ -9779,6 +10022,10 @@ settlement castle
 	faction_creator moldova
 	building
 	{
+		type hinterland_castle_roads c_roads	;2026-12-11 Carpathian road corridor (Paul)
+	}
+	building
+	{
 		type government gov_regional
 	}
 	building
@@ -9796,10 +10043,6 @@ settlement castle
 	building
 	{
 		type missiles archery_range
-	}
-	building
-	{
-		type hinterland_castle_roads c_roads
 	}
 	building
 	{
@@ -9840,6 +10083,10 @@ settlement
 	faction_creator moldova
 	building
 	{
+		type hinterland_roads roads	;2026-12-11 Carpathian road corridor (Paul)
+	}
+	building
+	{
 		type government gov_resident
 	}
 	building
@@ -9856,10 +10103,6 @@ settlement
 	}
 	building
 	{
-		type hinterland_roads roads
-	}
-	building
-	{
 		type barracks town_guard
 	}
 	building
@@ -9871,6 +10114,7 @@ settlement
 ;		type temple_[RELIGION] small_church
 ;	}
 }
+
 
 ;---------------------------------------------------------------------------------------------------------------
 ;MOLDOVA - Armies
@@ -9904,7 +10148,7 @@ unit		Hunters of Neamt					exp 0 armour 0 weapon_lvl 0
 
 ;;; Suceava
 character	Stefan_III Musat, named character, male, age 16, x 328, y 394, portrait Stefan_III
-traits 		Biography_Stefan 1 , Ethnic_Transilvanian_Vlach 1 , Royal_Blood_Moldovan 1 , LoyaltyStarter 1 , ReligionStarter 1 , MilitaryInclination 1 , NaturalMilitarySkill 3 , GoodRiskyDefender 2 , GoodAmbusher 2 , BattleChivalry 2 , TacticalSkill 2 , Energetic 3 , Loyal 2 , KindRuler 1 , Prim 1 , StrategicSkill 1 , InspiringSpeaker 2 , Brave 2 , StrategyChivalry 1 , Handsome 2 , HatesOttoman 1 , PublicFaith 1 , GoodBuilder 1 , BiologicalSon 1 , HaleAndHearty 7 , House_Moldova_1_Bogdan-Musat_t 1 , EthnoDetermined 1 , FutureHeir 1 , Wantschool 32
+traits 		Biography_Stefan 1 , Ethnic_Transilvanian_Vlach 1 , Royal_Blood_Moldovan 1 , LoyaltyStarter 1 , ReligionStarter 1 , MilitaryInclination 1 , NaturalMilitarySkill 3 , GoodRiskyDefender 2 , GoodAmbusher 2 , BattleChivalry 2 , TacticalSkill 2 , Energetic 3 , Loyal 2 , KindRuler 1 , Prim 1 , StrategicSkill 1 , InspiringSpeaker 2 , Brave 2 , StrategyChivalry 1 , Handsome 2 , HatesOttoman 1 , PublicFaith 1 , GoodBuilder 1 , BiologicalSon 1 , HaleAndHearty 7 , House_Moldova_1_Bogdan-Musat_t 1 , EthnoDetermined 1 , Wantschool 32
 ancillaries House_Moldova_1_Bogdan-Musat, daniil_sihastrul, Heir_Crown
 army
 unit		Garda Domneasca								exp 1 armour 0 weapon_lvl 0
@@ -9972,7 +10216,6 @@ traits		LoyaltyStarter 1 , Ethnic_Moldovan 1 , ReligionStarter 1 , GovernorIncli
 army
 unit		Plaiesi Border Riders				exp 0 armour 0 weapon_lvl 0
 
-;;; Craciuna PSF
 character	Stanciu, general, male, age 30, x 339, y 356
 traits		LoyaltyStarter 1 , Ethnic_Moldovan 1 , ReligionStarter 1 , GovernorInclination 1 , Generous 1 , NaturalMilitarySkill 1 , Gregarious 1 , EthnoDetermined 1
 army
@@ -10168,6 +10411,54 @@ settlement
 		type guild_hesychasts hesychasts_house
 	}
 }
+;;; Pereyaslav - 2026-12-11: permanent fort converted to a province (token wooden castle)
+settlement castle
+{
+	level wooden_castle
+	region Pereyaslav_Region
+
+	year_founded 0
+	population 120
+	plan_set default_set
+	faction_creator kiev
+	building
+	{
+		type core_castle_building wooden_castle
+	}
+	building
+	{
+		type government gov_regional
+	}
+	building
+	{
+		type temple_orthodox_castle small_chapel_o
+	}
+}
+;;; Bila Tserkva - 2026-12-11: permanent fort converted to a province (token wooden castle)
+settlement castle
+{
+	level wooden_castle
+	region Bila_Tserkva_Region
+
+	year_founded 0
+	population 120
+	plan_set default_set
+	faction_creator kiev
+	building
+	{
+		type core_castle_building wooden_castle
+	}
+	building
+	{
+		type government gov_regional
+	}
+	building
+	{
+		type temple_orthodox_castle small_chapel_o
+	}
+}
+
+
 
 ;-------------------------------------------------------;
 ; NAME:  Cherkasy										;
@@ -10229,6 +10520,30 @@ settlement castle
 		type rural_estates grant1
 	}
 }
+;;; Zvenyhorodka - 2026-12-11: permanent fort converted to a province (token wooden castle)
+settlement castle
+{
+	level wooden_castle
+	region Zvenyhorodka_Region
+
+	year_founded 0
+	population 120
+	plan_set default_set
+	faction_creator kiev
+	building
+	{
+		type core_castle_building wooden_castle
+	}
+	building
+	{
+		type government gov_regional
+	}
+	building
+	{
+		type temple_orthodox_castle small_chapel_o
+	}
+}
+
 
 settlement castle
 {
@@ -10455,7 +10770,7 @@ settlement
 ;2026-12-09 population 600 -> 100 (village max, engine clamps to 100)
 	population 100
 	plan_set default_set
-	faction_creator ottoman
+	faction_creator horde	;2026-12-11 was ottoman (strat model follows creator: nomad camp fix)
 	building
 	{
 		type government gov_core
@@ -10528,7 +10843,7 @@ settlement
 ;2026-12-09 population 600 -> 100 (village max, engine clamps to 100)
 	population 100
 	plan_set default_set
-	faction_creator ottoman
+	faction_creator horde	;2026-12-11 was ottoman (strat model follows creator: nomad camp fix)
 	building
 	{
 		type government gov_resident
@@ -10652,6 +10967,10 @@ settlement
 	population 2000
 	plan_set default_set
 	faction_creator tatars
+	building
+	{
+		type guild_genoese_fondaco genoese_fondaco		;2026-12-12 placed commission-channel fondaco (Paul): hulls while at peace with the patron
+	}
 	building
 	{
 		type government gov_core
@@ -10786,7 +11105,7 @@ settlement
 ;2026-12-09 population 400 -> 100 (village max, engine clamps to 100)
 	population 100
 	plan_set default_set
-	faction_creator ottoman
+	faction_creator tatars	;2026-12-11 was ottoman (strat model follows creator: nomad camp fix)
 	building
 	{
 		type government gov_resident
@@ -12315,7 +12634,7 @@ settlement
 	}
 }
 
-character	Giorgi Bagrationi, named character, male, leader, age 31, x 575, y 286
+character	Giorgi Bagrationi, named character, male, leader, age 31, x 575, y 286, portrait Giorgi_VIII
 traits		GoodCommander 1
 army
 unit		Georgian Royal Guard						exp 1 armour 0 weapon_lvl 0
@@ -12396,6 +12715,10 @@ settlement
 	population 400
 	plan_set default_set
 	faction_creator ottoman
+	building
+	{
+		type guild_genoese_fondaco genoese_fondaco		;2026-12-12 placed commission-channel fondaco (Paul): hulls while at peace with the patron
+	}
 	building
 	{
 		type government gov_resident
@@ -12838,6 +13161,10 @@ settlement
 	population 600
 	plan_set default_set
 	faction_creator byzantium
+	building
+	{
+		type guild_venetian_fondaco venetian_fondaco		;2026-12-12 placed commission-channel fondaco (Paul): hulls while at peace with the patron
+	}
 	building
 	{
 		type government gov_core
@@ -13337,6 +13664,14 @@ settlement castle
 	faction_creator rhodes
 	building
 	{
+		type mercenary_barracks mercenary_camp		;2026-12-12 pre-placed mercenary camp (Paul): generic-band interface; module offers further camps
+	}
+	building
+	{
+		type guild_venetian_fondaco venetian_fondaco		;2026-12-12 placed commission-channel fondaco (Paul): hulls while at peace with the patron
+	}
+	building
+	{
 		type government gov_core
 	}
 	building
@@ -13678,7 +14013,7 @@ unit		Psiloi Peasant Archers					exp 0 armour 0 weapon_lvl 0
 
 ;;; Petronium
 character	Piero_Raimondo Zacosta, named character, male, age 44, x 355, y 181, portrait Piero_Zacosta
-traits      Biography_Piero_Zacosta 1 , Ethnic_Aragonese 1 , LoyaltyStarter 1 , ReligionStarter 1 , Military_Edu 2 , MilitaryInclination 1 , NaturalMilitarySkill 2 , Brave 2 , Energetic 2 , GoodCommander 1 , GoodBuilder 1 , BattleChivalry 1 , Loyal 2 , PublicFaith 1 , House_Rhodes_4_Langue_of_Aragon_t 1 , EthnoDetermined 1 , FutureHeir 1
+traits      Biography_Piero_Zacosta 1 , Ethnic_Aragonese 1 , LoyaltyStarter 1 , ReligionStarter 1 , Military_Edu 2 , MilitaryInclination 1 , NaturalMilitarySkill 2 , Brave 2 , Energetic 2 , GoodCommander 1 , GoodBuilder 1 , BattleChivalry 1 , Loyal 2 , PublicFaith 1 , House_Rhodes_4_Langue_of_Aragon_t 1 , EthnoDetermined 1
 ancillaries	House_Rhodes_4_Langue_of_Aragon
 army
 unit		Late Knights of the Grand Cross						exp 1 armour 0 weapon_lvl 0
@@ -13783,6 +14118,10 @@ settlement
 	population 5000
 	plan_set default_set
 	faction_creator ottoman
+	building
+	{
+		type mercenary_barracks mercenary_camp		;2026-12-12 pre-placed mercenary camp (Paul): generic-band interface; module offers further camps
+	}
 	building
 	{
 		type government gov_core
@@ -14463,6 +14802,10 @@ settlement castle
 	faction_creator bosnia
 	building
 	{
+		type mercenary_barracks mercenary_camp		;2026-12-12 pre-placed mercenary camp (Paul): generic-band interface; module offers further camps
+	}
+	building
+	{
 		type government gov_core
 	}
 	building
@@ -14789,11 +15132,7 @@ settlement castle
 		type castle_barracks mustering_hall
 		creator serbia
 	}
-	building
-	{
-		type missiles bowyer
-		creator serbia
-	}
+	;2026-12-11 bowyer level removed from the EDB (practice_range is the first level now): pre-placed building deleted here (creator serbia)
 	building
 	{
 		type hinterland_castle_roads c_roads
@@ -15422,10 +15761,7 @@ settlement castle
 	{
 		type castle_barracks drill_square
 	}
-	building
-	{
-		type missiles bowyer
-	}
+	;2026-12-11 bowyer level removed from the EDB (practice_range is the first level now): pre-placed building deleted here
 	building
 	{
 		type castle_port c_shipwright
@@ -17509,10 +17845,6 @@ settlement castle
 	}
 	building
 	{
-		type hinterland_roads roads
-	}
-	building
-	{
 		type rural_estates grant1	;2026-12-07 frontier econ: timar grants on the Danube march
 	}
 }
@@ -17540,10 +17872,6 @@ settlement castle
 	building
 	{
 		type core_castle_building wooden_castle
-	}
-	building
-	{
-		type hinterland_roads roads
 	}
 	building
 	{
@@ -19471,6 +19799,10 @@ settlement castle
 	faction_creator aydin
 	building
 	{
+		type guild_genoese_fondaco genoese_fondaco		;2026-12-12 placed commission-channel fondaco (Paul): hulls while at peace with the patron
+	}
+	building
+	{
 		type government gov_core
 	}
 	building
@@ -19589,7 +19921,7 @@ settlement
 	}
 	building
 	{
-		type rural_estates grant1
+		type rural_estates iqta ;2026-12-12 bey cadastre: was grant1
 	}
 ;	building
 ;	{
@@ -19646,7 +19978,7 @@ settlement
 	}
 	building
 	{
-		type rural_estates grant1
+		type rural_estates iqta ;2026-12-12 bey cadastre: was grant1
 	}
 ;	building
 ;	{
@@ -19685,7 +20017,7 @@ settlement castle
 	}
 	building
 	{
-		type rural_estates grant1
+		type rural_estates iqta ;2026-12-12 bey cadastre: was grant1
 	}
 ;	building
 ;	{
@@ -19964,7 +20296,7 @@ settlement castle
 	}
 	building
 	{
-		type rural_estates grant1
+		type rural_estates iqta ;2026-12-12 bey cadastre: was grant1
 	}
 ;	building
 ;	{
@@ -20021,7 +20353,7 @@ settlement
 	}
 	building
 	{
-		type rural_estates grant1
+		type rural_estates iqta ;2026-12-12 bey cadastre: was grant1
 	}
 ;	building
 ;	{
@@ -20066,7 +20398,7 @@ settlement
 	}
 	building
 	{
-		type rural_estates grant1
+		type rural_estates iqta ;2026-12-12 bey cadastre: was grant1
 	}
 ;	building
 ;	{
@@ -20109,7 +20441,7 @@ settlement
 	}
 	building
 	{
-		type rural_estates grant1
+		type rural_estates iqta ;2026-12-12 bey cadastre: was grant1
 	}
 ;	building
 ;	{
@@ -20466,7 +20798,7 @@ settlement
 	}
 	building
 	{
-		type rural_estates grant1
+		type rural_estates iqta ;2026-12-12 bey cadastre: was grant1
 	}
 ;	building
 ;	{
@@ -20513,37 +20845,30 @@ settlement castle
 ;	}
 }
 
+;2026-12-11 Yozgat demoted town -> nomad village per Paul: a Turkmen camp on the Bozok steppe
+;(region is core_dulkadirs/core_turkmen with steppe_pastures). Buildings trimmed to the mod's
+;village convention (pasture_camps, no market/walls/roads); faction_creator set to the owner so
+;the nomad camp variant displays (strat model follows creator).
 settlement
 {
-	level town
+	level village
 	region Yozgat_Region
 	year_founded 0
-	population 200
+;2026-12-11 population 200 -> 100 (village max, engine clamps to 100)
+	population 100
 	plan_set default_set
-	faction_creator ottoman
+	faction_creator karaman	;2026-12-11 was ottoman (strat model follows creator: nomad camp fix)
 	building
 	{
 		type government gov_resident
 	}
 	building
 	{
-		type hinterland_pastoralism seasonal_pastures
+		type hinterland_pastoralism pasture_camps
 	}
 	building
 	{
-		type market corn_exchange
-	}
-	building
-	{
-		type core_building wooden_pallisade
-	}
-	building
-	{
-		type hinterland_roads roads
-	}
-	building
-	{
-		type rural_estates grant1
+		type rural_estates iqta ;2026-12-12 bey cadastre: was grant1
 	}
 }
 
@@ -20621,7 +20946,7 @@ settlement
 	}
 	building
 	{
-		type rural_estates grant1
+		type rural_estates iqta ;2026-12-12 bey cadastre: was grant1
 	}
 ;	building
 ;	{
@@ -20904,7 +21229,7 @@ settlement
 	}
 	building
 	{
-		type rural_estates grant1
+		type rural_estates iqta ;2026-12-12 bey cadastre: was grant1
 	}
 ;	building
 ;	{
@@ -21029,6 +21354,10 @@ settlement castle
 	population 800
 	plan_set default_set
 	faction_creator karaman
+	building
+	{
+		type guild_venetian_fondaco venetian_fondaco		;2026-12-12 placed commission-channel fondaco (Paul): hulls while at peace with the patron
+	}
 	building
 	{
 		type government gov_core
@@ -21280,7 +21609,7 @@ settlement
 	}
 	building
 	{
-		type rural_estates grant1
+		type rural_estates iqta ;2026-12-12 bey cadastre: was grant1
 	}
 ;	building
 ;	{
@@ -21357,7 +21686,7 @@ settlement
 	}
 	building
 	{
-		type rural_estates grant1
+		type rural_estates iqta ;2026-12-12 bey cadastre: was grant1
 	}
 }
 
@@ -21624,7 +21953,7 @@ settlement
 	}
 	building
 	{
-		type rural_estates grant1
+		type rural_estates iqta ;2026-12-12 bey cadastre: was grant1
 	}
 }
 
@@ -21659,7 +21988,7 @@ settlement
 	}
 	building
 	{
-		type rural_estates grant1
+		type rural_estates iqta ;2026-12-12 bey cadastre: was grant1
 	}
 }
 
@@ -21696,7 +22025,7 @@ settlement
 	}
 	building
 	{
-		type rural_estates grant1
+		type rural_estates iqta ;2026-12-12 bey cadastre: was grant1
 	}
 }
 
@@ -21731,7 +22060,7 @@ settlement
 	}
 	building
 	{
-		type rural_estates grant1
+		type rural_estates iqta ;2026-12-12 bey cadastre: was grant1
 	}
 }
 
@@ -21766,7 +22095,7 @@ settlement
 	}
 	building
 	{
-		type rural_estates grant1
+		type rural_estates iqta ;2026-12-12 bey cadastre: was grant1
 	}
 }
 
@@ -21801,7 +22130,7 @@ settlement
 	}
 	building
 	{
-		type rural_estates grant1
+		type rural_estates iqta ;2026-12-12 bey cadastre: was grant1
 	}
 }
 
@@ -21836,7 +22165,7 @@ settlement
 	}
 	building
 	{
-		type rural_estates grant1
+		type rural_estates iqta ;2026-12-12 bey cadastre: was grant1
 	}
 }
 
@@ -21906,7 +22235,7 @@ settlement
 	}
 	building
 	{
-		type rural_estates grant1
+		type rural_estates iqta ;2026-12-12 bey cadastre: was grant1
 	}
 ;	building
 ;	{
@@ -21947,7 +22276,7 @@ settlement
 	}
 	building
 	{
-		type rural_estates grant1
+		type rural_estates iqta ;2026-12-12 bey cadastre: was grant1
 	}
 }
 
@@ -21982,7 +22311,7 @@ settlement
 	}
 	building
 	{
-		type rural_estates grant1
+		type rural_estates iqta ;2026-12-12 bey cadastre: was grant1
 	}
 }
 
@@ -22153,7 +22482,7 @@ settlement
 	}
 	building
 	{
-		type rural_estates grant1
+		type rural_estates iqta ;2026-12-12 bey cadastre: was grant1
 	}
 ;	building
 ;	{
@@ -22191,7 +22520,7 @@ settlement
 	}
 	building
 	{
-		type rural_estates grant1
+		type rural_estates iqta ;2026-12-12 bey cadastre: was grant1
 	}
 }
 
@@ -22231,7 +22560,7 @@ settlement
 	}
 	building
 	{
-		type rural_estates grant1
+		type rural_estates iqta ;2026-12-12 bey cadastre: was grant1
 	}
 ;	building
 ;	{
@@ -22309,13 +22638,13 @@ settlement
 	}
 	building
 	{
-		type rural_estates grant1
+		type rural_estates iqta ;2026-12-12 bey cadastre: was grant1
 	}
 }
 
 
 ;2026-12-07 Jahan Shah moved from (631,236), terrain-locked in the Kapan valley, to open ground at (628,228)
-character	Jahan Shah, named character, male, leader, age 43, x 628, y 228
+character	Jahan Shah, named character, male, leader, age 43, x 628, y 228, portrait Jahan_Shah
 army
 unit		Hassa Qorchu				exp 1 armour 0 weapon_lvl 0
 unit		Baharlu Nobles			exp 2 armour 0 weapon_lvl 0
@@ -22493,6 +22822,10 @@ settlement castle
 	population 600
 	plan_set default_set
 	faction_creator rhodes
+	building
+	{
+		type guild_venetian_fondaco venetian_fondaco		;2026-12-12 placed commission-channel fondaco (Paul): hulls while at peace with the patron
+	}
 	building
 	{
 		type government gov_core
@@ -22810,6 +23143,10 @@ settlement
 	population 20000
 	plan_set default_set
 	faction_creator venice
+	building
+	{
+		type mercenary_barracks mercenary_camp		;2026-12-12 pre-placed mercenary camp (Paul): generic-band interface; module offers further camps
+	}
 	building
 	{
 		type government gov_core
@@ -23676,7 +24013,7 @@ settlement
 ; Governor:		1										;
 ;-------------------------------------------------------;
 
-settlement castle
+settlement
 {
 	level large_town
 	region Skadar_Region
@@ -23691,7 +24028,7 @@ settlement castle
 	}
 	building
 	{
-		type core_castle_building castle
+		type core_building wooden_wall	; 2026-12-13 castle -> large town (post-Black-Death downsizing; population below the tier on purpose)
 	}
 	building
 	{
@@ -23699,19 +24036,15 @@ settlement castle
 	}
 	building
 	{
-		type castle_barracks garrison_quarters
+		type barracks town_guard
 	}
 	building
 	{
-		type missiles archery_range
+		type temple_catholic small_church
 	}
 	building
 	{
-		type temple_catholic_castle small_chapel
-	}
-	building
-	{
-		type hinterland_castle_roads c_roads
+		type hinterland_roads roads
 	}
 	building
 	{
@@ -23719,17 +24052,41 @@ settlement castle
 	}
 	building
 	{
-		type castle_port c_port
+		type port port
 	}
 	building
 	{
-		type castle_sea_trade c_merchants_wharf
+		type sea_trade merchants_wharf
 	}
 	building
 	{
 		type rural_estates peasants
 	}
 }
+;;; Antivari (Bar) - 2026-12-13: small castle carved from Skadar_Region on the old Antivari fort tile
+settlement castle
+{
+	level wooden_castle
+	region Antivari_Region
+
+	year_founded 0
+	population 200
+	plan_set default_set
+	faction_creator venice
+	building
+	{
+		type government sworn_capitoli
+	}
+	building
+	{
+		type core_castle_building wooden_castle
+	}
+	building
+	{
+		type castle_port c_port
+	}
+}
+
 
 ;-------------------------------------------------------;
 ; NAME:  Durazzo										;
@@ -24349,13 +24706,15 @@ settlement
 	}
 }
 
+
+;;; Hvar (Lesina) - 2026-12-13: restored as a region, small castle (was castle/large_town 600)
 settlement castle
 {
-	level large_town
+	level wooden_castle
 	region Hvar_Region
 
 	year_founded 0
-	population 600
+	population 300
 	plan_set default_set
 	faction_creator rhodes
 	building
@@ -24364,7 +24723,7 @@ settlement castle
 	}
 	building
 	{
-		type core_castle_building castle
+		type core_castle_building wooden_castle
 	}
 	building
 	{
@@ -24372,7 +24731,7 @@ settlement castle
 	}
 	building
 	{
-		type hinterland_roads roads
+		type hinterland_castle_roads c_roads
 	}
 	building
 	{
@@ -24388,44 +24747,6 @@ settlement castle
 	}
 }
 
-settlement castle
-{
-	level large_town
-	region Korcula_Region
-
-	year_founded 0
-	population 600
-	plan_set default_set
-	faction_creator rhodes
-	building
-	{
-		type government sworn_capitoli
-	}
-	building
-	{
-		type core_castle_building castle
-	}
-	building
-	{
-		type hinterland_farms farms+1
-	}
-	building
-	{
-		type hinterland_roads roads
-	}
-	building
-	{
-		type castle_barracks garrison_quarters
-	}
-	building
-	{
-		type market corn_exchange
-	}
-	building
-	{
-		type rural_estates peasants
-	}
-}
 settlement
 {
 	level town
@@ -24573,7 +24894,7 @@ unit		Croatian Crossbow Militia			exp 0 armour 0 weapon_lvl 0
 
 ;;; Treviso
 character	Cristoforo Moro, named character, male, age 42, x 132, y 354, portrait Cristoforo_Moro, house_name "Moro", label venice_moro1
-traits		Biography_Cristoforo_Moro 1 , LoyaltyStarter 1 , Ethnic_Venetian 1 , ReligionStarter 1 , GovernorInclination 1 , Western_Edu 3 , StrategyChivalry 2 , KindRuler 2 , Coward 1 , Upright 1 , NaturalMilitarySkill 1 , GoodCommander 2 , IndecisiveAttacker 1 , InspiringSpeaker 1 , Introvert 1 , PublicFaith 1 , FutureHeir 1 , EthnoDetermined 1 , HaleAndHearty 7
+traits		Biography_Cristoforo_Moro 1 , LoyaltyStarter 1 , Ethnic_Venetian 1 , ReligionStarter 1 , GovernorInclination 1 , Western_Edu 3 , StrategyChivalry 2 , KindRuler 2 , Coward 1 , Upright 1 , NaturalMilitarySkill 1 , GoodCommander 2 , IndecisiveAttacker 1 , InspiringSpeaker 1 , Introvert 1 , PublicFaith 1 , EthnoDetermined 1 , HaleAndHearty 7
 army
 unit		Excusati Guard						exp 1 armour 0 weapon_lvl 0
 unit		Albanian Cavalry					exp 0 armour 0 weapon_lvl 0
@@ -24648,11 +24969,19 @@ unit		Italian Pavise Crossbowmen			exp 0 armour 0 weapon_lvl 0
 unit		Italian Pavise Crossbowmen			exp 0 armour 0 weapon_lvl 0
 
 
-;;; Antivari PSF
-character	Antonio da_Lezze, named character, male, age 23, x 226, y 284, portrait venetian_nobleman13, house_name "da Lezze", label venice_lezze1
+;;; Budva PSF (was the Antivari PSF; 2026-12-13 de_Lezze moved into the new named fort at 223,286)
+character	Antonio da_Lezze, named character, male, age 23, x 223, y 286, portrait venetian_nobleman13, house_name "da Lezze", label venice_lezze1
 traits		LoyaltyStarter 1 , Ethnic_Venetian 1 , ReligionStarter 1 , MilitaryInclination 1 , Western_Edu 1 , Loyal 1 , NaturalMilitarySkill 2 , LogisticalSkill 1 , Just 1 , GoodSiegeDefender 1 , InspiringSpeaker 1 , EthnoDetermined 1
 army
 unit		Excusati Guard						exp 1 armour 0 weapon_lvl 0
+
+;;; Antivari town - 2026-12-13 Giacomo Dolfin holds the new conquest for Venice (Paul: castellan after the July 1448 war)
+character	Giacomo Dolfin, named character, non_family, male, age 34, x 225, y 285, portrait venetian_nobleman12, house_name "Dolfin", label venice_dolfin1
+traits		LoyaltyStarter 1 , Ethnic_Venetian 1 , ReligionStarter 1 , MilitaryInclination 1 , Western_Edu 1 , Loyal 1 , NaturalMilitarySkill 1 , GoodCommander 1 , GoodSiegeDefender 1 , InspiringSpeaker 1 , EthnoDetermined 1
+army
+unit		Excusati Guard						exp 1 armour 0 weapon_lvl 0
+unit		Fanti da Mar						exp 0 armour 0 weapon_lvl 0
+unit		Italian Pavise Crossbowmen					exp 0 armour 0 weapon_lvl 0
 
 
 ;;; Scuttari
@@ -24903,7 +25232,7 @@ unit		Italian Pavise Spearmen			exp 0 armour 0 weapon_lvl 0
 unit		Albanian Spearmen			exp 0 armour 0 weapon_lvl 0
 
 ;;; Korcula garrison
-character	Michele, general, male, age 38, x 196, y 300
+character	Michele, general, male, age 38, x 194, y 299
 army
 unit		Italian Pavise Spearmen			exp 0 armour 0 weapon_lvl 0
 unit		Italian Spear Militia			exp 0 armour 0 weapon_lvl 0
@@ -25032,6 +25361,10 @@ settlement
 	population 20000
 	plan_set default_set
 	faction_creator milan
+	building
+	{
+		type mercenary_barracks mercenary_camp		;2026-12-12 pre-placed mercenary camp (Paul): generic-band interface; module offers further camps
+	}
 	building
 	{
 		type government gov_core
@@ -25277,10 +25610,7 @@ settlement castle
 	{
 		type castle_barracks garrison_quarters
 	}
-	building
-	{
-		type missiles bowyer
-	}
+	;2026-12-11 bowyer level removed from the EDB (practice_range is the first level now): pre-placed building deleted here
 	building
 	{
 		type temple_catholic_castle small_chapel
@@ -25807,6 +26137,10 @@ settlement castle
 	population 5600
 	plan_set default_set
 	faction_creator ferrara
+	building
+	{
+		type guild_venetian_fondaco venetian_fondaco		;2026-12-12 placed commission-channel fondaco (Paul): hulls while at peace with the patron
+	}
 	building
 	{
 		type government gov_core
@@ -26521,6 +26855,10 @@ settlement
 	faction_creator byzantium
 	building
 	{
+		type mercenary_barracks mercenary_camp		;2026-12-12 pre-placed mercenary camp (Paul): generic-band interface; module offers further camps
+	}
+	building
+	{
 		type government gov_regional
 	}
 	building
@@ -26740,6 +27078,10 @@ settlement
 	population 1000
 	plan_set default_set
 	faction_creator tatars
+	building
+	{
+		type mercenary_barracks mercenary_camp		;2026-12-12 pre-placed mercenary camp (Paul): generic-band interface; module offers further camps
+	}
 	building
 	{
 		type government prelate_retain
@@ -26990,6 +27332,10 @@ settlement
 	population 2000
 	plan_set default_set
 	faction_creator byzantium
+	building
+	{
+		type mercenary_barracks mercenary_camp		;2026-12-12 pre-placed mercenary camp (Paul): generic-band interface; module offers further camps
+	}
 	building
 	{
 		type government gov_regional
@@ -28073,6 +28419,14 @@ settlement
 	faction_creator  epirus
 	building
 	{
+		type mercenary_barracks mercenary_camp		;2026-12-12 pre-placed mercenary camp (Paul): generic-band interface; module offers further camps
+	}
+	building
+	{
+		type guild_venetian_fondaco venetian_fondaco		;2026-12-12 placed commission-channel fondaco (Paul): hulls while at peace with the patron
+	}
+	building
+	{
 		type government gov_core
 	}
 	building
@@ -28241,7 +28595,8 @@ settlement castle
 }
 
 ;;; Athens
-character	Neri Acciaiuoli, named character, male, age 39, x 298, y 202, portrait Neri_II_Acciaiuoli
+;;; 2026-12-12 explicit leader token added (was engine auto-fallback, see heir fix note below).
+character	Neri Acciaiuoli, named character, male, leader, age 39, x 298, y 202, portrait Neri_II_Acciaiuoli
 traits		FactionLeader 1 , Biography_Neri_II_Acciaiuoli 1 , Ethnic_Florentine 1 , LoyaltyStarter 1 , ReligionStarter 1 , MilitaryInclination 1 , Western_Edu 2 , Aesthetic 2 , Xenophilia 1 , NaturalMilitarySkill 2 , Cultured 2 , GoodCommander 2 , StrategicSkill 1 , PublicFaith 2 , House_Florence_4_Acciaiuoli_t 1 , EthnoDetermined 1 , HaleAndHearty 2 , Loyalty_Bonus 1
 ancillaries	House_Florence_4_Acciaiuoli, duke_of_athens	; 2026-12-09 fixed: duke_of_ epirus did not exist, Neri II Acciaiuoli held the duchy of Athens
 army
@@ -28250,6 +28605,27 @@ unit		Navarrese Infantry					exp 0 armour 0 weapon_lvl 0
 unit		Kontaratoi							exp 0 armour 0 weapon_lvl 0
 unit		Kontaratoi							exp 0 armour 0 weapon_lvl 0
 unit		Psiloi Peasant Archers				exp 0 armour 0 weapon_lvl 0
+
+
+;;; 2026-12-12 acciaiuoli heir fix: Neri was the faction's only named character, so the duchy
+;;; would die with him. Added his historical son and successor Francesco I Acciaiuoli (the last
+;;; Acciaiuoli Duke of Athens, lured to Constantinople and strangled 1455); age set to 16 (the
+;;; campaign db age_of_manhood) since sources place his birth in the 1430s. Portrait reuses the
+;;; unused Neri_Acciaiuoli folder (Neri I, the family likeness). Francesco stands on the Athens
+;;; CITY tile (296,201, verified black city pixel in map_regions.tga) beside the garrison
+;;; general - NOT on Neri's field tile (298,202), which would abort the parse.
+;;; 2026-12-12 canon align: named Francesco_I to match the pre-existing record in florence's
+;;; Acciaiuoli tree (genealogy there: Jacopo - Donato/Francesco - Neri); florence's record now
+;;; re-declares him dead 0 at the same age (bosnia/Stepan Kosaca precedent for living cross-
+;;; faction characters), and his mother is recorded under her historical name Chiara Zorzi
+;;; (Venetian, Neri II's wife, regent of Athens 1451-55 for the underage Francesco I).
+character	Francesco_I Acciaiuoli, named character, male, heir, age 16, x 296, y 201, portrait Neri_Acciaiuoli
+traits		Factionheir 1 , BiologicalSon 1 , Ethnic_Florentine 1 , LoyaltyStarter 1 , ReligionStarter 1 , Western_Edu 1
+ancillaries	House_Florence_4_Acciaiuoli
+army
+unit		Late Italian Bodyguard				exp 1 armour 0 weapon_lvl 0
+unit		Navarrese Infantry					exp 0 armour 0 weapon_lvl 0
+unit		Kontaratoi							exp 0 armour 0 weapon_lvl 0
 
 
 ;;; Thiva garrison
@@ -28266,6 +28642,18 @@ unit		Navarrese Infantry			exp 0 armour 0 weapon_lvl 0
 character	Cosimo, general, male, age 25, x 296, y 201
 army
 unit		Navarrese Infantry			exp 0 armour 0 weapon_lvl 0
+
+;---------------------------------------------------------------------------------------------------------------;
+;ACCIAIUOLI - Family Tree (2026-12-12 added with the Francesco heir fix)
+;---------------------------------------------------------------------------------------------------------------;
+;Neri Acciaiuoli's FAMILY:
+;---------------------------
+character_record	Chiara Zorzi,	female,	age	34,	alive,	never_a_leader						;---MOTHER----   ;
+;character_record	Neri Acciaiuoli	(...alive, in the map...)							;---FATHER----   ;
+;character_record	Francesco_I Acciaiuoli	(...alive, in the map...)							;--1st child--   ;
+
+relative	Neri Acciaiuoli,	Chiara Zorzi,	Francesco_I Acciaiuoli,	end
+
 
 faction	florence, trader heinrich neutral
 ai_label	default
@@ -28296,6 +28684,10 @@ settlement
 	population 9000
 	plan_set default_set
 	faction_creator florence
+	building
+	{
+		type mercenary_barracks mercenary_camp		;2026-12-12 pre-placed mercenary camp (Paul): generic-band interface; module offers further camps
+	}
 	building
 	{
 		type government gov_core
@@ -28785,11 +29177,16 @@ character_record	Margherita Ghini,	female,	age	38,	dead 3,	never_a_leader							
 ;Neri Acciaiuoli's FAMILY:   																							 ;
 ;---------------------------   																							 ;
 ;character_record	Neri Acciaiuoli		(...look above...)												;---FATHER----   ;
-character_record	Chiara Acciaiuoli,	female,	age	34,	alive,	never_a_leader							;---MOTHER----   ;
+;2026-12-12 canon align: mother renamed to her historical name Chiara Zorzi (Venetian, Neri II's
+;2026-12-12 wife, regent of Athens 1451-55); acciaiuoli's own tree uses the same name and age.
+character_record	Chiara Zorzi,	female,	age	34,	alive,	never_a_leader							;---MOTHER----   ;
 ;2026-12-09 explicit record added (on-map Neri record is not found by the relative lookup)
 ;2026-12-09 repair: engine forbids records for live males over 16 (must be on-map named characters); kept as a dead record so the Acciaiuoli relative lines resolve
 character_record	Neri Acciaiuoli,	male,	age	39,	dead	1,	never_a_leader
-character_record	Francesco_I Acciaiuoli,	male,	age	8,	alive										;--1st child--   ;
+;2026-12-12 canon align: Francesco_I is now on the map as acciaiuoli's heir; this record re-declares
+;2026-12-12 him at the same age via the dead 0 trick (bosnia/Stepan Kosaca precedent for living
+;2026-12-12 cross-faction characters), replacing the previous age 8 alive estimate.
+character_record	Francesco_I Acciaiuoli,	male,	age	16,	dead	0,	never_a_leader										;--1st child--   ;
 ;  																														 ;
 ;  																														 ;
 ;========================================================================================================================;
@@ -28809,7 +29206,7 @@ relative	Donato Acciaiuoli,	Onesta Strozzi,	Jacopo_II Acciaiuoli,	end
 relative	Jacopo_II Acciaiuoli,	Costanza de_Bardi,	Agnolo Acciaiuoli,	end
 relative	Agnolo Acciaiuoli,	Girolama Acciaiuoli,	end
 relative	Francesco Acciaiuoli,	Margherita Ghini,	Neri Acciaiuoli,	end
-relative	Neri Acciaiuoli,	Chiara Acciaiuoli,	Francesco_I Acciaiuoli,	end
+relative	Neri Acciaiuoli,	Chiara Zorzi,	Francesco_I Acciaiuoli,	end
 
 
 faction	cyprus, trader wyvadslaw neutral
@@ -28826,6 +29223,10 @@ settlement castle
 	population 1600
 	plan_set default_set
 	faction_creator rhodes
+	building
+	{
+		type guild_venetian_fondaco venetian_fondaco		;2026-12-12 placed commission-channel fondaco (Paul): hulls while at peace with the patron
+	}
 	building
 	{
 		type government gov_core
@@ -28877,6 +29278,10 @@ settlement castle
 	building
 	{
 		type sugar_works sugar_works+1		;2026-12-10 Cyprus sugar: Nicosia refinery (Mesaoria cane)
+	}
+	building
+	{
+		type mercenary_barracks mercenary_camp		;2026-12-13 pre-placed mercenary camp (Paul): Nicosia joins the colonies band market
 	}
 ;	building
 ;	{
@@ -28960,8 +29365,14 @@ settlement castle
 	faction_creator cyprus
 	building
 	{
-		type government charter_free_town
+		type government order_commandery
 	}
+	;2026-12-11 commandery: Korikos granted to the Knights Hospitaller: hospitaller commandery government instead of the free royal town
+	building
+	{
+		type rural_estates grant1
+	}
+	;2026-12-11 commandery: frontier estate pre-placed (grant1): the Order holds the Cilician coast as a march
 	building
 	{
 		type hinterland_farms farms+1
@@ -28986,6 +29397,9 @@ settlement castle
 }
 
 ;2026-12-08 Cyprus stripped to garrison bodyguards only: a tribute-paying kingdom holds garrisons, not hosts (see script/modules/mamluk_tribute.nut)
+;2026-12-12 the 2026-12-11 cyprus start-position move was WRONG and is reverted (originals in
+;descr_strat.txt.bak-20261211-cyprus_positions): 447,142 / 434,135 / 464,171 ARE the true settlement
+;tiles (map_regions.tga markers); the trio spawning in-city was correct engine behavior
 ;;;Nicosie
 character	Jean de_Lusignan, named character, male, leader, age 30, x 447, y 142, portrait Jean_de_Lusignan
 traits		Biography_Jean_de_Lusignan 1 , Ethnic_French 1 , LoyaltyStarter 1 , ReligionStarter 1 , Upright 1 , HarshJustice 3 , NaturalMilitarySkill 2 , Gregarious 1 , HarshRuler 2 , House_Rhodes_5_Lusignan_t 1 , EthnoDetermined 1
@@ -28994,17 +29408,22 @@ army
 unit		Knights of the High Court	exp 1 armour 0 weapon_lvl 0
 
 ; Faction Heir: James "The Bastard" (Aged up to 16 for gameplay)
-character	Jacques de_Lusignan, named character, heir, age 16, x 447, y 142
+character	Jacques de_Lusignan, named character, heir, age 16, x 434, y 135 ;2026-12-12 crown prince posted to Paphos (was Nicosia)
 traits Factionheir 1, GoodCommander 2, Energetic 2, Intelligent 1 ; 2026-12-09 dead Bastard token removed (not in traits DB)
 army
 unit		Knights of the High Court	exp 1 armour 0 weapon_lvl 0
+unit		French Spearmen			exp 0 armour 0 weapon_lvl 0
 
 character	Sor de_Naves, named character, age 35, x 464, y 171
 traits GoodCommander 1, HarshJustice 2, BattleDread 1 ;2026-12-07 removed undefined MercenaryCaptain trait (fatal assert in campaign load log)
 army
 unit		Knights of the High Court	exp 1 armour 0 weapon_lvl 0
+;2026-12-12 captain Sor garrison folded in here (the captain cut); the Hospitaller detachment is the Order Cilician coast watch
+unit		French Spearmen			exp 0 armour 0 weapon_lvl 0
+unit		Hospitaller Sergeants	exp 0 armour 0 weapon_lvl 0
+unit		Latin Crossbowmen				exp 0 armour 0 weapon_lvl 0
 
-character	Iacopo Urri, named character, age 40, x 447, y 142
+character	Iacopo Urri, named character, age 40, x 456, y 148 ;2026-12-12 posted to the Kantara fort (was Nicosia)
 traits GoodAdministrator 2, Cultured 1, LoyaltyStarter 1
 army
 unit		Knights of the High Court	exp 1 armour 0 weapon_lvl 0
@@ -29018,18 +29437,8 @@ character	Guillaume Goneme, priest, age 38, x 434, y 140
 traits NaturalPriestSkill 2, Dogmatic 1, Corrupted 1 ; 2026-12-09 dead Agitator token removed (not in traits DB)
 
 
-;;; Paphos garrison
-character	Emery, general, male, age 54, x 434, y 135
-army
-unit		French Spearmen			exp 0 armour 0 weapon_lvl 0
+;2026-12-12 Paphos garrison: crown prince Jacques (block above) holds the town - captain Emery cut, his French Spearmen under the prince
 
-;;; Corycos garrison
-character	Sor, general, male, age 47, x 464, y 171
-army
-unit		French Spearmen			exp 0 armour 0 weapon_lvl 0
-;2026-12-08 Hospitaller detachment stiffens the bare Corycos garrison (the Order's Cilician coast watch)
-unit		Hospitaller Sergeants	exp 0 armour 0 weapon_lvl 0
-unit		Latin Crossbowmen				exp 0 armour 0 weapon_lvl 0
 
 faction	siena, trader wyvadslaw neutral
 ai_label	default
@@ -29138,6 +29547,10 @@ settlement
 	faction_creator florence
 	building
 	{
+		type guild_genoese_fondaco genoese_fondaco		;2026-12-12 placed commission-channel fondaco (Paul): hulls while at peace with the patron
+	}
+	building
+	{
 		type government gov_core
 	}
 	building
@@ -29192,7 +29605,11 @@ settlement
 
 ;;; Siena
 ;2026-12-09 removed leader flag from lesser general (engine refuses; error logged)
-character	Adatto Forteguerri, general, male, age 39, x 113, y 308
+;2026-12-12 siena leader fix: siena had no named characters, so the engine's leader
+;auto-fallback found no leader for this playable faction. Promoted Adatto Forteguerri to
+;named character + explicit leader token, Giovanni to named character (second named char,
+;bratrici/rhodes pattern for has_family_tree "no" factions; no heir declared).
+character	Adatto Forteguerri, named character, male, leader, age 39, x 113, y 308
 army
 unit		Late Italian Bodyguard					exp 1 armour 0 weapon_lvl 0
 unit		Signori Noble Cavalry					exp 1 armour 0 weapon_lvl 0
@@ -29205,7 +29622,7 @@ unit		Dismounted Armigeri						exp 0 armour 0 weapon_lvl 0
 unit		Sienese Handgunners						exp 0 armour 0 weapon_lvl 0
 
 ;;; Grosetto¸
-character	Giovanni, general, male, age 30, x 108, y 298
+character	Giovanni, named character, male, age 30, x 108, y 298
 traits		LoyaltyStarter 1 , Ethnic_Pisan 1 , ReligionStarter 1 , NaturalMilitarySkill 1 , StrategicSkill 1 , GoodSiegeDefender 1 , Introvert 1 , EthnoDetermined 1
 army
 unit		Dismounted Armigeri						exp 0 armour 0 weapon_lvl 0
@@ -30064,10 +30481,8 @@ settlement
 	{
 		type core_building wooden_wall
 	}
-	building
-	{
-		type rural_estates grant1
-	}
+	;2026-12-12 removed: rural estates barred for desert nomads, cavalry via nomadism chain (Paul)
+	;2026-12-12 fix: comment moved above the 'building' keyword left dangling by the rural-estates removal
 	building
 	{
 		type guild_gold_road gold_road_house
@@ -30158,11 +30573,11 @@ settlement
 	{
 		type hinterland_pastoralism pasture_camps
 	}
-	building
-	{
-		type rural_estates grant1
-	}
 }
+	;2026-12-12 fix: restored the settlement's closing '}' (deleted with the rural-estates block)
+	;and commented out the dangling 'building' keyword left behind - the broken parse unclosed
+	;Gharyan and skipped the Jefara_Pastures settlement -> campaign-start CTD
+	;2026-12-12 removed: rural estates barred for desert nomads, cavalry via nomadism chain (Paul)
 
 settlement
 {
@@ -30267,7 +30682,7 @@ settlement
 	year_founded 0
 	population 200
 	plan_set default_set
-	faction_creator ottoman
+	faction_creator al_fadl	;2026-12-11 was ottoman (nomad camp fix: camp follows region creator)
 	building
 	{
 		type government gov_core
@@ -30288,11 +30703,9 @@ settlement
 	{
 		type market corn_exchange
 	}
-	building
-	{
-		type rural_estates grant1
-	}
-;	building
+	;2026-12-12 fix: dangling 'building' keyword commented out - it corrupted this settlement's
+	;close brace and broke the parse (rural-estates removal left the keyword live)
+	;2026-12-12 removed: rural estates barred for desert nomads, cavalry via nomadism chain (Paul)
 ;	{
 ;		type temple_[RELIGION] church
 ;	}
@@ -30306,7 +30719,7 @@ settlement
 ;2026-12-09 population 880 -> 100 (village max, engine clamps to 100)
 	population 100
 	plan_set default_set
-	faction_creator mamluks
+	faction_creator al_fadl	;2026-12-11 was mamluks (strat model follows creator: nomad camp fix)
 	building
 	{
 		type government bey_retain
@@ -30469,7 +30882,7 @@ settlement
 ;2026-12-09 population 300 -> 100 (village max, engine clamps to 100)
 	population 100
 	plan_set default_set
-	faction_creator hafsids
+	faction_creator awlad_sulaym	;2026-12-11 was hafsids (strat model follows creator: nomad camp fix)
 	building
 	{
 		type government bey_retain
@@ -30540,7 +30953,7 @@ settlement
 ;2026-12-09 population 1480 -> 100 (village max, engine clamps to 100)
 	population 100
 	plan_set default_set
-	faction_creator mamluks
+	faction_creator awlad_sulaym	;2026-12-11 was mamluks (strat model follows creator: nomad camp fix)
 	building
 	{
 		type government bey_retain
@@ -30633,7 +31046,7 @@ settlement
 	year_founded 0
 	population 800
 	plan_set default_set
-	faction_creator hafsids
+	faction_creator dhawwawuda	;2026-12-11 was hafsids (nomad camp fix: camp follows region creator)
 	building
 	{
 		type government bey_retain
@@ -30663,7 +31076,7 @@ settlement castle
 	year_founded 0
 	population 4400
 	plan_set default_set
-	faction_creator hafsids
+	faction_creator dhawwawuda	;2026-12-11 was hafsids (nomad camp fix: camp follows region creator)
 	building
 	{
 		type government gov_regional
@@ -30700,7 +31113,7 @@ settlement
 	year_founded 0
 	population 400
 	plan_set default_set
-	faction_creator hafsids
+	faction_creator dhawwawuda	;2026-12-11 was hafsids (nomad camp fix: camp follows region creator)
 	building
 	{
 		type hinterland_farms farms+1
@@ -30730,7 +31143,7 @@ settlement
 	year_founded 0
 	population 400
 	plan_set default_set
-	faction_creator hafsids
+	faction_creator dhawwawuda	;2026-12-11 was hafsids (nomad camp fix: camp follows region creator)
 	building
 	{
 		type government bey_retain
@@ -30822,7 +31235,7 @@ settlement
 ;2026-12-09 population 720 -> 100 (village max, engine clamps to 100)
 	population 100
 	plan_set default_set
-	faction_creator mamluks
+	faction_creator hawwara	;2026-12-11 was mamluks (strat model follows creator: nomad camp fix)
 	building
 	{
 		type government bey_retain
@@ -30841,7 +31254,7 @@ settlement
 ;2026-12-09 population 650 -> 100 (village max, engine clamps to 100)
 	population 100
 	plan_set default_set
-	faction_creator mamluks
+	faction_creator hawwara	;2026-12-11 was mamluks (strat model follows creator: nomad camp fix)
 	building
 	{
 		type government bey_retain
@@ -31007,7 +31420,7 @@ settlement
 ;2026-12-09 population 580 -> 100 (village max, engine clamps to 100)
 	population 100
 	plan_set default_set
-	faction_creator qara_qoyunlu
+	faction_creator al_mughamis	;2026-12-11 was qara_qoyunlu (strat model follows creator: nomad camp fix)
 	building
 	{
 		type government gov_core
@@ -31016,11 +31429,11 @@ settlement
 	{
 		type hinterland_farms farms
 	}
-	building
-	{
-		type rural_estates grant1
-	}
 }
+	;2026-12-12 fix: restored the settlement's closing '}' (deleted with the rural-estates block)
+	;and commented out the dangling 'building' keyword left behind - the broken parse unclosed
+	;Al_Bataih and skipped the Al_Taff settlement -> campaign-start CTD
+	;2026-12-12 removed: rural estates barred for desert nomads, cavalry via nomadism chain (Paul)
 
 settlement
 {
@@ -31030,7 +31443,7 @@ settlement
 ;2026-12-09 population 740 -> 100 (village max, engine clamps to 100)
 	population 100
 	plan_set default_set
-	faction_creator qara_qoyunlu
+	faction_creator al_mughamis	;2026-12-11 was qara_qoyunlu (strat model follows creator: nomad camp fix)
 	building
 	{
 		type government bey_retain
@@ -31071,7 +31484,7 @@ settlement
 ;2026-12-09 population 430 -> 100 (village max, engine clamps to 100)
 	population 100
 	plan_set default_set
-	faction_creator mamluks
+	faction_creator banu_uqba	;2026-12-11 was mamluks (strat model follows creator: nomad camp fix)
 	building
 	{
 		type government gov_core
@@ -31080,11 +31493,11 @@ settlement
 	{
 		type hinterland_pastoralism pasture_camps
 	}
-	building
-	{
-		type rural_estates grant1
-	}
 }
+	;2026-12-12 fix: restored the settlement's closing '}' (deleted with the rural-estates block)
+	;and commented out the dangling 'building' keyword left behind - the broken parse swallowed
+	;banu_uqba's characters and the Cairo settlement block (mamluk capital) -> campaign-start CTD
+	;2026-12-12 removed: rural estates barred for desert nomads, cavalry via nomadism chain (Paul)
 
 ; Banu Uqba (Judham): shaykhs of the Hisma between Ayla, Ma'an and Tabuk - names are placeholders
 character	Hasan al_Uqbi, named character, male, leader, age 47, x 493, y 23
@@ -34238,6 +34651,10 @@ settlement
 	faction_creator rhodes
 	building
 	{
+		type mercenary_barracks mercenary_camp		;2026-12-12 pre-placed mercenary camp (Paul): generic-band interface; module offers further camps
+	}
+	building
+	{
 		type government gov_core
 	}
 	building
@@ -36424,10 +36841,7 @@ settlement castle
 	{
 		type castle_barracks garrison_quarters
 	}
-	building
-	{
-		type missiles bowyer
-	}
+	;2026-12-11 bowyer level removed from the EDB (practice_range is the first level now): pre-placed building deleted here
 	building
 	{
 		type hinterland_castle_roads c_roads
@@ -40041,6 +40455,10 @@ settlement
 	faction_creator france
 	building
 	{
+		type guild_genoese_fondaco genoese_fondaco		;2026-12-12 placed commission-channel fondaco (Paul): hulls while at peace with the patron
+	}
+	building
+	{
 		type government gov_regional
 	}
 	building
@@ -40142,7 +40560,7 @@ settlement
 }
 
 
-character	Louis, named character, age 35, x 34, y 365
+character	Louis, named character, age 35, x 34, y 365, portrait Louis_I_of_Savoy
 traits		Factionleader 1 , GoodCommander 1
 army
 unit		Knights of the Collar				exp 0 armour 0 weapon_lvl 0
@@ -40403,6 +40821,10 @@ settlement
 	faction_creator france
 	building
 	{
+		type guild_genoese_fondaco genoese_fondaco		;2026-12-12 placed commission-channel fondaco (Paul): hulls while at peace with the patron
+	}
+	building
+	{
 		type government gov_regional
 	}
 	building
@@ -40601,7 +41023,7 @@ settlement
 	}
 }
 
-character	Rene d_Anjou, named character, age 39, x 28, y 311
+character	Rene d_Anjou, named character, age 39, x 28, y 311, portrait Rene_d_Anjou
 traits		Factionleader 1 , GoodCommander 1
 army
 unit		Knights of the Crescent				exp 0 armour 0 weapon_lvl 0
@@ -41101,7 +41523,7 @@ settlement
 	}
 }
 
-character	Philip de_Valois, named character, age 52, x 31, y 392
+character	Philip de_Valois, named character, age 52, x 31, y 392, portrait Philip_the_Good
 traits		Factionleader 1 , GoodCommander 1 , Cultured 2 , Girls 2 , PublicFaith 3 , Aesthetic 2
 army
 unit		Burgundian Ducal Household				exp 0 armour 0 weapon_lvl 0
@@ -42056,6 +42478,22 @@ settlement
 		type hinterland_roads roads
 	}
 }
+;;; Zhytomyr - 2026-12-11: permanent fort converted to a province (token wooden castle)
+settlement castle
+{
+	level wooden_castle
+	region Zhytomyr_Region
+
+	year_founded 0
+	population 120
+	plan_set default_set
+	faction_creator kiev
+	building
+	{
+		type core_castle_building wooden_castle
+	}
+}
+
 
 ;-------------------------------------------------------;
 ; NAME:  Ozu-Cale										;
@@ -42092,10 +42530,6 @@ settlement
 	{
 		type hinterland_farms farms
 	}
-	building
-	{
-		type hinterland_roads roads
-	}
 ;	building
 ;	{
 ;		type temple_[RELIGION] small_church
@@ -42120,37 +42554,32 @@ settlement
 	{
 		type hinterland_pastoralism pasture_camps
 	}
-	building
-	{
-		type hinterland_roads roads
-	}
 ;	building
 ;	{
 ;		type temple_[RELIGION] small_church
 ;	}
 }
-settlement
+settlement castle
 {
-	level village
+	level wooden_castle
 	region Chortyca_Region
 
 	year_founded 0
-;2026-12-09 population 400 -> 100 (village max, engine clamps to 100)
-	population 100
+	population 120
 	plan_set default_set
-	faction_creator kiev
+	faction_creator kiev	;2026-12-11 Kyiv-culture wooden castle per Paul
+	building
+	{
+		type core_castle_building wooden_castle
+	}
+	building
+	{
+		type government gov_regional
+	}
 	building
 	{
 		type hinterland_pastoralism pasture_camps
 	}
-	building
-	{
-		type hinterland_roads roads
-	}
-;	building
-;	{
-;		type temple_[RELIGION] small_church
-;	}
 }
 ;-------------------------------------------------------;
 ; NAME:  Asti											; NEED INFO, THIS IS OLD MANTOVA
@@ -43365,14 +43794,10 @@ settlement
 ;2026-12-09 population 200 -> 100 (village max, engine clamps to 100)
 	population 100
 	plan_set default_set
-	faction_creator ottoman
+	faction_creator horde	;2026-12-11 was ottoman (nomad camp fix: camp follows region creator)
 	building
 	{
 		type hinterland_pastoralism pasture_camps
-	}
-	building
-	{
-		type hinterland_roads roads
 	}
 ;	building
 ;	{
@@ -43380,28 +43805,27 @@ settlement
 ;	}
 }
 
-settlement
+settlement castle
 {
-	level village
+	level wooden_castle
 	region Tavan_Region
 
 	year_founded 0
-;2026-12-09 population 200 -> 100 (village max, engine clamps to 100)
-	population 100
+	population 120
 	plan_set default_set
-	faction_creator ottoman
+	faction_creator kiev	;2026-12-11 Kyiv-culture wooden castle per Paul (was horde nomad camp)
+	building
+	{
+		type core_castle_building wooden_castle
+	}
+	building
+	{
+		type government gov_regional
+	}
 	building
 	{
 		type hinterland_pastoralism pasture_camps
 	}
-	building
-	{
-		type hinterland_roads roads
-	}
-;	building
-;	{
-;		type temple_[RELIGION] church
-;	}
 }
 
 settlement
@@ -43449,6 +43873,10 @@ settlement
 	population 1600
 	plan_set default_set
 	faction_creator byzantium
+	building
+	{
+		type mercenary_barracks mercenary_camp		;2026-12-12 pre-placed mercenary camp (Paul): generic-band interface; module offers further camps
+	}
 	building
 	{
 		type hinterland_farms farms+1
@@ -43637,10 +44065,6 @@ settlement
 	{
 		type hinterland_pastoralism pasture_camps
 	}
-	building
-	{
-		type hinterland_roads roads
-	}
 }
 
 
@@ -43727,14 +44151,10 @@ settlement
 ;2026-12-09 population 200 -> 100 (village max, engine clamps to 100)
 	population 100
 	plan_set default_set
-	faction_creator ottoman
+	faction_creator horde	;2026-12-11 was ottoman (nomad camp fix: camp follows region creator)
 	building
 	{
 		type hinterland_pastoralism pasture_camps
-	}
-	building
-	{
-		type hinterland_roads roads
 	}
 ;	building
 ;	{
@@ -43751,14 +44171,10 @@ settlement
 ;2026-12-09 population 200 -> 100 (village max, engine clamps to 100)
 	population 100
 	plan_set default_set
-	faction_creator ottoman
+	faction_creator horde	;2026-12-11 was ottoman (nomad camp fix: camp follows region creator)
 	building
 	{
 		type hinterland_pastoralism pasture_camps
-	}
-	building
-	{
-		type hinterland_roads roads
 	}
 ;	building
 ;	{
@@ -43775,14 +44191,10 @@ settlement
 ;2026-12-09 population 200 -> 100 (village max, engine clamps to 100)
 	population 100
 	plan_set default_set
-	faction_creator ottoman
+	faction_creator tatars	;2026-12-11 was ottoman (nomad camp fix: camp follows region creator)
 	building
 	{
 		type hinterland_pastoralism pasture_camps
-	}
-	building
-	{
-		type hinterland_roads roads
 	}
 ;	building
 ;	{
@@ -43799,14 +44211,10 @@ settlement
 ;2026-12-09 population 200 -> 100 (village max, engine clamps to 100)
 	population 100
 	plan_set default_set
-	faction_creator ottoman
+	faction_creator tatars	;2026-12-11 was ottoman (nomad camp fix: camp follows region creator)
 	building
 	{
 		type hinterland_pastoralism pasture_camps
-	}
-	building
-	{
-		type hinterland_roads roads
 	}
 ;	building
 ;	{
@@ -43823,14 +44231,10 @@ settlement
 ;2026-12-09 population 200 -> 100 (village max, engine clamps to 100)
 	population 100
 	plan_set default_set
-	faction_creator ottoman
+	faction_creator tatars	;2026-12-11 was ottoman (nomad camp fix: camp follows region creator)
 	building
 	{
 		type hinterland_pastoralism pasture_camps
-	}
-	building
-	{
-		type hinterland_roads roads
 	}
 ;	building
 ;	{
@@ -43847,7 +44251,7 @@ settlement
 ;2026-12-09 population 200 -> 100 (village max, engine clamps to 100)
 	population 100
 	plan_set default_set
-	faction_creator ottoman
+	faction_creator tatars	;2026-12-11 was ottoman (nomad camp fix: camp follows region creator)
 	building
 	{
 		type hinterland_pastoralism pasture_camps
@@ -43867,14 +44271,10 @@ settlement
 ;2026-12-09 population 200 -> 100 (village max, engine clamps to 100)
 	population 100
 	plan_set default_set
-	faction_creator ottoman
+	faction_creator horde	;2026-12-11 was ottoman (nomad camp fix: camp follows region creator)
 	building
 	{
 		type hinterland_pastoralism pasture_camps
-	}
-	building
-	{
-		type hinterland_roads roads
 	}
 ;	building
 ;	{
@@ -43891,14 +44291,10 @@ settlement
 ;2026-12-09 population 200 -> 100 (village max, engine clamps to 100)
 	population 100
 	plan_set default_set
-	faction_creator ottoman
+	faction_creator horde	;2026-12-11 was ottoman (nomad camp fix: camp follows region creator)
 	building
 	{
 		type hinterland_pastoralism pasture_camps
-	}
-	building
-	{
-		type hinterland_roads roads
 	}
 ;	building
 ;	{
@@ -45271,10 +45667,6 @@ settlement
 	{
 		type hinterland_pastoralism pasture_camps
 	}
-	building
-	{
-		type hinterland_roads roads
-	}
 }
 
 
@@ -45396,7 +45788,7 @@ settlement
 ;2026-12-09 population 400 -> 100 (village max, engine clamps to 100)
 	population 100
 	plan_set default_set
-	faction_creator hafsids
+	faction_creator dhawwawuda	;2026-12-11 was hafsids (nomad camp fix: pastoral chott village)
 	building
 	{
 		type hinterland_pastoralism pasture_camps
@@ -45411,7 +45803,7 @@ settlement
 ;2026-12-09 population 420 -> 100 (village max, engine clamps to 100)
 	population 100
 	plan_set default_set
-	faction_creator hafsids
+	faction_creator dhawwawuda	;2026-12-11 was hafsids (nomad camp fix: pastoral chott village)
 	building
 	{
 		type hinterland_pastoralism pasture_camps
@@ -45426,7 +45818,7 @@ settlement
 ;2026-12-09 population 400 -> 100 (village max, engine clamps to 100)
 	population 100
 	plan_set default_set
-	faction_creator hafsids
+	faction_creator dhawwawuda	;2026-12-11 was hafsids (nomad camp fix: pastoral chott village)
 	building
 	{
 		type hinterland_pastoralism pasture_camps
@@ -45441,7 +45833,7 @@ settlement
 ;2026-12-09 population 1580 -> 100 (village max, engine clamps to 100)
 	population 100
 	plan_set default_set
-	faction_creator hafsids
+	faction_creator dhawwawuda	;2026-12-11 was hafsids (nomad camp fix: pastoral camp village)
 	building
 	{
 		type hinterland_pastoralism pasture_camps
@@ -45518,7 +45910,7 @@ settlement
 ;2026-12-09 population 680 -> 100 (village max, engine clamps to 100)
 	population 100
 	plan_set default_set
-	faction_creator hafsids
+	faction_creator dhawwawuda	;2026-12-11 was hafsids (nomad camp fix: pastoral camp village)
 	building
 	{
 		type hinterland_pastoralism pasture_camps
@@ -45548,7 +45940,7 @@ settlement
 ;2026-12-09 population 2390 -> 100 (village max, engine clamps to 100)
 	population 100
 	plan_set default_set
-	faction_creator hafsids
+	faction_creator dhawwawuda	;2026-12-11 was hafsids (nomad camp fix: pastoral camp village)
 	building
 	{
 		type hinterland_pastoralism pasture_camps
@@ -45563,7 +45955,7 @@ settlement
 ;2026-12-09 population 1650 -> 100 (village max, engine clamps to 100)
 	population 100
 	plan_set default_set
-	faction_creator hafsids
+	faction_creator dhawwawuda	;2026-12-11 was hafsids (nomad camp fix: pastoral camp village)
 	building
 	{
 		type hinterland_pastoralism pasture_camps
@@ -46148,6 +46540,86 @@ unit		Tatar Foot Archers						exp 0 armour 1 weapon_lvl 0
 unit		Tatar Foot Archers						exp 0 armour 1 weapon_lvl 0
 unit		Tatar Foot Archers						exp 0 armour 1 weapon_lvl 0
 
+;;; 2026-12-11 steppe roam stacks: token tatar warbands next to the villages of the
+;;; empty Tatar_Rebels regions, so their tamgas display on the campaign map (Paul)
+;;; Kalmius - garrison inside the village dot (491,395)
+character	sub_faction tatars, Berke, general, male, age 41, x 491, y 395
+army
+unit		Tatar Horse Archers						exp 0 armour 1 weapon_lvl 0
+unit		Kishtim								exp 0 armour 0 weapon_lvl 0
+
+;;; Tylihul - garrison inside the village dot (387,389)
+character	sub_faction tatars, Nogai, general, male, age 39, x 387, y 389
+army
+unit		Tatar Horse Archers						exp 0 armour 1 weapon_lvl 0
+unit		Kishtim								exp 0 armour 0 weapon_lvl 0
+
+;;; Molochnaya - garrison inside the village dot (462,377)
+character	sub_faction tatars, Mamai, general, male, age 44, x 462, y 377
+army
+unit		Tatar Horse Archers						exp 0 armour 1 weapon_lvl 0
+unit		Kishtim								exp 0 armour 0 weapon_lvl 0
+
+;;; Aidar - garrison inside the village dot (501,431)
+character	sub_faction tatars, Urus, general, male, age 36, x 501, y 431
+army
+unit		Tatar Horse Archers						exp 0 armour 1 weapon_lvl 0
+unit		Kishtim								exp 0 armour 0 weapon_lvl 0
+
+;;; Sal - garrison inside the village dot (561,390)
+character	sub_faction tatars, Tokhta, general, male, age 38, x 561, y 390
+army
+unit		Tatar Horse Archers						exp 0 armour 1 weapon_lvl 0
+unit		Kishtim								exp 0 armour 0 weapon_lvl 0
+
+;;; Yegorlyk - garrison inside the village dot (552,348)
+character	sub_faction tatars, Sartaq, general, male, age 33, x 552, y 348
+army
+unit		Tatar Horse Archers						exp 0 armour 1 weapon_lvl 0
+unit		Kishtim								exp 0 armour 0 weapon_lvl 0
+
+;;; Manych - garrison inside the village dot (563,371)
+character	sub_faction tatars, Shiban, general, male, age 40, x 563, y 371
+army
+unit		Tatar Horse Archers						exp 0 armour 1 weapon_lvl 0
+unit		Kishtim								exp 0 armour 0 weapon_lvl 0
+
+;;; Khopyor - garrison inside the village dot (563,441)
+character	sub_faction tatars, Guyuk, general, male, age 35, x 563, y 441
+army
+unit		Tatar Horse Archers						exp 0 armour 1 weapon_lvl 0
+unit		Kishtim								exp 0 armour 0 weapon_lvl 0
+
+;;; Kopa - garrison inside the village dot (489,353)
+character	sub_faction tatars, Orda, general, male, age 42, x 489, y 353
+army
+unit		Tatar Horse Archers						exp 0 armour 1 weapon_lvl 0
+unit		Kishtim								exp 0 armour 0 weapon_lvl 0
+
+;;; 2026-12-11 Chortyca - cossack garrison inside the village dot (451,395) per Paul
+character	sub_faction kiev, Ostafiy, general, male, age 36, x 451, y 395
+army
+unit		Cossack Marauders						exp 0 armour 0 weapon_lvl 0
+unit		Rus Horse Archers						exp 0 armour 1 weapon_lvl 0
+
+;;; 2026-12-11 Inhul - tatar garrison inside the village dot (419,399) per Paul
+character	sub_faction tatars, Jochi, general, male, age 40, x 419, y 399
+army
+unit		Tatar Horse Archers						exp 0 armour 1 weapon_lvl 0
+unit		Kishtim						exp 0 armour 0 weapon_lvl 0
+
+;;; 2026-12-11 Kizlyar - tatar garrison inside the village dot (627,316) per Paul
+character	sub_faction tatars, Kaidu, general, male, age 38, x 627, y 316
+army
+unit		Tatar Horse Archers						exp 0 armour 1 weapon_lvl 0
+unit		Kishtim						exp 0 armour 0 weapon_lvl 0
+
+;;; 2026-12-11 Tavan - tatar garrison inside the village dot (431,374) per Paul
+character	sub_faction tatars, Kadan, general, male, age 41, x 431, y 374
+army
+unit		Tatar Horse Archers						exp 0 armour 1 weapon_lvl 0
+unit		Kishtim						exp 0 armour 0 weapon_lvl 0
+
 ;;; Kirsehir
 character	sub_faction ottoman, Korkut Pashazade, named character, male, age 37, x 453, y 224, label Korkut1
 traits		Ethnic_Turkoman 1 , LoyaltyStarter 1 , ReligionStarter 1 , MilitaryInclination 1 , Despoiler 2 , Eastern_Edu 1 , Liar 1 , NaturalMilitarySkill 2 , GoodCommander 1 , HarshRuler 1 , LogisticalSkill 1 , InspiringSpeaker 2 , Disloyal 1 , Gregarious 1 , EthnoDetermined 1
@@ -46611,86 +47083,6 @@ ancillaries	House_Tatars_2_Giray
 army
 unit		Khans Guard						exp 1 armour 0 weapon_lvl 0
 unit		Tatar Horse Archers				exp 0 armour 0 weapon_lvl 0
-
-;--- pasture garrisons (population rework pass) ---
-character	Christoph, general, male, age 35, x 501, y 431
-traits		LoyaltyStarter 1 , ReligionStarter 1
-army
-unit		Tatar Horse Archers			exp 0 armour 0 weapon_lvl 0
-unit		Tribal Skirmishers			exp 0 armour 0 weapon_lvl 0
-
-character	Heinrich, general, male, age 35, x 451, y 395
-traits		LoyaltyStarter 1 , ReligionStarter 1
-army
-unit		Tatar Horse Archers			exp 0 armour 0 weapon_lvl 0
-unit		Tribal Skirmishers			exp 0 armour 0 weapon_lvl 0
-
-character	Antoine, general, male, age 35, x 419, y 399
-traits		LoyaltyStarter 1 , ReligionStarter 1
-army
-unit		Tatar Horse Archers			exp 0 armour 0 weapon_lvl 0
-unit		Tribal Skirmishers			exp 0 armour 0 weapon_lvl 0
-
-character	Iacopo, general, male, age 35, x 491, y 395
-traits		LoyaltyStarter 1 , ReligionStarter 1
-army
-unit		Tatar Horse Archers			exp 0 armour 0 weapon_lvl 0
-unit		Tribal Skirmishers			exp 0 armour 0 weapon_lvl 0
-
-character	Leonardo, general, male, age 35, x 563, y 441
-traits		LoyaltyStarter 1 , ReligionStarter 1
-army
-unit		Tatar Horse Archers			exp 0 armour 0 weapon_lvl 0
-unit		Tribal Skirmishers			exp 0 armour 0 weapon_lvl 0
-
-character	Georg, general, male, age 35, x 627, y 316
-traits		LoyaltyStarter 1 , ReligionStarter 1
-army
-unit		Tatar Horse Archers			exp 0 armour 0 weapon_lvl 0
-unit		Tribal Skirmishers			exp 0 armour 0 weapon_lvl 0
-
-character	Alberico, general, male, age 35, x 489, y 353
-traits		LoyaltyStarter 1 , ReligionStarter 1
-army
-unit		Tatar Horse Archers			exp 0 armour 0 weapon_lvl 0
-unit		Tribal Skirmishers			exp 0 armour 0 weapon_lvl 0
-
-character	Gjergj, general, male, age 35, x 563, y 371
-traits		LoyaltyStarter 1 , ReligionStarter 1
-army
-unit		Tatar Horse Archers			exp 0 armour 0 weapon_lvl 0
-unit		Tribal Skirmishers			exp 0 armour 0 weapon_lvl 0
-
-character	Christoph, general, male, age 35, x 462, y 377
-traits		LoyaltyStarter 1 , ReligionStarter 1
-army
-unit		Tatar Horse Archers			exp 0 armour 0 weapon_lvl 0
-unit		Tribal Skirmishers			exp 0 armour 0 weapon_lvl 0
-
-character	Heinrich, general, male, age 35, x 561, y 390
-traits		LoyaltyStarter 1 , ReligionStarter 1
-army
-unit		Tatar Horse Archers			exp 0 armour 0 weapon_lvl 0
-unit		Tribal Skirmishers			exp 0 armour 0 weapon_lvl 0
-
-character	Antoine, general, male, age 35, x 431, y 374
-traits		LoyaltyStarter 1 , ReligionStarter 1
-army
-unit		Tatar Horse Archers			exp 0 armour 0 weapon_lvl 0
-unit		Tribal Skirmishers			exp 0 armour 0 weapon_lvl 0
-
-character	Iacopo, general, male, age 35, x 387, y 389
-traits		LoyaltyStarter 1 , ReligionStarter 1
-army
-unit		Tatar Horse Archers			exp 0 armour 0 weapon_lvl 0
-unit		Tribal Skirmishers			exp 0 armour 0 weapon_lvl 0
-
-character	Leonardo, general, male, age 35, x 552, y 348
-traits		LoyaltyStarter 1 , ReligionStarter 1
-army
-unit		Tatar Horse Archers			exp 0 armour 0 weapon_lvl 0
-unit		Tribal Skirmishers			exp 0 armour 0 weapon_lvl 0
-
 
 ;--- pasture garrisons (population rework pass) ---
 character	Abdimilki, general, male, age 35, x 461, y 2
@@ -47304,6 +47696,13 @@ faction_standings	serbia,			0.4		croatia			; Cilli/Serbian dynastic links
 faction_standings	serbia,			0.5		moldova
 faction_standings	serbia,			0.6		wallachia
 faction_standings	serbia,			0.7		byzantium
+;2026-12-13 Zeta (Stefan Crnojević): Branković suzerainty accepted 1448, Venetian coastal war
+faction_standings	zeta,			-0.8	venice			; the Bar/Ulcinj war, July 1448 Dolfin victory
+faction_standings	zeta,			-0.6	ottoman			; the looming threat over the Despotate
+faction_standings	zeta,			-0.4	bosnia			; border friction, Bogomil tensions
+faction_standings	zeta,			0.3	albania			; Mara Kastrioti, Skanderbeg kinship
+faction_standings	zeta,			0.4	ragusa			; Kotor/Ragusa overland trade
+faction_standings	zeta,			0.8	serbia			; Branković suzerainty accepted 1448
 
 ; ── BOSNIA ───────────────────────────────────────────────────────────────────────
 ; Bosnia: Bogomil heresy, contested between Hungary and Ottoman, internally split
@@ -47348,7 +47747,7 @@ faction_standings	ragusa,			0.4		milan
 faction_standings	ragusa,			0.4		papal_states
 faction_standings	ragusa,			0.5		genoa
 faction_standings	ragusa,			0.5		albania
-faction_standings	ragusa,			0.6		ottoman			; tribute payer — reliable access maintained
+faction_standings	ragusa,			0.8		ottoman			; 2026-12-11 raised 0.6→0.8: ties the regard for Hungary so the vassal_wars refusal rule (likes enemy >= partner) keeps Ragusa out of Hungary's Ottoman war while the Hungarian shadow bond holds
 faction_standings	ragusa,			0.8		hungary
 
 ; ── ATHENS (DESPOTATE OF EPIRUS) ─────────────────────────────────────────────────
@@ -47379,7 +47778,7 @@ faction_standings	 epirus,			0.3		florence		; Florentine commercial ties to all 
 ; ── ACCIAIUOLI (DUCHY OF ATHENS) ─────────────────────────────────────────────────
 ; Florentine banking dynasty ruling the Duchy of Athens proper
 ; Dependent on Florence, allied Venice, exposed to Ottoman pressure
-faction_standings	acciaiuoli,		-1.0	ottoman
+faction_standings	acciaiuoli,		-1.0	ottoman			; 2026-12-11 protectorate under duress: the Duke pays the Porte to keep his duchy (below VASSAL_MIN -0.2 so Athens never volunteers into Ottoman wars)
 faction_standings	acciaiuoli,		-0.5	byzantium		; imperial legitimacy dispute
 faction_standings	acciaiuoli,		-0.5	 epirus			; Epirote rival
 faction_standings	acciaiuoli,		-0.3	albania
@@ -47449,7 +47848,7 @@ faction_standings	rhodes,			1.0		papal_states
 ; Lusignan kingdom, Venetian commercial partner, Genoese rivals (Famagusta)
 faction_standings	cyprus,			-0.8	ottoman
 faction_standings	cyprus,			-0.6	karaman
-faction_standings	cyprus,			0.6	mamluks			; 2026-12-08: tributary kingdom since the 1426 invasion - allied and tribute-bound (script/modules/mamluk_tribute.nut), not a vassal
+faction_standings	cyprus,			0.6	mamluks			; 2026-12-11: tributary kingdom since the 1426 invasion - now a real client (client_of); the money still flows via script/modules/mamluk_tribute.nut
 faction_standings	cyprus,			-0.4	aydin
 faction_standings	cyprus,			-0.3	genoa			; Genoese held Famagusta 1373–1464
 faction_standings	cyprus,			0.2		archipelago
@@ -47619,7 +48018,7 @@ faction_standings	ottoman,		-0.9	florence		; at war
 faction_standings	ottoman,		-0.9	bosnia
 faction_standings	ottoman,		-0.8	 epirus
 faction_standings	ottoman,		-0.8	venice
-faction_standings	ottoman,		-0.7	acciaiuoli		; Duchy under constant pressure
+faction_standings	ottoman,		-0.7	acciaiuoli		; Duchy under constant pressure; 2026-12-11 protectorate accepted under duress: the Porte will not ride to Athens' defence (below SUZERAIN_MIN 0.2)
 faction_standings	ottoman,		-0.7	trebizond		; Pontic campaign pending
 faction_standings	ottoman,		-0.6	georgia			; Caucasus frontier
 faction_standings	ottoman,		-0.6	serbia			; nominal vassal but hostile
@@ -47714,7 +48113,7 @@ faction_standings	dulkadirs,		-0.3	papal_states
 faction_standings	dulkadirs,		0.1		aydin
 faction_standings	dulkadirs,		0.1		alaiye
 faction_standings	dulkadirs,		0.2		ramadanids		; fellow Cilician beyliks
-faction_standings	dulkadirs,		-0.4		mamluks			; 2026-12-08: ex-client beylik, allied to Cairo but resentful
+faction_standings	dulkadirs,		-0.4		mamluks			; 2026-12-11 folded back to client of Cairo per Paul, still resentful: very unhappy client (below VASSAL_MIN -0.2, never volunteers into Cairo's wars)
 
 ; ── RAMADANIDS ───────────────────────────────────────────────────────────────────
 ; Tiny Cilician beylik, Mamluk clients
@@ -47834,10 +48233,10 @@ faction_standings	georgia,		0.6		rhodes			; Hospitaller outreach to eastern Chri
 faction_standings	mamluks,		-0.6	qara_qoyunlu	; competition over Iraq/Syria
 faction_standings	mamluks,		-0.4	aq_qoyunlu
 faction_standings	mamluks,		-0.4	ottoman			; Ottoman expansion threatens Syria
-faction_standings	mamluks,		-0.4		dulkadirs		; 2026-12-08: ex-vassal beylik downgraded to ally; succession meddling curdled into distrust
+faction_standings	mamluks,		-0.4		dulkadirs		; 2026-12-11 folded back to client beylik per Paul; the resentment is mutual, Cairo defends it only grudgingly (below SUZERAIN_MIN 0.2)
 faction_standings	mamluks,		-0.3	rhodes			; Hospitaller-Mamluk friction
 faction_standings	mamluks,		0.6	karaman			; 2026-12-09 client beylik under Cairo's protection: the Sultan defends his vassal (vassal_wars SUZERAIN_MIN 0.2)
-faction_standings	mamluks,		0.5	cyprus			; 2026-12-08: the Lusignan tribute flows - an allied tributary, not a vassal; the raids ended with the settlement
+faction_standings	mamluks,		0.5	cyprus			; 2026-12-11: the Lusignan tribute flows - now a real client (client_of); the raids ended with the settlement
 faction_standings	mamluks,		0.1		byzantium
 faction_standings	mamluks,		0.1		genoa
 faction_standings	mamluks,		0.2		hafsids			; fellow Sunni powers
@@ -48364,10 +48763,10 @@ faction_standings	dhawwawuda,		-0.5		bejaia		; foes of their Hafsid patrons
 faction_standings	hafsids,		0.5		dhawwawuda
 faction_standings	bejaia,		-0.5		dhawwawuda
 ; Touggourt: Banu Jallab of the Oued Righ, Hafsid tributaries
-faction_standings	touggourt,		0.3		hafsids		; tribute to Tunis
+faction_standings	touggourt,		0.0		hafsids		;2026-12-12 neutral to Tunis (Paul): the war stance is lifted, the standing re-centred
 faction_standings	touggourt,		0.1		dabbab
 faction_standings	touggourt,		-0.2		bejaia
-faction_standings	hafsids,		0.2		touggourt
+faction_standings	hafsids,		0.0		touggourt		;2026-12-12 neutral to Touggourt (Paul)
 ; Al Mughamis: Bedouin emirs of the lower Euphrates marshes, under Turkmen Baghdad and the Musha'sha'
 faction_standings	al_mughamis,		-0.3		qara_qoyunlu		; Turkmen governors of Baghdad and Hilla
 faction_standings	al_mughamis,		0.1		al_fadl
@@ -48387,14 +48786,15 @@ faction_standings	samtskhe,		-0.3		ottoman
 faction_standings	samtskhe,		0.3		trebizond
 faction_standings	qara_qoyunlu,	-0.4		samtskhe
 
-faction_relationships	hungary,					protect			ragusa
-faction_relationships	hungary,					protect			bosnia
 faction_relationships	hungary,					allied_to		papal_states
 faction_relationships	hungary,					allied_to		albania
 faction_relationships	hungary,					allied_to		moldova
 faction_relationships	hungary,					at_war_with		ottoman
 faction_relationships	hungary,					at_war_with		bratrici
 faction_relationships	hungary,					at_war_with		slave
+
+;2026-12-13 Frankopans a Hungarian client per Paul: client_of sets the alliance + is_client mechanics (war cascade, tribute, fog share)
+faction_relationships	frankopans,					client_of			hungary
 
 faction_relationships	poland,						at_war_with		slave
 
@@ -48432,14 +48832,24 @@ faction_relationships	albania,					at_war_with		ottoman
 faction_relationships	albania,					at_war_with		slave
 
 faction_relationships	serbia,						allied_to		croatia
-faction_relationships	serbia,						allied_to		ottoman
+;2026-12-11 Serbia a real Ottoman client per Paul: client_of sets the alliance + is_client (war cascade, tribute, fog share)
+faction_relationships	serbia,						client_of			ottoman
 faction_relationships	serbia,						at_war_with		bosnia
 faction_relationships	serbia,						at_war_with		slave
+faction_relationships	zeta,						allied_to		serbia
+faction_relationships	zeta,						at_war_with		venice		;2026-12-13 the Bar/Ulcinj war, July 1448
+faction_relationships	zeta,						at_war_with		slave
+faction_relationships	serbia,						allied_to		zeta
+faction_relationships	venice,						at_war_with		zeta
 
-faction_relationships	wallachia,					allied_to		ottoman
+;2026-12-11 Wallachia a real Ottoman client per Paul (client_of sets the alliance + is_client mechanics)
+faction_relationships	wallachia,					client_of			ottoman
+faction_relationships	wallachia,					allied_to		hungary
 faction_relationships	wallachia,					at_war_with		slave
 
 ;faction_relationships	moldova,					allied_to		wallachia
+;2026-12-13 Moldova a Polish client per Paul: client_of sets the alliance + is_client mechanics (war cascade, tribute, fog share); the Hungarian alliance and the resentful standings (-0.4/-0.2) stay as flavour
+faction_relationships	moldova,					client_of			poland
 faction_relationships	moldova,					allied_to		hungary
 faction_relationships	moldova,					at_war_with		tatars
 faction_relationships	moldova,					at_war_with		slave
@@ -48452,7 +48862,10 @@ faction_relationships	tatars,						at_war_with		moldova
 faction_relationships	tatars,						at_war_with		horde
 faction_relationships	tatars,						at_war_with		slave
 
-faction_relationships	dulkadirs,					allied_to		mamluks
+;2026-12-11 Dulkadirs folded back to a client of Cairo per Paul: allied_to replaced by client_of
+;(which sets the alliance itself). A very unhappy client: both standings stay at -0.4, below
+;VASSAL_MIN -0.2, so it never volunteers into Cairo's wars and Cairo never defends it.
+faction_relationships	dulkadirs,					client_of			mamluks
 ;2026-12-09 Karaman a client beylik of Cairo: the Karamanids leaned on the Mamluks against
 ;the Ottomans. client_of sets the alliance itself; the beylik keeps its own AI and follows
 ;Cairo into war (vassal_wars), and Cairo defends it when Mehmed comes (SUZERAIN_MIN 0.2)
@@ -48460,7 +48873,7 @@ faction_relationships	karaman,					client_of			mamluks
 faction_relationships	ramadanids,					protectorate_of	mamluks
 ;2026-12-09 al_fadl: client kingdom of Cairo - a tribute-paying subject that keeps its own AI (was protectorate_of)
 faction_relationships	al_fadl,					client_of			mamluks
-faction_relationships	mamluks,				allied_to		al_fadl
+;faction_relationships	mamluks,				allied_to		al_fadl	;2026-12-11 commented out: client_of sets the alliance itself
 faction_relationships	hawwara,					client_of	mamluks
 faction_relationships	samtskhe,					client_of	georgia
 
@@ -48471,9 +48884,15 @@ faction_relationships	byzantium,					allied_to		gattilusi
 faction_relationships	byzantium,					at_war_with		ottoman
 faction_relationships	byzantium,					at_war_with		slave
 
-faction_relationships	 epirus,						allied_to		venice
+;2026-12-11 Epirus a real Venetian client per Paul (client_of sets the alliance + is_client mechanics)
+faction_relationships	 epirus,						client_of			venice
 faction_relationships	 epirus,						at_war_with		ottoman
 faction_relationships	 epirus,						at_war_with		slave
+
+;2026-12-11 Athens a tributary protectorate of the Porte per Paul: protectorate_of (the AI is
+;taken over by the Ottoman profile), the old at_war_with line below is commented out. The Duke
+;pays so the Duchy survives; standings stay hostile on both sides.
+faction_relationships	acciaiuoli,						protectorate_of	ottoman
 
 faction_relationships	rhodes,						allied_to		papal_states
 faction_relationships	rhodes,						allied_to		alaiye
@@ -48484,16 +48903,17 @@ faction_relationships	rhodes,						at_war_with		slave
 
 faction_relationships	cyprus,						allied_to		alaiye
 faction_relationships	cyprus,						allied_to		rhodes
-faction_relationships	cyprus,						allied_to		mamluks
-faction_relationships	mamluks,					allied_to		cyprus
+;2026-12-11 Cyprus a real Mamluk client per Paul (the money stays in script/modules/mamluk_tribute.nut)
+faction_relationships	cyprus,						client_of			mamluks
+;faction_relationships	mamluks,					allied_to		cyprus	;2026-12-11 commented out: client_of sets the alliance itself
 
-faction_relationships	ottoman,					allied_to		wallachia
-faction_relationships	ottoman,					allied_to		serbia
+;faction_relationships	ottoman,					allied_to		wallachia	;2026-12-11 commented out: client_of sets the alliance itself
+;faction_relationships	ottoman,					allied_to		serbia	;2026-12-11 commented out: client_of sets the alliance itself
 faction_relationships	ottoman,					at_war_with		hungary												  
 faction_relationships	ottoman,					at_war_with		albania
 faction_relationships	ottoman,					at_war_with		byzantium
 faction_relationships	ottoman,					at_war_with		 epirus
-faction_relationships	ottoman,					at_war_with		acciaiuoli
+;faction_relationships	ottoman,					at_war_with		acciaiuoli	;2026-12-11 commented out: Athens is now a protectorate_of the Porte
 faction_relationships	ottoman,					at_war_with		rhodes
 faction_relationships	ottoman,					at_war_with		aydin
 faction_relationships	ottoman,					at_war_with		bosnia
@@ -48513,7 +48933,7 @@ faction_relationships	trebizond,				client_of		qara_qoyunlu
 faction_relationships	karaman,					at_war_with		rhodes
 faction_relationships	karaman,					at_war_with		slave
 
-faction_relationships	venice,						allied_to		 epirus
+;faction_relationships	venice,						allied_to		 epirus	;2026-12-11 commented out: client_of sets the alliance itself
 faction_relationships	venice,						allied_to		ferrara
 ;2026-12-09 the Archipelago duchies under Venetian protection; protectorate_of sets the alliance itself
 faction_relationships	archipelago,				protectorate_of	venice
@@ -48570,6 +48990,10 @@ faction_relationships	bejaia,						at_war_with		hafsids
 faction_relationships	dhawwawuda,						client_of			hafsids
 ;faction_relationships	hafsids,						allied_to		dhawwawuda	;2026-12-09 commented out: client_of sets the alliance itself
 faction_relationships	bejaia,						at_war_with		slave
+;2026-12-12 Touggourt at war with the Hafsids (Paul): the oasis sultanate throws off Tunis
+;2026-12-12 the war is lifted (Paul): Touggourt neutral to the Hafsids
+;faction_relationships	touggourt,				at_war_with		hafsids
+;faction_relationships	hafsids,					at_war_with		touggourt
 
 faction_relationships	slave,						at_war_with		hungary
 faction_relationships	slave,						at_war_with		poland
@@ -48639,6 +49063,7 @@ fort 179 321 stone_fort_a culture slavic permanent name Ostrovica				; Ostrovica
 region Split_Region
 farming_level 0
 famine_threat 0
+;2026-12-13 Korcula fort moved to the Hvar_Region block: the 10:15 map_regions repaint put tile 194,299 on Hvar paint (30,60,210), so the engine would skip it here (region mismatch, world.cpp:856)
 
 region Sibenik_Region
 farming_level 0
@@ -48690,12 +49115,16 @@ famine_threat 0
 region Skadar_Region
 farming_level 0
 famine_threat 0
-fort 225 285 stone_fort_a culture southern_european permanent name Antivari		; Antivari/Bar
-;2026-12-10 moved west 1 tile: 226,284 was dist^2=2 from the Skadar port marker (227,283), under MIN_SMO_SEPARATION_SQ=4; 225,284 beach land, port dist^2=5, town 233,282 dist^2=68
-;2026-12-10 (2) 225,284 -> 225,285: Skadar port's auto-placed dock SMO sits on (226,283) (first sea tile of its 4-neighbour scan around 227,283), inside 225,284's 8-ring, and is_fort_placement_on_a_valid_tile rejects adjacent SMO_PORT; 225,285 fertile_low land, ring clean of dock/port/river, port d2=8, town 233,282 d2=73
-fort 236 280 stone_fort_a culture slavic permanent name Dagno		; Dagno/Danj
+fort 237 281 stone_fort_a culture slavic permanent name Dagno		; Dagno/Danj
+;2026-12-13 moved 236,280 -> 237,281: the 11:31 map_features edit put the river on 236,280 (forts are rejected on river tiles)
 ;2026-12-10 moved to 236,280: 235,281 was a PAINTED RIVER tile (Drin, map_features.tga; tile.river rejects forts); 236,280 wilderness land off the river, town 233,282 dist^2=13, port 227,283 dist^2=90
 ;2026-12-10 history: old tile 236,281 failed under the pre-Dec-8 river layout; the interim 235,281 (Paul tile) failed because the repainted Drin now runs through it
+fort 236 276 stone_fort_a culture slavic permanent name Lezha		; Lezha
+;2026-12-13 moved from Kruje_Region block (there since 2026-12-10): the 09:39 map_regions.tga repaint made tile 236,276 Skadar paint, so the Kruje block would skip it (region mismatch, world.cpp:856); tile itself unchanged, Skadar town 233,282 dist^2=45, Dagno 236,280 dist^2=16, port 227,283 dist^2=130, 8-ring river-free (water pixels at x232 and y281-282 only); fort owner now venice via the Skadar settlement (was albania via Kruje, world.cpp:822), matching Marco's PSF garrison at 236,276
+
+region Antivari_Region
+farming_level 0
+famine_threat 0
 
 
 region Novo_Brdo_Region
@@ -48727,11 +49156,17 @@ fort 249 313 stone_fort_a culture slavic permanent name Maglic		; Maglic
 region Cetinje_Region
 farming_level 0
 famine_threat 0
-fort 229 290 stone_fort_a culture slavic permanent name Podgorica		; Podgorica
+;fort 229 290 stone_fort_a culture slavic permanent name Podgorica		; Podgorica	; 2026-12-13 converted to Podgorica_Region (settlement moved to 230,289)
+
+region Podgorica_Region
+farming_level 0
+famine_threat 0
 
 region Kotor_Region
 farming_level 0
 famine_threat 0
+fort 223 286 stone_fort_a culture southern_european permanent name Budva		; Budva
+;2026-12-13 Budva PSF (Paul): de_Lezze garrison moved in from the Antivari PSF; coastal Kotor_Region paint 240,0,30 -> owner venice via the Kotor settlement; 8-ring river-free (map_features.tga black), east/south ring neighbours are Cetinje_Region paint (border tile, legal for forts); Kotor town 222,291 dist^2=26, Antivari town 225,285 dist^2=5, Zabljak 226,286 dist^2=9, Skadar port 227,283 dist^2=25, Skadar dock SMO 226,283 dist^2=18, Dagno fort 236,280 dist^2=169
 
 region Skopje_Region
 farming_level 0
@@ -48895,7 +49330,7 @@ famine_threat 0
 region Kruje_Region
 farming_level 0
 famine_threat 0
-fort 236 276 stone_fort_a culture slavic permanent name Lezha		; Lezha
+;2026-12-13 Lezha fort moved to Skadar_Region block: tile 236,276 is Skadar paint after the 09:39 map_regions repaint (engine would skip it here: region mismatch)
 fort 237 266 stone_fort_a culture slavic permanent name Petrele		; Petrele
 fort 246 270 stone_fort_a culture slavic permanent name Diber		; Diber
 
@@ -49010,11 +49445,15 @@ famine_threat 0
 ;fort 316 367 stone_fort_a culture eastern_european		; Udvarhely
 
 
-region Fagaras_Region
+region Sibiu_Region
 farming_level 0
 famine_threat 0
-fort 312 356 stone_fort_a culture eastern_european permanent name Fagaras		; Fagaras
+;fort 312 356 stone_fort_a culture eastern_european permanent name Fagaras		; Fagaras	; 2026-12-11 converted to Fogaras_Region
 ;fort 309 365 stone_fort_a culture eastern_european		; Schassburg/Segesvar/Sighisoara
+
+region Fogaras_Region
+farming_level 0
+famine_threat 0
 
 region Arges_Region
 farming_level 0
@@ -49045,36 +49484,60 @@ famine_threat 0
 region Cetatea_Alba_Region
 farming_level 0
 famine_threat 0
-fort 373 378 stone_fort_a culture eastern_european permanent name Tighina		; Tighina
+;fort 373 378 stone_fort_a culture eastern_european permanent name Tighina		; Tighina	; 2026-12-11 converted to Tighina_Region
+
+region Tighina_Region
+farming_level 0
+famine_threat 0
 
 
 region Iasi_Region
 farming_level 0
 famine_threat 0
-fort 364 390 stone_fort_a culture eastern_european permanent name Orhei		; Orhei
+;fort 364 390 stone_fort_a culture eastern_european permanent name Orhei		; Orhei	; 2026-12-11 converted to Orhei_Region
+
+region Orhei_Region
+farming_level 0
+famine_threat 0
 
 
 region Bacau_Region
 farming_level 0
 famine_threat 0
-fort 339 356 stone_fort_a culture eastern_european permanent name Craciuna		; Craciuna
+;fort 339 356 stone_fort_a culture eastern_european permanent name Craciuna		; Craciuna	; 2026-12-11 converted to Craciuna_Region
+
+region Craciuna_Region
+farming_level 0
+famine_threat 0
 
 
 region Suceava_Region
 farming_level 0
 famine_threat 0
-fort 324 407 stone_fort_a culture eastern_european permanent name Tetina		; Tetina
+;fort 324 407 stone_fort_a culture eastern_european permanent name Tetina		; Tetina	; 2026-12-11 converted to Tetina_Region
+
+region Tetina_Region
+farming_level 0
+famine_threat 0
 
 
 region Hotin_Region
 farming_level 0
 famine_threat 0
-fort 356 405 stone_fort_a culture eastern_european permanent name Soroca		; Soroca
+;fort 356 405 stone_fort_a culture eastern_european permanent name Soroca		; Soroca	; 2026-12-11 converted to Soroca_Region
+
+region Soroca_Region
+farming_level 0
+famine_threat 0
 
 region Halicz_Region
 farming_level 0
 famine_threat 0
-fort 316 412 stone_fort_a culture eastern_european permanent name Kolomyia		; Kolomyia
+;fort 316 412 stone_fort_a culture eastern_european permanent name Kolomyia		; Kolomyia	; 2026-12-11 converted to Kolomyia_Region
+
+region Kolomyia_Region
+farming_level 0
+famine_threat 0
 
 
 region Kamianets_Region
@@ -49087,16 +49550,28 @@ fort 347 423 stone_fort_a culture eastern_european permanent name Rov		; Rov/Bar
 region Kyiv_Region
 farming_level 0
 famine_threat 0
-fort 409 432 stone_fort_a culture eastern_european permanent name Pereyaslav		; Pereyaslav
-fort 387 430 stone_fort_a culture eastern_european permanent name Bila-Tserkva		; Bila_Tserkva
-fort 420 434 stone_fort_a culture eastern_european permanent name Lubny		; Lubny
+;fort 409 432 stone_fort_a culture eastern_european permanent name Pereyaslav		; Pereyaslav	; 2026-12-11 converted to Pereyaslav_Region
+;fort 387 430 stone_fort_a culture eastern_european permanent name Bila-Tserkva		; Bila_Tserkva	; 2026-12-11 converted to Bila_Tserkva_Region
 ;fort 438 427 stone_fort_a culture eastern_european		; Poltava
+
+region Pereyaslav_Region
+farming_level 0
+famine_threat 0
+fort 420 434 stone_fort_a culture eastern_european permanent name Lubny		; Lubny	; 2026-12-11 moved from Kyiv_Region (tile now in Pereyaslav_Region)
+
+region Bila_Tserkva_Region
+farming_level 0
+famine_threat 0
 
 region Cherkasy_Region
 farming_level 0
 famine_threat 0
 fort 410 426 stone_fort_a culture eastern_european permanent name Kaniv		; Kaniv
-fort 402 416 stone_fort_a culture eastern_european permanent name Zvenyhorodka		; Zvenyhorodka
+;fort 402 416 stone_fort_a culture eastern_european permanent name Zvenyhorodka		; Zvenyhorodka	; 2026-12-11 converted to Zvenyhorodka_Region
+
+region Zvenyhorodka_Region
+farming_level 0
+famine_threat 0
 
 region Bratzlav_Region
 farming_level 0
@@ -49106,7 +49581,11 @@ fort 368 422 stone_fort_a culture eastern_european permanent name Vinnytsia		; V
 region Krzemieniec_Region
 farming_level 0
 famine_threat 0
-fort 366 441 stone_fort_a culture eastern_european permanent name Zhytomyr		; Zhytomyr
+;fort 366 441 stone_fort_a culture eastern_european permanent name Zhytomyr		; Zhytomyr	; 2026-12-11 converted to Zhytomyr_Region
+
+region Zhytomyr_Region
+farming_level 0
+famine_threat 0
 
 region Ozu-Cale_Region
 farming_level 0
@@ -50302,10 +50781,7 @@ famine_threat 0
 region Sitia_Region
 farming_level 0
 famine_threat 0
-fort 334 144 stone_fort_a culture southern_european permanent name Sitia		; Sitia
-;2026-12-10 moved west 1 tile: 335,144 was dist^2=1 from the Sitia port marker (336,144), under MIN_SMO_SEPARATION_SQ=4; 334,144 fertile land, port dist^2=4, town 337,144 dist^2=9
-fort 329 140 stone_fort_a culture southern_european permanent name Ierapetra		; Ierapetra
-;2026-12-10 moved from Candia_Region block: tile paint is Sitia_Region
+
 
 region Lindos_Region
 farming_level 0
@@ -50374,12 +50850,11 @@ famine_threat 0
 region Hvar_Region
 farming_level 0
 famine_threat 0
-watchtower 185 302										; Isle of Vis (Hvar_Region paint)
-;2026-12-10 moved from the Zadar_Region block (sea tile 122,182): the 185,302 tile Paul picked is painted Hvar_Region, so the tower is declared here (dist 29 from Lesina town 190,304, 34 from port 190,305)
+watchtower 185 302										; Isle of Vis (Hvar_Region paint) - 2026-12-13 back from Split_Region with the Hvar region
+fort 194 299 stone_fort_a culture southern_european permanent name Korcula		; Curzola/Korcula (Venetian) - 2026-12-13 Korcula_Region merged into Split_Region, island repainted to Hvar_Region paint same day
+;2026-12-13 moved from Split_Region block (Korcula_Region merged away this morning): tile 194,299 = Hvar paint (30,60,210) after the 10:15 map_regions repaint; Hvar town 190,304 dist^2=41, Vis watchtower 185,302 dist^2=90; the old Korcula town tile 196,300 carries the land bridge, so the fort keeps the 194,299 tile; shipbuilding resource 192,300 sits on the same island (Hvar paint, region follows the tile)
 
-region Korcula_Region
-farming_level 0
-famine_threat 0
+
 
 region Makarska_Region
 farming_level 0

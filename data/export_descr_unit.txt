@@ -196,7 +196,7 @@ stat_mental      12, disciplined, trained
 stat_charge_dist 6
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        3, 1000, 288, 85, 360, 1000, 3, 200 ; 5fl x 200m = 1000 ; (2fl x 0.85q + 0.1eq) x 200m = 360
+stat_cost        2, 1000, 288, 85, 360, 1000, 3, 200 ; 5fl x 200m = 1000 ; (2fl x 0.85q + 0.1eq) x 200m = 360
 armour_ug_levels 33
 armour_ug_models hungarian_pavise_spearmen_ug1
 ownership        hungary, slave
@@ -275,7 +275,7 @@ stat_mental      12, disciplined, trained
 stat_charge_dist 6
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        4, 1050, 313, 85, 334, 1050, 2, 250 ; 7fl x 150m = 1050 ; (3fl x 0.85q + 0.1eq) x 150m = 334
+stat_cost        2, 1050, 313, 85, 334, 1050, 2, 250 ; 7fl x 150m = 1050 ; (3fl x 0.85q + 0.1eq) x 150m = 334
 armour_ug_levels 39
 armour_ug_models hungarian_heavy_halberdiers
 ownership        hungary, slave
@@ -661,7 +661,7 @@ stat_mental      9, normal, trained
 stat_charge_dist 20
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        3, 800, 200, 65, 270, 800, 3, 140 ; 9fl x 60m = 540 ; (2fl x 0.75q + horse 2 + 0.25arrows + 0.15eq) x 60m = 234
+stat_cost        2, 800, 200, 65, 270, 800, 3, 140 ; 9fl x 60m = 540 ; (2fl x 0.75q + horse 2 + 0.25arrows + 0.15eq) x 60m = 234
 armour_ug_levels 33
 armour_ug_models mounted_crossbowmen_ug1
 ownership        poland, hungary, austria, freiburg, tyrol, bavaria, switzerland, croatia, bohemia, bratrici, wurttemberg, france, anjou, burgundy, savoy, landshut, slave
@@ -777,7 +777,7 @@ stat_mental      18, disciplined, highly_trained
 stat_charge_dist 45
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        3, 1000, 298, 130, 295, 1000, 3, 180 ; 12fl x 60m = 720 ; (2fl x 1q + 2 horse + 0.25lances + 0.15eq) x 60m = 264
+stat_cost        2, 1000, 298, 130, 295, 1000, 3, 180 ; 12fl x 60m = 720 ; (2fl x 1q + 2 horse + 0.25lances + 0.15eq) x 60m = 264
 armour_ug_levels 7
 armour_ug_models royal_hussars
 ownership        hungary, bohemia, bratrici, austria, freiburg, tyrol, croatia, slave
@@ -1251,7 +1251,7 @@ stat_mental      18, disciplined, highly_trained
 stat_charge_dist 45
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        5, 2355, 463, 65, 100, 1600, 2, 330 
+stat_cost        2, 2355, 463, 65, 100, 1600, 2, 330 
 armour_ug_levels 39, 40
 armour_ug_models krakow_banner, maximilian_lancers
 ownership        poland
@@ -1416,7 +1416,7 @@ stat_mental      12, disciplined, trained
 stat_charge_dist 6
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        3, 1000, 288, 85, 360, 1000, 3, 200 ; 5fl x 200m = 1000 ; (2fl x 0.85q + 0.1eq) x 200m = 360
+stat_cost        2, 1000, 288, 85, 360, 1000, 3, 200 ; 5fl x 200m = 1000 ; (2fl x 0.85q + 0.1eq) x 200m = 360
 armour_ug_levels 33
 armour_ug_models pavise_spearmen_ug1
 ownership        northern_european, southern_european, mediterranean, slavic, greek, eastern_european
@@ -1569,9 +1569,9 @@ stat_food        60, 300
 stat_cost        1, 400, 159, 100, 188, 400, 4, 110 ; 3fl x 120m = 360 ; (2fl x 0.85q + 0.05eq) x 120m = 159
 armour_ug_levels 0
 armour_ug_models hajduks
-ownership        croatia, serbia, bosnia, sava, ragusa, wallachia, moldova, albania, slave
-era 1            croatia, serbia, bosnia, sava, ragusa, wallachia, moldova, albania
-era 2            croatia, serbia, bosnia, sava, ragusa, wallachia, moldova, albania
+ownership        croatia, serbia, zeta, bosnia, sava, ragusa, wallachia, moldova, albania, slave
+era 1            croatia, serbia, zeta, bosnia, sava, ragusa, wallachia, moldova, albania
+era 2            croatia, serbia, zeta, bosnia, sava, ragusa, wallachia, moldova, albania
 recruit_priority_offset    10
 
 
@@ -1706,7 +1706,7 @@ stat_mental      13, disciplined, trained
 stat_charge_dist 45
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        4, 920, 309, 65, 275, 720, 3, 180 ; 9fl x 80m = 720 ; (3fl x 0.75q + 2.5horse + 0.25lances + 0.15eq) x 60m = 309
+stat_cost        2, 920, 309, 65, 275, 720, 3, 180 ; 9fl x 80m = 720 ; (3fl x 0.75q + 2.5horse + 0.25lances + 0.15eq) x 60m = 309
 armour_ug_levels 17
 armour_ug_models croatian_cuirassiers
 ownership        austria, freiburg, tyrol, croatia, poland, frankopans, slave
@@ -1781,7 +1781,7 @@ stat_mental      16, disciplined, highly_trained
 stat_charge_dist 45
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        5, 2255, 403, 65, 100, 1600, 2, 330 
+stat_cost        2, 2255, 403, 65, 100, 1600, 2, 330 
 armour_ug_levels 39, 40
 armour_ug_models cillian_knights, french_knights_ug2
 ownership        croatia, hungary, wurttemberg, bavaria, austria, freiburg, tyrol, slave
@@ -1828,7 +1828,7 @@ stat_food        60, 300
 stat_cost        1, 225, 66, 100, 188, 225, 4, 70 ; 1.5fl x 150m = 225 ; (1fl x 0.5q + 0.05eq) x 150m = 83
 armour_ug_levels 0
 armour_ug_models bosnian_axemen
-ownership        bosnia, sava, hungary, croatia, serbia, ragusa, slave
+ownership        bosnia, sava, hungary, croatia, serbia, zeta, ragusa, slave
 era 0            bosnia
 era 1            bosnia
 era 2            bosnia
@@ -2063,7 +2063,7 @@ stat_mental      15, disciplined, highly_trained
 stat_charge_dist 6
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        5, 1125, 371, 283, 371, 1125, 4, 130 ; 7fl x 150m = 1050 ; (2.5fl x 0.95q + 0.1eq) x 150m = 371
+stat_cost        2, 1125, 371, 283, 371, 1125, 4, 130 ; 7fl x 150m = 1050 ; (2.5fl x 0.95q + 0.1eq) x 150m = 371
 armour_ug_levels 38
 armour_ug_models bosnian_royal_guard_ug1
 ownership        bosnia, sava, croatia, hungary, slave
@@ -2549,7 +2549,7 @@ stat_mental      9, normal, trained
 stat_charge_dist 6
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        3, 950, 248, 100, 360, 1050, 2, 170 ; 5fl x 250m = 1250 ; (2fl x 0.85q + 0.1eq) x 250m = 450
+stat_cost        2, 950, 248, 100, 360, 1050, 2, 170 ; 5fl x 250m = 1250 ; (2fl x 0.85q + 0.1eq) x 250m = 450
 armour_ug_levels 31, 35
 armour_ug_models ragusan_pikemen_ug1, ragusan_pikemen_ug2
 ownership        ragusa, slave
@@ -2587,7 +2587,7 @@ stat_mental      12, disciplined, trained
 stat_charge_dist 6
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        3, 900, 236, 100, 270, 800, 2, 170 ; 5fl x 150m = 750 ; (2fl x 0.85q + 0.1eq) x 150m = 270
+stat_cost        2, 900, 236, 100, 270, 800, 2, 170 ; 5fl x 150m = 750 ; (2fl x 0.85q + 0.1eq) x 150m = 270
 armour_ug_levels 33
 armour_ug_models ragusan_barabants_ug1
 ownership        ragusa, slave
@@ -2627,7 +2627,7 @@ stat_mental      12, disciplined, trained
 stat_charge_dist 6
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        3, 900, 285, 100, 300, 900, 2, 170 ; 5.5fl x 150m = 825 ; (2fl x 0.95q + 0.1eq) x 150m = 300
+stat_cost        2, 900, 285, 100, 300, 900, 2, 170 ; 5.5fl x 150m = 825 ; (2fl x 0.95q + 0.1eq) x 150m = 300
 armour_ug_levels 33
 armour_ug_models dalmatian_halberdiers_ug1
 ownership        ragusa, croatia, bosnia, sava, slave
@@ -2666,7 +2666,7 @@ stat_mental      15, disciplined, highly_trained
 stat_charge_dist 6
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        5, 1250, 371, 100, 371, 1250, 2, 200 ; 7 x 150m = 1050 ; (2.5fl x 0.95q + 0.1eq) x 150m = 371
+stat_cost        2, 1250, 371, 100, 371, 1250, 2, 200 ; 7 x 150m = 1050 ; (2.5fl x 0.95q + 0.1eq) x 150m = 371
 armour_ug_levels 30
 armour_ug_models ragusan_council_guard_ug1
 ownership        ragusa, slave
@@ -2861,7 +2861,7 @@ stat_mental      13, disciplined, trained
 stat_charge_dist 45
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        4, 1040, 294, 75, 368, 1040, 3, 200 ; 13fl x 80m = 1040 ; (2fl x 0.85q + 2.5horse + 0.25lances + 0.15eq) x 80m = 368
+stat_cost        2, 1040, 294, 75, 368, 1040, 3, 200 ; 13fl x 80m = 1040 ; (2fl x 0.85q + 2.5horse + 0.25lances + 0.15eq) x 80m = 368
 armour_ug_levels 33
 armour_ug_models ragusan_mounted_barabants_ug1
 ownership        ragusa, slave
@@ -2990,10 +2990,10 @@ stat_food        60, 300
 stat_cost        1, 360, 127, 100, 188, 360, 4, 110 ; 3fl x 120m = 360 ; (2fl x 0.85q + 0.05eq) x 120m = 159
 armour_ug_levels 0
 armour_ug_models krajisnici_axemen
-ownership        serbia, slave
-era 0            serbia
-era 1            serbia
-era 2            serbia
+ownership        serbia, zeta, slave
+era 0            serbia, zeta
+era 1            serbia, zeta
+era 2            serbia, zeta
 info_pic_dir     serbia
 card_pic_dir     serbia
 recruit_priority_offset    0
@@ -3030,10 +3030,10 @@ stat_food        60, 300
 stat_cost        1, 600, 192, 100, 240, 600, 4, 110 ; 4fl x 150m = 600 ; (2fl x 0.75q + 0.1eq) x 150m = 240
 armour_ug_levels 29
 armour_ug_models serbian_spearmen_ug1
-ownership        serbia, slave
-era 0            serbia
-era 1            serbia
-era 2            serbia
+ownership        serbia, zeta, slave
+era 0            serbia, zeta
+era 1            serbia, zeta
+era 2            serbia, zeta
 info_pic_dir     serbia
 card_pic_dir     serbia
 recruit_priority_offset    10
@@ -3069,10 +3069,10 @@ stat_food        60, 300
 stat_cost        1, 480, 154, 100, 192, 480, 4, 110 ; 4fl x 120m = 480 ; (2fl x 0.75q + 0.1eq) x 120m = 192
 armour_ug_levels 29
 armour_ug_models serbian_macemen_ug1
-ownership        serbia, slave
-era 0            serbia
-era 1            serbia
-era 2            serbia
+ownership        serbia, zeta, slave
+era 0            serbia, zeta
+era 1            serbia, zeta
+era 2            serbia, zeta
 info_pic_dir     serbia
 card_pic_dir     serbia
 recruit_priority_offset    5
@@ -3108,10 +3108,10 @@ stat_food        60, 300
 stat_cost        1, 450, 265, 130, 310, 850, 3, 180 ; (3fl x 1q + 0.1eq) x 100m = 310
 armour_ug_levels 31
 armour_ug_models bastinik_heavy_infantry_ug1
-ownership        serbia, albania, slave
-era 0            serbia, albania
-era 1            serbia, albania
-era 2            serbia, albania
+ownership        serbia, zeta, albania, slave
+era 0            serbia, zeta, albania
+era 1            serbia, zeta, albania
+era 2            serbia, zeta, albania
 info_pic_dir     serbia
 card_pic_dir     serbia
 recruit_priority_offset    20
@@ -3145,13 +3145,13 @@ stat_mental      9, normal, trained
 stat_charge_dist 6
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        3, 800, 237, 100, 180, 800, 4, 110 ; 5fl x 150m = 750 ; (2.5fl x 0.75q + 0.1eq) x 150m = 296
+stat_cost        2, 800, 237, 100, 180, 800, 4, 110 ; 5fl x 150m = 750 ; (2.5fl x 0.75q + 0.1eq) x 150m = 296
 armour_ug_levels 33
 armour_ug_models serbian_halberdiers
-ownership        serbia, slave
-era 0            serbia
-era 1            serbia
-era 2            serbia
+ownership        serbia, zeta, slave
+era 0            serbia, zeta
+era 1            serbia, zeta
+era 2            serbia, zeta
 info_pic_dir     serbia
 card_pic_dir     serbia
 recruit_priority_offset    25
@@ -3188,10 +3188,10 @@ stat_food        60, 300
 stat_cost        1, 750, 226, 100, 180, 750, 3, 160 ; 5fl x 150m = 750 ; (2fl x 0.85q + 0.1eq) x 150m = 270
 armour_ug_levels 31
 armour_ug_models serbian_heavy_spearmen_ug1
-ownership        serbia, albania, slave
-era 0            serbia, albania
-era 1            serbia, albania
-era 2            serbia, albania
+ownership        serbia, zeta, albania, slave
+era 0            serbia, zeta, albania
+era 1            serbia, zeta, albania
+era 2            serbia, zeta, albania
 info_pic_dir     serbia
 card_pic_dir     serbia
 recruit_priority_offset    20
@@ -3227,10 +3227,10 @@ stat_food        60, 300
 stat_cost        1, 900, 258, 100, 297, 900, 3, 160 ; 6fl x 120m = 720 ; (2.5fl x 0.95q + 0.1eq) x 120m = 297
 armour_ug_levels 34
 armour_ug_models serbian_dismounted_knights_ug2
-ownership        serbia, slave
-era 0            serbia
-era 1            serbia
-era 2            serbia
+ownership        serbia, zeta, slave
+era 0            serbia, zeta
+era 1            serbia, zeta
+era 2            serbia, zeta
 info_pic_dir     serbia
 card_pic_dir     serbia
 recruit_priority_offset    40
@@ -3263,13 +3263,13 @@ stat_mental      15, disciplined, highly_trained
 stat_charge_dist 6
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        5, 1225, 371, 85, 371, 1225, 2, 220 ; 7fl x 150m = 1050 ; (2.5fl x 0.95q + 0.1eq) x 150m = 371
+stat_cost        2, 1225, 371, 85, 371, 1225, 2, 220 ; 7fl x 150m = 1050 ; (2.5fl x 0.95q + 0.1eq) x 150m = 371
 armour_ug_levels 31
 armour_ug_models serbian_guards_ug1
-ownership        serbia, slave
-era 0            serbia
-era 1            serbia
-era 2            serbia
+ownership        serbia, zeta, slave
+era 0            serbia, zeta
+era 1            serbia, zeta
+era 2            serbia, zeta
 info_pic_dir     serbia
 card_pic_dir     serbia
 recruit_priority_offset    35
@@ -3307,9 +3307,9 @@ stat_cost        1, 120, 62, 65, 100, 120, 4, 70 ; 1fl x 120m = 120 ; (1fl x 0.5
 armour_ug_levels 0
 armour_ug_models meropsi_archers
 ownership        all
-era 0            serbia
-era 1            serbia
-era 2            serbia
+era 0            serbia, zeta
+era 1            serbia, zeta
+era 2            serbia, zeta
 recruit_priority_offset    -20
 
 
@@ -3343,10 +3343,10 @@ stat_food        60, 300
 stat_cost        1, 480, 163, 100, 204, 480, 4, 130 ; 4fl x 120m = 480 ; (2fl x 0.75q + 0.1arrow + 0.1eq) x 120m = 204
 armour_ug_levels 29
 armour_ug_models serbian_bowmen_ug1
-ownership        serbia, slave
-era 0            serbia
-era 1            serbia
-era 2            serbia
+ownership        serbia, zeta, slave
+era 0            serbia, zeta
+era 1            serbia, zeta
+era 2            serbia, zeta
 info_pic_dir     serbia
 card_pic_dir     serbia
 recruit_priority_offset    5
@@ -3382,10 +3382,10 @@ stat_food        60, 300
 stat_cost        1, 250, 115, 65, 180, 360, 3, 70 ; 3fl x 120m = 360 ; (2fl x 0.5q + 0.1arrows + 0.1eq) x 120m = 144
 armour_ug_levels 29
 armour_ug_models serbian_crossbowmen_ug1
-ownership        serbia, slave
-era 0            serbia
-era 1            serbia
-era 2            serbia
+ownership        serbia, zeta, slave
+era 0            serbia, zeta
+era 1            serbia, zeta
+era 2            serbia, zeta
 info_pic_dir     serbia
 card_pic_dir     serbia
 recruit_priority_offset    0
@@ -3421,10 +3421,10 @@ stat_food        60, 300
 stat_cost        2, 750, 204, 100, 180, 750, 4, 110 ; 5.5fl x 150m = 750 ; (2fl x 0.75q + 0.1ammo + 0.1eq) x 150m = 255
 armour_ug_levels 17
 armour_ug_models serbian_arquebusiers
-ownership        serbia, albania, slave
-era 0            serbia, albania
-era 1            serbia, albania
-era 2            serbia, albania
+ownership        serbia, zeta, albania, slave
+era 0            serbia, zeta, albania
+era 1            serbia, zeta, albania
+era 2            serbia, zeta, albania
 info_pic_dir     serbia
 card_pic_dir     serbia
 recruit_priority_offset    15
@@ -3465,10 +3465,10 @@ stat_food        60, 300
 stat_cost        1, 400, 295, 130, 245, 675, 3, 180 ; (3fl x 1q + 2.5 horse + 0.25arrows + 0.15eq) x 50m = 295
 armour_ug_levels 29
 armour_ug_models serbian_pronijar_horse_archers
-ownership        serbia, slave
-era 0            serbia
-era 1            serbia
-era 2            serbia
+ownership        serbia, zeta, slave
+era 0            serbia, zeta
+era 1            serbia, zeta
+era 2            serbia, zeta
 info_pic_dir     serbia
 card_pic_dir     serbia
 recruit_priority_offset    15
@@ -3506,10 +3506,10 @@ stat_food        60, 300
 stat_cost        1, 450, 300, 130, 445, 675, 3, 180 ; (3fl x 1q + 2.5 horse + 0.25lances + 0.15eq) x 50m = 295
 armour_ug_levels 29
 armour_ug_models serbian_pronijar_cavalry_ug1
-ownership        serbia, slave
-era 0            serbia
-era 1            serbia
-era 2            serbia
+ownership        serbia, zeta, slave
+era 0            serbia, zeta
+era 1            serbia, zeta
+era 2            serbia, zeta
 info_pic_dir     serbia
 card_pic_dir     serbia
 recruit_priority_offset   20
@@ -3547,10 +3547,10 @@ stat_food        60, 300
 stat_cost        1, 900, 450, 130, 320, 900, 3, 180 ; (3fl x 1q + 3 horse + 0.25arrows + 0.15eq) x 50m = 320
 armour_ug_levels 31
 armour_ug_models serbian_heavy_horse_archers_ug1
-ownership        serbia, slave
-era 0            serbia
-era 1            serbia
-era 2            serbia
+ownership        serbia, zeta, slave
+era 0            serbia, zeta
+era 1            serbia, zeta
+era 2            serbia, zeta
 info_pic_dir     serbia
 card_pic_dir     serbia
 recruit_priority_offset   25
@@ -3589,9 +3589,9 @@ stat_cost        1, 1000, 352, 100, 302, 1000, 3, 190 ; 15fl x 60m = 900 ; (2.5f
 armour_ug_levels 34
 armour_ug_models serbian_knights_ug2
 ownership        all
-era 0            serbia
-era 1            serbia, ottoman
-era 2            serbia, ottoman
+era 0            serbia, zeta
+era 1            serbia, zeta, ottoman
+era 2            serbia, zeta, ottoman
 recruit_priority_offset    50
 
 
@@ -3625,10 +3625,10 @@ stat_food        60, 300
 stat_cost        1, 720, 211, 100, 180, 720, 3, 170 ; 12fl x 60m = 720 ; (2fl x 1q + 2 horse + 0.25spears + 0.15eq) x 60m = 264
 armour_ug_levels 2
 armour_ug_models serbian_gusars
-ownership        serbia, slave
-era 0            serbia
-era 1            serbia
-era 2            serbia
+ownership        serbia, zeta, slave
+era 0            serbia, zeta
+era 1            serbia, zeta
+era 2            serbia, zeta
 info_pic_dir     serbia
 card_pic_dir     serbia
 recruit_priority_offset    40 
@@ -3666,10 +3666,10 @@ stat_food        60, 300
 stat_cost        1, 1175, 600, 130, 100, 1175, 4, 230
 armour_ug_levels 30
 armour_ug_models serbian_nobles_ug2
-ownership        serbia, slave
-era 0            serbia
-era 1            serbia
-era 2            serbia
+ownership        serbia, zeta, slave
+era 0            serbia, zeta
+era 1            serbia, zeta
+era 2            serbia, zeta
 info_pic_dir     serbia
 card_pic_dir     serbia
 recruit_priority_offset    40
@@ -3707,10 +3707,10 @@ stat_food        60, 300
 stat_cost        1, 929, 127, 130, 373, 1000, 1, 180 ; (4fl x 1q + 3.5horse + 0.25lances + 0.2eq) x 20m = 159
 armour_ug_levels 30
 armour_ug_models serbian_bodyguard_ug2
-ownership        serbia, slave
-era 0            serbia
-era 1            serbia
-era 2            serbia
+ownership        serbia, zeta, slave
+era 0            serbia, zeta
+era 1            serbia, zeta
+era 2            serbia, zeta
 info_pic_dir     serbia
 card_pic_dir     serbia
 recruit_priority_offset    40
@@ -3889,10 +3889,10 @@ stat_food        60, 300
 stat_cost        1, 265, 265, 65, 278, 265, 3, 70 ; 3fl x 120m = 360 ; (1.5fl x 0.85q + 0.1arrows + 0.1eq) x 150m = 159
 armour_ug_levels 0, 2
 armour_ug_models bulgarian_bowmen, bulgarian_bowmen_ug1
-ownership        serbia, ottoman, byzantium, trebizond, wallachia, slave
-era 0            serbia, ottoman, byzantium, trebizond, wallachia
-era 1            serbia, ottoman, byzantium, trebizond, wallachia
-era 2            serbia, ottoman, byzantium, trebizond, wallachia
+ownership        serbia, zeta, ottoman, byzantium, trebizond, wallachia, slave
+era 0            serbia, zeta, ottoman, byzantium, trebizond, wallachia
+era 1            serbia, zeta, ottoman, byzantium, trebizond, wallachia
+era 2            serbia, zeta, ottoman, byzantium, trebizond, wallachia
 info_pic_dir     bulgaria
 card_pic_dir     bulgaria
 recruit_priority_offset    5
@@ -4162,7 +4162,7 @@ stat_mental      9, normal, trained
 stat_charge_dist 6
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        3, 800, 223, 100, 300, 800, 3, 75 ; 3fl x 200m = 700 ; (1.5fl x 0.75q + 0.1eq) x 200m = 295
+stat_cost        2, 800, 223, 100, 300, 800, 3, 75 ; 3fl x 200m = 700 ; (1.5fl x 0.75q + 0.1eq) x 200m = 295
 armour_ug_levels 6
 armour_ug_models lancieri_pikemen
 ownership        wallachia, slave
@@ -4276,7 +4276,7 @@ stat_mental      15, disciplined, highly_trained
 stat_charge_dist 6
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        5, 1325, 371, 65, 371, 1325, 2, 200 ; 7fl x 150m = 1050 ; (2.5fl x 0.95q + 0.1eq) x 150m = 371
+stat_cost        2, 1325, 371, 65, 371, 1325, 2, 200 ; 7fl x 150m = 1050 ; (2.5fl x 0.95q + 0.1eq) x 150m = 371
 armour_ug_levels 30
 armour_ug_models armas_guards_ug1
 ownership        wallachia, slave
@@ -4507,7 +4507,7 @@ stat_mental      10, normal, trained
 stat_charge_dist 6
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        3, 675, 222, 65, 100, 675, 3, 140 ; 4.5fl x 150m = 675 ; (2fl x 0.85q + 0.1arrows + 0.05eq) x 150m = 278
+stat_cost        2, 675, 222, 65, 100, 675, 3, 140 ; 4.5fl x 150m = 675 ; (2fl x 0.85q + 0.1arrows + 0.05eq) x 150m = 278
 armour_ug_levels 0
 armour_ug_models wallachia_curteni_archers
 ownership        wallachia, slave
@@ -4581,11 +4581,11 @@ stat_mental      11, normal, trained
 stat_charge_dist 6
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        3, 800, 246, 65, 450, 900, 3, 170 ; 6 x 150m = 900 ; (2fl x 0.95q + 0.1ammo + 0.05eq) x 150m = 308
+stat_cost        2, 800, 246, 65, 450, 900, 3, 170 ; 6 x 150m = 900 ; (2fl x 0.95q + 0.1ammo + 0.05eq) x 150m = 308
 armour_ug_levels 0
 armour_ug_models eastern_musketeer
-ownership        wallachia, moldova, kiev, serbia, bosnia, sava, hungary, poland, albania, slave
-era 2            wallachia, moldova, kiev, serbia, bosnia, sava, hungary, poland, albania
+ownership        wallachia, moldova, kiev, serbia, zeta, bosnia, sava, hungary, poland, albania, slave
+era 2            wallachia, moldova, kiev, serbia, zeta, bosnia, sava, hungary, poland, albania
 info_pic_dir     wallachia
 card_pic_dir     wallachia
 recruit_priority_offset    45
@@ -4623,7 +4623,7 @@ stat_food        60, 300
 stat_cost        1, 600, 189, 65, 242, 700, 4, 170 ; 10fl x 60m = 600 ; (2.5fl x 0.85q + e horse 1.5 + 0.25arrows + 0.15eq) x 60m = 242
 armour_ug_levels 0, 2
 armour_ug_models wallachia_calarasi_horse_archers, wallachia_calarasi_horse_archers_ug1 ; upg gambeson
-ownership        wallachia, serbia, hungary, slave
+ownership        wallachia, serbia, zeta, hungary, slave
 era 0            wallachia
 era 1            wallachia
 era 2            wallachia
@@ -4698,7 +4698,7 @@ stat_mental      13, disciplined, trained
 stat_charge_dist 45
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        3, 650, 202, 100, 188, 720, 3, 150 ; 9fl x 80m = 720 ; (2fl x 0.85q + 1.5horse + 0.25lances + 0.10eq) x 80m = 284
+stat_cost        2, 650, 202, 100, 188, 720, 3, 150 ; 9fl x 80m = 720 ; (2fl x 0.85q + 1.5horse + 0.25lances + 0.10eq) x 80m = 284
 armour_ug_levels 0
 armour_ug_models wallachia_curteni_light_cavalry
 ownership        wallachia, slave
@@ -5017,7 +5017,7 @@ stat_mental      15, disciplined, highly_trained
 stat_charge_dist 6
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        5, 1075, 371, 65, 371, 1075, 2, 200 ; 6.5fl x 150m = 975 ; (2.5fl x 0.95q + 0.1eq) x 150m = 371
+stat_cost        2, 1075, 371, 65, 371, 1075, 2, 200 ; 6.5fl x 150m = 975 ; (2.5fl x 0.95q + 0.1eq) x 150m = 371
 armour_ug_levels 30
 armour_ug_models portar_guardsmen_ug1 ; bp -> im -> fp
 ownership        moldova, slave
@@ -5175,7 +5175,7 @@ stat_mental      10, normal, trained
 stat_charge_dist 6
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        3, 675, 205, 65, 100, 675, 3, 140 ; 4.5fl x 150m = 675 ; (2fl x 0.85q + 0.1arrows + 0.05eq) x 150m = 278
+stat_cost        2, 675, 205, 65, 100, 675, 3, 140 ; 4.5fl x 150m = 675 ; (2fl x 0.85q + 0.1arrows + 0.05eq) x 150m = 278
 armour_ug_levels 0
 armour_ug_models moldova_curteni_archers
 ownership        moldova, slave
@@ -5340,7 +5340,7 @@ stat_mental      13, disciplined, trained
 stat_charge_dist 45
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        3, 650, 202, 100, 188, 720, 3, 150 ; 9fl x 80m = 720 ; (2fl x 0.85q + 1.5horse + 0.25lances + 0.10eq) x 80m = 284
+stat_cost        2, 650, 202, 100, 188, 720, 3, 150 ; 9fl x 80m = 720 ; (2fl x 0.85q + 1.5horse + 0.25lances + 0.10eq) x 80m = 284
 armour_ug_levels 0
 armour_ug_models moldova_curteni_light_cavalry
 ownership        moldova, slave
@@ -5581,7 +5581,7 @@ stat_mental      12, disciplined, trained
 stat_charge_dist 6
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        3, 1000, 278, 283, 200, 1000, 4, 90 ; 5fl x 120m = 600 ; (2fl x 0.85q + 0.1eq) x 120m = 216
+stat_cost        2, 1000, 278, 283, 200, 1000, 4, 90 ; 5fl x 120m = 600 ; (2fl x 0.85q + 0.1eq) x 120m = 216
 armour_ug_levels 24
 armour_ug_models rus_guard_axemen
 ownership        kiev, slave
@@ -5655,7 +5655,7 @@ stat_mental      15, disciplined, highly_trained
 stat_charge_dist 6
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        3, 1100, 298, 283, 360, 1100, 4, 90 ; 5.5fl x 200m = 1000 ; (2.25fl x 0.75q + 0.1eq) x 150m = 268
+stat_cost        2, 1100, 298, 283, 360, 1100, 4, 90 ; 5.5fl x 200m = 1000 ; (2.25fl x 0.75q + 0.1eq) x 150m = 268
 armour_ug_levels 27
 armour_ug_models ducal_guard_spearmen
 ownership        kiev, slave
@@ -5811,7 +5811,7 @@ stat_mental      11, normal, highly_trained
 stat_charge_dist 6
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        3, 950, 279, 65, 100, 950, 2, 100 ; 5fl x 150m = 750 ; (2.5fl x 0.85q + 0.1arrows + 0.1eq) x 150m = 349
+stat_cost        2, 950, 279, 65, 100, 950, 2, 100 ; 5fl x 150m = 750 ; (2.5fl x 0.85q + 0.1arrows + 0.1eq) x 150m = 349
 armour_ug_levels 20
 armour_ug_models dismounted_dvor
 ownership        kiev, slave
@@ -5934,7 +5934,7 @@ stat_mental      11, disciplined, trained
 stat_charge_dist 20
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        4, 1160, 382, 65, 382, 1160, 3, 200 ; 14fl x 80m = 960 ; (2.5fl x 0.85q + 2.5horse + 0.25arrows + 0.15eq) x 80m = 382
+stat_cost        2, 1160, 382, 65, 382, 1160, 3, 200 ; 14fl x 80m = 960 ; (2.5fl x 0.85q + 2.5horse + 0.25arrows + 0.15eq) x 80m = 382
 armour_ug_levels 27
 armour_ug_models dvor_horse_archers
 ownership        kiev, slave
@@ -6135,7 +6135,7 @@ stat_mental      12, disciplined, trained
 stat_charge_dist 6
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        3, 1000, 290, 100, 240, 1000, 4, 250 ; 4fl x 150m = 600 ; (2fl x 0.75q + 0.1eq) x 150m = 240
+stat_cost        2, 1000, 290, 100, 240, 1000, 4, 250 ; 4fl x 150m = 600 ; (2fl x 0.75q + 0.1eq) x 150m = 240
 armour_ug_levels 28
 armour_ug_models kontaratoi_spearmen_ug2
 ownership        byzantium, trebizond, epirus, archipelago, acciaiuoli, gattilusi, slave
@@ -6173,7 +6173,7 @@ stat_mental      12, disciplined, trained
 stat_charge_dist 6
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        3, 920, 225, 100, 192, 920, 4, 250 ; 4fl x 120m = 480 ; (2fl x 0.75q + 0.1eq) x 120m = 192
+stat_cost        2, 920, 225, 100, 192, 920, 4, 250 ; 4fl x 120m = 480 ; (2fl x 0.75q + 0.1eq) x 120m = 192
 armour_ug_levels 28
 armour_ug_models spathatoi_swordsmen_ug2
 ownership        byzantium, trebizond, epirus, archipelago, acciaiuoli, gattilusi, georgia, samtskhe, slave
@@ -6212,7 +6212,7 @@ stat_mental      9, normal, trained
 stat_charge_dist 10
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        3, 950, 248, 85, 65, 950, 4, 100
+stat_cost        2, 950, 248, 85, 65, 950, 4, 100
 armour_ug_levels 28
 armour_ug_models menaulatoi_pikemen
 ownership        byzantium, trebizond, slave
@@ -6287,10 +6287,10 @@ stat_mental      12, disciplined, trained
 stat_charge_dist 6
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        3, 950, 256, 100, 188, 950, 4, 100 ; 5 x 150m = 750 ; (2fl x 0.85q + 0.1eq) x 150m = 270
+stat_cost        2, 950, 256, 100, 188, 950, 4, 100 ; 5 x 150m = 750 ; (2fl x 0.85q + 0.1eq) x 150m = 270
 armour_ug_levels 11
 armour_ug_models tzakones_marines
-ownership        byzantium, trebizond, cyprus, slave
+ownership        byzantium, trebizond, slave ;2026-12-12 cyprus removed: Tzakones are Lakonian imperial elites, not Lusignan troops (Paul ruling; the cyprus marine pool is Genoese Marines now)
 era 0            byzantium
 era 1            byzantium
 era 2            byzantium
@@ -6325,7 +6325,7 @@ stat_mental      15, disciplined, highly_trained
 stat_charge_dist 6
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        4, 1050, 371, 100, 371, 1050, 2, 200 ; 7 x 150m = 1050 ; (2.5fl x 0.95q + 0.1eq) x 150m = 371
+stat_cost        2, 1050, 371, 100, 371, 1050, 2, 200 ; 7 x 150m = 1050 ; (2.5fl x 0.95q + 0.1eq) x 150m = 371
 armour_ug_levels 28
 armour_ug_models paramonai_pezoi_guards_ug1
 ownership        byzantium, trebizond
@@ -6364,7 +6364,7 @@ stat_mental      18, disciplined, highly_trained ; VARANGIAN +1
 stat_charge_dist 6
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        5, 1325, 390, 100, 390, 1325, 1, 200 ; 7 x 150m = 1200 ; (2.5fl x 1q + 0.1eq) x 150m = 390
+stat_cost        2, 1325, 390, 100, 390, 1325, 1, 200 ; 7 x 150m = 1200 ; (2.5fl x 1q + 0.1eq) x 150m = 390
 armour_ug_levels 28, 30
 armour_ug_models varangian_guard_ug1, varangian_guard_ug2
 ownership        byzantium, trebizond
@@ -6595,7 +6595,7 @@ stat_mental      11, normal, highly_trained
 stat_charge_dist 6
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        3, 1000, 279, 65, 100, 1000, 2, 250 ; 5fl x 150m = 750 ; (2.5fl x 0.85q + 0.1arrows + 0.1eq) x 150m = 349
+stat_cost        2, 1000, 279, 65, 100, 1000, 2, 250 ; 5fl x 150m = 750 ; (2.5fl x 0.85q + 0.1arrows + 0.1eq) x 150m = 349
 armour_ug_levels 20, 30
 armour_ug_models mourtatoi_guard_archers, mourtatoi_guard_archers_ug1
 ownership        byzantium, trebizond
@@ -6633,7 +6633,7 @@ stat_mental      13, disciplined, highly_trained
 stat_charge_dist 6
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        3, 800, 319, 65, 100, 800, 1, 1000 ; 20fl x 40m = 800 ; (2.5fl x 0.95q + 7.5ammo + 0.1eq) x 40m = 399
+stat_cost        2, 800, 319, 65, 100, 800, 1, 1000 ; 20fl x 40m = 800 ; (2.5fl x 0.95q + 7.5ammo + 0.1eq) x 40m = 399
 armour_ug_levels 15
 armour_ug_models siphonatores
 ownership        byzantium, trebizond
@@ -6876,7 +6876,7 @@ stat_mental      17, disciplined, highly_trained
 stat_charge_dist 45
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        5, 2245, 468, 100, 468, 2245, 1, 170 ; 18 x 80m = 1440 ; (2fl x 0.95q + 3.5horse + 0.25lances + 0.2eq) x 80m = 468
+stat_cost        2, 2245, 468, 100, 468, 2245, 1, 170 ; 18 x 80m = 1440 ; (2fl x 0.95q + 3.5horse + 0.25lances + 0.2eq) x 80m = 468
 armour_ug_levels 28
 armour_ug_models paramonai_hippeis_guards_ug1
 ownership        byzantium, trebizond
@@ -6967,9 +6967,9 @@ stat_cost        1, 180, 86, 100, 128, 300, 4, 70 ; 1.5fl x 150m = 225 ; (1.5fl 
 armour_ug_levels 2
 armour_ug_models albanian_spearmen
 ownership        all
-era 0            ragusa, serbia, albania, byzantium, trebizond, epirus
-era 1            ragusa, serbia, albania, byzantium, trebizond, epirus
-era 2            ragusa, serbia, albania, byzantium, trebizond, epirus
+era 0            ragusa, serbia, zeta, albania, byzantium, trebizond, epirus
+era 1            ragusa, serbia, zeta, albania, byzantium, trebizond, epirus
+era 2            ragusa, serbia, zeta, albania, byzantium, trebizond, epirus
 recruit_priority_offset    -5
 
 
@@ -7037,7 +7037,7 @@ stat_mental      12, impetuous, trained
 stat_charge_dist 6
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        3, 900, 273, 85, 334, 900, 3, 250 ; 7fl x 150m = 1050 ; (3fl x 0.85q + 0.1eq) x 150m = 334
+stat_cost        2, 900, 273, 85, 334, 900, 3, 250 ; 7fl x 150m = 1050 ; (3fl x 0.85q + 0.1eq) x 150m = 334
 armour_ug_levels 33
 armour_ug_models albanian_halberdiers
 ownership        albania, epirus, archipelago, acciaiuoli, gattilusi, slave
@@ -7121,9 +7121,9 @@ stat_cost        1, 225, 112, 65, 100, 225, 4, 70 ; 1.5fl x 150m = 225 ; (1fl x 
 armour_ug_levels 2
 armour_ug_models albanian_archers
 ownership        all
-era 0            ragusa, serbia, albania, byzantium, trebizond, epirus
-era 1            ragusa, serbia, albania, byzantium, trebizond, epirus
-era 2            ragusa, serbia, albania, byzantium, trebizond, epirus
+era 0            ragusa, serbia, zeta, albania, byzantium, trebizond, epirus
+era 1            ragusa, serbia, zeta, albania, byzantium, trebizond, epirus
+era 2            ragusa, serbia, zeta, albania, byzantium, trebizond, epirus
 recruit_priority_offset    10
 
 
@@ -7236,10 +7236,10 @@ stat_food        60, 300
 stat_cost        1, 450, 180, 99, 361, 560, 4, 180 ; 7fl x 80m = 560 ; (2fl x 0.85q + 0.25lances + 1.5 e horse + 0.15eq) x 60m = 255
 armour_ug_levels 0
 armour_ug_models albanian_horse_archers
-ownership        ragusa, serbia, albania, byzantium, trebizond, epirus, archipelago, slave
-era 0            ragusa, serbia, albania, byzantium, trebizond, epirus
-era 1            ragusa, serbia, albania, byzantium, trebizond, epirus
-era 2            ragusa, serbia, albania, byzantium, trebizond, epirus
+ownership        ragusa, serbia, zeta, albania, byzantium, trebizond, epirus, archipelago, slave
+era 0            ragusa, serbia, zeta, albania, byzantium, trebizond, epirus
+era 1            ragusa, serbia, zeta, albania, byzantium, trebizond, epirus
+era 2            ragusa, serbia, zeta, albania, byzantium, trebizond, epirus
 recruit_priority_offset    20
 
 
@@ -7274,10 +7274,10 @@ stat_food        60, 300
 stat_cost        1, 500, 190, 99, 361, 560, 4, 180 ; 7fl x 80m = 560 ; (2fl x 0.85q + 0.25lances + 1.5 e horse + 0.15eq) x 60m = 255
 armour_ug_levels 2
 armour_ug_models albanian_cavalry
-ownership        ragusa, serbia, albania, byzantium, trebizond, epirus, archipelago, slave
-era 0            ragusa, serbia, albania, byzantium, trebizond, epirus
-era 1            ragusa, serbia, albania, byzantium, trebizond, epirus
-era 2            ragusa, serbia, albania, byzantium, trebizond, epirus
+ownership        ragusa, serbia, zeta, albania, byzantium, trebizond, epirus, archipelago, slave
+era 0            ragusa, serbia, zeta, albania, byzantium, trebizond, epirus
+era 1            ragusa, serbia, zeta, albania, byzantium, trebizond, epirus
+era 2            ragusa, serbia, zeta, albania, byzantium, trebizond, epirus
 recruit_priority_offset    20
 
 
@@ -7311,9 +7311,9 @@ stat_food        60, 300
 stat_cost        1, 650, 211, 130, 295, 650, 3, 180 ; 12fl x 60m = 720 ; (2fl x 1q + 2 horse + 0.25lances + 0.15eq) x 60m = 264
 armour_ug_levels 2
 armour_ug_models stradiots
-ownership        albania, venice, trinacria, ragusa, greek, france, anjou, burgundy, savoy, epirus, archipelago, slave
-era 1            albania, venice, trinacria, ragusa, greek, france, anjou, burgundy, savoy, epirus
-era 2            albania, venice, trinacria, ragusa, greek, france, anjou, burgundy, savoy, epirus
+ownership        albania, venice, trinacria, ragusa, greek, france, anjou, burgundy, savoy, epirus, archipelago, cyprus, slave ; 2026-12-12 cyprus added: stradiot_trade EDB tree now gated to cyprus too (backup: .bak-20261212-pre_stradiots_cyprus)
+era 1            albania, venice, trinacria, ragusa, greek, france, anjou, burgundy, savoy, epirus, cyprus
+era 2            albania, venice, trinacria, ragusa, greek, france, anjou, burgundy, savoy, epirus, cyprus
 recruit_priority_offset    40
 
 
@@ -7386,10 +7386,10 @@ stat_food        60, 300
 stat_cost        1, 1050, 500, 130, 100, 1050, 4, 230
 armour_ug_levels 30
 armour_ug_models albanian_nobles_ug2
-ownership        albania, trinacria, serbia, byzantium, trebizond, ottoman, venice, epirus, archipelago, slave
-era 0            albania, trinacria, serbia, byzantium
-era 1            albania, trinacria, serbia, ottoman
-era 2            albania, trinacria, serbia, ottoman
+ownership        albania, trinacria, serbia, zeta, byzantium, trebizond, ottoman, venice, epirus, archipelago, slave
+era 0            albania, trinacria, serbia, zeta, byzantium
+era 1            albania, trinacria, serbia, zeta, ottoman
+era 2            albania, trinacria, serbia, zeta, ottoman
 info_pic_dir     albania
 card_pic_dir     albania
 recruit_priority_offset    40
@@ -7548,7 +7548,7 @@ stat_mental      13, disciplined, highly_trained
 stat_charge_dist 6
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        3, 1250, 445, 85, 588, 1250, 3, 260 ; 5fl x 250m = 1250 ; (2.5fl x 0.85q + 0.1eq) x 250m = 556
+stat_cost        2, 1250, 445, 85, 588, 1250, 3, 260 ; 5fl x 250m = 1250 ; (2.5fl x 0.85q + 0.1eq) x 250m = 556
 armour_ug_levels 35
 armour_ug_models spanish_pikemen
 ownership        trinacria, slave
@@ -7664,7 +7664,7 @@ stat_mental      15, disciplined, highly_trained
 stat_charge_dist 6
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        4, 900, 273, 85, 488, 900, 3, 260 ; 6fl x 150m = 900 ; (2.5fl x 0.95q + 0.1eq) x 150m = 341
+stat_cost        2, 900, 273, 85, 488, 900, 3, 260 ; 6fl x 150m = 900 ; (2.5fl x 0.95q + 0.1eq) x 150m = 341
 armour_ug_levels 35
 armour_ug_models rodeleros
 ownership        trinacria, slave
@@ -7702,7 +7702,7 @@ stat_mental      13, normal, highly_trained
 stat_charge_dist 6
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        5, 1125, 334, 85, 588, 1125, 3, 260 ; 7.5fl x 150m = 1125 ; (2.5fl x 0.85q + 0.1eq) x 150m = 334
+stat_cost        2, 1125, 334, 85, 588, 1125, 3, 260 ; 7.5fl x 150m = 1125 ; (2.5fl x 0.85q + 0.1eq) x 150m = 334
 armour_ug_levels 38, 40
 armour_ug_models alabarderos_guardsmen, alabarderos_guardsmen_ug1
 ownership        trinacria, slave
@@ -7947,10 +7947,10 @@ stat_food        60, 300
 stat_cost        1, 785, 785, 120, 95, 980, 4, 180
 armour_ug_levels 30, 40
 armour_ug_models catalan_knights_ug2, catalan_knights_ug3 ; partial plate -> churburg -> improved metallurgy -> milanese
-ownership        byzantium, trebizond, epirus, archipelago, trinacria, serbia, albania, slave
-era 0            byzantium, trebizond, epirus, archipelago, trinacria, serbia, albania
-era 1            byzantium, trebizond, epirus, archipelago, trinacria, serbia, albania
-era 2            byzantium, trebizond, epirus, archipelago, trinacria, serbia, albania
+ownership        byzantium, trebizond, epirus, archipelago, trinacria, serbia, zeta, albania, slave
+era 0            byzantium, trebizond, epirus, archipelago, trinacria, serbia, zeta, albania
+era 1            byzantium, trebizond, epirus, archipelago, trinacria, serbia, zeta, albania
+era 2            byzantium, trebizond, epirus, archipelago, trinacria, serbia, zeta, albania
 recruit_priority_offset    40
 
 
@@ -8050,7 +8050,7 @@ soldier          hospitaller_sergeants_ug1, 40, 0, 1.425, 0.6
 officer			 hospitaller_officer
 officer			 hospitaller_flag
 mount_effect     horse +6, camel +6
-attributes       sea_faring, hide_forest, can_withdraw, mercenary_unit, police
+attributes       sea_faring, hide_forest, can_withdraw, mercenary_unit, police, free_upkeep_unit ;2026-12-11 commandery: eligible for the Order's free upkeep slots
 move_speed_mod	 0.95
 formation        1.6, 1.2, 3.2, 2.4, 4, square
 stat_health      1, 1
@@ -8087,7 +8087,7 @@ banner holy      crusade
 soldier          dismounted_brothers, 40, 0, 1.25, 0.45
 officer			 hospitaller_officer
 officer			 hospitaller_flag
-attributes       sea_faring, hide_forest, can_withdraw, hardy
+attributes       sea_faring, hide_forest, can_withdraw, hardy, free_upkeep_unit ;2026-12-11 commandery: eligible for the Order's free upkeep slots
 move_speed_mod	 0.95
 formation        1.3, 1.0, 2.6, 2.0, 3, square
 stat_health      1, 1
@@ -8163,7 +8163,7 @@ banner holy      crusade
 soldier          dismounted_hospitaller_knights_ug0, 40, 0, 1.275, 0.35
 officer			 hospitaller_officer
 officer			 hospitaller_flag
-attributes       sea_faring, hide_forest, can_withdraw, hardy
+attributes       sea_faring, hide_forest, can_withdraw, hardy, free_upkeep_unit ;2026-12-11 commandery: eligible for the Order's free upkeep slots
 move_speed_mod	 0.9
 formation        1.1, 1.0, 2.2, 2.0, 4, square
 stat_health      1, 1
@@ -8182,10 +8182,10 @@ stat_food        60, 300
 stat_cost        1, 800, 270, 100, 100, 800, 3, 149 ; 6fl x 100m = 600 ; (3fl x 0.95q + 0.1eq) x 100m = 295
 armour_ug_levels 30
 armour_ug_models dismounted_hospitaller_knights_ug2 ; partial plate -> churburg -> improved metallurgy -> milanese
-ownership        rhodes, cyprus, slave
-era 0            rhodes, cyprus
-era 1            rhodes, cyprus
-era 2            rhodes, cyprus
+ownership        northern_european, southern_european, mediterranean, albania, bosnia, rhodes, cyprus, slave ;2026-12-11 ownership extended: Dismounted Hospitaller Knights recruitable at the priory (m_hospitallers_ch) for all commandery factions
+era 0            northern_european, southern_european, mediterranean, albania, bosnia, rhodes, cyprus
+era 1            northern_european, southern_european, mediterranean, albania, bosnia, rhodes, cyprus
+era 2            northern_european, southern_european, mediterranean, albania, bosnia, rhodes, cyprus
 info_pic_dir     rhodes
 card_pic_dir     rhodes
 recruit_priority_offset    25
@@ -8324,7 +8324,7 @@ officer			 hospitaller_officer
 officer			 hospitaller_flag
 mount            heavy horse lancer ; heavy horse lancer charger
 mount_effect     elephant -4, camel -4 
-attributes       sea_faring, hide_forest, can_withdraw, can_formed_charge, mercenary_unit
+attributes       sea_faring, hide_forest, can_withdraw, can_formed_charge, mercenary_unit, free_upkeep_unit ;2026-12-11 commandery: eligible for the Order's free upkeep slots
 formation        2, 4.5, 3, 6, 4, square
 stat_health      1, 2
 stat_pri         4, 11, no, 0, 0, melee, melee_blade, piercing, spear, 90, 1 ; couched light lance 1 + superior mounted 3 ; charge 11 ; lance 90 - superior 15 + heavy mail 15
@@ -8342,10 +8342,10 @@ stat_food        60, 300
 stat_cost        1, 550, 274, 130, 100, 550, 3, 250 ; 10fl x 50m = 500 ; (2fl x 0.85q + 2.5horse + 0.25lances + 0.15eq) x 50m = 230
 armour_ug_levels 11
 armour_ug_models brothers
-ownership        northern_european, southern_european, mediterranean
-era 0            rhodes
-era 1            rhodes
-era 2            rhodes
+ownership        northern_european, southern_european, mediterranean, cyprus ;2026-12-11 commandery: cyprus can recruit the Order's brothers via commandery government pools
+era 0            rhodes, cyprus ;2026-12-11 commandery
+era 1            rhodes, cyprus ;2026-12-11 commandery
+era 2            rhodes, cyprus ;2026-12-11 commandery
 info_pic_dir     rhodes
 card_pic_dir     rhodes
 recruit_priority_offset    20
@@ -8403,7 +8403,7 @@ officer			 hospitaller_officer
 officer			 hospitaller_flag
 mount            hospitaller barded horse charger ; barded horse charger lancer
 mount_effect     elephant -4, camel -4 
-attributes       sea_faring, hide_forest, can_withdraw, can_formed_charge, mercenary_unit, knight
+attributes       sea_faring, hide_forest, can_withdraw, can_formed_charge, mercenary_unit, knight, free_upkeep_unit ;2026-12-11 commandery: eligible for the Order's free upkeep slots
 move_speed_mod	 1	; lancer +0.05
 formation        1.5, 4, 2.5, 5, 2, square
 stat_health      1, 3
@@ -8422,10 +8422,10 @@ stat_food        60, 300
 stat_cost        1, 900, 400, 130, 100, 900, 2, 280 ; 11fl x 50m = 550 ; (2fl x 0.95q + 3horse + 0.25lances + 0.2eq) x 60m = 268
 armour_ug_levels 30, 40
 armour_ug_models hospitaller_knights_ug2, maximilian_lancers ; partial plate -> churburg -> improved metallurgy -> milanese
-ownership        northern_european, southern_european, mediterranean, albania, bosnia
-era 0            rhodes, hungary, austria, freiburg, tyrol, bavaria, genoa, gattilusi, epirus, archipelago, trinacria, papal_states, florence
-era 1            rhodes, hungary, austria, freiburg, tyrol, bavaria, genoa, gattilusi, epirus, archipelago, trinacria, papal_states, florence
-era 2            rhodes, hungary, austria, freiburg, tyrol, bavaria, genoa, gattilusi, epirus, archipelago, trinacria, papal_states, florence
+ownership        northern_european, southern_european, mediterranean, albania, bosnia, cyprus ;2026-12-11 commandery: cyprus can recruit the Order's knights via commandery government pools
+era 0            rhodes, hungary, austria, freiburg, tyrol, bavaria, genoa, gattilusi, epirus, archipelago, trinacria, papal_states, florence, cyprus ;2026-12-11 commandery
+era 1            rhodes, hungary, austria, freiburg, tyrol, bavaria, genoa, gattilusi, epirus, archipelago, trinacria, papal_states, florence, cyprus ;2026-12-11 commandery
+era 2            rhodes, hungary, austria, freiburg, tyrol, bavaria, genoa, gattilusi, epirus, archipelago, trinacria, papal_states, florence, cyprus ;2026-12-11 commandery
 recruit_priority_offset    40
 
 
@@ -8652,7 +8652,7 @@ stat_mental      12, disciplined, trained
 stat_charge_dist 6
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        3, 900, 236, 100, 270, 800, 2, 170 ; 5fl x 150m = 750 ; (2fl x 0.85q + 0.1eq) x 150m = 270
+stat_cost        2, 900, 236, 100, 270, 800, 2, 170 ; 5fl x 150m = 750 ; (2fl x 0.85q + 0.1eq) x 150m = 270
 armour_ug_levels 7, 24
 armour_ug_models zirhli_nefer_swordsmen, zirhli_nefer_swordsmen_ug1
 ownership        ottoman, slave
@@ -8691,7 +8691,7 @@ stat_mental      15, disciplined, highly_trained
 stat_charge_dist 6
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        4, 1100, 328, 85, 302, 1100, 3, 328 ; 5fl x 150m = 750 ; (2.25fl x 0.85q + 0.1eq) x 150m = 302
+stat_cost        2, 1100, 328, 85, 302, 1100, 3, 328 ; 5fl x 150m = 750 ; (2.25fl x 0.85q + 0.1eq) x 150m = 302
 armour_ug_levels 24
 armour_ug_models janissary_heavy_infantry
 ownership        ottoman, wallachia, moldova, slave
@@ -8729,7 +8729,7 @@ stat_mental      13, disciplined, highly_trained
 stat_charge_dist 6
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        3, 1075, 326, 85, 336, 1075, 2, 300 ; 6.5 x 150m = 975 ; (2fl x 0.95q + 0.1eq) x 150m = 336
+stat_cost        2, 1075, 326, 85, 336, 1075, 2, 300 ; 6.5 x 150m = 975 ; (2fl x 0.95q + 0.1eq) x 150m = 336
 armour_ug_levels 24
 armour_ug_models serdengecti_heavy_infantry
 ownership        ottoman, slave
@@ -8768,7 +8768,7 @@ stat_mental      17, disciplined, highly_trained
 stat_charge_dist 6
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        5, 1325, 390, 85, 390, 1325, 2, 300 ; 8 x 150m = 1200 ; (2.5fl x 1q + 0.1eq) x 150m = 390
+stat_cost        2, 1325, 390, 85, 390, 1325, 2, 300 ; 8 x 150m = 1200 ; (2.5fl x 1q + 0.1eq) x 150m = 390
 armour_ug_levels 24
 armour_ug_models baltadji_palace_guards
 ownership        ottoman, slave
@@ -8848,7 +8848,7 @@ stat_mental      10, disciplined, trained
 stat_charge_dist 6
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        4, 850, 228, 65, 106, 850, 3, 170 ; 5 x 150m = 750 ; (2fl x 0.85q + 0.1arrows + 0.1eq) x 150m = 285
+stat_cost        2, 850, 228, 65, 106, 850, 3, 170 ; 5 x 150m = 750 ; (2fl x 0.85q + 0.1arrows + 0.1eq) x 150m = 285
 armour_ug_levels 0, 2, 7
 armour_ug_models janissary_archers, janissary_archers, janissary_archers_ug1 ; upgrade is light mail
 ownership        ottoman, slave
@@ -8887,7 +8887,7 @@ stat_mental      13, disciplined, highly_trained
 stat_charge_dist 6
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        5, 1060, 252, 65, 488, 1060, 2, 170 ; 6fl x 150m = 900 ; (2fl x 0.95q + 0.arrows + 0.1eq) x 150m = 315
+stat_cost        2, 1060, 252, 65, 488, 1060, 2, 170 ; 6fl x 150m = 900 ; (2fl x 0.95q + 0.arrows + 0.1eq) x 150m = 315
 armour_ug_levels 11
 armour_ug_models janissary_zirhli_nefer_archers
 ownership        ottoman, slave
@@ -8926,7 +8926,7 @@ stat_mental      15, disciplined, highly_trained
 stat_charge_dist 6
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        6, 1305, 343, 65, 488, 1405, 2, 170 ; 6.5fl x 150m = 975 ; (4fl x 0.95q + 0.3arrows + 0.1eq) x 150m = 323
+stat_cost        2, 1305, 343, 65, 488, 1405, 2, 170 ; 6.5fl x 150m = 975 ; (4fl x 0.95q + 0.3arrows + 0.1eq) x 150m = 323
 armour_ug_levels 11
 armour_ug_models solak_guard_archers
 ownership        ottoman, slave
@@ -8964,7 +8964,7 @@ stat_mental      14, disciplined, highly_trained
 stat_charge_dist 6
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        3, 900, 246, 65, 450, 900, 3, 170 ; 6 x 150m = 900 ; (2fl x 0.95q + 0.1ammo + 0.05eq) x 150m = 308
+stat_cost        2, 900, 246, 65, 450, 900, 3, 170 ; 6 x 150m = 900 ; (2fl x 0.95q + 0.1ammo + 0.05eq) x 150m = 308
 armour_ug_levels 0
 armour_ug_models janissary_arquebusiers
 ownership        ottoman, slave
@@ -9000,7 +9000,7 @@ stat_mental      14, disciplined, highly_trained
 stat_charge_dist 6
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        3, 1050, 286, 65, 450, 1050, 3, 170 ; 6 x 150m = 900 ; (2fl x 0.95q + 0.1ammo + 0.05eq) x 150m = 308
+stat_cost        2, 1050, 286, 65, 450, 1050, 3, 170 ; 6 x 150m = 900 ; (2fl x 0.95q + 0.1ammo + 0.05eq) x 150m = 308
 armour_ug_levels 0
 armour_ug_models janissary_gunners
 ownership        ottoman, slave
@@ -9357,7 +9357,7 @@ stat_mental      15, disciplined, highly_trained
 stat_charge_dist 20
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        6, 2355, 468, 65, 468, 1900, 2, 310 ; 18fl x 80m = 1440 ; (3fl x 0.95q + 3horse + 0.25lances + 0.2eq) x 80m = 468
+stat_cost        2, 2355, 468, 65, 468, 1900, 2, 310 ; 18fl x 80m = 1440 ; (3fl x 0.95q + 3horse + 0.25lances + 0.2eq) x 80m = 468
 armour_ug_levels 24
 armour_ug_models kapikulu_horse_archers
 ownership        ottoman, slave
@@ -9397,7 +9397,7 @@ stat_mental      17, disciplined, highly_trained
 stat_charge_dist 45
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        6, 2355, 468, 65, 468, 1900, 2, 310 ; 18fl x 80m = 1440 ; (3fl x 0.95q + 3horse + 0.25lances + 0.2eq) x 80m = 468
+stat_cost        2, 2355, 468, 65, 468, 1900, 2, 310 ; 18fl x 80m = 1440 ; (3fl x 0.95q + 3horse + 0.25lances + 0.2eq) x 80m = 468
 armour_ug_levels 24
 armour_ug_models kapikulu_sipahis
 ownership        ottoman, slave
@@ -9706,7 +9706,7 @@ stat_mental      12, disciplined, trained
 stat_charge_dist 6
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        3, 850, 266, 100, 180, 900, 3, 140 ; 5fl x 120m = 600 ; (2fl x 0.85q + 0.1eq) x 120m = 216
+stat_cost        2, 850, 266, 100, 180, 900, 3, 140 ; 5fl x 120m = 600 ; (2fl x 0.85q + 0.1eq) x 120m = 216
 armour_ug_levels 27
 armour_ug_models tirpanlu_guardsmen_ug1
 ownership        aydin, slave
@@ -9745,7 +9745,7 @@ stat_mental      15, disciplined, highly_trained
 stat_charge_dist 6
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        3, 1000, 283, 85, 488, 900, 3, 260 ; 6fl x 150m = 900 ; (2.5fl x 0.95q + 0.1eq) x 150m = 341
+stat_cost        2, 1000, 283, 85, 488, 900, 3, 260 ; 6fl x 150m = 900 ; (2.5fl x 0.95q + 0.1eq) x 150m = 341
 armour_ug_levels 24
 armour_ug_models gonullu_assault_infantry
 ownership        karaman, aydin, slave
@@ -9932,7 +9932,7 @@ stat_mental      13, disciplined, highly_trained
 stat_charge_dist 6
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        6, 1355, 315, 65, 315, 1355, 2, 270 ; (2.5fl x 0.95q + 0.1arrows + 0.1eq) x 150m = 315
+stat_cost        2, 1355, 315, 65, 315, 1355, 2, 270 ; (2.5fl x 0.95q + 0.1arrows + 0.1eq) x 150m = 315
 armour_ug_levels 27
 armour_ug_models aydinid_guard_archers_ug1
 ownership        aydin, slave
@@ -10281,7 +10281,7 @@ stat_mental      17, disciplined, highly_trained
 stat_charge_dist 45
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        6, 2245, 422, 65, 422, 1880, 2, 270 ; 16 x 80m = 1300 ; (4fl x 0.85q + 3horse + 0.25lances + 0.2eq) x 80m = 422
+stat_cost        2, 2245, 422, 65, 422, 1880, 2, 270 ; 16 x 80m = 1300 ; (4fl x 0.85q + 3horse + 0.25lances + 0.2eq) x 80m = 422
 armour_ug_levels 20
 armour_ug_models beglik_nokeri_lancers
 ownership        aydin, slave
@@ -10447,7 +10447,7 @@ stat_mental      12, disciplined, trained
 stat_charge_dist 6
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        3, 1000, 276, 100, 180, 1000, 4, 110 ; 5fl x 150m = 750 ; (2fl x 0.85q + 0.1eq) x 150m = 280
+stat_cost        2, 1000, 276, 100, 180, 1000, 4, 110 ; 5fl x 150m = 750 ; (2fl x 0.85q + 0.1eq) x 150m = 280
 armour_ug_levels 24
 armour_ug_models foot_askari_ug1
 ownership        karaman, aydin, ottoman, bejaia, hafsids, slave
@@ -10559,7 +10559,7 @@ stat_mental      15, disciplined, highly_trained
 stat_charge_dist 6
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        5, 1325, 371, 85, 371, 1325, 2, 230 ; 7fl x 150m = 1050 ; (4fl x 0.95q + 0.1eq) x 150m = 371
+stat_cost        2, 1325, 371, 85, 371, 1325, 2, 230 ; 7fl x 150m = 1050 ; (4fl x 0.95q + 0.1eq) x 150m = 371
 armour_ug_levels 20
 armour_ug_models kul_guards
 ownership        karaman, slave
@@ -10647,6 +10647,43 @@ era 2            karaman, aydin
 recruit_priority_offset    15
 
 
+type             Nubian Archers
+dictionary       Nubian_Archers      ; Nubian Archers, average, mercenary (2026-12-12 mercenary pool survey, cloned from Turkoman Bowmen)
+category         infantry
+class            skirmish
+voice_type       Light
+accent           Arabic
+banner faction   main_missile
+banner holy      crusade
+soldier          turkoman_bowmen, 60, 0, 0.95, 0.45
+officer          turk_officer
+attributes       sea_faring, hide_forest, can_withdraw, foot_archers, free_upkeep_unit, hardy, mercenary_unit, mercenary
+move_speed_mod	 1.05
+formation        1.2, 1.2, 2.4, 2.4, 4, square
+stat_health      1, 2
+stat_pri         4, 1, militia_arrow, 100, 60, missile, missile_mechanical, piercing, none, 0, 1 ; short bow 3 + average 1
+stat_pri_attr    area
+stat_sec         3, 1, no, 0, 0, melee, melee_blade, slashing, sword, 30, 1 ; light saber 4 - peasant militia 1 ; sword 1 ; saber 30
+stat_sec_attr    no
+stat_pri_armour  2, 8, 2, metal ; padded 2 ; defense 4 + shield 1 + armour 1 + agility 2 ; shield 2
+stat_sec_armour  0, 0, flesh
+stat_heat        3 ; padded 2 + shield 1 - average 1 + nubian 1
+stat_ground      1, -1, 3, 0
+stat_mental      6, low, untrained
+stat_charge_dist 6
+stat_fire_delay  0
+stat_food        60, 300
+stat_cost        1, 250, 189, 65, 178, 450, 3, 70
+armour_ug_levels 3
+armour_ug_models turkoman_bowmen
+ownership        mamluks, slave
+era 0            mamluks
+era 1            mamluks
+era 2            mamluks
+info_pic_dir     merc
+card_pic_dir     mercs
+recruit_priority_offset    10
+
 type             Armenian Archers
 dictionary       Armenian_Archers      ; Armenian Archers, superior, mercenary
 category         infantry
@@ -10709,7 +10746,7 @@ stat_mental      10, disciplined, trained
 stat_charge_dist 6
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        4, 950, 315, 65, 315, 900, 2, 270 ; 6fl x 150m = 900 ; (2.5fl x 0.95q + 0.1arrows + 0.1eq) x 150m = 315
+stat_cost        2, 950, 315, 65, 315, 900, 2, 270 ; 6fl x 150m = 900 ; (2.5fl x 0.95q + 0.1arrows + 0.1eq) x 150m = 315
 armour_ug_levels 27
 armour_ug_models kul_archers_ug1
 ownership        karaman, slave
@@ -10906,7 +10943,7 @@ stat_mental      11, disciplined, trained
 stat_charge_dist 20
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        4, 1160, 382, 65, 382, 1160, 3, 200 ; 14fl x 80m = 960 ; (2.5fl x 0.85q + 2.5horse + 0.25arrows + 0.15eq) x 80m = 382
+stat_cost        2, 1160, 382, 65, 382, 1160, 3, 200 ; 14fl x 80m = 960 ; (2.5fl x 0.85q + 2.5horse + 0.25arrows + 0.15eq) x 80m = 382
 armour_ug_levels 27
 armour_ug_models kul_horse_archers_ug1
 ownership        karaman, slave
@@ -10947,7 +10984,7 @@ stat_mental      17, disciplined, highly_trained
 stat_charge_dist 45
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        6, 2155, 428, 65, 428, 1740, 2, 270 ; 18fl x 80m = 1440 ; (3fl x 0.95q + 3horse + 0.25lances + 0.2eq) x 80m = 428
+stat_cost        2, 2155, 428, 65, 428, 1740, 2, 270 ; 18fl x 80m = 1440 ; (3fl x 0.95q + 3horse + 0.25lances + 0.2eq) x 80m = 428
 armour_ug_levels 27
 armour_ug_models kul_lancers
 ownership        karaman, slave
@@ -11109,7 +11146,7 @@ stat_mental      12, disciplined, trained
 stat_charge_dist 6
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        3, 1100, 298, 283, 360, 1100, 4, 90 ; 5.5fl x 200m = 1000 ; (2.25fl x 0.75q + 0.1eq) x 150m = 268
+stat_cost        2, 1100, 298, 283, 360, 1100, 4, 90 ; 5.5fl x 200m = 1000 ; (2.25fl x 0.75q + 0.1eq) x 150m = 268
 armour_ug_levels 27
 armour_ug_models tatar_guard_spearmen_ug1
 ownership        tatars, horde, slave
@@ -11352,6 +11389,45 @@ info_pic_dir     tatars
 card_pic_dir     tatars
 recruit_priority_offset    15
 
+
+type             Alan Light Cavalry
+dictionary       Alan_Light_Cavalry      ; Alan Light Cavalry, average, mercenary (2026-12-12 mercenary pool survey, cloned from Tatar Light Lancers)
+category         cavalry
+class            light
+voice_type       Heavy
+banner faction   main_cavalry
+banner holy      crusade_cavalry
+soldier          tatar_light_lancers, 40, 0, 1
+officer		 tatar_officer
+officer          tatar_flag
+mount            medium horse lancer and ha ; eastern horse lancer charger
+mount_effect     elephant -4, camel -4
+attributes       sea_faring, hide_forest, can_withdraw, free_upkeep_unit, hardy, mercenary_unit
+move_speed_mod	 1.35
+formation        2, 4.5, 3, 6, 5, square
+stat_health      1, 1
+stat_pri         4, 10, no, 0, 0, melee, melee_blade, piercing, spear, 75, 1 ; couched light lance 1 + average mounted 3 ; charge 10 ; lance 90 - average 15
+stat_pri_attr    no
+stat_sec         7, 5, no, 0, 0, melee, melee_blade, slashing, sword, 45, 1 ; saber 5 + average mounted 2 ; charge 4 + eastern horse 1 ; sword 60 - average 15
+stat_sec_attr    no
+stat_pri_armour  1, 5, 3, flesh ; defense 4 + average mounted 0 + charger 1
+stat_sec_armour  0, 0, flesh
+stat_heat        1 ; lance 1 + saber 1 + shield 2 - average 1 + alan 1 - eastern horse 1
+stat_ground      0, 0, -3, -1
+stat_mental      9, normal, trained
+stat_charge_dist 30
+stat_fire_delay  0
+stat_food        60, 300
+stat_cost        1, 540, 201, 90, 680, 540, 4, 90
+armour_ug_levels 0
+armour_ug_models tatar_light_lancers
+ownership        georgia, circassia, slave
+era 0            georgia, circassia
+era 1            georgia, circassia
+era 2            georgia, circassia
+info_pic_dir     tatars
+card_pic_dir     tatars
+recruit_priority_offset    15
 
 type             Tatar Horse Archers
 dictionary       Tatar_Horse_Archers      ; Tatar Horse Archers, superior, local, horse archer
@@ -11632,6 +11708,45 @@ era 0            karaman, aydin, ottoman
 era 1            karaman, aydin, ottoman
 era 2            karaman, aydin, ottoman
 recruit_priority_offset    10
+
+
+type             Halqa Infantry
+dictionary       Halqa_Infantry      ; Halqa Infantry, average, mercenary (2026-12-12 mercenary pool survey, cloned from Arab Auxiliaries)
+category         infantry
+class            light
+voice_type       Light
+accent           Arabic
+banner faction   main_infantry
+banner holy      crusade
+soldier          arab_auxiliaries, 48, 0, 1.075, 0.45
+officer		 tatar_officer
+attributes       sea_faring, hide_forest, can_withdraw, mercenary_unit, mercenary
+move_speed_mod	 0.85
+formation        1.3, 1.0, 2.6, 2.0, 3, square
+stat_health      1, 1
+stat_pri         5, 4, no, 0, 0, melee, melee_blade, slashing, sword, 45, 1 ; saber 5 ; charge 4 ; sword 45
+stat_pri_attr    no
+stat_sec         0, 0, no, 0, 0, no, melee_simple, blunt, none, 25, 1
+stat_sec_attr    no
+stat_pri_armour  5, 6, 4, metal ; inner padding 1 + light mail 4 ; defense 4 + armour 1 + agility 1 ; shield 4
+stat_sec_armour  0, 0, flesh
+stat_heat        4 ; inner padding 1 + light mail 4 + shield 3 + saber 1 - arab 1
+stat_ground      1, 1, 1, -1
+stat_mental      8, normal, trained
+stat_charge_dist 6
+stat_fire_delay  0
+stat_food        60, 300
+stat_cost        1, 300, 10, 100, 180, 540, 4, 110
+armour_ug_levels 6
+armour_ug_models arab_auxiliaries
+ownership        mamluks, slave
+era 0            mamluks
+era 1            mamluks
+era 2            mamluks
+info_pic_dir     merc
+card_pic_dir     mercs
+recruit_priority_offset    10
+
 
 
 type             Timurid Assault Infantry
@@ -11968,7 +12083,7 @@ stat_mental      15, disciplined, highly_trained
 stat_charge_dist 6
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        4, 900, 273, 85, 488, 900, 3, 260 ; 6fl x 150m = 900 ; (2.5fl x 0.95q + 0.1eq) x 150m = 341
+stat_cost        2, 900, 273, 85, 488, 900, 3, 260 ; 6fl x 150m = 900 ; (2.5fl x 0.95q + 0.1eq) x 150m = 341
 armour_ug_levels 35
 armour_ug_models rotulari
 ownership        venice, milan, genoa, gattilusi, florence, siena, acciaiuoli, papal_states, ferrara, slave
@@ -12235,7 +12350,7 @@ stat_mental      9, normal, trained
 stat_charge_dist 20
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        3, 800, 200, 65, 270, 800, 3, 140 ; 9fl x 60m = 540 ; (2fl x 0.75q + horse 2 + 0.25arrows + 0.15eq) x 60m = 234
+stat_cost        2, 800, 200, 65, 270, 800, 3, 140 ; 9fl x 60m = 540 ; (2fl x 0.75q + horse 2 + 0.25arrows + 0.15eq) x 60m = 234
 armour_ug_levels 29
 armour_ug_models italian_mounted_crossbowmen_ug1
 ownership        venice, milan, genoa, gattilusi, florence, siena, acciaiuoli, papal_states, trinacria, ferrara, epirus, archipelago, slave
@@ -12243,6 +12358,45 @@ era 0            venice, milan, genoa, gattilusi, florence, siena, acciaiuoli, p
 era 1            venice, milan, genoa, gattilusi, florence, siena, acciaiuoli, papal_states, trinacria, ferrara, epirus
 era 2            venice, milan, genoa, gattilusi, florence, siena, acciaiuoli, papal_states, trinacria, ferrara, epirus
 recruit_priority_offset    10
+
+
+type             Zaffones Cavalry
+dictionary       Zaffones_Cavalry      ; Zaffones Cavalry, militia, local, lancer
+category         cavalry
+class            light
+voice_type       Light
+accent           Italian
+banner faction   main_cavalry
+banner holy      crusade_cavalry
+soldier          zaffones_cavalry, 24, 0, 1
+officer          italian_officer
+officer          ven_gonfaloniere
+mount            medium horse lancer and ha
+mount_effect     elephant -4, camel -4
+attributes       sea_faring, hide_forest, can_withdraw, free_upkeep_unit
+move_speed_mod   1.3
+formation        2, 4.5, 3, 6, 3, square
+stat_health      1, 2
+stat_pri         2, 6, no, 0, 0, melee, melee_blade, piercing, spear, 60, 1 ; light spear 2 + militia mounted 0 ; charge 5 + medium horse 1 ; spear 90 + heavy mail 15
+stat_pri_attr    no
+stat_sec         5, 6, no, 0, 0, melee, melee_blade, slashing, sword, 60, 1 ; arming sword 4 + militia mounted 1 ; charge 5 + medium horse 1 ; sword 45 + heavy mail 15
+stat_sec_attr    no
+stat_pri_armour  5, 2, 4, metal ; inner padding 1 + heavy mail 4 ; defense 2 - militia mounted 0 + round shield 4
+stat_sec_armour  0, 0, flesh
+stat_heat        6 ; inner padding 1 + heavy mail 4 + shield 1 + italian 1 - local raider 1
+stat_ground      0, -1, -2, 1
+stat_mental      7, low, untrained
+stat_charge_dist 45
+stat_fire_delay  0
+stat_food        60, 300
+stat_cost        1, 300, 100, 40, 120, 300, 2, 100 ; 5fl x 60m = 300 ; (2fl x 1q + 2 horse + 0.25 lances + 0.15 eq) x 60m = 260
+armour_ug_levels 0
+armour_ug_models zaffones_cavalry
+ownership        venice, slave ; 2026-12-12 zaffones restored (Paul): Tsardoms-3.0 EDU record recomposed in m2ex RC format; modeldb/mesh/textures/sprites survived the port, only the roster line had been dropped
+era 0            venice
+era 1            venice
+era 2            venice
+recruit_priority_offset    15
 
 
 type             Italian Lesser Knights
@@ -12309,7 +12463,7 @@ stat_mental      12, normal, trained
 stat_charge_dist 20
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        4, 1040, 312, 100, 925, 1040, 3, 180 ; 13fl x 80m = 1040 ; (2.5fl x 0.85q + 2.5 horse + 0.1 ammo + 0.15eq) x 80m = 390
+stat_cost        2, 1040, 312, 100, 925, 1040, 3, 180 ; 13fl x 80m = 1040 ; (2.5fl x 0.85q + 2.5 horse + 0.1 ammo + 0.15eq) x 80m = 390
 armour_ug_levels 25
 armour_ug_models mounted_arquebusiers
 ownership        milan, florence, siena, acciaiuoli, papal_states, switzerland, ferrara, slave
@@ -12346,7 +12500,7 @@ stat_mental      10, normal, trained
 stat_charge_dist 45
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        4, 1000, 315, 130, 315, 1000, 2, 170
+stat_cost        2, 1000, 315, 130, 315, 1000, 2, 170
 armour_ug_levels 34
 armour_ug_models broken_lances_ug2
 ownership        venice, milan, genoa, gattilusi, florence, siena, acciaiuoli, papal_states, ferrara, trinacria, epirus, archipelago, slave
@@ -12928,7 +13082,7 @@ stat_mental      9, normal, trained
 stat_charge_dist 6
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        3, 950, 248, 100, 360, 1050, 2, 170 ; 5fl x 250m = 1250 ; (2fl x 0.85q + 0.1eq) x 250m = 450
+stat_cost        2, 950, 248, 100, 360, 1050, 2, 170 ; 5fl x 250m = 1250 ; (2fl x 0.85q + 0.1eq) x 250m = 450
 armour_ug_levels 29
 armour_ug_models provisionati_pikemen
 ownership        venice, milan, papal_states, ferrara, slave
@@ -12967,7 +13121,7 @@ stat_mental      12, disciplined, trained
 stat_charge_dist 6
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        3, 950, 265, 100, 300, 900, 3, 170 ; 5.5fl x 150m = 825 ; (2fl x 0.95q + 0.1eq) x 150m = 300
+stat_cost        2, 950, 265, 100, 300, 900, 3, 170 ; 5.5fl x 150m = 825 ; (2fl x 0.95q + 0.1eq) x 150m = 300
 armour_ug_levels 30
 armour_ug_models provisionati_ronconieri
 ownership        venice, milan, ferrara, slave
@@ -13008,7 +13162,7 @@ stat_mental      12, disciplined, trained
 stat_charge_dist 6
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        3, 1000, 285, 100, 300, 900, 3, 170 ; 5.5fl x 150m = 825 ; (2fl x 0.95q + 0.1eq) x 150m = 300
+stat_cost        2, 1000, 285, 100, 300, 900, 3, 170 ; 5.5fl x 150m = 825 ; (2fl x 0.95q + 0.1eq) x 150m = 300
 armour_ug_levels 33
 armour_ug_models venetian_halberdiers
 ownership        venice, slave
@@ -13048,7 +13202,7 @@ stat_mental      15, disciplined, highly_trained
 stat_charge_dist 6
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        4, 1000, 288, 100, 360, 1050, 3, 300 ; 7 x 150m = 1050 ; (3fl x 1q + 0.1eq) x 150m = 360
+stat_cost        2, 1000, 288, 100, 360, 1050, 3, 300 ; 7 x 150m = 1050 ; (3fl x 1q + 0.1eq) x 150m = 360
 armour_ug_levels 31
 armour_ug_models venetian_heavy_infantry_ug1
 ownership        venice, slave
@@ -13130,7 +13284,7 @@ stat_mental      10, normal, trained
 stat_charge_dist 6
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        3, 900, 212, 100, 200, 900, 3, 110 ; 5fl x 120m = 600 ; (2fl x 0.85q + 0.25arrows + 0.1eq) x 120m = 246
+stat_cost        2, 900, 212, 100, 200, 900, 3, 110 ; 5fl x 120m = 600 ; (2fl x 0.85q + 0.25arrows + 0.1eq) x 120m = 246
 armour_ug_levels 29
 armour_ug_models venetian_colonial_archers_ug1
 ownership        all
@@ -13337,7 +13491,7 @@ stat_mental      12, disciplined, trained
 stat_charge_dist 6
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        3, 1000, 256, 100, 188, 1000, 4, 110 ; 5fl x 200m = 1000 ; (2fl x 0.75q + 0.1eq) x 200m = 320
+stat_cost        2, 1000, 256, 100, 188, 1000, 4, 110 ; 5fl x 200m = 1000 ; (2fl x 0.75q + 0.1eq) x 200m = 320
 armour_ug_levels 31
 armour_ug_models provisionati_targeteers_ug1
 ownership        milan, ferrara, trinacria, slave
@@ -13376,7 +13530,7 @@ stat_mental      15, disciplined, highly_trained
 stat_charge_dist 6
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        4, 1050, 374, 100, 334, 1050, 3, 200 ; 5.5fl x 150m = 825 ; (3fl x 0.85q + 0.1eq) x 150m = 334
+stat_cost        2, 1050, 374, 100, 334, 1050, 3, 200 ; 5.5fl x 150m = 825 ; (3fl x 0.85q + 0.1eq) x 150m = 334
 armour_ug_levels 30
 armour_ug_models ronconieri_milanesi_ug1
 ownership        milan, slave
@@ -13506,7 +13660,7 @@ stat_food        60, 300
 stat_cost        1, 600, 173, 100, 200, 600, 4, 130 ; 5fl x 120m = 600 ; (2fl x 0.85q + 0.1eq) x 120m = 216
 armour_ug_levels 31
 armour_ug_models genoese_marines_ug1
-ownership        genoa, gattilusi, gattilusi, slave
+ownership        genoa, gattilusi, gattilusi, cyprus, slave ; 2026-12-12 cyprus added: the Lusignan marine pool (Genoese Famagusta), replacing Tzakones (Paul ruling)
 era 0            genoa, gattilusi, gattilusi
 era 1            genoa, gattilusi, gattilusi
 era 2            genoa, gattilusi, gattilusi
@@ -13711,7 +13865,7 @@ stat_mental      15, disciplined, highly_trained
 stat_charge_dist 6
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        4, 1050, 327, 65, 100, 1050, 2, 270 ; 7fl x 150m = 1050 ; (2.5fl x 0.95q + 0.1eq) x 150m = 371
+stat_cost        2, 1050, 327, 65, 100, 1050, 2, 270 ; 7fl x 150m = 1050 ; (2.5fl x 0.95q + 0.1eq) x 150m = 371
 armour_ug_levels 34
 armour_ug_models doppisoldi_longswordsmen
 ownership        milan, florence, siena, acciaiuoli, ferrara, slave   
@@ -13750,7 +13904,7 @@ stat_mental      15, disciplined, highly_trained
 stat_charge_dist 6
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        5, 1250, 371, 100, 371, 1250, 2, 200 ; 7 x 150m = 1050 ; (2.5fl x 0.95q + 0.1eq) x 150m = 371
+stat_cost        2, 1250, 371, 100, 371, 1250, 2, 200 ; 7 x 150m = 1050 ; (2.5fl x 0.95q + 0.1eq) x 150m = 371
 armour_ug_levels 30, 40
 armour_ug_models bargello_guard_ug2, bargello_guard_ug3
 ownership        florence, siena, acciaiuoli, slave
@@ -13900,7 +14054,7 @@ stat_mental      14, disciplined, highly_trained
 stat_charge_dist 20
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        4, 1100, 304, 65, 270, 1100, 3, 140 ; 9fl x 60m = 540 ; (2fl x 0.75q + horse 2 + 0.25arrows + 0.15eq) x 60m = 234
+stat_cost        2, 1100, 304, 65, 270, 1100, 3, 140 ; 9fl x 60m = 540 ; (2fl x 0.75q + horse 2 + 0.25arrows + 0.15eq) x 60m = 234
 armour_ug_levels 29
 armour_ug_models balestreri_estensi
 ownership        ferrara
@@ -13984,7 +14138,7 @@ stat_mental      15, disciplined, highly_trained, lock_morale
 stat_charge_dist 6
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        5, 1200, 400, 100, 400, 1200, 2, 300 ; 6fl x 200m = 1200 ; (4fl x 0.95q + 0.1eq) x 200m = 400
+stat_cost        2, 1200, 400, 100, 400, 1200, 2, 300 ; 6fl x 200m = 1200 ; (4fl x 0.95q + 0.1eq) x 200m = 400
 armour_ug_levels 27
 armour_ug_models cohorta_pontifica_guard_ug1
 ownership        papal_states, slave
@@ -14023,7 +14177,7 @@ stat_mental      18, disciplined, highly_trained, lock_morale
 stat_charge_dist 6
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        5, 1200, 390, 65, 390, 1200, 2, 270 ; 8fl x 150m = 1200 ; (4fl x 1q + 0.1eq) x 150m = 390
+stat_cost        2, 1200, 390, 65, 390, 1200, 2, 270 ; 8fl x 150m = 1200 ; (4fl x 1q + 0.1eq) x 150m = 390
 armour_ug_levels 35
 armour_ug_models pontifical_swiss_guard 
 ownership        papal_states
@@ -14193,7 +14347,7 @@ stat_mental      18, disciplined, highly_trained
 stat_charge_dist 45
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        5, 2475, 413, 65, 100, 1600, 2, 330 
+stat_cost        2, 2475, 413, 65, 100, 1600, 2, 330 
 armour_ug_levels 40
 armour_ug_models provvisionati_demaniali
 ownership        trinacria, slave
@@ -15093,7 +15247,7 @@ stat_mental      12, disciplined, trained
 stat_charge_dist 6
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        3, 1000, 288, 85, 360, 1000, 3, 200 ; 5fl x 200m = 1000 ; (2fl x 0.85q + 0.1eq) x 200m = 360
+stat_cost        2, 1000, 288, 85, 360, 1000, 3, 200 ; 5fl x 200m = 1000 ; (2fl x 0.85q + 0.1eq) x 200m = 360
 armour_ug_levels 33
 armour_ug_models pavise_spearmen_ug1
 ownership        poland, austria, freiburg, tyrol, bavaria, croatia, bosnia, sava, bohemia, bratrici, bratrici, wurttemberg, france, anjou, burgundy, savoy, slave
@@ -15210,7 +15364,7 @@ stat_mental      13, disciplined, highly_trained
 stat_charge_dist 6
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        4, 1000, 298, 283, 200, 1000, 4, 90 ; 5fl x 120m = 600 ; (2fl x 0.85q + 0.1eq) x 120m = 216
+stat_cost        2, 1000, 298, 283, 200, 1000, 4, 90 ; 5fl x 120m = 600 ; (2fl x 0.85q + 0.1eq) x 120m = 216
 armour_ug_levels 39
 armour_ug_models bidenhander_ug1
 ownership        austria, freiburg, tyrol, bavaria, switzerland, wurttemberg, croatia, slave
@@ -15249,7 +15403,7 @@ stat_mental      12, disciplined, trained
 stat_charge_dist 6
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        4, 1050, 313, 85, 334, 1050, 2, 250 ; 7fl x 150m = 1050 ; (3fl x 0.85q + 0.1eq) x 150m = 334
+stat_cost        2, 1050, 313, 85, 334, 1050, 2, 250 ; 7fl x 150m = 1050 ; (3fl x 0.85q + 0.1eq) x 150m = 334
 armour_ug_levels 39
 armour_ug_models armoured_halberdiers
 ownership        poland, austria, freiburg, tyrol, bavaria, bohemia, bratrici, croatia, wurttemberg, slave
@@ -15550,7 +15704,7 @@ stat_mental      13, disciplined, highly_trained
 stat_charge_dist 6
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        4, 1000, 309, 85, 386, 1000, 3, 260 ; 6 x 150m = 900 ; (4fl x 0.95q + 0.3arrows + 0.1eq) x 250m = 326
+stat_cost        2, 1000, 309, 85, 386, 1000, 3, 260 ; 6 x 150m = 900 ; (4fl x 0.95q + 0.3arrows + 0.1eq) x 250m = 326
 armour_ug_levels 38
 armour_ug_models burgundian_guard_archers
 ownership        austria, burgundy, freiburg, tyrol, slave
@@ -15631,7 +15785,7 @@ stat_mental      16, disciplined, highly_trained
 stat_charge_dist 45
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        5, 2255, 403, 65, 100, 1600, 2, 330 
+stat_cost        2, 2255, 403, 65, 100, 1600, 2, 330 
 armour_ug_levels 39, 40
 armour_ug_models stgeorge_banner, french_knights_ug2
 ownership        wurttemberg, bavaria, austria, freiburg, tyrol, switzerland, croatia, slave
@@ -15671,7 +15825,7 @@ stat_mental      16, disciplined, highly_trained
 stat_charge_dist 45
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        5, 2475, 413, 65, 100, 1600, 2, 330  
+stat_cost        2, 2475, 413, 65, 100, 1600, 2, 330  
 armour_ug_levels 39, 40
 armour_ug_models welsche_garde, french_knights_ug2
 ownership        austria, freiburg, tyrol, slave
@@ -15868,7 +16022,7 @@ stat_mental      16, impetuous, highly_trained ; swiss +1
 stat_charge_dist 6
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        4, 1200, 392, 100, 400, 1200, 3, 400 ; (training 4 + fp 8.25 + pike 1.75) x 250m = 1200 ; (3fl x 0.95q + 0.1eq) x 250m = 400
+stat_cost        2, 1200, 392, 100, 400, 1200, 3, 400 ; (training 4 + fp 8.25 + pike 1.75) x 250m = 1200 ; (3fl x 0.95q + 0.1eq) x 250m = 400
 armour_ug_levels 29, 37
 armour_ug_models swiss_armoured_pikemen_ug1, swiss_armoured_pikemen_ug2
 ownership        switzerland, slave
@@ -15908,7 +16062,7 @@ stat_mental      16, impetuous, highly_trained  ; swiss +1
 stat_charge_dist 6
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        4, 1150, 389, 85, 488, 1100, 2, 250 ; 6fl x 150m = 1100 ; (2fl x 0.95q + 0.1eq) x 150m = 349
+stat_cost        2, 1150, 389, 85, 488, 1100, 2, 250 ; 6fl x 150m = 1100 ; (2fl x 0.95q + 0.1eq) x 150m = 349
 armour_ug_levels 39
 armour_ug_models armoured_halberdiers
 ownership        switzerland, slave
@@ -16235,7 +16389,7 @@ stat_mental      9, normal, trained
 stat_charge_dist 6
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        3, 1000, 278, 85, 348, 1000, 3, 260 ; 4 x 250m = 1000 ; (3fl x 0.75q + 0.1eq) x 250m = 348
+stat_cost        2, 1000, 278, 85, 348, 1000, 3, 260 ; 4 x 250m = 1000 ; (3fl x 0.75q + 0.1eq) x 250m = 348
 armour_ug_levels 25
 armour_ug_models french_pikemen
 ownership        france, anjou, burgundy, savoy, rhodes, genoa, gattilusi, cyprus, slave
@@ -16276,7 +16430,7 @@ stat_mental      13, disciplined, highly_trained
 stat_charge_dist 6
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        4, 1000, 309, 85, 386, 900, 3, 260 ; 6 x 150m = 900 ; (4fl x 0.95q + 0.3arrows + 0.1eq) x 250m = 326
+stat_cost        2, 1000, 309, 85, 386, 900, 3, 260 ; 6 x 150m = 900 ; (4fl x 0.95q + 0.3arrows + 0.1eq) x 250m = 326
 armour_ug_levels 38
 armour_ug_models scots_guard
 ownership        france, anjou, burgundy, savoy, slave
@@ -16393,7 +16547,7 @@ stat_mental      18, disciplined, highly_trained
 stat_charge_dist 45
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        5, 2475, 413, 65, 100, 1600, 2, 330 
+stat_cost        2, 2475, 413, 65, 100, 1600, 2, 330 
 armour_ug_levels 40
 armour_ug_models gendarmes
 ownership        france, anjou, burgundy, savoy, bavaria, rhodes, milan, epirus, archipelago, bohemia, bratrici, poland, wurttemberg, croatia, cyprus, slave
@@ -16553,10 +16707,10 @@ stat_food        60, 300
 stat_cost        1, 320, 320, 100, 200, 600, 3, 170 ; 5fl x 120m = 600 ; (2fl x 0.85q + 0.1eq) x 120m = 216
 armour_ug_levels 33
 armour_ug_models hungarian_mercenary_swordsmen_ug1 ; upgrade is late brigandine
-ownership        moldova, wallachia, serbia, croatia, ragusa, bosnia, sava, florence, siena, acciaiuoli, austria, freiburg, tyrol,  slave
-era 0            moldova, wallachia, serbia, croatia, ragusa, bosnia, sava, florence, siena, acciaiuoli, austria
-era 1            moldova, wallachia, serbia, croatia, ragusa, bosnia, sava, florence, siena, acciaiuoli, austria
-era 2            moldova, wallachia, serbia, croatia, ragusa, bosnia, sava, florence, siena, acciaiuoli, austria
+ownership        moldova, wallachia, serbia, zeta, croatia, ragusa, bosnia, sava, florence, siena, acciaiuoli, austria, freiburg, tyrol,  slave
+era 0            moldova, wallachia, serbia, zeta, croatia, ragusa, bosnia, sava, florence, siena, acciaiuoli, austria
+era 1            moldova, wallachia, serbia, zeta, croatia, ragusa, bosnia, sava, florence, siena, acciaiuoli, austria
+era 2            moldova, wallachia, serbia, zeta, croatia, ragusa, bosnia, sava, florence, siena, acciaiuoli, austria
 recruit_priority_offset    -10 
 
 
@@ -16591,9 +16745,9 @@ stat_food        60, 300
 stat_cost        1, 420, 420, 85, 360, 1000, 3, 200 
 armour_ug_levels 33
 armour_ug_models hungarian_mercenary_spearmen
-ownership        serbia, bosnia, sava, ragusa, wallachia, croatia, austria, freiburg, tyrol, moldova, florence, siena, acciaiuoli, slave
-era 1            serbia, bosnia, sava, ragusa, wallachia, croatia, austria, freiburg, tyrol, moldova, florence
-era 2            serbia, bosnia, sava, ragusa, wallachia, croatia, austria, freiburg, tyrol, moldova, florence
+ownership        serbia, zeta, bosnia, sava, ragusa, wallachia, croatia, austria, freiburg, tyrol, moldova, florence, siena, acciaiuoli, slave
+era 1            serbia, zeta, bosnia, sava, ragusa, wallachia, croatia, austria, freiburg, tyrol, moldova, florence
+era 2            serbia, zeta, bosnia, sava, ragusa, wallachia, croatia, austria, freiburg, tyrol, moldova, florence
 recruit_priority_offset    0
 
 
@@ -16628,10 +16782,10 @@ stat_food        60, 300
 stat_cost        1, 400, 400, 283, 270, 750, 4, 90 ; 5fl x 150m = 750 ; (2fl x 0.85q + 0.1eq) x 150m = 270
 armour_ug_levels 33
 armour_ug_models hungarian_mercenary_halberdiers_ug1
-ownership        serbia, bosnia, sava, ragusa, wallachia, croatia, austria, freiburg, tyrol, moldova, florence, siena, acciaiuoli, slave
-era 0            serbia, bosnia, sava, ragusa, wallachia, croatia, austria, freiburg, tyrol, moldova, florence
-era 1            serbia, bosnia, sava, ragusa, wallachia, croatia, austria, freiburg, tyrol, moldova, florence
-era 2            serbia, bosnia, sava, ragusa, wallachia, croatia, austria, freiburg, tyrol, moldova, florence
+ownership        serbia, zeta, bosnia, sava, ragusa, wallachia, croatia, austria, freiburg, tyrol, moldova, florence, siena, acciaiuoli, slave
+era 0            serbia, zeta, bosnia, sava, ragusa, wallachia, croatia, austria, freiburg, tyrol, moldova, florence
+era 1            serbia, zeta, bosnia, sava, ragusa, wallachia, croatia, austria, freiburg, tyrol, moldova, florence
+era 2            serbia, zeta, bosnia, sava, ragusa, wallachia, croatia, austria, freiburg, tyrol, moldova, florence
 recruit_priority_offset    -10
 
 
@@ -16664,9 +16818,9 @@ stat_food        60, 300
 stat_cost        1, 500, 500, 100, 160, 900, 3, 160 
 armour_ug_levels 33
 armour_ug_models german_pikemen
-ownership        austria, freiburg, tyrol, bavaria, bosnia, sava, moldova, wallachia, croatia, hungary, serbia, bohemia, bratrici, wurttemberg, slave
-era 1            austria, freiburg, tyrol, bavaria, bosnia, sava, moldova, wallachia, croatia, hungary, serbia, bohemia, bratrici, wurttemberg
-era 2            austria, freiburg, tyrol, bavaria, bosnia, sava, moldova, wallachia, croatia, hungary, serbia, bohemia, bratrici, wurttemberg
+ownership        austria, freiburg, tyrol, bavaria, bosnia, sava, moldova, wallachia, croatia, hungary, serbia, zeta, bohemia, bratrici, wurttemberg, slave
+era 1            austria, freiburg, tyrol, bavaria, bosnia, sava, moldova, wallachia, croatia, hungary, serbia, zeta, bohemia, bratrici, wurttemberg
+era 2            austria, freiburg, tyrol, bavaria, bosnia, sava, moldova, wallachia, croatia, hungary, serbia, zeta, bohemia, bratrici, wurttemberg
 recruit_priority_offset    5
 
 
@@ -16924,10 +17078,10 @@ stat_food        60, 300
 stat_cost        1, 400, 400, 100, 282, 600, 4, 110 
 armour_ug_levels 0
 armour_ug_models almogavar_skirmishers
-ownership        serbia, epirus, archipelago, florence, siena, acciaiuoli, papal_states, ragusa, byzantium, trebizond, trinacria, slave
-era 0            serbia, epirus, archipelago, florence, siena, acciaiuoli, papal_states, ragusa, byzantium, trebizond, trinacria
-era 1            serbia, epirus, archipelago, florence, siena, acciaiuoli, papal_states, ragusa, byzantium, trebizond, trinacria
-era 2            serbia, epirus, archipelago, florence, siena, acciaiuoli, papal_states, ragusa, byzantium, trebizond, trinacria
+ownership        serbia, zeta, epirus, archipelago, florence, siena, acciaiuoli, papal_states, ragusa, byzantium, trebizond, trinacria, slave
+era 0            serbia, zeta, epirus, archipelago, florence, siena, acciaiuoli, papal_states, ragusa, byzantium, trebizond, trinacria
+era 1            serbia, zeta, epirus, archipelago, florence, siena, acciaiuoli, papal_states, ragusa, byzantium, trebizond, trinacria
+era 2            serbia, zeta, epirus, archipelago, florence, siena, acciaiuoli, papal_states, ragusa, byzantium, trebizond, trinacria
 recruit_priority_offset    0
 
 
@@ -17247,10 +17401,10 @@ stat_food        60, 300
 stat_cost        1, 400, 400, 90, 200, 650, 2, 90 ; 10fl x 60m = 600 ; (3fl x 0.85q + h horse 2.5 + 0.25lances + 0.15eq) x 60m = 327
 armour_ug_levels 7
 armour_ug_models alforrats_ug1
-ownership        epirus, archipelago, byzantium, trebizond, trinacria, serbia, albania, slave
-era 0            epirus, archipelago, byzantium, trebizond, trinacria, serbia, albania
-era 1            epirus, archipelago, byzantium, trebizond, trinacria, serbia, albania
-era 2            epirus, archipelago, byzantium, trebizond, trinacria, serbia, albania
+ownership        epirus, archipelago, byzantium, trebizond, trinacria, serbia, zeta, albania, slave
+era 0            epirus, archipelago, byzantium, trebizond, trinacria, serbia, zeta, albania
+era 1            epirus, archipelago, byzantium, trebizond, trinacria, serbia, zeta, albania
+era 2            epirus, archipelago, byzantium, trebizond, trinacria, serbia, zeta, albania
 recruit_priority_offset    10
 
 
@@ -17363,9 +17517,9 @@ stat_cost        1, 150, 66, 100, 188, 150, 4, 70 ; 1fl x 150m = 150 ; (1fl x 0.
 armour_ug_levels 0
 armour_ug_models slavonic_spearmen
 ownership        all
-era 0            serbia, bosnia, sava, ragusa, croatia
-era 1            serbia, bosnia, sava, ragusa, croatia
-era 2            serbia, bosnia, sava, ragusa, croatia
+era 0            serbia, zeta, bosnia, sava, ragusa, croatia
+era 1            serbia, zeta, bosnia, sava, ragusa, croatia
+era 2            serbia, zeta, bosnia, sava, ragusa, croatia
 recruit_priority_offset    -50
 
 
@@ -17398,10 +17552,10 @@ stat_food        60, 300
 stat_cost        1, 300, 128, 100, 210, 500, 3, 90 ; 4fl x 150m = 600 ; (2fl x 0.75q + 0.1eq) x 150m = 210
 armour_ug_levels 0
 armour_ug_models vlach_spearmen
-ownership        bosnia, sava, ragusa, serbia, byzantium, trebizond, epirus, archipelago, frankopans, slave
-era 0            bosnia, sava, ragusa, serbia, byzantium, trebizond, epirus
-era 1            bosnia, sava, ragusa, serbia, byzantium, trebizond, epirus
-era 2            bosnia, sava, ragusa, serbia, byzantium, trebizond, epirus
+ownership        bosnia, sava, ragusa, serbia, zeta, byzantium, trebizond, epirus, archipelago, frankopans, slave
+era 0            bosnia, sava, ragusa, serbia, zeta, byzantium, trebizond, epirus
+era 1            bosnia, sava, ragusa, serbia, zeta, byzantium, trebizond, epirus
+era 2            bosnia, sava, ragusa, serbia, zeta, byzantium, trebizond, epirus
 recruit_priority_offset    5
  
 
@@ -17472,9 +17626,9 @@ stat_cost        1, 500, 167, 85, 300, 500, 3, 130 ; 5.5fl x 150m = 660 ; (2fl x
 armour_ug_levels 29
 armour_ug_models saxon_halberdiers_ug1 
 ownership        all
-era 0            hungary, serbia, bosnia, sava, wallachia, moldova
-era 1            hungary, serbia, bosnia, sava, wallachia, moldova
-era 2            hungary, serbia, bosnia, sava, wallachia, moldova
+era 0            hungary, serbia, zeta, bosnia, sava, wallachia, moldova
+era 1            hungary, serbia, zeta, bosnia, sava, wallachia, moldova
+era 2            hungary, serbia, zeta, bosnia, sava, wallachia, moldova
 recruit_priority_offset    10
 
  
@@ -17511,9 +17665,9 @@ stat_cost        1, 150, 83, 100, 200, 150, 4, 70 ; 1.5fl x 120m = 180 ; (2fl x 
 armour_ug_levels 0
 armour_ug_models balkan_javelinmen
 ownership        all
-era 0            serbia, bosnia, sava, croatia, albania
-era 1            serbia, bosnia, sava, croatia, albania
-era 2            serbia, bosnia, sava, croatia, albania
+era 0            serbia, zeta, bosnia, sava, croatia, albania
+era 1            serbia, zeta, bosnia, sava, croatia, albania
+era 2            serbia, zeta, bosnia, sava, croatia, albania
 recruit_priority_offset    -25
 
 
@@ -17653,9 +17807,9 @@ stat_cost        1, 800, 238, 85, 285, 750, 3, 220 ; 5fl x 150m = 750 ; (2fl x 0
 armour_ug_levels 11
 armour_ug_models saxon_gunners
 ownership        all
-era 0            hungary, serbia, bosnia, sava, wallachia, moldova
-era 1            hungary, serbia, bosnia, sava, wallachia, moldova
-era 2            hungary, serbia, bosnia, sava, wallachia, moldova
+era 0            hungary, serbia, zeta, bosnia, sava, wallachia, moldova
+era 1            hungary, serbia, zeta, bosnia, sava, wallachia, moldova
+era 2            hungary, serbia, zeta, bosnia, sava, wallachia, moldova
 recruit_priority_offset    15
 
 
@@ -17692,10 +17846,10 @@ stat_food        60, 300
 stat_cost        1, 400, 197, 100, 180, 540, 4, 110 ; 9fl x 60m = 540 ; (3fl x 0.75q + 1.5 horse + 0.25spears + 0.1eq) x 60m = 246
 armour_ug_levels 0
 armour_ug_models vlach_cavalry
-ownership        bosnia, sava, ragusa, byzantium, trebizond, epirus, archipelago, croatia, serbia, frankopans, slave
-era 0            bosnia, sava, ragusa, byzantium, trebizond, epirus, archipelago, croatia, serbia
-era 1            bosnia, sava, ragusa, byzantium, trebizond, epirus, archipelago, croatia, serbia
-era 2            bosnia, sava, ragusa, byzantium, trebizond, epirus, archipelago, croatia, serbia
+ownership        bosnia, sava, ragusa, byzantium, trebizond, epirus, archipelago, croatia, serbia, zeta, frankopans, slave
+era 0            bosnia, sava, ragusa, byzantium, trebizond, epirus, archipelago, croatia, serbia, zeta
+era 1            bosnia, sava, ragusa, byzantium, trebizond, epirus, archipelago, croatia, serbia, zeta
+era 2            bosnia, sava, ragusa, byzantium, trebizond, epirus, archipelago, croatia, serbia, zeta
 recruit_priority_offset    10
 
 
@@ -17808,8 +17962,8 @@ stat_cost        1, 500, 150, 90, 70, 370, 4, 90
 armour_ug_levels 1
 armour_ug_models NE_Ballista_Crew
 ownership        slavic, eastern_european, greek, venice, milan, genoa, gattilusi, florence, siena, acciaiuoli, papal_states, trinacria, epirus, archipelago, austria, freiburg, tyrol, bavaria, landshut, switzerland, bohemia, bratrici, ferrara, wurttemberg, slave
-era 0            bosnia, sava, serbia, albania, wallachia, moldova, greek, venice, milan, genoa, gattilusi, florence, siena, acciaiuoli, papal_states, trinacria, austria, freiburg, tyrol, bavaria, landshut, switzerland, bohemia
-era 1            bosnia, sava, serbia, albania, wallachia, moldova, greek, venice, milan, genoa, gattilusi, florence, siena, acciaiuoli, papal_states, trinacria, austria, freiburg, tyrol, bavaria, landshut, switzerland, bohemia
+era 0            bosnia, sava, serbia, zeta, albania, wallachia, moldova, greek, venice, milan, genoa, gattilusi, florence, siena, acciaiuoli, papal_states, trinacria, austria, freiburg, tyrol, bavaria, landshut, switzerland, bohemia
+era 1            bosnia, sava, serbia, zeta, albania, wallachia, moldova, greek, venice, milan, genoa, gattilusi, florence, siena, acciaiuoli, papal_states, trinacria, austria, freiburg, tyrol, bavaria, landshut, switzerland, bohemia
 info_pic_dir     artillery
 card_pic_dir     artillery
 recruit_priority_offset    -25 
@@ -17878,8 +18032,8 @@ stat_cost        1, 600, 170, 90, 70, 400, 4, 100
 armour_ug_levels 	1
 armour_ug_models	NE_Catapult_Crew
 ownership        	hungary, poland, croatia, slavic, ragusa, wallachia, moldova, kiev, greek, mediterranean, venice, milan, genoa, gattilusi, florence, siena, acciaiuoli, papal_states, austria, freiburg, tyrol, bavaria, landshut, bohemia, bratrici, ferrara, wurttemberg, slave
-era 0            	hungary, poland, bosnia, sava, ragusa, serbia, albania, wallachia, moldova, greek, rhodes, venice, milan, genoa, gattilusi, florence, siena, acciaiuoli, papal_states, trinacria, austria, freiburg, tyrol, bavaria, landshut, bohemia
-era 1            	hungary, poland, bosnia, sava, ragusa, serbia, albania, wallachia, moldova, greek, rhodes, venice, milan, genoa, gattilusi, florence, siena, acciaiuoli, papal_states, trinacria, austria, freiburg, tyrol, bavaria, landshut, bohemia
+era 0            	hungary, poland, bosnia, sava, ragusa, serbia, zeta, albania, wallachia, moldova, greek, rhodes, venice, milan, genoa, gattilusi, florence, siena, acciaiuoli, papal_states, trinacria, austria, freiburg, tyrol, bavaria, landshut, bohemia
+era 1            	hungary, poland, bosnia, sava, ragusa, serbia, zeta, albania, wallachia, moldova, greek, rhodes, venice, milan, genoa, gattilusi, florence, siena, acciaiuoli, papal_states, trinacria, austria, freiburg, tyrol, bavaria, landshut, bohemia
 info_pic_dir     	artillery
 card_pic_dir     	artillery
 recruit_priority_offset    10
@@ -18096,8 +18250,8 @@ stat_cost        2, 900, 220, 90, 70, 610, 4, 150
 armour_ug_levels 	1
 armour_ug_models	NE_Bombard_Crew
 ownership        	northern_european, slavic, eastern_european, greek, mediterranean, southern_european, france ;, tatars ;[france leftover? Yes :)], 
-era 0            	hungary, croatia, epirus, archipelago, bosnia, sava, ragusa, serbia, albania, wallachia, moldova, greek, rhodes, venice, milan, genoa, gattilusi, florence, siena, acciaiuoli, papal_states, trinacria, austria, freiburg, tyrol, bavaria, landshut, switzerland, bohemia
-era 1            	hungary, croatia, epirus, archipelago, bosnia, sava, ragusa, serbia, albania, wallachia, moldova, greek, rhodes, venice, milan, genoa, gattilusi, florence, siena, acciaiuoli, papal_states, trinacria, austria, freiburg, tyrol, bavaria, landshut, switzerland, bohemia
+era 0            	hungary, croatia, epirus, archipelago, bosnia, sava, ragusa, serbia, zeta, albania, wallachia, moldova, greek, rhodes, venice, milan, genoa, gattilusi, florence, siena, acciaiuoli, papal_states, trinacria, austria, freiburg, tyrol, bavaria, landshut, switzerland, bohemia
+era 1            	hungary, croatia, epirus, archipelago, bosnia, sava, ragusa, serbia, zeta, albania, wallachia, moldova, greek, rhodes, venice, milan, genoa, gattilusi, florence, siena, acciaiuoli, papal_states, trinacria, austria, freiburg, tyrol, bavaria, landshut, switzerland, bohemia
 info_pic_dir     	artillery
 card_pic_dir     	artillery
 recruit_priority_offset    20
@@ -18169,10 +18323,10 @@ stat_food        	60, 300
 stat_cost        2, 1200, 250, 90, 70, 730, 4, 180
 armour_ug_levels 	1
 armour_ug_models	NE_Cannon_Crew
-ownership        	hungary, poland, croatia, bosnia, sava, ragusa, serbia, albania, rhodes, venice, milan, ferrara, papal_states, trinacria, switzerland, france, slave
-era 0            	hungary, poland, croatia, bosnia, sava, ragusa, serbia, albania, rhodes, venice, milan, ferrara, papal_states, trinacria, switzerland
-era 1            	hungary, poland, croatia, bosnia, sava, ragusa, serbia, albania, rhodes, venice, milan, ferrara, papal_states, trinacria, switzerland
-era 2            	hungary, poland, croatia, bosnia, sava, ragusa, serbia, albania, rhodes, venice, milan, ferrara, papal_states, trinacria, switzerland
+ownership        	hungary, poland, croatia, bosnia, sava, ragusa, serbia, zeta, albania, rhodes, venice, milan, ferrara, papal_states, trinacria, switzerland, france, slave
+era 0            	hungary, poland, croatia, bosnia, sava, ragusa, serbia, zeta, albania, rhodes, venice, milan, ferrara, papal_states, trinacria, switzerland
+era 1            	hungary, poland, croatia, bosnia, sava, ragusa, serbia, zeta, albania, rhodes, venice, milan, ferrara, papal_states, trinacria, switzerland
+era 2            	hungary, poland, croatia, bosnia, sava, ragusa, serbia, zeta, albania, rhodes, venice, milan, ferrara, papal_states, trinacria, switzerland
 info_pic_dir     	artillery
 card_pic_dir     	artillery
 recruit_priority_offset    25
@@ -18244,8 +18398,8 @@ stat_cost        2, 1300, 260, 90, 70, 870, 4, 210
 armour_ug_levels 	1
 armour_ug_models	NE_Cannon_Crew
 ownership        	northern_european, slavic, ragusa, wallachia, moldova, kiev, greek, mediterranean, venice, milan, ferrara, genoa, gattilusi, florence, siena, acciaiuoli, papal_states, france, slave
-era 1            	hungary, poland, croatia, bosnia, sava, ragusa, serbia, albania, wallachia, moldova, greek, rhodes, venice, milan, ferrara, genoa, gattilusi, florence, siena, acciaiuoli, papal_states, trinacria, austria, freiburg, tyrol, bavaria, landshut, switzerland, epirus, archipelago, bohemia
-era 2            	hungary, poland, croatia, bosnia, sava, ragusa, serbia, albania, wallachia, moldova, greek, rhodes, venice, milan, ferrara, genoa, gattilusi, florence, siena, acciaiuoli, papal_states, trinacria, austria, freiburg, tyrol, bavaria, landshut, switzerland, epirus, archipelago, bohemia
+era 1            	hungary, poland, croatia, bosnia, sava, ragusa, serbia, zeta, albania, wallachia, moldova, greek, rhodes, venice, milan, ferrara, genoa, gattilusi, florence, siena, acciaiuoli, papal_states, trinacria, austria, freiburg, tyrol, bavaria, landshut, switzerland, epirus, archipelago, bohemia
+era 2            	hungary, poland, croatia, bosnia, sava, ragusa, serbia, zeta, albania, wallachia, moldova, greek, rhodes, venice, milan, ferrara, genoa, gattilusi, florence, siena, acciaiuoli, papal_states, trinacria, austria, freiburg, tyrol, bavaria, landshut, switzerland, epirus, archipelago, bohemia
 info_pic_dir     	artillery
 card_pic_dir     	artillery
 recruit_priority_offset    35
@@ -18314,8 +18468,8 @@ stat_cost        2, 1200, 250, 90, 70, 800, 4, 200
 armour_ug_levels 	1
 armour_ug_models	NE_Culverin_Crew
 ownership        	northern_european, ragusa, slavic, wallachia, moldova, kiev, venice, milan, ferrara, florence, siena, acciaiuoli, genoa, gattilusi, papal_states, trinacria, epirus, archipelago, byzantium, trebizond, france, slave
-era 1            	hungary, poland, croatia, ragusa, bosnia, sava, serbia, albania, wallachia, moldova, venice, milan, ferrara, florence, siena, acciaiuoli, genoa, gattilusi, papal_states, trinacria, austria, freiburg, tyrol, bavaria, landshut, switzerland, epirus, archipelago, bohemia, bratrici, byzantium
-era 2            	hungary, poland, croatia, ragusa, bosnia, sava, serbia, albania, wallachia, moldova, venice, milan, ferrara, florence, siena, acciaiuoli, genoa, gattilusi, papal_states, trinacria, austria, freiburg, tyrol, bavaria, landshut, switzerland, epirus, archipelago, bohemia, bratrici, byzantium
+era 1            	hungary, poland, croatia, ragusa, bosnia, sava, serbia, zeta, albania, wallachia, moldova, venice, milan, ferrara, florence, siena, acciaiuoli, genoa, gattilusi, papal_states, trinacria, austria, freiburg, tyrol, bavaria, landshut, switzerland, epirus, archipelago, bohemia, bratrici, byzantium
+era 2            	hungary, poland, croatia, ragusa, bosnia, sava, serbia, zeta, albania, wallachia, moldova, venice, milan, ferrara, florence, siena, acciaiuoli, genoa, gattilusi, papal_states, trinacria, austria, freiburg, tyrol, bavaria, landshut, switzerland, epirus, archipelago, bohemia, bratrici, byzantium
 info_pic_dir     	artillery
 card_pic_dir     	artillery
 recruit_priority_offset    45
@@ -19188,7 +19342,7 @@ stat_mental      13, disciplined, highly_trained
 stat_charge_dist 6
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        4, 1000, 298, 283, 200, 1000, 4, 90 ; 5fl x 120m = 600 ; (2fl x 0.85q + 0.1eq) x 120m = 216
+stat_cost        2, 1000, 298, 283, 200, 1000, 4, 90 ; 5fl x 120m = 600 ; (2fl x 0.85q + 0.1eq) x 120m = 216
 armour_ug_levels 39
 armour_ug_models bidenhander_ug1
 ownership        tyrol
@@ -19936,7 +20090,7 @@ stat_mental      17, disciplined, highly_trained
 stat_charge_dist 45
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        6, 2355, 468, 65, 468, 1900, 2, 310 ; 18fl x 80m = 1440 ; (3fl x 0.95q + 3horse + 0.25lances + 0.2eq) x 80m = 468
+stat_cost        2, 2355, 468, 65, 468, 1900, 2, 310 ; 18fl x 80m = 1440 ; (3fl x 0.95q + 3horse + 0.25lances + 0.2eq) x 80m = 468
 armour_ug_levels 24
 armour_ug_models kapikulu_sipahis
 ownership        mamluks
@@ -19976,7 +20130,7 @@ stat_mental      15, disciplined, highly_trained
 stat_charge_dist 20
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        6, 2355, 468, 65, 468, 1900, 2, 310 ; 18fl x 80m = 1440 ; (3fl x 0.95q + 3horse + 0.25lances + 0.2eq) x 80m = 468
+stat_cost        2, 2355, 468, 65, 468, 1900, 2, 310 ; 18fl x 80m = 1440 ; (3fl x 0.95q + 3horse + 0.25lances + 0.2eq) x 80m = 468
 armour_ug_levels 24
 armour_ug_models kapikulu_horse_archers
 ownership        mamluks
@@ -20173,7 +20327,7 @@ stat_mental      17, disciplined, highly_trained
 stat_charge_dist 45
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        6, 2355, 468, 65, 468, 1900, 2, 310 ; 18fl x 80m = 1440 ; (3fl x 0.95q + 3horse + 0.25lances + 0.2eq) x 80m = 468
+stat_cost        2, 2355, 468, 65, 468, 1900, 2, 310 ; 18fl x 80m = 1440 ; (3fl x 0.95q + 3horse + 0.25lances + 0.2eq) x 80m = 468
 armour_ug_levels 24
 armour_ug_models kapikulu_sipahis
 ownership        aq_qoyunlu
@@ -20334,7 +20488,7 @@ stat_mental      17, disciplined, highly_trained
 stat_charge_dist 45
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        6, 2155, 428, 65, 428, 1740, 2, 270 ; 18fl x 80m = 1440 ; (3fl x 0.95q + 3horse + 0.25lances + 0.2eq) x 80m = 428
+stat_cost        2, 2155, 428, 65, 428, 1740, 2, 270 ; 18fl x 80m = 1440 ; (3fl x 0.95q + 3horse + 0.25lances + 0.2eq) x 80m = 428
 armour_ug_levels 27
 armour_ug_models kul_lancers
 ownership        qara_qoyunlu
@@ -20374,7 +20528,7 @@ stat_mental      17, disciplined, highly_trained
 stat_charge_dist 45
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        6, 2355, 468, 65, 468, 1900, 2, 310 ; 18fl x 80m = 1440 ; (3fl x 0.95q + 3horse + 0.25lances + 0.2eq) x 80m = 468
+stat_cost        2, 2355, 468, 65, 468, 1900, 2, 310 ; 18fl x 80m = 1440 ; (3fl x 0.95q + 3horse + 0.25lances + 0.2eq) x 80m = 468
 armour_ug_levels 24
 armour_ug_models kapikulu_sipahis
 ownership        qara_qoyunlu
@@ -20532,7 +20686,7 @@ stat_mental      17, disciplined, highly_trained
 stat_charge_dist 45
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        6, 2245, 422, 65, 422, 1880, 2, 270 ; 16 x 80m = 1300 ; (4fl x 0.85q + 3horse + 0.25lances + 0.2eq) x 80m = 422
+stat_cost        2, 2245, 422, 65, 422, 1880, 2, 270 ; 16 x 80m = 1300 ; (4fl x 0.85q + 3horse + 0.25lances + 0.2eq) x 80m = 422
 armour_ug_levels 20
 armour_ug_models beglik_nokeri_lancers
 ownership        qara_qoyunlu, dulkadirs
@@ -20702,6 +20856,45 @@ recruit_priority_offset    20
 ;------------------------------------------------------------------------------
 ;------------------- ROSTER V2b (2 Dec 2026, Roster_Master_v2.md) ------------
 ;------------------------------------------------------------------------------
+
+type             Zanata Horsemen
+dictionary       Zanata_Horsemen      ; Zanata Horsemen, average, mercenary (2026-12-12 mercenary pool survey, cloned from Bedouin Cavalry)
+category         cavalry
+class            light
+voice_type       Light
+accent           Arabic
+banner faction   main_cavalry
+banner holy      crusade_cavalry
+soldier          faris_lancers, 24, 0, 1
+officer          turk_officer
+mount            medium horse charger
+mount_effect     elephant -4, camel -4
+attributes       sea_faring, hide_forest, can_withdraw, free_upkeep_unit, mercenary_unit, mercenary
+move_speed_mod   1.1
+formation        2, 4.5, 3, 6, 4, square
+stat_health      1, 2
+stat_pri         2, 11, no, 0, 0, melee, melee_blade, piercing, spear, 105, 1 ; couched light lance 1 + average mounted 2 - shield 1 ; charge 11 ; lance 90 + heavy mail 15
+stat_pri_attr    no
+stat_sec         7, 6, no, 0, 0, melee, melee_blade, slashing, sword, 75, 1 ; saber 5 + average mounted 2 ; charge 5 + eastern horse 1 ; sword 60 + heavy mail 15
+stat_sec_attr    no
+stat_pri_armour  3, 3, 5, metal ; padded coat and light mail 3 ; defense 3 ; shield 5
+stat_sec_armour  0, 0, flesh
+stat_heat        3
+stat_ground      0, 0, -3, -1
+stat_mental      8, impetuous, untrained
+stat_charge_dist 45
+stat_fire_delay  0
+stat_food        60, 300
+stat_cost        1, 330, 10, 100, 280, 380, 4, 120
+armour_ug_levels 11
+armour_ug_models faris_lancers
+ownership        hafsids, bejaia, touggourt, dabbab, hawwara, al_mughamis, dhawwawuda, slave
+era 0            hafsids, bejaia
+era 1            hafsids, bejaia
+era 2            hafsids, bejaia
+info_pic_dir     merc
+card_pic_dir     mercs
+recruit_priority_offset    20
 
 type             Knights of the High Court
 dictionary       Lusignan_Haute_Cour_Knights      ; Knights of the High Court, roster v2 (bg) cloned from Late Knights of the Grand Cross
@@ -20969,7 +21162,7 @@ stat_food        60, 300
 stat_cost        1, 400, 400, 100, 282, 600, 4, 110 
 armour_ug_levels 0
 armour_ug_models almogavar_skirmishers
-ownership        cyprus
+ownership        cyprus, venice, genoa, milan, florence, siena, ferrara, papal_states, ragusa, trinacria, rhodes, epirus, archipelago, byzantium, trebizond, gattilusi, acciaiuoli, slave ; 2026-12-12 widened for mercenary camp coastal specialists (was cyprus; galiot precedent)
 era 0            cyprus
 era 1            cyprus
 era 2            cyprus
@@ -21123,7 +21316,7 @@ stat_mental      11, normal, highly_trained
 stat_charge_dist 6
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        3, 1000, 279, 65, 100, 1000, 2, 250 ; 5fl x 150m = 750 ; (2.5fl x 0.85q + 0.1arrows + 0.1eq) x 150m = 349
+stat_cost        2, 1000, 279, 65, 100, 1000, 2, 250 ; 5fl x 150m = 750 ; (2.5fl x 0.85q + 0.1arrows + 0.1eq) x 150m = 349
 armour_ug_levels 20, 30
 armour_ug_models mourtatoi_guard_archers, mourtatoi_guard_archers_ug1
 ownership        trebizond
@@ -21161,7 +21354,7 @@ stat_mental      12, disciplined, trained
 stat_charge_dist 6
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        3, 920, 225, 100, 192, 920, 4, 250 ; 4fl x 120m = 480 ; (2fl x 0.75q + 0.1eq) x 120m = 192
+stat_cost        2, 920, 225, 100, 192, 920, 4, 250 ; 4fl x 120m = 480 ; (2fl x 0.75q + 0.1eq) x 120m = 192
 armour_ug_levels 28
 armour_ug_models spathatoi_swordsmen_ug2
 ownership        trebizond
@@ -21199,7 +21392,7 @@ stat_mental      12, disciplined, trained
 stat_charge_dist 6
 stat_fire_delay  0
 stat_food        60, 300
-stat_cost        3, 950, 256, 100, 188, 950, 4, 100 ; 5 x 150m = 750 ; (2fl x 0.85q + 0.1eq) x 150m = 270
+stat_cost        2, 950, 256, 100, 188, 950, 4, 100 ; 5 x 150m = 750 ; (2fl x 0.85q + 0.1eq) x 150m = 270
 armour_ug_levels 11
 armour_ug_models tzakones_marines
 ownership        trebizond
@@ -21323,7 +21516,7 @@ stat_food        60, 300
 stat_cost        1, 1270, 254, 100, 100, 1270, 4, 254      ; base 635 x2 (Fast, inexpensive light combatant; numbers and screening)
 armour_ug_levels 0
 armour_ug_models Peasants
-ownership        poland, bohemia, bratrici, hungary, croatia, wallachia, moldova, france, burgundy, savoy, anjou, switzerland, tyrol, freiburg, wurttemberg, landshut, bavaria, austria, milan, genoa, venice, ferrara, florence, siena, trinacria, papal_states, frankopans, sava, bosnia, ragusa, albania, serbia, kiev, byzantium, trebizond, georgia, epirus, acciaiuoli, gattilusi, archipelago, rhodes, cyprus, mamluks, hafsids, ottoman, karaman, aydin, alaiye, ramadanids, dulkadirs, qara_qoyunlu, aq_qoyunlu, bitlis, circassia, tatars, horde, bejaia, touggourt, dabbab, al_fadl, awlad_sulaym, dhawwawuda, hawwara, al_mughamis, banu_uqba, samtskhe, slave
+ownership        poland, bohemia, bratrici, hungary, croatia, wallachia, moldova, france, burgundy, savoy, anjou, switzerland, tyrol, freiburg, wurttemberg, landshut, bavaria, austria, milan, genoa, venice, ferrara, florence, siena, trinacria, papal_states, frankopans, sava, bosnia, ragusa, albania, serbia, zeta, kiev, byzantium, trebizond, georgia, epirus, acciaiuoli, gattilusi, archipelago, rhodes, cyprus, mamluks, hafsids, ottoman, karaman, aydin, alaiye, ramadanids, dulkadirs, qara_qoyunlu, aq_qoyunlu, bitlis, circassia, tatars, horde, bejaia, touggourt, dabbab, al_fadl, awlad_sulaym, dhawwawuda, hawwara, al_mughamis, banu_uqba, samtskhe, slave
 info_pic_dir     ships
 card_pic_dir     ships
 recruit_priority_offset    30
@@ -21354,7 +21547,7 @@ stat_food        60, 300
 stat_cost        1, 1550, 310, 150, 150, 1550, 4, 310      ; base 775 x2 (General-purpose fleet backbone)
 armour_ug_levels 0
 armour_ug_models Peasants
-ownership        poland, bohemia, bratrici, hungary, croatia, wallachia, moldova, france, burgundy, savoy, anjou, switzerland, tyrol, freiburg, wurttemberg, landshut, bavaria, austria, milan, genoa, venice, ferrara, florence, siena, trinacria, papal_states, frankopans, sava, bosnia, ragusa, albania, serbia, kiev, byzantium, trebizond, georgia, epirus, acciaiuoli, gattilusi, archipelago, rhodes, cyprus, mamluks, hafsids, ottoman, karaman, aydin, alaiye, ramadanids, dulkadirs, qara_qoyunlu, aq_qoyunlu, bitlis, circassia, tatars, horde, bejaia, touggourt, dabbab, al_fadl, awlad_sulaym, dhawwawuda, hawwara, al_mughamis, banu_uqba, samtskhe, slave
+ownership        poland, bohemia, bratrici, hungary, croatia, wallachia, moldova, france, burgundy, savoy, anjou, switzerland, tyrol, freiburg, wurttemberg, landshut, bavaria, austria, milan, genoa, venice, ferrara, florence, siena, trinacria, papal_states, frankopans, sava, bosnia, ragusa, albania, serbia, zeta, kiev, byzantium, trebizond, georgia, epirus, acciaiuoli, gattilusi, archipelago, rhodes, cyprus, mamluks, hafsids, ottoman, karaman, aydin, alaiye, ramadanids, dulkadirs, qara_qoyunlu, aq_qoyunlu, bitlis, circassia, tatars, horde, bejaia, touggourt, dabbab, al_fadl, awlad_sulaym, dhawwawuda, hawwara, al_mughamis, banu_uqba, samtskhe, slave
 info_pic_dir     ships
 card_pic_dir     ships
 recruit_priority_offset    30
@@ -21385,7 +21578,7 @@ stat_food        60, 300
 stat_cost        1, 2020, 404, 200, 200, 2020, 4, 404      ; base 1010 x2 (Larger boarding force; durable fleet anchor)
 armour_ug_levels 0
 armour_ug_models Peasants
-ownership        poland, bohemia, bratrici, hungary, croatia, wallachia, moldova, france, burgundy, savoy, anjou, switzerland, tyrol, freiburg, wurttemberg, landshut, bavaria, austria, milan, genoa, venice, ferrara, florence, siena, trinacria, papal_states, frankopans, sava, bosnia, ragusa, albania, serbia, kiev, byzantium, trebizond, georgia, epirus, acciaiuoli, gattilusi, archipelago, rhodes, cyprus, mamluks, hafsids, ottoman, karaman, aydin, alaiye, ramadanids, dulkadirs, qara_qoyunlu, aq_qoyunlu, bitlis, circassia, tatars, horde, bejaia, touggourt, dabbab, al_fadl, awlad_sulaym, dhawwawuda, hawwara, al_mughamis, banu_uqba, samtskhe, slave
+ownership        poland, bohemia, bratrici, hungary, croatia, wallachia, moldova, france, burgundy, savoy, anjou, switzerland, tyrol, freiburg, wurttemberg, landshut, bavaria, austria, milan, genoa, venice, ferrara, florence, siena, trinacria, papal_states, frankopans, sava, bosnia, ragusa, albania, serbia, zeta, kiev, byzantium, trebizond, georgia, epirus, acciaiuoli, gattilusi, archipelago, rhodes, cyprus, mamluks, hafsids, ottoman, karaman, aydin, alaiye, ramadanids, dulkadirs, qara_qoyunlu, aq_qoyunlu, bitlis, circassia, tatars, horde, bejaia, touggourt, dabbab, al_fadl, awlad_sulaym, dhawwawuda, hawwara, al_mughamis, banu_uqba, samtskhe, slave
 info_pic_dir     ships
 card_pic_dir     ships
 recruit_priority_offset    30
@@ -21416,7 +21609,7 @@ stat_food        60, 300
 stat_cost        1, 2300, 460, 200, 200, 2300, 4, 460      ; base 1150 x2 (Proto-galleass artillery platform; high attack, less dependable in prolonged close combat)
 armour_ug_levels 0
 armour_ug_models Peasants
-ownership        poland, bohemia, bratrici, hungary, croatia, wallachia, moldova, france, burgundy, savoy, anjou, switzerland, tyrol, freiburg, wurttemberg, landshut, bavaria, austria, milan, genoa, venice, ferrara, florence, siena, trinacria, papal_states, frankopans, sava, bosnia, ragusa, albania, serbia, kiev, byzantium, trebizond, georgia, epirus, acciaiuoli, gattilusi, archipelago, rhodes, cyprus, mamluks, hafsids, ottoman, karaman, aydin, alaiye, ramadanids, dulkadirs, qara_qoyunlu, aq_qoyunlu, bitlis, circassia, tatars, horde, bejaia, touggourt, dabbab, al_fadl, awlad_sulaym, dhawwawuda, hawwara, al_mughamis, banu_uqba, samtskhe, slave
+ownership        poland, bohemia, bratrici, hungary, croatia, wallachia, moldova, france, burgundy, savoy, anjou, switzerland, tyrol, freiburg, wurttemberg, landshut, bavaria, austria, milan, genoa, venice, ferrara, florence, siena, trinacria, papal_states, frankopans, sava, bosnia, ragusa, albania, serbia, zeta, kiev, byzantium, trebizond, georgia, epirus, acciaiuoli, gattilusi, archipelago, rhodes, cyprus, mamluks, hafsids, ottoman, karaman, aydin, alaiye, ramadanids, dulkadirs, qara_qoyunlu, aq_qoyunlu, bitlis, circassia, tatars, horde, bejaia, touggourt, dabbab, al_fadl, awlad_sulaym, dhawwawuda, hawwara, al_mughamis, banu_uqba, samtskhe, slave
 info_pic_dir     ships
 card_pic_dir     ships
 recruit_priority_offset    30
@@ -21447,7 +21640,7 @@ stat_food        60, 300
 stat_cost        1, 1670, 334, 150, 150, 1670, 4, 334      ; base 835 x2 (Armed roundship; transport and escort)
 armour_ug_levels 0
 armour_ug_models Peasants
-ownership        poland, bohemia, bratrici, hungary, croatia, wallachia, moldova, france, burgundy, savoy, anjou, switzerland, tyrol, freiburg, wurttemberg, landshut, bavaria, austria, milan, genoa, venice, ferrara, florence, siena, trinacria, papal_states, frankopans, sava, bosnia, ragusa, albania, serbia, kiev, byzantium, trebizond, georgia, epirus, acciaiuoli, gattilusi, archipelago, rhodes, cyprus, mamluks, hafsids, ottoman, karaman, aydin, alaiye, ramadanids, dulkadirs, qara_qoyunlu, aq_qoyunlu, bitlis, circassia, tatars, horde, bejaia, touggourt, dabbab, al_fadl, awlad_sulaym, dhawwawuda, hawwara, al_mughamis, banu_uqba, samtskhe, slave
+ownership        poland, bohemia, bratrici, hungary, croatia, wallachia, moldova, france, burgundy, savoy, anjou, switzerland, tyrol, freiburg, wurttemberg, landshut, bavaria, austria, milan, genoa, venice, ferrara, florence, siena, trinacria, papal_states, frankopans, sava, bosnia, ragusa, albania, serbia, zeta, kiev, byzantium, trebizond, georgia, epirus, acciaiuoli, gattilusi, archipelago, rhodes, cyprus, mamluks, hafsids, ottoman, karaman, aydin, alaiye, ramadanids, dulkadirs, qara_qoyunlu, aq_qoyunlu, bitlis, circassia, tatars, horde, bejaia, touggourt, dabbab, al_fadl, awlad_sulaym, dhawwawuda, hawwara, al_mughamis, banu_uqba, samtskhe, slave
 info_pic_dir     ships
 card_pic_dir     ships
 recruit_priority_offset    30
@@ -21478,7 +21671,7 @@ stat_food        60, 300
 stat_cost        1, 1970, 394, 150, 150, 1970, 4, 394      ; base 985 x2 (Artillery-equipped roundship; stronger attack, lower morale)
 armour_ug_levels 0
 armour_ug_models Peasants
-ownership        poland, bohemia, bratrici, hungary, croatia, wallachia, moldova, france, burgundy, savoy, anjou, switzerland, tyrol, freiburg, wurttemberg, landshut, bavaria, austria, milan, genoa, venice, ferrara, florence, siena, trinacria, papal_states, frankopans, sava, bosnia, ragusa, albania, serbia, kiev, byzantium, trebizond, georgia, epirus, acciaiuoli, gattilusi, archipelago, rhodes, cyprus, mamluks, hafsids, ottoman, karaman, aydin, alaiye, ramadanids, dulkadirs, qara_qoyunlu, aq_qoyunlu, bitlis, circassia, tatars, horde, bejaia, touggourt, dabbab, al_fadl, awlad_sulaym, dhawwawuda, hawwara, al_mughamis, banu_uqba, samtskhe, slave
+ownership        poland, bohemia, bratrici, hungary, croatia, wallachia, moldova, france, burgundy, savoy, anjou, switzerland, tyrol, freiburg, wurttemberg, landshut, bavaria, austria, milan, genoa, venice, ferrara, florence, siena, trinacria, papal_states, frankopans, sava, bosnia, ragusa, albania, serbia, zeta, kiev, byzantium, trebizond, georgia, epirus, acciaiuoli, gattilusi, archipelago, rhodes, cyprus, mamluks, hafsids, ottoman, karaman, aydin, alaiye, ramadanids, dulkadirs, qara_qoyunlu, aq_qoyunlu, bitlis, circassia, tatars, horde, bejaia, touggourt, dabbab, al_fadl, awlad_sulaym, dhawwawuda, hawwara, al_mughamis, banu_uqba, samtskhe, slave
 info_pic_dir     ships
 card_pic_dir     ships
 recruit_priority_offset    30
@@ -21509,7 +21702,7 @@ stat_food        60, 300
 stat_cost        1, 3310, 662, 250, 250, 3310, 4, 662      ; base 1655 x2 (Large, heavily armed sailing ship and major transport)
 armour_ug_levels 0
 armour_ug_models Peasants
-ownership        poland, bohemia, bratrici, hungary, croatia, wallachia, moldova, france, burgundy, savoy, anjou, switzerland, tyrol, freiburg, wurttemberg, landshut, bavaria, austria, milan, genoa, venice, ferrara, florence, siena, trinacria, papal_states, frankopans, sava, bosnia, ragusa, albania, serbia, kiev, byzantium, trebizond, georgia, epirus, acciaiuoli, gattilusi, archipelago, rhodes, cyprus, mamluks, hafsids, ottoman, karaman, aydin, alaiye, ramadanids, dulkadirs, qara_qoyunlu, aq_qoyunlu, bitlis, circassia, tatars, horde, bejaia, touggourt, dabbab, al_fadl, awlad_sulaym, dhawwawuda, hawwara, al_mughamis, banu_uqba, samtskhe, slave
+ownership        poland, bohemia, bratrici, hungary, croatia, wallachia, moldova, france, burgundy, savoy, anjou, switzerland, tyrol, freiburg, wurttemberg, landshut, bavaria, austria, milan, genoa, venice, ferrara, florence, siena, trinacria, papal_states, frankopans, sava, bosnia, ragusa, albania, serbia, zeta, kiev, byzantium, trebizond, georgia, epirus, acciaiuoli, gattilusi, archipelago, rhodes, cyprus, mamluks, hafsids, ottoman, karaman, aydin, alaiye, ramadanids, dulkadirs, qara_qoyunlu, aq_qoyunlu, bitlis, circassia, tatars, horde, bejaia, touggourt, dabbab, al_fadl, awlad_sulaym, dhawwawuda, hawwara, al_mughamis, banu_uqba, samtskhe, slave
 info_pic_dir     ships
 card_pic_dir     ships
 recruit_priority_offset    30
@@ -21540,7 +21733,7 @@ stat_food        60, 300
 stat_cost        1, 3870, 774, 250, 250, 3870, 4, 774      ; base 1935 x2 (Very large prestige ship; exceptional cost and strategic value)
 armour_ug_levels 0
 armour_ug_models Peasants
-ownership        poland, bohemia, bratrici, hungary, croatia, wallachia, moldova, france, burgundy, savoy, anjou, switzerland, tyrol, freiburg, wurttemberg, landshut, bavaria, austria, milan, genoa, venice, ferrara, florence, siena, trinacria, papal_states, frankopans, sava, bosnia, ragusa, albania, serbia, kiev, byzantium, trebizond, georgia, epirus, acciaiuoli, gattilusi, archipelago, rhodes, cyprus, mamluks, hafsids, ottoman, karaman, aydin, alaiye, ramadanids, dulkadirs, qara_qoyunlu, aq_qoyunlu, bitlis, circassia, tatars, horde, bejaia, touggourt, dabbab, al_fadl, awlad_sulaym, dhawwawuda, hawwara, al_mughamis, banu_uqba, samtskhe, slave
+ownership        poland, bohemia, bratrici, hungary, croatia, wallachia, moldova, france, burgundy, savoy, anjou, switzerland, tyrol, freiburg, wurttemberg, landshut, bavaria, austria, milan, genoa, venice, ferrara, florence, siena, trinacria, papal_states, frankopans, sava, bosnia, ragusa, albania, serbia, zeta, kiev, byzantium, trebizond, georgia, epirus, acciaiuoli, gattilusi, archipelago, rhodes, cyprus, mamluks, hafsids, ottoman, karaman, aydin, alaiye, ramadanids, dulkadirs, qara_qoyunlu, aq_qoyunlu, bitlis, circassia, tatars, horde, bejaia, touggourt, dabbab, al_fadl, awlad_sulaym, dhawwawuda, hawwara, al_mughamis, banu_uqba, samtskhe, slave
 info_pic_dir     ships
 card_pic_dir     ships
 recruit_priority_offset    30
@@ -21571,7 +21764,7 @@ stat_food        60, 300
 stat_cost        1, 1100, 220, 100, 100, 1100, 4, 220      ; base 550 x2 (Light sailing specialist; scouting, patrol and escort)
 armour_ug_levels 0
 armour_ug_models Peasants
-ownership        poland, bohemia, bratrici, hungary, croatia, wallachia, moldova, france, burgundy, savoy, anjou, switzerland, tyrol, freiburg, wurttemberg, landshut, bavaria, austria, milan, genoa, venice, ferrara, florence, siena, trinacria, papal_states, frankopans, sava, bosnia, ragusa, albania, serbia, kiev, byzantium, trebizond, georgia, epirus, acciaiuoli, gattilusi, archipelago, rhodes, cyprus, mamluks, hafsids, ottoman, karaman, aydin, alaiye, ramadanids, dulkadirs, qara_qoyunlu, aq_qoyunlu, bitlis, circassia, tatars, horde, bejaia, touggourt, dabbab, al_fadl, awlad_sulaym, dhawwawuda, hawwara, al_mughamis, banu_uqba, samtskhe, slave
+ownership        poland, bohemia, bratrici, hungary, croatia, wallachia, moldova, france, burgundy, savoy, anjou, switzerland, tyrol, freiburg, wurttemberg, landshut, bavaria, austria, milan, genoa, venice, ferrara, florence, siena, trinacria, papal_states, frankopans, sava, bosnia, ragusa, albania, serbia, zeta, kiev, byzantium, trebizond, georgia, epirus, acciaiuoli, gattilusi, archipelago, rhodes, cyprus, mamluks, hafsids, ottoman, karaman, aydin, alaiye, ramadanids, dulkadirs, qara_qoyunlu, aq_qoyunlu, bitlis, circassia, tatars, horde, bejaia, touggourt, dabbab, al_fadl, awlad_sulaym, dhawwawuda, hawwara, al_mughamis, banu_uqba, samtskhe, slave
 info_pic_dir     ships
 card_pic_dir     ships
 recruit_priority_offset    30
@@ -21602,7 +21795,7 @@ stat_food        60, 300
 stat_cost        1, 1270, 254, 100, 100, 1270, 4, 254      ; base 635 x2 (Ottoman light galley; raiding and coastal service)
 armour_ug_levels 0
 armour_ug_models Peasants
-ownership        ottoman, slave
+ownership        ottoman, mamluks, hafsids, karaman, aydin, alaiye, ramadanids, awlad_sulaym, slave ; 2026-12-12 naval rework: galiot widened to maritime islamic states (Paul ruling)
 info_pic_dir     ships
 card_pic_dir     ships
 recruit_priority_offset    30
@@ -21664,7 +21857,7 @@ stat_food        60, 300
 stat_cost        1, 1180, 236, 100, 100, 1180, 4, 236      ; base 590 x2 (Riverine raider of the Danube and Dniester)
 armour_ug_levels 0
 armour_ug_models Peasants
-ownership        poland, bohemia, bratrici, hungary, croatia, wallachia, moldova, france, burgundy, savoy, anjou, switzerland, tyrol, freiburg, wurttemberg, landshut, bavaria, austria, milan, genoa, venice, ferrara, florence, siena, trinacria, papal_states, frankopans, sava, bosnia, ragusa, albania, serbia, kiev, byzantium, trebizond, georgia, epirus, acciaiuoli, gattilusi, archipelago, rhodes, cyprus, mamluks, hafsids, ottoman, karaman, aydin, alaiye, ramadanids, dulkadirs, qara_qoyunlu, aq_qoyunlu, bitlis, circassia, tatars, horde, bejaia, touggourt, dabbab, al_fadl, awlad_sulaym, dhawwawuda, hawwara, al_mughamis, banu_uqba, samtskhe, slave
+ownership        poland, bohemia, bratrici, hungary, croatia, wallachia, moldova, france, burgundy, savoy, anjou, switzerland, tyrol, freiburg, wurttemberg, landshut, bavaria, austria, milan, genoa, venice, ferrara, florence, siena, trinacria, papal_states, frankopans, sava, bosnia, ragusa, albania, serbia, zeta, kiev, byzantium, trebizond, georgia, epirus, acciaiuoli, gattilusi, archipelago, rhodes, cyprus, mamluks, hafsids, ottoman, karaman, aydin, alaiye, ramadanids, dulkadirs, qara_qoyunlu, aq_qoyunlu, bitlis, circassia, tatars, horde, bejaia, touggourt, dabbab, al_fadl, awlad_sulaym, dhawwawuda, hawwara, al_mughamis, banu_uqba, samtskhe, slave
 info_pic_dir     ships
 card_pic_dir     ships
 recruit_priority_offset    30
@@ -21695,7 +21888,7 @@ stat_food        60, 300
 stat_cost        1, 1540, 308, 150, 150, 1540, 4, 308      ; base 770 x2 (Large river craft; transport and river control)
 armour_ug_levels 0
 armour_ug_models Peasants
-ownership        poland, bohemia, bratrici, hungary, croatia, wallachia, moldova, france, burgundy, savoy, anjou, switzerland, tyrol, freiburg, wurttemberg, landshut, bavaria, austria, milan, genoa, venice, ferrara, florence, siena, trinacria, papal_states, frankopans, sava, bosnia, ragusa, albania, serbia, kiev, byzantium, trebizond, georgia, epirus, acciaiuoli, gattilusi, archipelago, rhodes, cyprus, mamluks, hafsids, ottoman, karaman, aydin, alaiye, ramadanids, dulkadirs, qara_qoyunlu, aq_qoyunlu, bitlis, circassia, tatars, horde, bejaia, touggourt, dabbab, al_fadl, awlad_sulaym, dhawwawuda, hawwara, al_mughamis, banu_uqba, samtskhe, slave
+ownership        poland, bohemia, bratrici, hungary, croatia, wallachia, moldova, france, burgundy, savoy, anjou, switzerland, tyrol, freiburg, wurttemberg, landshut, bavaria, austria, milan, genoa, venice, ferrara, florence, siena, trinacria, papal_states, frankopans, sava, bosnia, ragusa, albania, serbia, zeta, kiev, byzantium, trebizond, georgia, epirus, acciaiuoli, gattilusi, archipelago, rhodes, cyprus, mamluks, hafsids, ottoman, karaman, aydin, alaiye, ramadanids, dulkadirs, qara_qoyunlu, aq_qoyunlu, bitlis, circassia, tatars, horde, bejaia, touggourt, dabbab, al_fadl, awlad_sulaym, dhawwawuda, hawwara, al_mughamis, banu_uqba, samtskhe, slave
 info_pic_dir     ships
 card_pic_dir     ships
 recruit_priority_offset    30

@@ -721,6 +721,25 @@ prefers_naval_invasions		yes
 can_have_princess			yes
 has_family_tree				yes
 
+;2026-12-13 ZETA (zeta) - non-playable Lordship of Zeta under Stefan Crnojević (Crnojević split from serbia); placeholder art = serbia
+;2026-12-13 recolour: orange primary with dark brown border (Paul: too many red factions in the neighbourhood)
+faction						zeta
+culture						slavic
+religion					orthodox
+symbol						models_strat/symbols/symbol_serbia.cas
+rebel_symbol				models_strat/symbols/symbol_serbia_rebels.cas
+primary_colour				red 255, green 128, blue 0
+secondary_colour			red 50, green 30, blue 10
+loading_logo				loading_screen/symbols/symbol128_spain.tga
+standard_index				30
+logo_index					FACTION_LOGO_SERBIA
+small_logo_index			SMALL_FACTION_LOGO_SERBIA
+triumph_value				5
+custom_battle_availability	no
+can_sap						yes
+prefers_naval_invasions		no
+can_have_princess			yes
+has_family_tree			yes
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;7
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;

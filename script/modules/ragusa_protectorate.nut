@@ -26,6 +26,16 @@
 const RG_DONE = "rg_protectorate_done"      // saved with the campaign
 const POPUPS_OFF = "scripted_events_disabled"
 
+// 2026-12-12 Paul's ruling on who else hears the news: "keep it regional - a Venice, Bosnia or
+// Hungary player cares, burgundy/hafsids/tatars do not." The named audience below stays as it
+// was; a LOCAL faction outside it is added only when it is one of these Adriatic/Balkan powers.
+const ADRIATIC_SPHERE = [
+    "croatia", "frankopans", "bosnia", "sava", "serbia", "albania",     // the Balkans
+    "wallachia", "moldova", "epirus", "byzantium",                     // the hinterland
+    "genoa", "milan", "florence", "siena", "ferrara", "papal_states",  // the Italian sea powers
+    "trinacria", "austria"                                             // the Gulf's southern and northern rims
+]
+
 local function log(msg) {
     println("ragusa: " + msg)
 }
@@ -106,8 +116,18 @@ local function grant(c) {
     foreach (i in ids)
         if (i == lf)
             seen = true
-    if (!seen && lf >= 0)
-        ids.append(lf)
+    if (!seen && lf >= 0) {
+        // 2026-12-12 regional ruling (see ADRIATIC_SPHERE): only a local power of the Adriatic
+        // and its Balkan hinterland hears the swearing; a distant player does not.
+        local me = null
+        try { me = c.factionById(lf) } catch (_e) {}
+        if (me != null && me.valid)
+            foreach (n in ADRIATIC_SPHERE)
+                if (n == me.name) {
+                    ids.append(lf)
+                    break
+                }
+    }
     if (ids.len() > 0)
         c.raiseEvent("RAGUSA_SWEARS_PORTE", "Ragusa under the Porte's Shield",
             "With Venetian galleys in the Adriatic and the republic's walls within their reach, "

@@ -263,22 +263,28 @@ local function ask(c, key, title, body, factions, turn) {
         applyAsk(c, key, a.def)
         return
     }
-    c.setEventCounter(PREFIX + "askturn_" + key, turn)
+    // 2026-12-12 fix: store turn + 1. A turn-0 ask stored 0, which resolvePending read as
+    // "no pending ask" - the player's click was then never applied (commandery.nut's bug).
+    c.setEventCounter(PREFIX + "askturn_" + key, turn + 1)
 }
 
 local function resolvePending(c, turn) {
     foreach (a in ASKS) {
+        // 2026-12-12 fix: asked_* is the pending marker; askturn_* stores turn + 1 (a 0 here is
+        // a turn-0 ask from a pre-fix save). The old askturn == 0 guard swallowed turn-0 asks.
         if (counter(c, PREFIX + "asked_" + a.key) == 0) continue
-        if (counter(c, PREFIX + "askturn_" + a.key) == 0) continue
+        local askturn = counter(c, PREFIX + "askturn_" + a.key)
         // already answered
         if (counter(c, a.name + "_accepted") > 0 || counter(c, a.name + "_declined") > 0) {
             applyAsk(c, a.key, counter(c, a.name + "_accepted") > 0)
+            c.setEventCounter(PREFIX + "asked_" + a.key, 0)   // consumed; never re-applied
             c.setEventCounter(PREFIX + "askturn_" + a.key, 0)
             continue
         }
-        if (turn - counter(c, PREFIX + "askturn_" + a.key) < PATIENCE) continue
+        if (turn + 1 - askturn < PATIENCE) continue
         log("ask " + a.key + ": no answer in " + PATIENCE + " turns, defaulting")
         applyAsk(c, a.key, a.def)
+        c.setEventCounter(PREFIX + "asked_" + a.key, 0)
         c.setEventCounter(PREFIX + "askturn_" + a.key, 0)
     }
 }

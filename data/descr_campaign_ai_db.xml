@@ -603,6 +603,20 @@
 				<max_entry	target_faction="serbia" turn_number="11"/>
 				<faction_attitude	invade="invade_none" can_force_invade="false"/>
 			</decision_entry>
+
+			<decision_entry>
+				<!-- 2026-12-11: Bosnia is the Porte's next Balkan prize (the 1463 campaign, the Sava line). While neutral its invade priority sits above every generic neutral target (450 vs the 350 below) and can force-invade; once the war is real the AT WAR entries further down still take over. -->
+				<min_entry	target_faction="bosnia"/>
+				<max_entry	target_faction="bosnia" stance="Neutral"/>
+				<faction_attitude	invade="invade_opportunistic" invade_priority="450" can_force_invade="true"/>
+			</decision_entry>
+
+			<decision_entry>
+				<!-- 2026-12-11: the Sava corridor as well - the river war the AI should finish (sava opens at war with bosnia) -->
+				<min_entry	target_faction="sava"/>
+				<max_entry	target_faction="sava" stance="Neutral"/>
+				<faction_attitude	invade="invade_opportunistic" invade_priority="400" can_force_invade="true"/>
+			</decision_entry>
 			<decision_entry>
 				<!-- trusted ally: 90% chance to skip -->
 				<min_entry	trusted_ally="true"/>

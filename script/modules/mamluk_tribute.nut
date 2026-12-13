@@ -1,40 +1,39 @@
 // The Lusignan tribute (2026-12-08): Cyprus pays Cairo for its crown.
 //
-// After the Mamluk invasion of 1426 the Kingdom of Cyprus was a tributary of the Sultan: formally
-// an ally, never a vassal, the annual tribute the price of the throne. descr_strat has cyprus
-// allied_to mamluks (standings raised to 0.6 / 0.5, same date); this module is the other half of
-// the arrangement: the money, and the war when it stops.
+// After the Mamluk invasion of 1426 the Kingdom of Cyprus was a tributary of the Sultan: the
+// annual tribute the price of the throne, paid continuously 1426-1517. 2026-12-11: descr_strat
+// has cyprus client_of mamluks (the real engine client status, standings 0.6 / 0.5), and the
+// money is now a REAL ENGINE TRIBUTE, not a script transfer: the tribute cell is written
+// directly, diplomacyWith(mamluks, cyprus).tributePerTurn = 375 (what the Sultan receives
+// from the king each turn; 1500/yr at 4 turns/yr), armed at campaignMapLoaded so it is live
+// from the pre-turn start, exactly like a negotiated settlement - the finance screen shows
+// it, the engine pays it, ET_GIVE_MONEY fires (item 46's verified convention).
 //
-// PAYMENT. Every spring (turnNumber % 4 == 3; turn 0 = summer 1448), at Cyprus's own turn start,
-// the kingdom pays TRIBUTE straight into the Mamluk treasury - the peters pence pattern: the money
-// is written to both treasuries at once, so the economy CSV sees it in the money column, not the
-// income columns. Log lines carry the prefix "mamluk tribute:".
+// PAYMENT (2026-12-11 conversion, Paul's call). The engine moves the money itself; the old
+// spring-instalment treasury writes and the war-on-default machinery are GONE - a real
+// tribute has no miss signal to read. The engine collects what the treasury can cover. The
+// tribute suspends while the two are at war (the cell is zeroed, no money moves) and re-arms
+// on the next Cyprus turn after a peace. No count ticks, no automatic war over a default.
 //
-// DEFAULT. A spring treasury that cannot cover the payment misses it; MISS_LIMIT consecutive
-// misses and Cairo declares war (setStance(war): the full engine declaration - message, ally
-// cascade). One payment clears the count, and no count ticks while the two are at war by whatever
-// road the war came. Peace resumes the arrangement.
-//
-// REPUDIATION. The tribute is Cyprus's to cut: set the event counter cyprus_tribute_active to 0
-// (console: set_event_counter cyprus_tribute_active 0) and the next Cyprus turn start is the
-// repudiation - Cairo declares war at once, unless the Mamluks are player-held (the declaration
-// is then logged and left to the player). Liberation is bought with a war, as it should be. Set
-// the counter back to 1 after a peace to resume the tribute, a new settlement.
+// REPUDIATION (kept per Paul's call). The tribute is Cyprus's to cut: set the event counter
+// cyprus_tribute_active to 0 (console: set_event_counter cyprus_tribute_active 0) and the next
+// Cyprus turn start is the repudiation - Cairo declares war at once (setStance(war): the full
+// engine declaration - message, ally cascade), unless the Mamluks are player-held (the
+// declaration is then logged and left to the player). Liberation is bought with a war, as it
+// should be. Set the counter back to 1 after a peace to resume the tribute, a new settlement.
 //
 // Lives at <mod>/script/modules/mamluk_tribute.nut.
 
-// ---- tuning ---------------------------------------------------------------------------------------
+// ---- tuning -----------------------------------------------------------------------------------------
 const PAYER = "cyprus"
 const PAYEE = "mamluks"
-const TRIBUTE = 1500     // per year, the spring instalment of the 1426 settlement
-const SPRING = 3         // turnNumber % 4: 0 summer, 1 autumn, 2 winter, 3 spring (1448 summer start)
-const MISS_LIMIT = 2     // consecutive missed spring instalments before Cairo declares war
+const TRIBUTE_PER_TURN = 375             // 1500/yr at 4 turns/yr, the 1426 settlement
+const TRIBUTE_TURNS = 9999               // effectively permanent, re-armed on every load anyway
 const ACTIVE_COUNTER = "cyprus_tribute_active"   // 0 = repudiated; any other value = the tribute stands
-const MISSED_COUNTER = "cyprus_tribute_missed"
-const AT_WAR = 600       // diplomacy state for war (as peters pence / border_raids)
+const AT_WAR = 600                       // diplomacy state for war (cell-based stance read)
 const LOG = true
 
-// ---- helpers ---------------------------------------------------------------------------------------
+// ---- helpers -----------------------------------------------------------------------------------------
 local function say(line) {
     if (LOG)
         println("mamluk tribute: " + line)
@@ -64,6 +63,26 @@ local function atWar(c, a, b) {
     return d != null && d.state >= AT_WAR
 }
 
+// write the cell: what the Sultan receives from the king each turn
+local function setCell(c, perTurn) {
+    local mamluks = byName(PAYEE)
+    local cyprus = byName(PAYER)
+    if (mamluks == null || cyprus == null) return false
+    local d = null
+    try { d = c.diplomacyWith(mamluks.id, cyprus.id) } catch (_e) {}
+    if (d == null) return false
+    try {
+        d.tributePerTurn = perTurn
+        if (perTurn > 0)
+            d.tributeTurnsLeft = TRIBUTE_TURNS
+        return true
+    }
+    catch (_e) {
+        say("tribute write refused - " + _e)
+        return false
+    }
+}
+
 // ---- the sword behind the settlement ----------------------------------------------------------------
 // setStance(war) is the full engine declaration (message, ally break, client cascade, AI
 // reaction), the same call vassal_wars.nut uses; its re-entrancy note does not bite here because
@@ -77,15 +96,33 @@ local function cairoDeclares(c, mamluks, cyprus, reason) {
     say("Cairo declares war on " + cyprus.name + " (" + reason + ")" + (ok ? "" : " - REFUSED by the engine"))
 }
 
+// ---- the sync ----------------------------------------------------------------------------------------
+// Resolves the tribute to its current state and writes the cell (idempotent).
+local function sync(c, announce) {
+    local mamluks = byName(PAYEE)
+    local cyprus = byName(PAYER)
+    if (mamluks == null || cyprus == null || mamluks.settlementCount <= 0 || cyprus.settlementCount <= 0)
+        return                                   // no payer, or no Sultan to pay
+    if (counter(ACTIVE_COUNTER, 1) == 0) {
+        setCell(c, 0)
+        if (announce) say("cut by console counter - the cell zeroed")
+        return
+    }
+    if (atWar(c, cyprus, mamluks)) {
+        setCell(c, 0)
+        if (announce) say("suspended - the kingdom and the Sultan are at war")
+        return
+    }
+    setCell(c, TRIBUTE_PER_TURN)
+    if (announce) say("armed - the Sultan receives " + TRIBUTE_PER_TURN + "/turn from the kingdom")
+}
+
 // ---- the turn hook ----------------------------------------------------------------------------------
 ::events.on("FactionTurnStart", function(e) {
     try {
         local cyprus = e.faction
         if (cyprus == null || cyprus.name != PAYER)
             return
-        local mamluks = byName(PAYEE)
-        if (mamluks == null || mamluks.settlementCount <= 0 || cyprus.settlementCount <= 0)
-            return                                   // no payer, or no Sultan to pay
         local c = ::game.campaign()
         if (c == null)
             return
@@ -93,35 +130,39 @@ local function cairoDeclares(c, mamluks, cyprus, reason) {
             // repudiation: Cyprus cut the tribute; the price is the war. The counter is the
             // message, not the state - it re-arms at once, so a peace can restore the tribute.
             ::game.setEventCounter(ACTIVE_COUNTER, 1)
-            cairoDeclares(c, mamluks, cyprus, "the tribute repudiated")
+            local mamluks = byName(PAYEE)
+            if (mamluks != null && mamluks.settlementCount > 0 && cyprus.settlementCount > 0)
+                cairoDeclares(c, mamluks, cyprus, "the tribute repudiated")
             return
         }
-        if (atWar(c, cyprus, mamluks))
-            return                                   // wars pause the tribute, peace resumes it
-        if ((c.turnNumber % 4) != SPRING)
-            return
-        if (cyprus.money >= TRIBUTE) {
-            cyprus.money = cyprus.money - TRIBUTE
-            mamluks.money = mamluks.money + TRIBUTE
-            if (counter(MISSED_COUNTER, 0) > 0)
-                ::game.setEventCounter(MISSED_COUNTER, 0)
-            say("the spring instalment " + TRIBUTE + " paid (Cyprus " + cyprus.money
-                + ", Cairo " + mamluks.money + ")")
-        }
-        else {
-            local missed = counter(MISSED_COUNTER, 0) + 1
-            ::game.setEventCounter(MISSED_COUNTER, missed)
-            say("Cyprus cannot pay the spring instalment - missed " + missed + " of " + MISS_LIMIT
-                + " (treasury " + cyprus.money + ")")
-            if (missed >= MISS_LIMIT) {
-                ::game.setEventCounter(MISSED_COUNTER, 0)
-                cairoDeclares(c, mamluks, cyprus, "the tribute in default")
-            }
-        }
+        // per-turn sync: a peace signed mid-session restores the flow at once
+        sync(c, false)
     }
     catch (err) {
         println("mamluk tribute: FAILED - " + err)
     }
 })
 
-say("ready")
+::events.on("campaignMapLoaded", function() {
+    try {
+        local c = ::game.campaign()
+        if (c == null) return
+        sync(c, true)
+    }
+    catch (err) {
+        println("mamluk tribute: FAILED (campaignMapLoaded) - " + err)
+    }
+})
+
+::events.on("GameReloaded", function(_e) {
+    try {
+        local c = ::game.campaign()
+        if (c == null) return
+        sync(c, false)
+    }
+    catch (err) {
+        println("mamluk tribute: FAILED (GameReloaded) - " + err)
+    }
+})
+
+say("ready (a real engine tribute, " + TRIBUTE_PER_TURN + "/turn to Cairo, " + (TRIBUTE_PER_TURN * 4) + "/yr)")

@@ -303,7 +303,7 @@ local COMPANIES = {
                  Pecs_Region = 1, Sopron_Region = 1, Bacs_Region = 1, Veszprem_Region = 1,
                  Lucenec_Region = 1, Munkacs_Region = 1, Huszt_Region = 1, Ujlak_Region = 1,
                  Nagybanya_Region = 1, Kovin_Region = 1, Beszterce_Region = 1, Kronstadt_Region = 1,
-                 Fagaras_Region = 1, Nandorfehervar_Region = 1, Gyulafehervar_Region = 1,
+                 Sibiu_Region = 1, Nandorfehervar_Region = 1, Gyulafehervar_Region = 1,
                  Brunn_Region = 1, Opava_Region = 1, Nysa_Region = 1, Ratibor_Region = 1,
                  Prague_Region = 1, Kutna_Hora_Region = 1, Hradec_Kralove_Region = 1,
                  Ceske_Budejovice_Region = 1, Plzen_Region = 1,

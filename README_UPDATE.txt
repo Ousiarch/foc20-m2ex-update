@@ -1,5 +1,9 @@
-FALL OF CONSTANTINOPLE 2.0 - UPDATE (2026-12-11)
+FALL OF CONSTANTINOPLE 2.0 - UPDATE (2026-12-13)
 Requires: Fall_of_Constantinople_2.0 m2ex (already installed)
+
+IMPORTANT: start a NEW CAMPAIGN after installing this update.
+Map, regions, buildings and start positions changed - old save games
+will not work correctly with this version.
 
 INSTALLATION:
 1. Extract the whole archive into your existing
@@ -20,11 +24,34 @@ WHAT'S NEW (summary):
   (Bejaia, Calabria expedition, Cyprus, Epirus, Poland-Lithuania,
   Ragusa, Turcoman hegemony and more); AI, building, trait, ancillary
   and advice text updates
-- New: campaign map editor launcher (Fall_of_Constantinople_2.0_mapeditor.bat,
-  requires the current M2EX.exe)
 - (10-11.12) Guild missions moved into the script framework (new missions
   module); Swiss pensions export muster; sugar estates retired into the
   EDB sugar_works chain; province ownership log; Landshut faction symbol;
   slavic interface page updates; settlement mechanics, farm and trade
   rebalance; trace logging disabled in the cfg; preferences/advice no
   longer overwritten by this update
+- (11-12.12) Naval rework: ports are trade-only, medium shipyards at
+  key centers, 9 new arsenals; mercenary system rework (mercenary camps,
+  full companies hired through band logos on the camp card, winter
+  reroll, piecemeal mercs restored region-locked, merged Italian pools,
+  Orban cannon for the AI); millet system; government Reform/Subjugate/Reassert actions,
+  fief reform and hired officials; rural estates consolidated into four
+  archetypes; Cyprus commandery passes (Corycos granted automatically,
+  marines swap, Lusignans capital-only); recruitment and agent cards
+  for all factions; new faction-select fullscreen map plus hotseat
+  support and retreat fix (eopData); victory conditions rework (nomads
+  now need 80/40 regions); new sheep resource; many new script modules
+- (13.12) Faction-select fullscreen map rework: faction flag overlays
+  for all factions, dimmed region renders for the whole map, new and
+  updated faction and region art (Sava, Savoy, Siena, Switzerland,
+  Tyrol, Wurttemberg; Berat, Durazzo, Kruje, Prizren, Skadar); region
+  and feature map edits with map.rwm regenerated; start position and
+  diplomacy tweaks (Frankopans as Hungarian clients, Moldova as Polish
+  clients, Zeta rework, Korcula/Hvar and Lezha fort moves); victory
+  conditions pass; roster, building, trait, ancillary, mercenary and
+  character data updates; interface panels refreshed; script updates
+  (government reform, historical heroes, mercenary camps and bands,
+  regime choice, settlement names); previously missing text exports
+  now included (ancillaries, historic events)
+- Fixed: the mod's Lazarus font files and HD interface font config are
+  now included (previously missing from the update package)

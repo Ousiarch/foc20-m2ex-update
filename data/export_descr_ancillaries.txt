@@ -28,6 +28,7 @@ Ancillary reisulkuttab
 
     Effect Law  2
     Effect Authority  1
+    Effect Management 1 ;2026-12-12 management economy
     Effect TaxCollection  5
 
 ;------------------------------------------
@@ -531,6 +532,7 @@ Ancillary venice_grand_chancellor
     Effect Law  3
     Effect PersonalSecurity  2
     Effect Authority  1
+    Effect Management 2 ;2026-12-12 management economy
 
 ;------------------------------------------
 Ancillary captain_of_the_masnades
@@ -2093,6 +2095,7 @@ Ancillary scribe_ancillary
     EffectsDescription scribe_ancillary_effects_desc
 
     Effect Authority  1
+    Effect Management 1 ;2026-12-12 management economy
     Effect Trading  10
 
 ;------------------------------------------
@@ -4718,6 +4721,20 @@ Ancillary House_Serbia_3_Crnojevic
     Image House_Serbia_3_Crnojevic.tga
     Description House_Serbia_3_Crnojevic_desc
     EffectsDescription House_Serbia_3_Crnojevic_effects_desc
+
+    Effect Authority -1
+    Effect Command 1
+    Effect Loyalty -2
+    Effect Charm 1
+    Effect Level 3
+
+;2026-12-13 zeta clone of the serbia House_Serbia_3_Crnojevic ancillary
+Ancillary House_Zeta_Crnojevic
+    Type serbia_noble
+    Transferable  0
+    Image House_Zeta_Crnojevic.tga
+    Description House_Zeta_Crnojevic_desc
+    EffectsDescription House_Zeta_Crnojevic_effects_desc
 
     Effect Authority -1
     Effect Command 1
@@ -15039,6 +15056,14 @@ Trigger House_Serbia_3_Crnojevic_ComesOfAge
     AcquireAncillary House_Serbia_3_Crnojevic chance  100
 
 ;------------------------------------------
+Trigger House_Zeta_Crnojevic_ComesOfAge
+    WhenToTest CharacterComesOfAge
+    Condition FatherTrait House_Zeta_Crnojevic_t = 1
+
+    Affects House_Zeta_Crnojevic_t  1  Chance  100
+    AcquireAncillary House_Zeta_Crnojevic chance  100
+
+;------------------------------------------
 Trigger House_Serbia_4_Jaksic_ComesOfAge
     WhenToTest CharacterComesOfAge
     Condition FatherTrait House_Serbia_4_Jaksic_t = 1
@@ -18894,7 +18919,7 @@ Trigger Become_ban_of_soli
 ;------------------------------------------
 Trigger Become_duke_of_fagaras
     WhenToTest CharacterTurnEndInSettlement
-    Condition SettlementName Fagaras
+    Condition SettlementName Sibiu
           and IsGeneral
           and not IsFactionLeader
           and not FactionReligion islam

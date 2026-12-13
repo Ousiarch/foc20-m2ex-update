@@ -1,5 +1,14 @@
 // War obligations: vassals, suzerains and close allies (2026-12-05 rewrite).
 //
+// 2026-12-12 RETIRED, systemic parts (Paul): the vassal and client system supersedes the
+// obligation enforcement - ENABLED below is the switch. With it false the module stays loaded
+// (compiled, dormant): no war is joined for a suzerain, a vassal or a close ally, and the
+// catch-up sweep stands down. The shadow-bond API (::vassalShadowAdd / ::vassalShadowRemove and
+// the SHADOW_VASSALS table) is KEPT because ragusa_fate.nut calls it - the bonds are still
+// recorded, but nothing enforces them into wars any more. The scripted tributes are NOT part
+// of this module and are untouched (campaign_tributes.nut writes the real engine tribute cells;
+// mamluk/moldova/gattilusi/peters pence are their own modules).
+//
 // The engine already does part of this itself. Every war declaration runs
 // DIPLOMACY_MANAGER::factions_at_war -> cascade_clients_into_war (faction_diplomacy.cpp): the
 // protectorates of BOTH belligerents are put at war with the other side, unconditionally and
@@ -58,17 +67,48 @@ const VASSAL_MIN = -0.2             // vassal's regard for its suzerain needed t
 const MAX_JOINS_PER_CHAIN = 24      // runaway brake for one declaration's chain of obligations
 const INCLUDE_PLAYER = false        // false: never force a human-controlled faction into a war
 const LOG = true                    // one mod-log line per declaration / refusal on standing
+const ENABLED = false               // 2026-12-12 Paul: retired - the vassal/client system supersedes it
 
 // ---- engine shorthands --------------------------------------------------------------------------
 local R = ::Enum.DiplomaticRelation
 
-// Vassalage the engine's one-slot protectorate cannot hold. The double vassalage of the Danube:
-// Wallachia owed tribute to both the Hungarian crown and the Porte. Give one of the two a real
-// engine protectorate in descr_strat if you want its mechanics (tribute, fog share, UI); the
-// other lives here. Either way both lords bind the same, and a shadow bond can never trigger
-// the engine's war cascade.
+// Vassalage the engine's one-slot protectorate cannot hold. 2026-12-11: Wallachia's Porte bond
+// is now a real engine client_of in descr_strat, and the Hungarian bond a plain alliance
+// (wallachia allied_to hungary, standings 0.6 both ways >= ALLY_MIN, ALLY_DEFENSIVE_ONLY), so
+// the Danube double vassalage no longer lives here. The shadow machinery stays for any future
+// bond the one-slot rule cannot hold.
 local SHADOW_VASSALS = {
-    wallachia = ["ottoman", "hungary"]
+}
+
+// 2026-12-11: runtime-mutable shadow bonds. ragusa_fate.nut uses these to hold Ragusa as a
+// Hungarian shadow vassal without burning its one engine client slot, then drop the bond when
+// the Porte takes Bosnia. Runtime bonds are NOT saved with the campaign: the owning module
+// must re-apply them on every campaignMapLoaded (ragusa_fate does). shadowBound/protectorsOf
+// read SHADOW_VASSALS at call time, so entries added here work mid-campaign.
+::vassalShadowAdd <- function(vassal, lord) {
+    if (!(vassal in SHADOW_VASSALS))
+        SHADOW_VASSALS[vassal] <- []
+    foreach (existing in SHADOW_VASSALS[vassal])
+        if (existing == lord)
+            return
+    SHADOW_VASSALS[vassal].append(lord)
+    println("vassal_wars: shadow bond added at runtime - " + vassal + " follows " + lord)
+}
+
+::vassalShadowRemove <- function(vassal, lord) {
+    if (!(vassal in SHADOW_VASSALS))
+        return
+    local kept = []
+    foreach (existing in SHADOW_VASSALS[vassal])
+        if (existing != lord)
+            kept.append(existing)
+    // 2026-12-12 was `delete SHADOW_VASSALS[vassal]`: the Quirrel VM forbids the delete operator
+    // (compile error 96:8 on every campaign start); $rawdelete is the codebase idiom (bank_loans.nut)
+    if (kept.len() == 0)
+        SHADOW_VASSALS.$rawdelete(vassal)
+    else
+        SHADOW_VASSALS[vassal] = kept
+    println("vassal_wars: shadow bond removed at runtime - " + vassal + " no longer follows " + lord)
 }
 
 local function isAlive(f) {
@@ -239,6 +279,8 @@ local function drain() {
 }
 
 ::events.on("FactionWarDeclared", function(e) {
+    if (!ENABLED)
+        return
     try {
         local a = e.faction
         local b = e.targetFaction
@@ -280,7 +322,7 @@ local function sweep(c, vassal) {
 }
 
 ::events.on("FactionTurnStart", function(e) {
-    if (draining)
+    if (!ENABLED || draining)
         return
     try {
         draining = true                                 // our declarations queue instead of recursing
@@ -301,5 +343,7 @@ local function sweep(c, vassal) {
 local shadowCount = 0
 foreach (_v, lords in SHADOW_VASSALS)
     shadowCount += lords.len()
-println("vassal_wars: ready (suzerain >= " + SUZERAIN_MIN + ", ally >= " + ALLY_MIN
-        + " both ways, vassal catch-up >= " + VASSAL_MIN + ", shadow bonds: " + shadowCount + ")")
+println(ENABLED
+    ? "vassal_wars: ready (suzerain >= " + SUZERAIN_MIN + ", ally >= " + ALLY_MIN
+      + " both ways, vassal catch-up >= " + VASSAL_MIN + ", shadow bonds: " + shadowCount + ")"
+    : "vassal_wars: retired (2026-12-12, the vassal/client system supersedes it) - loaded dormant, shadow API kept for ragusa_fate")

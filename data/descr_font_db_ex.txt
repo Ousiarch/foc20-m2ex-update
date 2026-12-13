@@ -1,0 +1,45 @@
+;; descr_font_db_ex.txt - the fonts of the HD interface. Shared by Medieval II and Rome.
+;;
+;; While this file exists the HD interface reads only it; descr_font_db.txt stays the classic
+;; interface's. A mod that wants its own HD fonts ships its own copy of this file. A mod without one
+;; uses this one, so its HD text works even when its descr_font_db.txt lists bitmap fonts (.cuf),
+;; which the HD interface cannot draw.
+;;
+;; Format: one entry per line; ';' starts a comment; "double quotes" around a value with spaces.
+;;   atlas         <pages> <size>                       glyph atlas (default 2 1024)
+;;   inscriptions  <w> <h> <refHRes> [reserve]          whole-string cache; 0 0 0 disables it
+;;   face          <id> <file> [noautohint] [optional]  a TrueType/OpenType font, relative to data/
+;;   fallback      <id> <file> <first-last>... [htscale=<x>] [sysfont=<file>]... [noautohint] [optional] [lazy]
+;;                 an extra font for those characters (UTF-16, e.g. 0x0400-0x04FF);
+;;                 <system>/x.ttf names a file in the Windows fonts folder
+;;   features      <id> <tag>...                        OpenType features, e.g. kern liga
+;;   font          <name> <id> <N>px | <N>% [even]      a named font: its default height in pixels, or in
+;;                                                      % of the screen height
+;;   alias         <name> <target>                      another name for a font
+;;
+;; Scripts look fonts up by name (Fonts.verdana_sml); the order of the font lines sets their ids.
+;; The names are those of descr_font_db.txt. Only font files both games ship are used, so in
+;; Medieval II 'verdana' is Verdana here, not the classic interface's Kingthings Petrock Light.
+
+face		times		fonts/times.ttf
+features	times		kern
+face		verdana		fonts/verdana.ttf
+features	verdana		kern
+face		petrock		fonts/kingthings_petrock.ttf
+features	petrock		kern
+; 2026-12-12 Tsardoms: Lazarus for the mod's own HD panels (the classic UI already uses it)
+face		lazarus		fonts/Lazarus-Regular.ttf
+features	lazarus		kern
+
+font		verdana_sml	verdana		10px
+font		verdana_med	verdana		14px
+font		verdana		verdana		18px
+font		tnr_sml		times		12px
+font		tnr_med		times		16px
+font		tnr			times		20px
+font		kpl_60		petrock		60px
+
+; 2026-12-12 Tsardoms: appended so the stock font ids above do not move
+font		lazarus_sml	lazarus		13px
+font		lazarus_med	lazarus		16px
+font		lazarus		lazarus		20px

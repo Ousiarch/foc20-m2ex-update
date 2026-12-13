@@ -1110,6 +1110,7 @@ Trait GoodAdministrator
 
         Effect Trading  3
         Effect Law  1
+        Effect Management 1 ;2026-12-12 management economy: governance traits feed the Management attribute
 
     Level Skilled_Bureaucrat
         Description Skilled_Bureaucrat_desc
@@ -1118,6 +1119,7 @@ Trait GoodAdministrator
 
         Effect Trading  5
         Effect Law  2
+        Effect Management 2 ;2026-12-12 management economy
 
     Level Superb_Administrator
         Description Superb_Administrator_desc
@@ -1126,6 +1128,7 @@ Trait GoodAdministrator
 
         Effect Trading  10
         Effect Law  3
+        Effect Management 3 ;2026-12-12 management economy
 
 
 
@@ -4089,6 +4092,7 @@ Trait GoodTaxman
         Threshold  2
 
         Effect TaxCollection  10
+        Effect Management 1 ;2026-12-12 management economy
 
     Level Thorough_Taxman
         Description Thorough_Taxman_desc
@@ -4097,6 +4101,7 @@ Trait GoodTaxman
 
         Effect TaxCollection  20
         Effect Unrest  1
+        Effect Management 1 ;2026-12-12 management economy
 
     Level Cruelly_Exacting_Taxman
         Description Cruelly_Exacting_Taxman_desc
@@ -4105,6 +4110,7 @@ Trait GoodTaxman
 
         Effect TaxCollection  30
         Effect Unrest  2
+        Effect Management 2 ;2026-12-12 management economy
 
 
 
@@ -10639,19 +10645,11 @@ Trait HatesPapalStates
 ;====================== UNIQUE CHARACTERS ======================
 ;===============================================================
 ;------------------------------------------
-Trait FutureHeir
-    Characters family
-    Hidden
-
-    Level Future_Heir
-        Description Future_Heir_desc
-        EffectsDescription Future_Heir_effects_desc
-        Threshold  1
-
-        Effect Authority  20
-        Effect Loyalty  20
-        Effect BribeResistance  100
-
+;------------------------------------------
+;2026-12-12 FutureHeir REMOVED: it existed to trick the old M2TW heir-selection system
+;(+20 Authority/+20 Loyalty/+100 BribeResistance), but the +20 Authority inflated every
+;faction_leader_attribute Authority gate in the game the moment a scripted heir inherited.
+;Trait definition and all script grants deleted the same day.
 ;------------------------------------------
 Trait Stefan_the_Great
     Characters family
@@ -12515,16 +12513,19 @@ Trait Wantschool
    Description Graduate_desc
    EffectsDescription Graduate_effects_desc
    Threshold 2
+   Effect Management 3 ;2026-12-12 management economy: education pays off in competence
 
  Level Senior
    Description Senior_desc
    EffectsDescription Senior_effects_desc
    Threshold 8
+   Effect Management 2 ;2026-12-12 management economy
 
  Level Junior
    Description Junior_desc
    EffectsDescription Junior_effects_desc
    Threshold 14
+   Effect Management 1 ;2026-12-12 management economy
 
  Level Sophomore
    Description Sophomore_desc
@@ -12642,6 +12643,7 @@ Trait Western_Edu
    Effect Mining 5
    Effect Construction 5
    Effect Loyalty -1
+   Effect Management 1 ;2026-12-12 management economy
 
  Level Advanced_Western_Ed
    Description Advanced_Western_Ed_desc
@@ -12657,6 +12659,7 @@ Trait Western_Edu
    Effect Law 2
    Effect BattleSurgery 5
    Effect Piety 2
+   Effect Management 2 ;2026-12-12 management economy
 
 ;------------------------------------------
 Trait Eastern_Edu
@@ -12684,6 +12687,7 @@ Trait Eastern_Edu
    Effect Mining 5
    Effect Construction 5
    Effect Trading 1
+   Effect Management 1 ;2026-12-12 management economy
 
  Level Advanced_Eastern_Ed
    Description Advanced_Eastern_Ed_desc
@@ -12699,6 +12703,7 @@ Trait Eastern_Edu
    Effect Trading 5
    Effect Loyalty -1
    Effect Law 2
+   Effect Management 2 ;2026-12-12 management economy
 
 ;------------------------------------------
 Trait Greek_Edu
@@ -12725,6 +12730,7 @@ Trait Greek_Edu
    Effect TaxCollection 5
    Effect Mining 5
    Effect Construction 5
+   Effect Management 1 ;2026-12-12 management economy
 
  Level Advanced_Greek_Ed
    Description Advanced_Greek_Ed_desc
@@ -12739,6 +12745,7 @@ Trait Greek_Edu
    Effect Construction 10
    Effect BattleSurgery 5
    Effect Piety 1
+   Effect Management 2 ;2026-12-12 management economy
 
 ;------------------------------------------
 
@@ -14648,6 +14655,7 @@ Trait Venice_Factionleader
    Effect PersonalSecurity 3
    Effect Trading 3
    Effect Level 2
+   Effect Management 2 ;2026-12-12 management economy
 
 ;------------------------------------------
 Trait Venice_Factionheir
@@ -14663,6 +14671,7 @@ Trait Venice_Factionheir
    Effect TroopMorale 1
    Effect PersonalSecurity 2
    Effect Level 1
+   Effect Management 1 ;2026-12-12 management economy
 
 ;------------------------------------------
 Trait Venice_Public_Office
@@ -14677,6 +14686,7 @@ Trait Venice_Public_Office
 	Effect Loyalty 2
 	Effect Authority 1
 	Effect Law 1
+	Effect Management 1 ;2026-12-12 management economy
 
 	Level PublicOffice
 	Description PublicOffice_desc
@@ -14687,6 +14697,7 @@ Trait Venice_Public_Office
 	Effect Loyalty 2
 	Effect Authority 1
 	Effect Law 1
+	Effect Management 1 ;2026-12-12 management economy
 
 ;-------------------------------------------
 Trait Venice_Consiglio_Member
@@ -14701,6 +14712,7 @@ Trait Venice_Consiglio_Member
 	Effect Loyalty 3
 	Effect Authority 2
 	Effect PersonalSecurity 1
+	Effect Management 1 ;2026-12-12 management economy
 
 	Level Consiglio_Member
 	Description Consiglio_Member_desc
@@ -14711,6 +14723,7 @@ Trait Venice_Consiglio_Member
 	Effect Loyalty 3
 	Effect Authority 2
 	Effect PersonalSecurity 1
+	Effect Management 1 ;2026-12-12 management economy
 
 	Level Consiglio_Member
 	Description Consiglio_Member_desc
@@ -14721,6 +14734,7 @@ Trait Venice_Consiglio_Member
 	Effect Loyalty 3
 	Effect Authority 2
 	Effect PersonalSecurity 1
+	Effect Management 1 ;2026-12-12 management economy
 
 ;-------------------------------------------
 Trait Venice_Podesta
@@ -14739,6 +14753,7 @@ Trait Venice_Podesta
 	Effect Trading 3
 	Effect TaxCollection 5
 	Effect LocalPopularity 3
+	Effect Management 1 ;2026-12-12 management economy
 
 	Level Venice_Podesta
 	Description Venice_Podesta_desc
@@ -14753,6 +14768,7 @@ Trait Venice_Podesta
 	Effect Trading 6
 	Effect TaxCollection 5
 	Effect LocalPopularity 6
+	Effect Management 1 ;2026-12-12 management economy
 
 ;------------------------------------------
 Trait Venice_Public_Person
@@ -14765,6 +14781,7 @@ Trait Venice_Public_Person
 
 	Effect Authority 1
 	Effect LocalPopularity 2
+	Effect Management 1 ;2026-12-12 management economy
 
 
 	Level Public_Person
@@ -14864,6 +14881,7 @@ Trait Genoa_Factionleader
    Effect PersonalSecurity 3
    Effect Trading 3
    Effect Level 2
+   Effect Management 2 ;2026-12-12 management economy
 
 ;------------------------------------------
 Trait Genoa_Factionheir
@@ -14879,6 +14897,7 @@ Trait Genoa_Factionheir
    Effect TroopMorale 1
    Effect PersonalSecurity 2
    Effect Level 1
+   Effect Management 1 ;2026-12-12 management economy
 
 ;------------------------------------------
 Trait Genoa_Consul
@@ -14897,6 +14916,7 @@ Trait Genoa_Consul
 	Effect Trading 3
 	Effect TaxCollection 5
 	Effect LocalPopularity 1
+	Effect Management 1 ;2026-12-12 management economy
 
 	Level Genoa_Consul
 	Description Genoa_Consul_desc
@@ -14910,6 +14930,7 @@ Trait Genoa_Consul
 	Effect Trading 3
 	Effect TaxCollection 5
 	Effect LocalPopularity 2
+	Effect Management 1 ;2026-12-12 management economy
 
 	Level Genoa_Consul
 	Description Genoa_Consul_desc
@@ -14923,6 +14944,7 @@ Trait Genoa_Consul
 	Effect Trading 3
 	Effect TaxCollection 5
 	Effect LocalPopularity 3
+	Effect Management 1 ;2026-12-12 management economy
 
 	Level Genoa_Consul
 	Description Genoa_Consul_desc
@@ -14937,6 +14959,7 @@ Trait Genoa_Consul
 	Effect Trading 3
 	Effect TaxCollection 5
 	Effect LocalPopularity 4
+	Effect Management 1 ;2026-12-12 management economy
 
 ;------------------------------------------
 Trait Genoa_Public_Office
@@ -14951,6 +14974,7 @@ Trait Genoa_Public_Office
 	Effect Loyalty 2
 	Effect Authority 1
 	Effect Law 1
+	Effect Management 1 ;2026-12-12 management economy
 
 	Level PublicOffice
 	Description PublicOffice_desc
@@ -14961,6 +14985,7 @@ Trait Genoa_Public_Office
 	Effect Loyalty 2
 	Effect Authority 1
 	Effect Law 1
+	Effect Management 1 ;2026-12-12 management economy
 
 ;-------------------------------------------
 Trait Genoa_Public_Person
@@ -14973,6 +14998,7 @@ Trait Genoa_Public_Person
 
 	Effect Authority 1
 	Effect LocalPopularity 2
+	Effect Management 1 ;2026-12-12 management economy
 
 
 	Level Public_Person
@@ -16442,6 +16468,19 @@ Trait House_Serbia_3_Crnojevic_t
     Hidden
 
     Level House_Serbia_3_Crnojevic_lv
+        Description hidden_desc
+        EffectsDescription hidden_desc
+        Threshold  1
+
+	Effect Level  3
+	Effect Assassination  3 ;serve as trigger
+
+;2026-12-13 zeta clone of the serbia House_Serbia_3_Crnojevic trait
+Trait House_Zeta_Crnojevic_t
+    Characters family, princess, priest, diplomat, admiral
+    Hidden
+
+    Level House_Zeta_Crnojevic_lv
         Description hidden_desc
         EffectsDescription hidden_desc
         Threshold  1
@@ -21963,6 +22002,16 @@ Trait Biography_Stefan_Crnojevic
         EffectsDescription Biography_Stefan_Crnojevic_effects_desc
         Threshold  1
 
+;2026-12-13 zeta: biography trait for the script-spawned Ivan Crnojevic (spawn entry in historical_heroes.nut)
+Trait Biography_Ivan_Crnojevic
+    Characters family
+    ;Hidden
+
+    Level Biography_Ivan_Crnojevic
+        Description Biography_Ivan_Crnojevic_desc
+        EffectsDescription Biography_Ivan_Crnojevic_effects_desc
+        Threshold  1
+
 ;------------------------------------------
 Trait Biography_Jaksa_Jaksic
     Characters family
@@ -26866,9 +26915,38 @@ Trait GovCorrupt
 
         Effect TaxCollection -3
         Effect Loyalty -1
+	Effect Management -1 ;2026-12-12 management economy
 
 
 ;===============================================================
+;------------------------------------------
+; 2026-12-11 steppe/roadless movement offset (Paul): roads removed from
+; Wallachia, Moldavia and the steppe; nomad factions get +50% campaign movement.
+; MovementPoints: each point = +5% campaign movement (character.cpp additional_movement_points).
+Trait Steppe_Rider
+    Characters family, princess, priest, diplomat, admiral
+
+    Level Steppe_Rider
+        Description Steppe_Rider_desc
+        EffectsDescription Steppe_Rider_effects_desc
+        Threshold  1
+
+        Effect MovementPoints  10
+
+;------------------------------------------
+;2026-12-12 commandery: the brother trait - commandery.nut gives it to the spawned commanders;
+; its bearers wear the Order captain strat model (rhd_captain, set by the script watch).
+Trait Brother_of_the_Hospital
+    Characters family
+    ;Hidden
+
+    Level Brother_of_the_Hospital
+        Description Brother_of_the_Hospital_desc
+        EffectsDescription Brother_of_the_Hospital_effects_desc
+        Threshold  1
+
+        Effect Chivalry  1
+        Effect Piety  1
 ;================== TRIGGER DATA STARTS HERE ===================
 ;===============================================================
 ;------------------------------------------------------------------------------------
@@ -27083,7 +27161,7 @@ Trigger Eberhard_I_ComesOfAge
         and I_TurnNumber = 44
 
   Affects Biography_Eberhard_von_Wurttemberg  1  Chance  100
-  Affects FutureHeir  1  Chance  100
+;2026-12-12 FutureHeir removed: ;  Affects FutureHeir  1  Chance  100
 
 ;------------------------------------------
 Trigger Eberhard_II_ComesOfAge
@@ -47137,13 +47215,7 @@ Trigger becomesheir
     Affects Factionheir  1  Chance  100
 
 ;------------------------------------------
-Trigger becomesheir_spawned_heir
-    WhenToTest BecomesFactionHeir
-    Condition Trait FutureHeir = 1
-
-    Affects FutureHeir  -1  Chance  100
-
-;------------------------------------------
+;2026-12-12 FutureHeir removed: becomesheir_spawned_heir trigger deleted along with the trait
 Trigger loyalty_check_bad_odds_penalty
     WhenToTest PostBattle
     Condition IsGeneral
@@ -57064,4 +57136,167 @@ Trigger gov_corrupt_recall
           and DistanceCapital < 2
 
     Affects GovCorrupt  -10  Chance  100
+
+
+;------------------------------------------
+; 2026-12-11 steppe/roadless movement offset (Paul)
+Trigger Steppe_Rider_horde
+    WhenToTest CharacterTurnStart
+
+    Condition FactionType horde
+
+    Affects Steppe_Rider 1  Chance  100
+
+;------------------------------------------
+; 2026-12-11 steppe/roadless movement offset (Paul)
+Trigger Steppe_Rider_tatars
+    WhenToTest CharacterTurnStart
+
+    Condition FactionType tatars
+
+    Affects Steppe_Rider 1  Chance  100
+
+;------------------------------------------
+; 2026-12-11 steppe/roadless movement offset (Paul)
+Trigger Steppe_Rider_touggourt
+    WhenToTest CharacterTurnStart
+
+    Condition FactionType touggourt
+
+    Affects Steppe_Rider 1  Chance  100
+
+;------------------------------------------
+; 2026-12-11 steppe/roadless movement offset (Paul)
+Trigger Steppe_Rider_dabbab
+    WhenToTest CharacterTurnStart
+
+    Condition FactionType dabbab
+
+    Affects Steppe_Rider 1  Chance  100
+
+;------------------------------------------
+; 2026-12-11 steppe/roadless movement offset (Paul)
+Trigger Steppe_Rider_al_fadl
+    WhenToTest CharacterTurnStart
+
+    Condition FactionType al_fadl
+
+    Affects Steppe_Rider 1  Chance  100
+
+;------------------------------------------
+; 2026-12-11 steppe/roadless movement offset (Paul)
+Trigger Steppe_Rider_awlad_sulaym
+    WhenToTest CharacterTurnStart
+
+    Condition FactionType awlad_sulaym
+
+    Affects Steppe_Rider 1  Chance  100
+
+;------------------------------------------
+; 2026-12-11 steppe/roadless movement offset (Paul)
+Trigger Steppe_Rider_dhawwawuda
+    WhenToTest CharacterTurnStart
+
+    Condition FactionType dhawwawuda
+
+    Affects Steppe_Rider 1  Chance  100
+
+;------------------------------------------
+; 2026-12-11 steppe/roadless movement offset (Paul)
+Trigger Steppe_Rider_hawwara
+    WhenToTest CharacterTurnStart
+
+    Condition FactionType hawwara
+
+    Affects Steppe_Rider 1  Chance  100
+
+;------------------------------------------
+; 2026-12-11 steppe/roadless movement offset (Paul)
+Trigger Steppe_Rider_al_mughamis
+    WhenToTest CharacterTurnStart
+
+    Condition FactionType al_mughamis
+
+    Affects Steppe_Rider 1  Chance  100
+
+;------------------------------------------
+; 2026-12-11 steppe/roadless movement offset (Paul)
+Trigger Steppe_Rider_banu_uqba
+    WhenToTest CharacterTurnStart
+
+    Condition FactionType banu_uqba
+
+    Affects Steppe_Rider 1  Chance  100
+
+;------------------------------------------
+; 2026-12-11 steppe/roadless movement offset (Paul)
+Trigger Steppe_Rider_karaman
+    WhenToTest CharacterTurnStart
+
+    Condition FactionType karaman
+
+    Affects Steppe_Rider 1  Chance  100
+
+;------------------------------------------
+; 2026-12-11 steppe/roadless movement offset (Paul)
+Trigger Steppe_Rider_aydin
+    WhenToTest CharacterTurnStart
+
+    Condition FactionType aydin
+
+    Affects Steppe_Rider 1  Chance  100
+
+;------------------------------------------
+; 2026-12-11 steppe/roadless movement offset (Paul)
+Trigger Steppe_Rider_alaiye
+    WhenToTest CharacterTurnStart
+
+    Condition FactionType alaiye
+
+    Affects Steppe_Rider 1  Chance  100
+
+;------------------------------------------
+; 2026-12-11 steppe/roadless movement offset (Paul)
+Trigger Steppe_Rider_ramadanids
+    WhenToTest CharacterTurnStart
+
+    Condition FactionType ramadanids
+
+    Affects Steppe_Rider 1  Chance  100
+
+;------------------------------------------
+; 2026-12-11 steppe/roadless movement offset (Paul)
+Trigger Steppe_Rider_dulkadirs
+    WhenToTest CharacterTurnStart
+
+    Condition FactionType dulkadirs
+
+    Affects Steppe_Rider 1  Chance  100
+
+;------------------------------------------
+; 2026-12-11 steppe/roadless movement offset (Paul)
+Trigger Steppe_Rider_qara_qoyunlu
+    WhenToTest CharacterTurnStart
+
+    Condition FactionType qara_qoyunlu
+
+    Affects Steppe_Rider 1  Chance  100
+
+;------------------------------------------
+; 2026-12-11 steppe/roadless movement offset (Paul)
+Trigger Steppe_Rider_aq_qoyunlu
+    WhenToTest CharacterTurnStart
+
+    Condition FactionType aq_qoyunlu
+
+    Affects Steppe_Rider 1  Chance  100
+
+;------------------------------------------
+; 2026-12-11 steppe/roadless movement offset (Paul)
+Trigger Steppe_Rider_bitlis
+    WhenToTest CharacterTurnStart
+
+    Condition FactionType bitlis
+
+    Affects Steppe_Rider 1  Chance  100
 

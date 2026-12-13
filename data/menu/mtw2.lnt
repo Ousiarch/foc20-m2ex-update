@@ -847,6 +847,26 @@
   </region>
 </texture>
 
+<texture>_M2_FS_PANELS.tga
+  <path>textures</path>
+  <region>_M2_FS_PANELS
+    <left>0</left>
+    <top>0</top>
+    <right>1024</right>
+    <bottom>768</bottom>
+  </region>
+</texture>
+
+<texture>_M2_FS_HS_PANELS.tga
+  <path>textures</path>
+  <region>_M2_FS_HS_PANELS
+    <left>0</left>
+    <top>0</top>
+    <right>1024</right>
+    <bottom>768</bottom>
+  </region>
+</texture>
+
 <texture>_M2_HS_Grand_Campaign_PANELS.tga
   <path>textures</path>
   <region>_M2_HS_Grand_Campaign_PANELS
@@ -3864,6 +3884,22 @@
   </UI region>
 </UI object>
 
+<UI object>_M2_FS_PANELS
+  <type>art</type>
+  <UI region>art
+    <page>_M2_FS_PANELS.tga</page>
+    <region>_M2_FS_PANELS</region>
+  </UI region>
+</UI object>
+
+<UI object>_M2_FS_HS_PANELS
+  <type>art</type>
+  <UI region>art
+    <page>_M2_FS_HS_PANELS.tga</page>
+    <region>_M2_FS_HS_PANELS</region>
+  </UI region>
+</UI object>
+
 <UI object>_M2_HS_Grand_Campaign_PANELS
   <type>art</type>
   <UI region>art
@@ -4749,10 +4785,10 @@
     <UI piece>Medieval_II
       <identifier>UIP_EMPTY_ART</identifier>
       <Parameters>
-        <x>453</x>
-        <y>10</y>
-        <width>245</width>
-        <height>85</height>
+        <x>387</x>
+        <y>42</y>
+        <width>250</width>
+        <height>88</height>
         <locked>true</locked>
       </Parameters>
       <object_data></object_data>
@@ -4769,7 +4805,7 @@
         <locked>true</locked>
       </Parameters>
       <object_data></object_data>
-      <object_id>_M2_Grand_Campaign_PANELS</object_id>
+      <object_id>_M2_FS_PANELS</object_id>
     </UI piece>
 
 
@@ -4791,8 +4827,8 @@
     <UI piece>CFP_symbol48_1
       <identifier>UIP_CAMPAIGN_FACTION_SELECT</identifier>
       <Parameters>
-        <x>0</x>
-        <y>30</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -4806,8 +4842,8 @@
     <UI piece>CFP_symbol48_2
       <identifier>UIP_CAMPAIGN_FACTION_SELECT</identifier>
       <Parameters>
-        <x>37</x>
-        <y>30</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -4821,8 +4857,8 @@
     <UI piece>CFP_symbol48_3
       <identifier>UIP_CAMPAIGN_FACTION_SELECT</identifier>
       <Parameters>
-        <x>74</x>
-        <y>30</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -4836,8 +4872,8 @@
     <UI piece>CFP_symbol48_4
       <identifier>UIP_CAMPAIGN_FACTION_SELECT</identifier>
       <Parameters>
-        <x>111</x>
-        <y>30</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -4851,8 +4887,8 @@
     <UI piece>CFP_symbol48_5
       <identifier>UIP_CAMPAIGN_FACTION_SELECT</identifier>
       <Parameters>
-        <x>148</x>
-        <y>30</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -4866,8 +4902,8 @@
     <UI piece>CFP_symbol48_6
       <identifier>UIP_CAMPAIGN_FACTION_SELECT</identifier>
       <Parameters>
-        <x>185</x>
-        <y>30</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -4881,8 +4917,8 @@
     <UI piece>CFP_symbol48_7
       <identifier>UIP_CAMPAIGN_FACTION_SELECT</identifier>
       <Parameters>
-        <x>222</x>
-        <y>30</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -4896,8 +4932,8 @@
     <UI piece>CFP_symbol48_8
       <identifier>UIP_CAMPAIGN_FACTION_SELECT</identifier>
       <Parameters>
-        <x>259</x>
-        <y>30</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -4911,8 +4947,8 @@
     <UI piece>CFP_symbol48_9
       <identifier>UIP_CAMPAIGN_FACTION_SELECT</identifier>
       <Parameters>
-        <x>296</x>
-        <y>30</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -4926,8 +4962,8 @@
     <UI piece>CFP_symbol48_10
       <identifier>UIP_CAMPAIGN_FACTION_SELECT</identifier>
       <Parameters>
-        <x>333</x>
-        <y>30</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -4941,8 +4977,8 @@
     <UI piece>CFP_symbol48_11
       <identifier>UIP_CAMPAIGN_FACTION_SELECT</identifier>
       <Parameters>
-        <x>370</x>
-        <y>30</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -4956,8 +4992,8 @@
     <UI piece>CFP_symbol48_12
       <identifier>UIP_CAMPAIGN_FACTION_SELECT</identifier>
       <Parameters>
-        <x>407</x>
-        <y>30</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -4971,8 +5007,8 @@
     <UI piece>CFP_symbol48_13
       <identifier>UIP_CAMPAIGN_FACTION_SELECT</identifier>
       <Parameters>
-        <x>18</x>
-        <y>62</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -4986,8 +5022,8 @@
     <UI piece>CFP_symbol48_14
       <identifier>UIP_CAMPAIGN_FACTION_SELECT</identifier>
       <Parameters>
-        <x>55</x>
-        <y>62</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -5001,8 +5037,8 @@
     <UI piece>CFP_symbol48_15
       <identifier>UIP_CAMPAIGN_FACTION_SELECT</identifier>
       <Parameters>
-        <x>92</x>
-        <y>62</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -5016,8 +5052,8 @@
     <UI piece>CFP_symbol48_16
       <identifier>UIP_CAMPAIGN_FACTION_SELECT</identifier>
       <Parameters>
-        <x>129</x>
-        <y>62</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -5031,8 +5067,8 @@
     <UI piece>CFP_symbol48_17
       <identifier>UIP_CAMPAIGN_FACTION_SELECT</identifier>
       <Parameters>
-        <x>166</x>
-        <y>62</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -5046,8 +5082,8 @@
     <UI piece>CFP_symbol48_18
       <identifier>UIP_CAMPAIGN_FACTION_SELECT</identifier>
       <Parameters>
-        <x>203</x>
-        <y>62</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -5061,8 +5097,8 @@
     <UI piece>CFP_symbol48_19
       <identifier>UIP_CAMPAIGN_FACTION_SELECT</identifier>
       <Parameters>
-        <x>240</x>
-        <y>62</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -5076,8 +5112,8 @@
     <UI piece>CFP_symbol48_20
       <identifier>UIP_CAMPAIGN_FACTION_SELECT</identifier>
       <Parameters>
-        <x>277</x>
-        <y>62</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -5091,8 +5127,8 @@
     <UI piece>CFP_symbol48_21
       <identifier>UIP_CAMPAIGN_FACTION_SELECT</identifier>
       <Parameters>
-        <x>314</x>
-        <y>62</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -5106,8 +5142,8 @@
     <UI piece>CFP_symbol48_22
       <identifier>UIP_CAMPAIGN_FACTION_SELECT</identifier>
       <Parameters>
-        <x>351</x>
-        <y>62</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -5121,8 +5157,8 @@
     <UI piece>CFP_symbol48_23
       <identifier>UIP_CAMPAIGN_FACTION_SELECT</identifier>
       <Parameters>
-        <x>388</x>
-        <y>62</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -5136,8 +5172,8 @@
     <UI piece>CFP_symbol48_24
       <identifier>UIP_CAMPAIGN_FACTION_SELECT</identifier>
       <Parameters>
-        <x>425</x>
-        <y>62</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -5151,8 +5187,8 @@
     <UI piece>CFP_symbol48_25
       <identifier>UIP_CAMPAIGN_FACTION_SELECT</identifier>
       <Parameters>
-        <x>0</x>
-        <y>94</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -5166,8 +5202,8 @@
     <UI piece>CFP_symbol48_26
       <identifier>UIP_SELECT_FACTION_BUTTON</identifier>
       <Parameters>
-        <x>37</x>
-        <y>94</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -5181,8 +5217,8 @@
     <UI piece>CFP_symbol48_27
       <identifier>UIP_SELECT_FACTION_BUTTON</identifier>
       <Parameters>
-        <x>74</x>
-        <y>94</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -5196,8 +5232,8 @@
     <UI piece>CFP_symbol48_28
       <identifier>UIP_SELECT_FACTION_BUTTON</identifier>
       <Parameters>
-        <x>111</x>
-        <y>94</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -5211,8 +5247,8 @@
     <UI piece>CFP_symbol48_29
       <identifier>UIP_SELECT_FACTION_BUTTON</identifier>
       <Parameters>
-        <x>148</x>
-        <y>94</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -5225,8 +5261,8 @@
     <UI piece>CFP_symbol48_30
       <identifier>UIP_SELECT_FACTION_BUTTON</identifier>
       <Parameters>
-        <x>185</x>
-        <y>94</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -5238,8 +5274,8 @@
     <UI piece>CFP_symbol48_31
       <identifier>UIP_SELECT_FACTION_BUTTON</identifier>
       <Parameters>
-        <x>222</x>
-        <y>94</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -5251,8 +5287,8 @@
     <UI piece>CFP_symbol48_32
       <identifier>UIP_SELECT_FACTION_BUTTON</identifier>
       <Parameters>
-        <x>259</x>
-        <y>94</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -5264,8 +5300,8 @@
     <UI piece>CFP_symbol48_33
       <identifier>UIP_SELECT_FACTION_BUTTON</identifier>
       <Parameters>
-        <x>296</x>
-        <y>94</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -5277,8 +5313,8 @@
     <UI piece>CFP_symbol48_34
       <identifier>UIP_SELECT_FACTION_BUTTON</identifier>
       <Parameters>
-        <x>333</x>
-        <y>94</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -5290,8 +5326,8 @@
     <UI piece>CFP_symbol48_35
       <identifier>UIP_SELECT_FACTION_BUTTON</identifier>
       <Parameters>
-        <x>370</x>
-        <y>94</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -5303,8 +5339,8 @@
     <UI piece>CFP_symbol48_36
       <identifier>UIP_SELECT_FACTION_BUTTON</identifier>
       <Parameters>
-        <x>407</x>
-        <y>94</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -5316,8 +5352,8 @@
     <UI piece>CFP_symbol48_37
       <identifier>UIP_SELECT_FACTION_BUTTON</identifier>
       <Parameters>
-        <x>18</x>
-        <y>126</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -5329,8 +5365,8 @@
     <UI piece>CFP_symbol48_38
       <identifier>UIP_SELECT_FACTION_BUTTON</identifier>
       <Parameters>
-        <x>55</x>
-        <y>126</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -5342,8 +5378,8 @@
     <UI piece>CFP_symbol48_39
       <identifier>UIP_SELECT_FACTION_BUTTON</identifier>
       <Parameters>
-        <x>92</x>
-        <y>126</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -5355,8 +5391,8 @@
     <UI piece>CFP_symbol48_40
       <identifier>UIP_SELECT_FACTION_BUTTON</identifier>
       <Parameters>
-        <x>129</x>
-        <y>126</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -5368,8 +5404,8 @@
     <UI piece>CFP_symbol48_41
       <identifier>UIP_SELECT_FACTION_BUTTON</identifier>
       <Parameters>
-        <x>166</x>
-        <y>126</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -5381,8 +5417,8 @@
     <UI piece>CFP_symbol48_42
       <identifier>UIP_SELECT_FACTION_BUTTON</identifier>
       <Parameters>
-        <x>203</x>
-        <y>126</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -5394,8 +5430,8 @@
     <UI piece>CFP_symbol48_43
       <identifier>UIP_SELECT_FACTION_BUTTON</identifier>
       <Parameters>
-        <x>240</x>
-        <y>126</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -5407,8 +5443,8 @@
     <UI piece>CFP_symbol48_44
       <identifier>UIP_SELECT_FACTION_BUTTON</identifier>
       <Parameters>
-        <x>277</x>
-        <y>126</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -5420,8 +5456,8 @@
     <UI piece>CFP_symbol48_45
       <identifier>UIP_SELECT_FACTION_BUTTON</identifier>
       <Parameters>
-        <x>314</x>
-        <y>126</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -5433,8 +5469,8 @@
     <UI piece>CFP_symbol48_46
       <identifier>UIP_SELECT_FACTION_BUTTON</identifier>
       <Parameters>
-        <x>351</x>
-        <y>126</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -5446,8 +5482,8 @@
     <UI piece>CFP_symbol48_47
       <identifier>UIP_SELECT_FACTION_BUTTON</identifier>
       <Parameters>
-        <x>388</x>
-        <y>126</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -5459,8 +5495,8 @@
     <UI piece>CFP_symbol48_48
       <identifier>UIP_SELECT_FACTION_BUTTON</identifier>
       <Parameters>
-        <x>425</x>
-        <y>126</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -5472,8 +5508,8 @@
     <UI piece>CFP_symbol48_49
       <identifier>UIP_SELECT_FACTION_BUTTON</identifier>
       <Parameters>
-        <x>0</x>
-        <y>158</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -5485,8 +5521,8 @@
     <UI piece>CFP_symbol48_50
       <identifier>UIP_SELECT_FACTION_BUTTON</identifier>
       <Parameters>
-        <x>37</x>
-        <y>158</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -5498,8 +5534,8 @@
     <UI piece>CFP_symbol48_51
       <identifier>UIP_SELECT_FACTION_BUTTON</identifier>
       <Parameters>
-        <x>74</x>
-        <y>158</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -5511,8 +5547,8 @@
     <UI piece>CFP_symbol48_52
       <identifier>UIP_SELECT_FACTION_BUTTON</identifier>
       <Parameters>
-        <x>111</x>
-        <y>158</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -5524,8 +5560,8 @@
     <UI piece>CFP_symbol48_53
       <identifier>UIP_SELECT_FACTION_BUTTON</identifier>
       <Parameters>
-        <x>148</x>
-        <y>158</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -5537,8 +5573,8 @@
     <UI piece>CFP_symbol48_54
       <identifier>UIP_SELECT_FACTION_BUTTON</identifier>
       <Parameters>
-        <x>185</x>
-        <y>158</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -5550,8 +5586,8 @@
     <UI piece>CFP_symbol48_55
       <identifier>UIP_SELECT_FACTION_BUTTON</identifier>
       <Parameters>
-        <x>222</x>
-        <y>158</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -5563,8 +5599,8 @@
     <UI piece>CFP_symbol48_56
       <identifier>UIP_SELECT_FACTION_BUTTON</identifier>
       <Parameters>
-        <x>259</x>
-        <y>158</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -5576,8 +5612,8 @@
     <UI piece>CFP_symbol48_57
       <identifier>UIP_SELECT_FACTION_BUTTON</identifier>
       <Parameters>
-        <x>296</x>
-        <y>158</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -5589,8 +5625,8 @@
     <UI piece>CFP_symbol48_58
       <identifier>UIP_SELECT_FACTION_BUTTON</identifier>
       <Parameters>
-        <x>333</x>
-        <y>158</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -5602,8 +5638,8 @@
     <UI piece>CFP_symbol48_59
       <identifier>UIP_SELECT_FACTION_BUTTON</identifier>
       <Parameters>
-        <x>370</x>
-        <y>158</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -5615,8 +5651,8 @@
     <UI piece>CFP_symbol48_60
       <identifier>UIP_SELECT_FACTION_BUTTON</identifier>
       <Parameters>
-        <x>407</x>
-        <y>158</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -5631,8 +5667,8 @@
     <UI piece>faction_name_title
       <identifier>UIP_SELECT_FACTION_NAME</identifier>
       <Parameters>
-        <x>694</x>
-        <y>119</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>296</width>
         <height>30</height>
         <UI text>UI__DUMMY_TEXT
@@ -5648,10 +5684,10 @@
     <UI piece>faction_info
       <identifier>UIP_SELECT_FACTION_DESCRIPTION</identifier>
       <Parameters>
-        <x>707</x>
-        <y>224</y>
-        <width>287</width>
-        <height>326</height>
+        <x>2000</x>
+        <y>2000</y>
+        <width>196</width>
+        <height>202</height>
         <UI text>UI__DUMMY_TEXT
           <font_id>verdana_med</font_id>
           <align>left</align>
@@ -5667,8 +5703,8 @@
     <UI piece>grand_campaign_Strengths
       <identifier>UIP_STATIC_TEXT</identifier>
       <Parameters>
-        <x>537</x>
-        <y>615</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>194</width>
         <height>26</height>
         <UI text>UI_CUSTOM_BATTLE_STRENGTHS
@@ -5684,8 +5720,8 @@
     <UI piece>Strengths
       <identifier>UIP_FACTION_STRENGTHS</identifier>
       <Parameters>
-        <x>522</x>
-        <y>641</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>222</width>
         <height>80</height>
         <UI text>UI__DUMMY_TEXT
@@ -5703,8 +5739,8 @@
     <UI piece>grand_campaign_Weaknesses
       <identifier>UIP_STATIC_TEXT</identifier>
       <Parameters>
-        <x>787</x>
-        <y>615</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>194</width>
         <height>26</height>
         <UI text>UI_CUSTOM_BATTLE_WEAKNESSES
@@ -5720,8 +5756,8 @@
     <UI piece>Weaknesses
       <identifier>UIP_FACTION_WEAKNESSES</identifier>
       <Parameters>
-        <x>772</x>
-        <y>641</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>222</width>
         <height>80</height>
         <UI text>UI__DUMMY_TEXT
@@ -5739,8 +5775,8 @@
     <UI piece>ImpCam_choose_WIN_CONDITIONS
       <identifier>UIP_STATIC_TOOLTIP</identifier>
       <Parameters>
-        <x>128</x>
-        <y>741</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>768</width>
         <height>26</height>
         <UI text>EMPTY_TEXT
@@ -5758,8 +5794,8 @@
     <UI piece>special_unit_art
       <identifier>UIP_SPECIAL_UNIT_ART</identifier>
       <Parameters>
-        <x>28</x>
-        <y>198</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>612</width>
         <height>313</height>
         <locked>false</locked>
@@ -5771,8 +5807,8 @@
     <UI piece>special_unit_text
       <identifier>UIP_SPECIAL_UNIT_TEXT</identifier>
       <Parameters>
-        <x>556</x>
-        <y>313</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>108</width>
         <height>44</height>
         <UI text>UI_CUSTOM_BATTLE_WEAKNESSES
@@ -5788,10 +5824,10 @@
     <UI piece>campaign_map_difficulty
       <identifier>UIP_STATIC_TEXT</identifier>
       <Parameters>
-        <x>43</x>
-        <y>522</y>
-        <width>166</width>
-        <height>26</height>
+        <x>306</x>
+        <y>622</y>
+        <width>128</width>
+        <height>18</height>
         <UI text>UI_FACTION_SELECT_CAMPAIGN_DIFFICULTY
           <font_id>verdana_med</font_id>
           <align>left</align>
@@ -5806,10 +5842,10 @@
     <UI piece>campaign_difficulty_scroll_box
       <identifier>UIP_SELECT_FACTION_CAMPAIGN_DIFF</identifier>
       <Parameters>
-        <x>219</x>
-        <y>519</y>
-        <width>190</width>
-        <height>21</height>
+        <x>306</x>
+        <y>640</y>
+        <width>126</width>
+        <height>20</height>
         <tool_tip_id>UI_FACTION_SELECT_CAMPAIGN_DIFFICULTY_INFO</tool_tip_id>
         <locked>false</locked>
       </Parameters>
@@ -5821,10 +5857,10 @@
     <UI piece>battle_difficulty
       <identifier>UIP_STATIC_TEXT</identifier>
       <Parameters>
-        <x>43</x>
-        <y>549</y>
-        <width>166</width>
-        <height>26</height>
+        <x>443</x>
+        <y>622</y>
+        <width>128</width>
+        <height>18</height>
         <UI text>UI_FACTION_SELECT_BATTLE_DIFFICULTY
           <font_id>verdana_med</font_id>
           <align>left</align>
@@ -5839,10 +5875,10 @@
     <UI piece>battle_difficulty_scroll_box
       <identifier>UIP_SELECT_FACTION_BATTLE_DIFF</identifier>
       <Parameters>
-        <x>219</x>
-        <y>546</y>
-        <width>190</width>
-        <height>21</height>
+        <x>443</x>
+        <y>640</y>
+        <width>126</width>
+        <height>20</height>
         <tool_tip_id>UI_FACTION_SELECT_BATTLE_DIFFICULTY_INFO</tool_tip_id>
         <locked>false</locked>
       </Parameters>
@@ -5856,8 +5892,8 @@
     <UI piece>Rules
       <identifier>UIP_RULES_BUTTON</identifier>
       <Parameters>
-        <x>463</x>
-        <y>381</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>161</width>
         <height>21</height>
         <menu_id>assign_keys</menu_id>
@@ -5871,8 +5907,8 @@
     <UI piece>rules_long_short
       <identifier>UIP_RULES_TEXT</identifier>
       <Parameters>
-        <x>483</x>
-        <y>381</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>121</width>
         <height>21</height>
         <UI text>UI_FACTION_SELECT_CUSTOM_RULES_SHORT
@@ -5888,8 +5924,8 @@
     <UI piece>win_conditions
       <identifier>UIP_WIN_CONDITIONS_INDICATOR</identifier>
       <Parameters>
-        <x>448</x>
-        <y>424</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>191</width>
         <height>135</height>
         <UI text>UI__DUMMY_TEXT
@@ -5907,10 +5943,10 @@
     <UI piece>advisor_level
       <identifier>UIP_STATIC_TEXT</identifier>
       <Parameters>
-        <x>14</x>
-        <y>609</y>
-        <width>190</width>
-        <height>26</height>
+        <x>581</x>
+        <y>622</y>
+        <width>128</width>
+        <height>18</height>
         <UI text>UI_FACTION_SELECT_ADVISOR_LEVEL
           <font_id>verdana_med</font_id>
           <align>left</align>
@@ -5925,10 +5961,10 @@
     <UI piece>advisor_level_scroll_box
       <identifier>UIP_ADVISOR_LEVEL</identifier>
       <Parameters>
-        <x>13</x>
-        <y>629</y>
-        <width>190</width>
-        <height>21</height>
+        <x>581</x>
+        <y>640</y>
+        <width>126</width>
+        <height>20</height>
         <tool_tip_id>UI_FACTION_SELECT_ADVICE_INFO</tool_tip_id>
         <locked>false</locked>
       </Parameters>
@@ -5940,8 +5976,8 @@
     <UI piece>automanage
       <identifier>UIP_AUTOMANAGE_BUTTON</identifier>
       <Parameters>
-        <x>208</x>
-        <y>602</y>
+        <x>302</x>
+        <y>660</y>
         <width>32</width>
         <height>32</height>
         <tool_tip_id>UI_AUTOMANAGE_INFO</tool_tip_id>
@@ -5954,9 +5990,9 @@
     <UI piece>automanage_text
       <identifier>UIP_STATIC_TEXT</identifier>
       <Parameters>
-        <x>237</x>
-        <y>608</y>
-        <width>173</width>
+        <x>334</x>
+        <y>667</y>
+        <width>120</width>
         <height>21</height>
         <UI text>UI_AUTOMANAGE
           <font_id>verdana_sml</font_id>
@@ -5971,8 +6007,8 @@
     <UI piece>time_limit
       <identifier>UIP_GAME_TIME_LIMIT</identifier>
       <Parameters>
-        <x>208</x>
-        <y>625</y>
+        <x>439</x>
+        <y>660</y>
         <width>32</width>
         <height>32</height>
         <tool_tip_id>UI_GAME_INFO_TIME_LIMIT</tool_tip_id>
@@ -5985,9 +6021,9 @@
     <UI piece>time_limit_text
       <identifier>UIP_STATIC_TEXT</identifier>
       <Parameters>
-        <x>237</x>
-        <y>631</y>
-        <width>173</width>
+        <x>471</x>
+        <y>667</y>
+        <width>120</width>
         <height>21</height>
         <UI text>UI_GAME_OPTIONS_TIME_LIMIT
           <font_id>verdana_sml</font_id>
@@ -6002,8 +6038,8 @@
     <UI piece>autofollow
       <identifier>UIP_AUTOFOLLOW_BUTTON</identifier>
       <Parameters>
-        <x>208</x>
-        <y>648</y>
+        <x>577</x>
+        <y>660</y>
         <width>32</width>
         <height>32</height>
         <tool_tip_id>UI_AUTOFOLLOW_INFO</tool_tip_id>
@@ -6016,9 +6052,9 @@
     <UI piece>autofollow_text
       <identifier>UIP_STATIC_TEXT</identifier>
       <Parameters>
-        <x>237</x>
-        <y>654</y>
-        <width>173</width>
+        <x>609</x>
+        <y>667</y>
+        <width>120</width>
         <height>21</height>
         <UI text>UI_AUTOFOLLOW
           <font_id>verdana_sml</font_id>
@@ -6102,8 +6138,8 @@
     <UI piece>ImpCam_choose_faction
       <identifier>UIP_EMPTY_ART</identifier>
       <Parameters>
-        <x>0</x>
-        <y>0</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>1023</width>
         <height>90</height>
         <UI text>					//UI_FACTION_SELECT_TITLE
@@ -6119,8 +6155,8 @@
     <UI piece>imperator_objective
       <identifier>UIP_STATIC_TEXT</identifier>
       <Parameters>
-        <x>262</x>
-        <y>588</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>180</width>
         <height>26</height>
         <UI text>					//UI_FACTION_SELECT_CUSTOM_WIN_CONDITIONS
@@ -6136,8 +6172,8 @@
     <UI piece>special_unit_art
       <identifier>UIP_SELECT_FACTION_MAP</identifier>
       <Parameters>
-        <x>647</x>
-        <y>452</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>242</width>
         <height>145</height>
         <locked>false</locked>
@@ -26055,20 +26091,20 @@
     <UI piece>_M2_HS_Grand_Campaign_PANELS
       <identifier>UIP_EMPTY_ART</identifier>
       <Parameters>
-        <x>3</x>
-        <y>190</y>
-        <width>1018</width>
-        <height>486</height>
+        <x>0</x>
+        <y>0</y>
+        <width>1024</width>
+        <height>768</height>
         <locked>true</locked>
       </Parameters>
       <object_data></object_data>
-      <object_id>_M2_HS_Grand_Campaign_PANELS</object_id>
+      <object_id>_M2_FS_HS_PANELS</object_id>
     </UI piece>
     <UI piece>ImpCam_choose_faction
       <identifier>UIP_EMPTY_ART</identifier>
       <Parameters>
-        <x>0</x>
-        <y>24</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>1023</width>
         <height>0</height>
         <UI text>UI_HOTSEAT_FACTION_SELECT_TITLE
@@ -26109,8 +26145,8 @@
     <UI piece>faction_info
       <identifier>UIP_SELECT_FACTION_DESCRIPTION</identifier>
       <Parameters>
-        <x>443</x>
-        <y>236</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>277</width>
         <height>334</height>
         <UI text>UI__DUMMY_TEXT
@@ -26125,10 +26161,10 @@
     <UI piece>advisor_level_scroll_box
       <identifier>UIP_ADVISOR_LEVEL</identifier>
       <Parameters>
-        <x>9</x>
+        <x>581</x>
         <y>626</y>
-        <width>190</width>
-        <height>21</height>
+        <width>126</width>
+        <height>20</height>
         <tool_tip_id>UI_FACTION_SELECT_ADVICE_INFO</tool_tip_id>
         <locked>false</locked>
       </Parameters>
@@ -26139,10 +26175,10 @@
     <UI piece>advisor_level
       <identifier>UIP_STATIC_TEXT</identifier>
       <Parameters>
-        <x>10</x>
-        <y>606</y>
-        <width>190</width>
-        <height>26</height>
+        <x>581</x>
+        <y>608</y>
+        <width>128</width>
+        <height>18</height>
         <UI text>UI_FACTION_SELECT_ADVISOR_LEVEL
           <font_id>verdana_med</font_id>
           <align>left</align>
@@ -26156,10 +26192,10 @@
     <UI piece>campaign_difficulty_scroll_box
       <identifier>UIP_SELECT_FACTION_CAMPAIGN_DIFF</identifier>
       <Parameters>
-        <x>215</x>
+        <x>306</x>
         <y>626</y>
-        <width>190</width>
-        <height>21</height>
+        <width>126</width>
+        <height>20</height>
         <tool_tip_id>UI_FACTION_SELECT_CAMPAIGN_DIFFICULTY_INFO</tool_tip_id>
         <locked>false</locked>
       </Parameters>
@@ -26170,10 +26206,10 @@
     <UI piece>campaign_map_difficulty
       <identifier>UIP_STATIC_TEXT</identifier>
       <Parameters>
-        <x>216</x>
-        <y>606</y>
-        <width>190</width>
-        <height>26</height>
+        <x>306</x>
+        <y>608</y>
+        <width>128</width>
+        <height>18</height>
         <UI text>UI_FACTION_SELECT_CAMPAIGN_DIFFICULTY
           <font_id>verdana_med</font_id>
           <align>left</align>
@@ -26187,10 +26223,10 @@
     <UI piece>battle_difficulty_scroll_box
       <identifier>UIP_SELECT_FACTION_BATTLE_DIFF</identifier>
       <Parameters>
-        <x>421</x>
+        <x>443</x>
         <y>626</y>
-        <width>190</width>
-        <height>21</height>
+        <width>126</width>
+        <height>20</height>
         <tool_tip_id>UI_FACTION_SELECT_BATTLE_DIFFICULTY_INFO</tool_tip_id>
         <locked>false</locked>
       </Parameters>
@@ -26201,10 +26237,10 @@
     <UI piece>battle_difficulty
       <identifier>UIP_STATIC_TEXT</identifier>
       <Parameters>
-        <x>422</x>
-        <y>606</y>
-        <width>190</width>
-        <height>26</height>
+        <x>443</x>
+        <y>608</y>
+        <width>128</width>
+        <height>18</height>
         <UI text>UI_FACTION_SELECT_BATTLE_DIFFICULTY
           <font_id>verdana_med</font_id>
           <align>left</align>
@@ -26230,8 +26266,8 @@
     <UI piece>CFP_symbol48_1
       <identifier>UIP_CAMPAIGN_FACTION_SELECT</identifier>
       <Parameters>
-        <x>2</x>
-        <y>92</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -26244,8 +26280,8 @@
     <UI piece>CFP_symbol48_2
       <identifier>UIP_CAMPAIGN_FACTION_SELECT</identifier>
       <Parameters>
-        <x>39</x>
-        <y>92</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -26258,8 +26294,8 @@
     <UI piece>CFP_symbol48_3
       <identifier>UIP_CAMPAIGN_FACTION_SELECT</identifier>
       <Parameters>
-        <x>76</x>
-        <y>92</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -26272,8 +26308,8 @@
     <UI piece>CFP_symbol48_4
       <identifier>UIP_CAMPAIGN_FACTION_SELECT</identifier>
       <Parameters>
-        <x>113</x>
-        <y>92</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -26286,8 +26322,8 @@
     <UI piece>CFP_symbol48_5
       <identifier>UIP_CAMPAIGN_FACTION_SELECT</identifier>
       <Parameters>
-        <x>150</x>
-        <y>92</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -26300,8 +26336,8 @@
     <UI piece>CFP_symbol48_6
       <identifier>UIP_CAMPAIGN_FACTION_SELECT</identifier>
       <Parameters>
-        <x>187</x>
-        <y>92</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -26314,8 +26350,8 @@
     <UI piece>CFP_symbol48_7
       <identifier>UIP_CAMPAIGN_FACTION_SELECT</identifier>
       <Parameters>
-        <x>224</x>
-        <y>92</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -26328,8 +26364,8 @@
     <UI piece>CFP_symbol48_8
       <identifier>UIP_CAMPAIGN_FACTION_SELECT</identifier>
       <Parameters>
-        <x>261</x>
-        <y>92</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -26342,8 +26378,8 @@
     <UI piece>CFP_symbol48_9
       <identifier>UIP_CAMPAIGN_FACTION_SELECT</identifier>
       <Parameters>
-        <x>298</x>
-        <y>92</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -26356,8 +26392,8 @@
     <UI piece>CFP_symbol48_10
       <identifier>UIP_CAMPAIGN_FACTION_SELECT</identifier>
       <Parameters>
-        <x>335</x>
-        <y>92</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -26370,8 +26406,8 @@
     <UI piece>CFP_symbol48_11
       <identifier>UIP_CAMPAIGN_FACTION_SELECT</identifier>
       <Parameters>
-        <x>372</x>
-        <y>92</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -26384,8 +26420,8 @@
     <UI piece>CFP_symbol48_12
       <identifier>UIP_CAMPAIGN_FACTION_SELECT</identifier>
       <Parameters>
-        <x>409</x>
-        <y>92</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -26398,8 +26434,8 @@
     <UI piece>CFP_symbol48_13
       <identifier>UIP_CAMPAIGN_FACTION_SELECT</identifier>
       <Parameters>
-        <x>446</x>
-        <y>92</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -26412,8 +26448,8 @@
     <UI piece>CFP_symbol48_14
       <identifier>UIP_CAMPAIGN_FACTION_SELECT</identifier>
       <Parameters>
-        <x>483</x>
-        <y>92</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -26426,8 +26462,8 @@
     <UI piece>CFP_symbol48_15
       <identifier>UIP_CAMPAIGN_FACTION_SELECT</identifier>
       <Parameters>
-        <x>520</x>
-        <y>92</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -26440,8 +26476,8 @@
     <UI piece>CFP_symbol48_16
       <identifier>UIP_CAMPAIGN_FACTION_SELECT</identifier>
       <Parameters>
-        <x>557</x>
-        <y>92</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -26454,8 +26490,8 @@
     <UI piece>CFP_symbol48_17
       <identifier>UIP_CAMPAIGN_FACTION_SELECT</identifier>
       <Parameters>
-        <x>594</x>
-        <y>92</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -26468,8 +26504,8 @@
     <UI piece>CFP_symbol48_18
       <identifier>UIP_CAMPAIGN_FACTION_SELECT</identifier>
       <Parameters>
-        <x>631</x>
-        <y>92</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -26482,8 +26518,8 @@
     <UI piece>CFP_symbol48_19
       <identifier>UIP_CAMPAIGN_FACTION_SELECT</identifier>
       <Parameters>
-        <x>668</x>
-        <y>92</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -26496,8 +26532,8 @@
     <UI piece>CFP_symbol48_20
       <identifier>UIP_CAMPAIGN_FACTION_SELECT</identifier>
       <Parameters>
-        <x>705</x>
-        <y>92</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -26510,8 +26546,8 @@
     <UI piece>CFP_symbol48_21
       <identifier>UIP_CAMPAIGN_FACTION_SELECT</identifier>
       <Parameters>
-        <x>742</x>
-        <y>92</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -26524,8 +26560,8 @@
     <UI piece>CFP_symbol48_22
       <identifier>UIP_CAMPAIGN_FACTION_SELECT</identifier>
       <Parameters>
-        <x>779</x>
-        <y>92</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -26538,8 +26574,8 @@
     <UI piece>CFP_symbol48_23
       <identifier>UIP_CAMPAIGN_FACTION_SELECT</identifier>
       <Parameters>
-        <x>816</x>
-        <y>92</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -26552,8 +26588,8 @@
     <UI piece>CFP_symbol48_24
       <identifier>UIP_CAMPAIGN_FACTION_SELECT</identifier>
       <Parameters>
-        <x>853</x>
-        <y>92</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -26566,8 +26602,8 @@
     <UI piece>CFP_symbol48_25
       <identifier>UIP_CAMPAIGN_FACTION_SELECT</identifier>
       <Parameters>
-        <x>890</x>
-        <y>92</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -26580,8 +26616,8 @@
     <UI piece>CFP_symbol48_26
       <identifier>UIP_CAMPAIGN_FACTION_SELECT</identifier>
       <Parameters>
-        <x>927</x>
-        <y>92</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -26594,8 +26630,8 @@
     <UI piece>CFP_symbol48_27
       <identifier>UIP_CAMPAIGN_FACTION_SELECT</identifier>
       <Parameters>
-        <x>964</x>
-        <y>92</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -26608,8 +26644,8 @@
     <UI piece>CFP_symbol48_28
       <identifier>UIP_CAMPAIGN_FACTION_SELECT</identifier>
       <Parameters>
-        <x>2</x>
-        <y>129</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -26622,8 +26658,8 @@
     <UI piece>CFP_symbol48_29
       <identifier>UIP_CAMPAIGN_FACTION_SELECT</identifier>
       <Parameters>
-        <x>39</x>
-        <y>129</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -26636,8 +26672,8 @@
     <UI piece>CFP_symbol48_30
       <identifier>UIP_CAMPAIGN_FACTION_SELECT</identifier>
       <Parameters>
-        <x>76</x>
-        <y>129</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -26650,8 +26686,8 @@
     <UI piece>CFP_symbol48_31
       <identifier>UIP_CAMPAIGN_FACTION_SELECT</identifier>
       <Parameters>
-        <x>113</x>
-        <y>129</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -26664,8 +26700,8 @@
     <UI piece>CFP_symbol48_32
       <identifier>UIP_CAMPAIGN_FACTION_SELECT</identifier>
       <Parameters>
-        <x>150</x>
-        <y>129</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -26678,8 +26714,8 @@
     <UI piece>CFP_symbol48_33
       <identifier>UIP_CAMPAIGN_FACTION_SELECT</identifier>
       <Parameters>
-        <x>187</x>
-        <y>129</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -26692,8 +26728,8 @@
     <UI piece>CFP_symbol48_34
       <identifier>UIP_CAMPAIGN_FACTION_SELECT</identifier>
       <Parameters>
-        <x>224</x>
-        <y>129</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -26706,8 +26742,8 @@
     <UI piece>CFP_symbol48_35
       <identifier>UIP_CAMPAIGN_FACTION_SELECT</identifier>
       <Parameters>
-        <x>261</x>
-        <y>129</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -26720,8 +26756,8 @@
     <UI piece>CFP_symbol48_36
       <identifier>UIP_CAMPAIGN_FACTION_SELECT</identifier>
       <Parameters>
-        <x>298</x>
-        <y>129</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -26734,8 +26770,8 @@
     <UI piece>CFP_symbol48_37
       <identifier>UIP_CAMPAIGN_FACTION_SELECT</identifier>
       <Parameters>
-        <x>335</x>
-        <y>129</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -26748,8 +26784,8 @@
     <UI piece>CFP_symbol48_38
       <identifier>UIP_CAMPAIGN_FACTION_SELECT</identifier>
       <Parameters>
-        <x>372</x>
-        <y>129</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -26762,8 +26798,8 @@
     <UI piece>CFP_symbol48_39
       <identifier>UIP_CAMPAIGN_FACTION_SELECT</identifier>
       <Parameters>
-        <x>409</x>
-        <y>129</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -26776,8 +26812,8 @@
     <UI piece>CFP_symbol48_40
       <identifier>UIP_CAMPAIGN_FACTION_SELECT</identifier>
       <Parameters>
-        <x>446</x>
-        <y>129</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -26790,8 +26826,8 @@
     <UI piece>CFP_symbol48_41
       <identifier>UIP_CAMPAIGN_FACTION_SELECT</identifier>
       <Parameters>
-        <x>483</x>
-        <y>129</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -26804,8 +26840,8 @@
     <UI piece>CFP_symbol48_42
       <identifier>UIP_CAMPAIGN_FACTION_SELECT</identifier>
       <Parameters>
-        <x>520</x>
-        <y>129</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -26818,8 +26854,8 @@
     <UI piece>CFP_symbol48_43
       <identifier>UIP_CAMPAIGN_FACTION_SELECT</identifier>
       <Parameters>
-        <x>557</x>
-        <y>129</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -26832,8 +26868,8 @@
     <UI piece>CFP_symbol48_44
       <identifier>UIP_CAMPAIGN_FACTION_SELECT</identifier>
       <Parameters>
-        <x>594</x>
-        <y>129</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -26846,8 +26882,8 @@
     <UI piece>CFP_symbol48_45
       <identifier>UIP_CAMPAIGN_FACTION_SELECT</identifier>
       <Parameters>
-        <x>631</x>
-        <y>129</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -26860,8 +26896,8 @@
     <UI piece>CFP_symbol48_46
       <identifier>UIP_CAMPAIGN_FACTION_SELECT</identifier>
       <Parameters>
-        <x>668</x>
-        <y>129</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -26874,8 +26910,8 @@
     <UI piece>CFP_symbol48_47
       <identifier>UIP_CAMPAIGN_FACTION_SELECT</identifier>
       <Parameters>
-        <x>705</x>
-        <y>129</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -26888,8 +26924,8 @@
     <UI piece>CFP_symbol48_48
       <identifier>UIP_CAMPAIGN_FACTION_SELECT</identifier>
       <Parameters>
-        <x>742</x>
-        <y>129</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -26902,8 +26938,8 @@
     <UI piece>CFP_symbol48_49
       <identifier>UIP_CAMPAIGN_FACTION_SELECT</identifier>
       <Parameters>
-        <x>779</x>
-        <y>129</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -26916,8 +26952,8 @@
     <UI piece>CFP_symbol48_50
       <identifier>UIP_CAMPAIGN_FACTION_SELECT</identifier>
       <Parameters>
-        <x>816</x>
-        <y>129</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -26930,8 +26966,8 @@
     <UI piece>CFP_symbol48_51
       <identifier>UIP_CAMPAIGN_FACTION_SELECT</identifier>
       <Parameters>
-        <x>853</x>
-        <y>129</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -26944,8 +26980,8 @@
     <UI piece>CFP_symbol48_52
       <identifier>UIP_CAMPAIGN_FACTION_SELECT</identifier>
       <Parameters>
-        <x>890</x>
-        <y>129</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -26958,8 +26994,8 @@
     <UI piece>CFP_symbol48_53
       <identifier>UIP_CAMPAIGN_FACTION_SELECT</identifier>
       <Parameters>
-        <x>927</x>
-        <y>129</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -26972,8 +27008,8 @@
     <UI piece>CFP_symbol48_54
       <identifier>UIP_CAMPAIGN_FACTION_SELECT</identifier>
       <Parameters>
-        <x>964</x>
-        <y>129</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>37</width>
         <height>37</height>
         <tool_tip_id>UI_FACTIONS_SELECT_FACTION_INFO</tool_tip_id>
@@ -26986,8 +27022,8 @@
     <UI piece>faction_name_title
       <identifier>UIP_SELECT_FACTION_NAME</identifier>
       <Parameters>
-        <x>459</x>
-        <y>204</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>245</width>
         <height>26</height>
         <UI text>UI__DUMMY_TEXT
@@ -27002,8 +27038,8 @@
     <UI piece>imperator_objective
       <identifier>UIP_STATIC_TEXT</identifier>
       <Parameters>
-        <x>30</x>
-        <y>503</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>173</width>
         <height>21</height>
         <UI text>UI_FACTION_SELECT_CUSTOM_WIN_CONDITIONS
@@ -27018,9 +27054,9 @@
     <UI piece>automanage_text
       <identifier>UIP_STATIC_TEXT</identifier>
       <Parameters>
-        <x>645</x>
-        <y>607</y>
-        <width>173</width>
+        <x>334</x>
+        <y>656</y>
+        <width>120</width>
         <height>21</height>
         <UI text>UI_AUTOMANAGE
           <font_id>verdana_sml</font_id>
@@ -27034,8 +27070,8 @@
     <UI piece>automanage
       <identifier>UIP_AUTOMANAGE_BUTTON</identifier>
       <Parameters>
-        <x>616</x>
-        <y>601</y>
+        <x>302</x>
+        <y>649</y>
         <width>32</width>
         <height>32</height>
         <tool_tip_id>UI_AUTOMANAGE_INFO</tool_tip_id>
@@ -27047,8 +27083,8 @@
     <UI piece>ImpCam_choose_WIN_CONDITIONS
       <identifier>UIP_STATIC_TOOLTIP</identifier>
       <Parameters>
-        <x>128</x>
-        <y>741</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>768</width>
         <height>26</height>
         <UI text>EMPTY_TEXT
@@ -27063,8 +27099,8 @@
     <UI piece>empty_art2
       <identifier>UIP_SELECT_FACTION_MAP</identifier>
       <Parameters>
-        <x>33</x>
-        <y>200</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>384</width>
         <height>275</height>
         <locked>false</locked>
@@ -27075,8 +27111,8 @@
     <UI piece>win_conditions
       <identifier>UIP_WIN_CONDITIONS_INDICATOR</identifier>
       <Parameters>
-        <x>215</x>
-        <y>489</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>198</width>
         <height>81</height>
         <UI text>UI__DUMMY_TEXT
@@ -27091,8 +27127,8 @@
     <UI piece>time_limit
       <identifier>UIP_GAME_TIME_LIMIT</identifier>
       <Parameters>
-        <x>818</x>
-        <y>601</y>
+        <x>577</x>
+        <y>649</y>
         <width>32</width>
         <height>32</height>
         <tool_tip_id>UI_GAME_INFO_TIME_LIMIT</tool_tip_id>
@@ -27104,9 +27140,9 @@
     <UI piece>autofollow_text
       <identifier>UIP_STATIC_TEXT</identifier>
       <Parameters>
-        <x>645</x>
-        <y>630</y>
-        <width>173</width>
+        <x>471</x>
+        <y>656</y>
+        <width>120</width>
         <height>21</height>
         <UI text>UI_AUTOFOLLOW
           <font_id>verdana_sml</font_id>
@@ -27120,8 +27156,8 @@
     <UI piece>autofollow
       <identifier>UIP_AUTOFOLLOW_BUTTON</identifier>
       <Parameters>
-        <x>616</x>
-        <y>624</y>
+        <x>439</x>
+        <y>649</y>
         <width>32</width>
         <height>32</height>
         <tool_tip_id>UI_AUTOFOLLOW_INFO</tool_tip_id>
@@ -27133,9 +27169,9 @@
     <UI piece>time_limit_text
       <identifier>UIP_STATIC_TEXT</identifier>
       <Parameters>
-        <x>847</x>
-        <y>607</y>
-        <width>173</width>
+        <x>609</x>
+        <y>656</y>
+        <width>120</width>
         <height>21</height>
         <UI text>UI_GAME_OPTIONS_TIME_LIMIT
           <font_id>verdana_sml</font_id>
@@ -27149,8 +27185,8 @@
     <UI piece>autoresolve
       <identifier>UIP_HS_AUTORESOLVE_BUTTON</identifier>
       <Parameters>
-        <x>818</x>
-        <y>624</y>
+        <x>302</x>
+        <y>673</y>
         <width>32</width>
         <height>32</height>
         <tool_tip_id>UI_GAME_INFO_AUTORESOLVE</tool_tip_id>
@@ -27162,9 +27198,9 @@
     <UI piece>autoresolve_text
       <identifier>UIP_STATIC_TEXT</identifier>
       <Parameters>
-        <x>847</x>
-        <y>630</y>
-        <width>173</width>
+        <x>334</x>
+        <y>680</y>
+        <width>120</width>
         <height>21</height>
         <UI text>UI_GAME_OPTIONS_AUTORESOLVE
           <font_id>verdana_sml</font_id>
@@ -27178,8 +27214,8 @@
     <UI piece>disable_console
       <identifier>UIP_HS_DISABLE_CONSOLE_BUTTON</identifier>
       <Parameters>
-        <x>616</x>
-        <y>647</y>
+        <x>439</x>
+        <y>673</y>
         <width>32</width>
         <height>32</height>
         <tool_tip_id>UI_GAME_INFO_DISABLE_CONSOLE</tool_tip_id>
@@ -27191,9 +27227,9 @@
     <UI piece>disable_console_text
       <identifier>UIP_STATIC_TEXT</identifier>
       <Parameters>
-        <x>645</x>
-        <y>653</y>
-        <width>173</width>
+        <x>471</x>
+        <y>680</y>
+        <width>120</width>
         <height>21</height>
         <UI text>UI_GAME_OPTIONS_DISABLE_CONSOLE
           <font_id>verdana_sml</font_id>
@@ -27207,8 +27243,8 @@
     <UI piece>use_passwords
       <identifier>UIP_HS_USE_PASSWORDS_BUTTON</identifier>
       <Parameters>
-        <x>818</x>
-        <y>647</y>
+        <x>577</x>
+        <y>673</y>
         <width>32</width>
         <height>32</height>
         <tool_tip_id>UI_GAME_INFO_USE_PASSWORDS</tool_tip_id>
@@ -27220,9 +27256,9 @@
     <UI piece>use_passwords_text
       <identifier>UIP_STATIC_TEXT</identifier>
       <Parameters>
-        <x>847</x>
-        <y>653</y>
-        <width>173</width>
+        <x>609</x>
+        <y>680</y>
+        <width>120</width>
         <height>21</height>
         <UI text>UI_GAME_OPTIONS_USE_PASSWORDS
           <font_id>verdana_sml</font_id>
@@ -27236,8 +27272,8 @@
     <UI piece>grand_campaign_Strengths
       <identifier>UIP_STATIC_TEXT</identifier>
       <Parameters>
-        <x>782</x>
-        <y>227</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>190</width>
         <height>26</height>
         <UI text>UI_CUSTOM_BATTLE_STRENGTHS
@@ -27252,8 +27288,8 @@
     <UI piece>grand_campaign_Weaknesses
       <identifier>UIP_STATIC_TEXT</identifier>
       <Parameters>
-        <x>782</x>
-        <y>306</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>190</width>
         <height>26</height>
         <UI text>UI_CUSTOM_BATTLE_WEAKNESSES
@@ -27268,8 +27304,8 @@
     <UI piece>Rules
       <identifier>UIP_RULES_BUTTON</identifier>
       <Parameters>
-        <x>63</x>
-        <y>549</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>108</width>
         <height>21</height>
         <menu_id>assign_keys</menu_id>
@@ -27282,8 +27318,8 @@
     <UI piece>rules_long_short
       <identifier>UIP_RULES_TEXT</identifier>
       <Parameters>
-        <x>72</x>
-        <y>549</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>90</width>
         <height>21</height>
         <UI text>UI_FACTION_SELECT_CUSTOM_RULES_SHORT
@@ -27298,8 +27334,8 @@
     <UI piece>Strengths
       <identifier>UIP_FACTION_STRENGTHS</identifier>
       <Parameters>
-        <x>758</x>
-        <y>252</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>238</width>
         <height>54</height>
         <UI text>UI__DUMMY_TEXT
@@ -27314,8 +27350,8 @@
     <UI piece>Weaknesses
       <identifier>UIP_FACTION_WEAKNESSES</identifier>
       <Parameters>
-        <x>758</x>
-        <y>330</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>238</width>
         <height>54</height>
         <UI text>UI__DUMMY_TEXT
@@ -27362,8 +27398,8 @@
     <UI piece>special_unit_text
       <identifier>UIP_SPECIAL_UNIT_TEXT</identifier>
       <Parameters>
-        <x>763</x>
-        <y>411</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>228</width>
         <height>21</height>
         <UI text>UI_CUSTOM_BATTLE_WEAKNESSES
@@ -27378,8 +27414,8 @@
     <UI piece>special_unit_art
       <identifier>UIP_SPECIAL_UNIT_ART</identifier>
       <Parameters>
-        <x>765</x>
-        <y>437</y>
+        <x>2000</x>
+        <y>2000</y>
         <width>224</width>
         <height>119</height>
         <locked>false</locked>

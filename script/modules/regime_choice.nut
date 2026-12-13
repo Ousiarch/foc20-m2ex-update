@@ -11,9 +11,11 @@
 // countryside branch. At the faction capital the top tier (gov_core, Core administration) can be
 // founded outright instead of climbing the ladder. Confirm
 // spawns the chosen level, free; picking nothing founds nothing (use "Later" to defer). Later steps
-// are manual construction upgrades, not panel actions: a commune upgrades
-// to the capitoli variant or to subjugation, any regime upgrades to gov_resident (integration), and
-// the state ladder climbs to gov_regional and gov_core. Only options whose EDB build guard the
+// are not panel actions: a commune upgrades to the capitoli variant in the scroll (12 Dec 2026:
+// subjugation is retired, its gate reads hidden_resource non-existent), any regime integrates to
+// gov_resident in the scroll (a governor must sit) or reforms straight into it by ruler's authority
+// through the Reform button (modules/gov_reform.nut, 12 Dec 2026), and the state ladder climbs to
+// gov_regional and gov_core. Only options whose EDB build guard the
 // settlement satisfies are offered (Settlement.canConstruct), so tradition, faith, own-core and
 // frontier gates all apply. "Later" hides the panel until the scroll is reopened.
 //
@@ -33,7 +35,8 @@ const SCROLL = "own_settlement_info_scroll"
 local SPRING_TURN = 3
 
 // basic regimes in display order (the panel's only picks): [level, short label]
-// the variants (sworn_capitoli, subjugated) and integration (gov_resident) are manual upgrades
+// the capitoli variant and integration (gov_resident) are manual upgrades; subjugation is retired
+// (12 Dec 2026, gov_reform.nut owns centralization now)
 local URBAN_FIRST = [
     ["sworn_commune", "Sworn commune"],
     ["charter_free_town", "Chartered town"],
@@ -43,16 +46,37 @@ local URBAN_FIRST = [
     ["bey_retain", "Retained bey"],
     ["march_retain", "Frontier lord"],
     ["prelate_retain", "Prelate's see"],
+    ["order_commandery", "Hospitaller commandery"], // 2026-12-11 Corycos commandery: gated to hospitaller_knights_chapter_house regions, cyprus/rhodes only
 ]
 local RURAL_FIRST = [
+    ["iqta", "Iqta"], // 2026-12-12 iqta cadastre: revocable service tenure for the nine, listed ahead of the grants
     ["grant1", "Military grants"],
+    ["grant_hereditary", "Hereditary fief"], // 2026-12-12 the two fief kinds (Paul): service grants above, the hereditary fief below
     ["colonisation", "Colonisation"],
-    ["magnate_fiefs", "Magnate fiefs"],
     ["peasants", "Free peasant land"],
     ["domain1", "Crown land"],
 ]
-local RETAINED_SEATS = { lord_retain = 1, bey_retain = 1, march_retain = 1, prelate_retain = 1 }
+// 2026-12-12 magnate_fiefs is NOT a first pick (Paul): it is the decay form of the demesne and the
+// grants (rural_decay.nut) plus a few pre-built starts (descr_strat), never a fresh build
+local RETAINED_SEATS = { lord_retain = 1, bey_retain = 1, march_retain = 1, prelate_retain = 1, order_commandery = 1, order_grand_commandery = 1 } // 2026-12-12 a commandery holds its land like a retained seat: no countryside regime under it (Paul's ruling)
+// 2026-12-12 Paul: commanderies are castle houses - a town hall never hosts the Order. allowed()
+// reads this for the panel, the AI presets and every other script pick; the EDB `castle` token
+// on the two level headers locks the manual scroll path the same way.
+// 2026-12-12 Paul (evening): lordships and frontier lords are castle houses too, just like the
+// commandery - and the charter regimes (the sworn commune and the free town) are city houses:
+// charters are urban, a town never hosts a march. The EDB settlement-type tokens match.
+local CASTLE_ONLY = { order_commandery = 1, order_grand_commandery = 1, lord_retain = 1, march_retain = 1 }
+local CITY_ONLY = { sworn_commune = 1, charter_free_town = 1 }
 local TAHRIR = { ottoman = 1 }
+// 2026-12-12 iqta cadastre: the nine service-tenure states get iqta, never a first outright grant
+local IQTA_POWERS = { mamluks = 1, karaman = 1, aydin = 1, alaiye = 1, ramadanids = 1, dulkadirs = 1, bitlis = 1, qara_qoyunlu = 1, aq_qoyunlu = 1 }
+// 2026-12-12 the fief kinds (Paul): service grants and hereditary fiefs are both first picks. The
+// service grants' EDB gate offers them to the revocable-tenure states; the hereditary fief is the
+// universal feudal form - every fief-holding state may choose it (the service states too: the crown
+// keeps the summons with service grants, the blood keeps the land with hereditary ones). Barred as
+// first picks: the nine iqta powers (iqta is their tenure, never a first outright grant) and the
+// steppe/desert nomads, who hold no fiefs at all.
+local NO_FIEF_FIRST = { tatars = 1, horde = 1, touggourt = 1, dabbab = 1, al_fadl = 1, banu_uqba = 1, awlad_sulaym = 1, hawwara = 1, al_mughamis = 1 }
 
 // ---- AI presets by faction type (same as gen/seed_strat.py, which seeds the start positions) ------------
 local TYPE = {}
@@ -76,10 +100,10 @@ foreach (t, fs in {
 local URBAN_PRESET = {
     SUL = ["covenant_council", "bey_retain", "lord_retain"], BEY = ["covenant_council", "bey_retain", "lord_retain"],
     NOM = ["covenant_council", "bey_retain", "lord_retain"], NOC = ["bey_retain", "lord_retain"],
-    FEU = ["charter_free_town", "lord_retain", "prelate_retain"],
+    FEU = ["order_commandery", "charter_free_town", "lord_retain", "prelate_retain"], // 2026-12-11 commandery first: the gate makes it Corycos-only for cyprus
     SIG = ["sworn_commune", "lord_retain", "prelate_retain"],
     REP = ["sworn_commune", "lord_retain", "prelate_retain"],
-    BYZ = ["lord_retain", "prelate_retain"], CONF = ["sworn_commune", "charter_free_town", "lord_retain"], ORD = ["assize_burgesses", "prelate_retain"]
+    BYZ = ["lord_retain", "prelate_retain"], CONF = ["sworn_commune", "charter_free_town", "lord_retain"], ORD = ["order_commandery", "assize_burgesses", "prelate_retain"] // 2026-12-11 the Order takes its own houses first
 }
 local RURAL_PRESET = {
     SUL = "peasants", BEY = "grant1", NOM = "grant1", NOC = "grant1", FEU = "grant1", SIG = "peasants", REP = "peasants",
@@ -142,6 +166,12 @@ local displayName = @(name, s) levelText(name, s, 0)
 local function allowed(s, name) {
     if (!(name in levelIdx))
         return false
+    // 2026-12-12 Paul: a commandery stands in a castle, never in a town
+    if (name in CASTLE_ONLY && !s.isCastle)
+        return false
+    // 2026-12-12 Paul: a charter stands in a city, never in a castle
+    if (name in CITY_ONLY && s.isCastle)
+        return false
     local e = levelIdx[name]
     local bt = types[e[0]]
     try {
@@ -159,11 +189,24 @@ local function has(s, chain) {
     return s.buildingOfChain(chain) != null
 }
 
+// A retained seat (a *_retain level) holds the land for its lord: no countryside regime while it
+// stands (v6 12.2), except the Ottoman bey whose tahrir surveys anyway. One rule for needs() and
+// ruralBlocked(), so the panel and the option list can never disagree.
+local function retainedHolds(s, lv) {
+    if (lv == null || (!(lv in RETAINED_SEATS) && lv.indexof("_retain") == null))
+        return false
+    return !(s.owner.name in TAHRIR && lv.indexof("bey_") == 0)
+}
+
 local function needs(s) {
+    local seat = s.buildingOfChain(URBAN)
     return {
         gov = !has(s, GOV)
         urban = !has(s, URBAN)
+        // 2026-12-12 Paul: while a retained lord holds the land his seat IS the countryside
+        // decision, so the panel must not reappear every time the city is opened.
         rural = !has(s, RURAL) && s.level >= RURAL_LEVEL
+              && !retainedHolds(s, seat != null ? seat.levelName : null)
     }
 }
 
@@ -226,18 +269,25 @@ local function stateOptions(s) {
 local function ruralBlocked(s, urbanPick) {
     local current = s.buildingOfChain(URBAN)
     local lv = urbanPick != null ? urbanPick : (current != null ? current.levelName : null)
-    if (lv == null || !(lv in RETAINED_SEATS) && lv.indexof("_retain") == null)
-        return false
-    return !(s.owner.name in TAHRIR && lv.indexof("bey_") == 0)
+    return retainedHolds(s, lv)
 }
 
 local function ruralOptions(s, urbanPick) {
     if (ruralBlocked(s, urbanPick))
         return []
     local out = []
-    foreach (o in RURAL_FIRST)
+    foreach (o in RURAL_FIRST) {
+        // 2026-12-12 iqta cadastre: the nine service-tenure states are offered iqta, not grant1
+        // (2026-12-12 archetype collapse: the old rollback edges are gone - the only way back up
+        // is the Fief Reform button into the Cadastre, then the cadastre's rebuild edges)
+        if (o[0] == "grant1" && s.owner.name in IQTA_POWERS)
+            continue
+        // 2026-12-12 the hereditary fief: every fief-holding state's pick, never the nine's or the nomads'
+        if (o[0] == "grant_hereditary" && ((s.owner.name in IQTA_POWERS) || (s.owner.name in NO_FIEF_FIRST)))
+            continue
         if (allowed(s, o[0]))
             out.append({ level = o[0], label = o[1], name = displayName(o[0], s), desc = levelText(o[0], s, 1) })
+    }
     return out
 }
 
@@ -362,6 +412,16 @@ class RegimeChoice {
     function frame() {
         if (!::stratMap.isLoaded())
             return null
+        // 2026-12-13 (Paul: the panels "linger briefly in space" after End Turn): hide the
+        // moment the turn can no longer be ended - the native scroll is already closing, and the
+        // script frame may not tick again until the AI turns are through.
+        local turnOpen = true
+        try {
+            turnOpen = ::ui.canEndTurn()
+        }
+        catch (_e) {}
+        if (!turnOpen)
+            return null
         local s = this.current()
         if (s == null) {
             this.dismissed = null
@@ -380,15 +440,78 @@ class RegimeChoice {
             return null
         local uo = n.urban ? urbanOptions(s) : []
         local so = n.gov ? stateOptions(s) : []
+        // 2026-12-13 (Paul, governor-panel rework): the slots start EMPTY - the player fills each
+        // one from its popup; the seal stays dead until every needed slot is filled.
         local ro = n.rural ? ruralOptions(s, this.urban) : []
+        // 2026-12-12 (scroll-style panel): the owner's culture folder, so the view can show each
+        // option as the engine's own building card ui/<culture>/buildings/#<culture>_<level>.tga.
+        // Order = data/descr_cultures.txt.
+        local cult = "eastern_european"
+        try {
+            local ci = s.owner.cultureId
+            local CULTS = ["slavic", "southern_european", "northern_european", "mediterranean",
+                           "greek", "eastern_european", "middle_eastern", "north_african"]
+            if (ci != null && ci >= 0 && ci < CULTS.len())
+                cult = CULTS[ci]
+        }
+        catch (_e) {}
+        // 2026-12-12 round 4 (Paul: "as for whitening i meant only the construction part (with
+        // building icons), like when city is automanaged"): the native construction grid and queue
+        // rects, washed by the view; an element that does not resolve is simply not washed.
+        local wash = []
+        foreach (id in ["available_construction_options", "construction_queue"]) {
+            try {
+                local we = ::ui.element(id)
+                if (we != null && we.valid && we.screenWidth > 0 && we.screenHeight > 0)
+                    wash.append({ x = we.screenX, y = we.screenY, w = we.screenWidth, h = we.screenHeight })
+            }
+            catch (_e) {}
+        }
+        // 2026-12-13: the overlay covers the native governor panel ("No governor ..." box)
+        local gx = e.screenX
+        local gy = e.screenY
+        local gw = e.screenWidth
+        local gh = 0
+        try {
+            local ge = ::ui.element("own_settlement_governor_info_panel")
+            if (ge != null && ge.valid && ge.screenWidth > 0 && ge.screenHeight > 0) {
+                gx = ge.screenX
+                gy = ge.screenY
+                gw = ge.screenWidth
+                gh = ge.screenHeight
+            }
+        }
+        catch (_e) {}
+        local citiesDone = !(n.gov || n.urban) || this.urban != null || this.state != null
+        local landDone = !n.rural || ro.len() == 0 || this.rural != null
+        // 2026-12-13 (Paul): a part decided before shows its building, greyed, in its frame
+        local cityHave = null
+        local landHave = null
+        try {
+            if (!(n.gov || n.urban)) {
+                local b = s.buildingOfChain(URBAN)
+                if (b != null)
+                    cityHave = { level = b.levelName, name = displayName(b.levelName, s) }
+            }
+            if (!n.rural) {
+                local b2 = s.buildingOfChain(RURAL)
+                if (b2 != null)
+                    landHave = { level = b2.levelName, name = displayName(b2.levelName, s) }
+            }
+        }
+        catch (_e) {}
         local st = {
-            x = e.screenX, y = e.screenY, w = e.screenWidth, h = e.screenHeight,
+            cityHave = cityHave, landHave = landHave,
+            gx = gx, gy = gy, gw = gw, gh = gh,
+            iconCult = cult == "north_african" ? "middle_eastern" : cult,
+            ready = citiesDone && landDone,
+            x = e.screenX, y = e.screenY, w = e.screenWidth, h = e.screenHeight, cult = cult, wash = wash,
             city = s.displayName, gov = n.gov, urbanNeeded = n.urban, ruralNeeded = n.rural,
             urbanOptions = uo, stateOptions = so, ruralOptions = ro,
             urbanPick = this.urban, statePick = this.state, ruralPick = this.rural,
             ruralBlocked = n.rural && ro.len() == 0
         }
-        local k = st.x + "," + st.y + "," + st.w + "," + st.h + "|" + s.name + "|" + n.gov + n.urban + n.rural
+        local k = st.x + "," + st.y + "," + st.w + "," + st.h + "|" + gx + "," + gy + "," + gw + "," + gh + "|" + s.name + "|" + wash.len() + "|" + n.gov + n.urban + n.rural
                 + "|" + this.urban + "|" + this.state + "|" + this.rural
         foreach (o in uo)
             k += "|" + o.level
@@ -423,9 +546,20 @@ local function aiPreset(f, s) {
     }
     local rural = null
     if (n.rural && !ruralBlocked(s, urban)) {
-        rural = (t in RURAL_PRESET) ? RURAL_PRESET[t] : "peasants"
-        if (!allowed(s, rural))
-            rural = allowed(s, "peasants") ? "peasants" : null
+        // 2026-12-12 iqta cadastre: the nine service-tenure states preset to iqta, fall back to peasants
+        if (f.name in IQTA_POWERS)
+            rural = allowed(s, "iqta") ? "iqta" : (allowed(s, "peasants") ? "peasants" : null)
+        else {
+            rural = (t in RURAL_PRESET) ? RURAL_PRESET[t] : "peasants"
+            // 2026-12-12 fief fallback: a state that cannot take its preset grant falls to the
+            // hereditary fief (never to a service grant), except the nine (iqta) and the nomads
+            if (!allowed(s, rural)) {
+                if (!(f.name in IQTA_POWERS) && !(f.name in NO_FIEF_FIRST) && allowed(s, "grant_hereditary"))
+                    rural = "grant_hereditary"
+                else
+                    rural = allowed(s, "peasants") ? "peasants" : null
+            }
+        }
     }
     local done = apply(s, urban, rural, urban != null ? null : "gov_basic")
     if (done.len() > 0)

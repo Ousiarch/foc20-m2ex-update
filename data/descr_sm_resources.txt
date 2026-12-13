@@ -73,6 +73,8 @@ trade_value			3		; was 6, halved 2026-12-05
 item				data/models_strat/resources/resource_textile.CAS;	Macamilus
 icon				data/ui/resources/resource_textiles.tga
 
+; wool folded into sheep 2026-12-11: all descr_strat wool nodes renamed to sheep (type kept
+; defined for index stability, wool = 12 is hardcoded in missions.nut RES and would shift every later type)
 type				wool
 trade_value			3		; was 5, halved 2026-12-05
 item				data/models_strat/resources/resource_wool.CAS;	 SSHIP
@@ -286,6 +288,12 @@ type				horses
 trade_value			7		; was 14, halved 2026-12-05
 item				data/models_strat/resources/resource_livestock.CAS	; placeholder
 icon				data/ui/resources/resource_horses.tga
+
+; Sheep — Dinarics, Balkans, Anatolia, Caucasus transhumance belt (added 2026-12-11; the 34 wool nodes folded in same day)
+type				sheep
+trade_value			2
+item				data/models_strat/resources/nomad_sheep.CAS
+icon				data/ui/resources/resource_sheep.tga
 
 ; Rice — Po valley, Nile delta, Mesopotamia
 type				rice

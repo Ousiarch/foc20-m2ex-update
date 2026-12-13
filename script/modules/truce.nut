@@ -1,5 +1,13 @@
 // Time-boxed truces between named pairs. 2026-12-08, born as the Brankovic guard.
 //
+// 2026-12-12 RETIRED (Paul): the vassal and client system supersedes this watchdog - the module
+// stays loaded (compiled, dormant) but enforces nothing; ENABLED below is the switch. The
+// scripted tributes are NOT part of this module and are untouched: the Brankovic tribute is a
+// real engine tribute cell (campaign_tributes.nut, diplomacyWith(payee, payer).tributePerTurn),
+// self-suspending while payer and payee are at war and re-arming on peace, so the flow no longer
+// needs an alliance held by force. descr_campaign_ai_db.xml still gates the AI Ottoman's desire
+// (invade_none on Serbia until turn 11) - that is data, not this script.
+//
 // The pairs in TRUCES are held at their historic arrangement for the window's years, inclusive:
 // the campaign script's tribute system (OTTOMAN_TRIBUTE) already binds the vassal when a human
 // plays it, and descr_campaign_ai_db.xml gates the AI Ottoman's *desire* (invade_none on Serbia
@@ -22,6 +30,7 @@
 
 // ---- tuning -------------------------------------------------------------------------------------
 const LOG = true                 // one mod-log line per restore / refusal
+const ENABLED = false            // 2026-12-12 Paul: retired - the vassal/client system supersedes it
 
 // Stance the pair is held at while the campaign year is inside [from, to], inclusive.
 //   pair  the two internal faction names, either order
@@ -109,6 +118,8 @@ local function liveFactions() {
 }
 
 ::events.on("FactionTurnStart", function(e) {
+    if (!ENABLED)
+        return
     try {
         local f = e.faction
         if (f == null || !f.valid)
@@ -123,4 +134,4 @@ local function liveFactions() {
     }
 })
 
-println("truce: ready, " + TRUCES.len() + " truces")
+println("truce: " + (ENABLED ? "ready, " + TRUCES.len() + " truces" : "retired (2026-12-12, the vassal/client system supersedes it) - loaded dormant"))

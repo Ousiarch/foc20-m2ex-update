@@ -93,7 +93,7 @@ monitor_event FactionTurnStart FactionIsLocal
 	spawn_army
 		faction france
 		character	Louis de_Valois, named character, age 32, x 152, y 265, label Louis_of_France1, portrait Louis_of_France, family, direction E, battle_model luis_xii
-		traits		Biography_Louis_of_France 1, Ethnic_French 1, Royal_Blood_French 1, LoyaltyStarter 1, ReligionStarter 1, StrategyChivalry 2, GoodAdministrator 2, KindRuler 1, Military_Edu 2, GoodRiskyAttacker 1, NaturalMilitarySkill 2, GoodDiplomacy 1, StrategicSkill 2, Gregarious 2 , BattleChivalry 1, PublicFaith 1, GovernorInclination 1, HaleAndHearty 2, House_France_1_Valois_t 1, EthnoDetermined 1, FutureHeir 1
+		traits		Biography_Louis_of_France 1, Ethnic_French 1, Royal_Blood_French 1, LoyaltyStarter 1, ReligionStarter 1, StrategyChivalry 2, GoodAdministrator 2, KindRuler 1, Military_Edu 2, GoodRiskyAttacker 1, NaturalMilitarySkill 2, GoodDiplomacy 1, StrategicSkill 2, Gregarious 2 , BattleChivalry 1, PublicFaith 1, GovernorInclination 1, HaleAndHearty 2, House_France_1_Valois_t 1, EthnoDetermined 1
 		unit 		French Bodyguard			exp 1 armour 0 weapon_lvl 0
 		unit 		Mounted Sergeants			exp 1 armour 0 weapon_lvl 0
 	end
@@ -437,7 +437,7 @@ monitor_event FactionTurnStart FactionIsLocal
 	spawn_army
 		faction france
 		character	Francois d_Orleans, named character, age 16, x 72, y 354, label Francis_of_France1, portrait Francis_of_France, family, direction E, battle_model luis_xii
-		traits		Biography_Francis_of_France 1, PopeName1 1, Ethnic_French 1, Royal_Blood_French 1, LoyaltyStarter 1, ReligionStarter 1, GoodRiskyAttacker 1, Energetic 3, Ignorance 1, Brave 1, Military_Edu 2, NaturalMilitarySkill 2, GoodCommander 1, StrategicSkill 1, GoodDiplomacy 1, Gregarious 2, Cultured 2, PublicFaith 1, FearsOttoman 2, MilitaryInclination 1, HaleAndHearty 2, House_France_1_Valois_t 1, EthnoDetermined 1, FutureHeir 1, Loyalty_Bonus 2
+		traits		Biography_Francis_of_France 1, PopeName1 1, Ethnic_French 1, Royal_Blood_French 1, LoyaltyStarter 1, ReligionStarter 1, GoodRiskyAttacker 1, Energetic 3, Ignorance 1, Brave 1, Military_Edu 2, NaturalMilitarySkill 2, GoodCommander 1, StrategicSkill 1, GoodDiplomacy 1, Gregarious 2, Cultured 2, PublicFaith 1, FearsOttoman 2, MilitaryInclination 1, HaleAndHearty 2, House_France_1_Valois_t 1, EthnoDetermined 1, Loyalty_Bonus 2
 		unit 		French Bodyguard			exp 3 armour 0 weapon_lvl 0
 		unit 		French Knights				exp 2 armour 1 weapon_lvl 0
 		unit 		Gendarmes					exp 2 armour 0 weapon_lvl 0
@@ -465,7 +465,7 @@ monitor_event FactionTurnStart FactionIsLocal
 		and not	I_CharacterExists Louis_of_France1
 			console_command give_ancillary Francis_of_France1 crown_king_of_france
 			console_command give_trait Francis_of_France1 Anti_Level 1
-			console_command remove_trait Francis_of_France1 FutureHeir 1
+			;console_command remove_trait Francis_of_France1 FutureHeir 1 ;2026-12-12 FutureHeir removed
 		end_if
 
 	spawn_army
@@ -2863,7 +2863,7 @@ monitor_event CityRiots SettlementName Prague
 	spawn_army
 		faction bohemia
 		character	Vladislav Jagellonsky, named character, age 21, x 177, y 439, label Vladislav_Jagellonsky1, portrait Vladislav_Jagellonsky, family
-		traits		Biography_Vladislav_Jagellonsky 1, Ethnic_Lithuanian 1, LoyaltyStarter 1, ReligionStarter 1, PopeName1 2, Catholic_Religion 1, Royal_Blood_Polish 1, Royal_Relation_Austrian 1, GovernorInclination 1, Western_Edu 1, StrategyChivalry 2, Just 2, GoodTaxman 1, NonAuthoritarian 2, BadDiplomacy 2, Cultured 2, NaturalMilitarySkill 1, TacticalSkill 1, StrategicSkill 1, House_Bohemia_5_Jagiellon_t 1, FutureHeir 1, EthnoDetermined 1, Bohemian_King 3, HaleAndHearty 4, Wantschool 32, Anti_Level 5
+		traits		Biography_Vladislav_Jagellonsky 1, Ethnic_Lithuanian 1, LoyaltyStarter 1, ReligionStarter 1, PopeName1 2, Catholic_Religion 1, Royal_Blood_Polish 1, Royal_Relation_Austrian 1, GovernorInclination 1, Western_Edu 1, StrategyChivalry 2, Just 2, GoodTaxman 1, NonAuthoritarian 2, BadDiplomacy 2, Cultured 2, NaturalMilitarySkill 1, TacticalSkill 1, StrategicSkill 1, House_Bohemia_5_Jagiellon_t 1, EthnoDetermined 1, Bohemian_King 3, HaleAndHearty 4, Wantschool 32, Anti_Level 5
 		unit 		Bohemian Bodyguard				exp 1 armour 0 weapon_lvl 0
 		unit		Ritters							exp 6 armour 1 weapon_lvl 0
 		unit 		Ritters							exp 6 armour 1 weapon_lvl 0
@@ -4125,11 +4125,11 @@ monitor_event FactionTurnStart FactionIsLocal
 ;		spawn_army
 ;			faction ottoman
 ;			character	Bayezid Osmanoglu, named character, age 16, x 361, y 386, label Bayezid_II1, portrait Bayezid_II, family
-;			traits 		Biography_Bayezid_II 1, Ethnic_Osman 1, Royal_Blood_Ottoman 1, FathersLegacy 1, LoyaltyStarter 1, ReligionStarter 1, Intelligent 2, Just 2, Upright 1, StrategyChivalry 2, NaturalMilitarySkill 2, ReligiousTolerance 2, PublicFaith 2, BiologicalSon 1, Cultured 2, GovernorInclination 1, Eastern_Edu 1, HaleAndHearty 4, FutureHeir 1, House_Ottoman_1_Osmanoglu_t 1, EthnoDetermined 1, Wantschool 32
+;			traits 		Biography_Bayezid_II 1, Ethnic_Osman 1, Royal_Blood_Ottoman 1, FathersLegacy 1, LoyaltyStarter 1, ReligionStarter 1, Intelligent 2, Just 2, Upright 1, StrategyChivalry 2, NaturalMilitarySkill 2, ReligiousTolerance 2, PublicFaith 2, BiologicalSon 1, Cultured 2, GovernorInclination 1, Eastern_Edu 1, HaleAndHearty 4, House_Ottoman_1_Osmanoglu_t 1, EthnoDetermined 1, Wantschool 32
 ;			unit 		Silahdar Corps				exp 1 armour 0 weapon_lvl 1
 ;		end
 ;		console_command give_ancillary Bayezid_II1 House_Ottoman_1_Osmanoglu
-	console_command give_trait "Bayezid Osmanoglu" FutureHeir 1
+	;console_command give_trait "Bayezid Osmanoglu" FutureHeir 1 ;2026-12-12 FutureHeir removed
 	end_if
 
 	if I_TurnNumber = 60
@@ -4217,7 +4217,7 @@ monitor_event FactionTurnStart FactionIsLocal
 		spawn_army
 			faction ottoman
 			character	Selim Osmanoglu, named character, age 16, x 361, y 266, label Selim1, portrait Selim_I, family
-			traits 		Biography_Selim_I 1, Ethnic_Osman 1, Royal_Blood_Ottoman 1, FathersLegacy 1, LoyaltyStarter 1, ReligionStarter 1, Authoritarian 1, NaturalMilitarySkill 3, Anger 1, GoodRiskyAttacker 1, InspiringSpeaker 2, BattleDread 2, Brave 1, Disloyal 2, StrategyDread 1, Energetic 3, Disciplinarian 3, LogisticalSkill 2, Cultured 2, Gregarious 2, PublicFaith 2, BiologicalSon 1, MilitaryInclination 1, Eastern_Edu 1, HaleAndHearty 2, FutureHeir 1, House_Ottoman_1_Osmanoglu_t 1, EthnoDetermined 1, Wantschool 32
+			traits 		Biography_Selim_I 1, Ethnic_Osman 1, Royal_Blood_Ottoman 1, FathersLegacy 1, LoyaltyStarter 1, ReligionStarter 1, Authoritarian 1, NaturalMilitarySkill 3, Anger 1, GoodRiskyAttacker 1, InspiringSpeaker 2, BattleDread 2, Brave 1, Disloyal 2, StrategyDread 1, Energetic 3, Disciplinarian 3, LogisticalSkill 2, Cultured 2, Gregarious 2, PublicFaith 2, BiologicalSon 1, MilitaryInclination 1, Eastern_Edu 1, HaleAndHearty 2, House_Ottoman_1_Osmanoglu_t 1, EthnoDetermined 1, Wantschool 32
 			unit 		Silahdar Corps				exp 1 armour 0 weapon_lvl 1
 		end
 		console_command give_ancillary Selim1 House_Ottoman_1_Osmanoglu
@@ -4243,7 +4243,7 @@ monitor_event FactionTurnStart FactionIsLocal
 		spawn_army
 			faction ottoman
 			character	Suleyman Osmanoglu, named character, age 16, x 361, y 266, label Suleyman1, portrait Suleyman_I, family
-			traits 		Biography_Suleyman_I 1, Ethnic_Osman 1, Royal_Blood_Ottoman 1, FathersLegacy 2, LoyaltyStarter 1, ReligionStarter 1, NaturalMilitarySkill 3, StrategicSkill 2, Eastern_Edu 2, GoodRiskyAttacker 2, GoodAdministrator 3, Energetic 3, Disciplinarian 1, StrategyChivalry 2, LogisticalSkill 3, Cultured 2, Gregarious 2, GoodBuilder 2, GoodTaxman 1, PublicFaith 1, BiologicalSon 1, MilitaryInclination 1, HaleAndHearty 7, FutureHeir 1, House_Ottoman_1_Osmanoglu_t 1, EthnoDetermined 1, Wantschool 32
+			traits 		Biography_Suleyman_I 1, Ethnic_Osman 1, Royal_Blood_Ottoman 1, FathersLegacy 2, LoyaltyStarter 1, ReligionStarter 1, NaturalMilitarySkill 3, StrategicSkill 2, Eastern_Edu 2, GoodRiskyAttacker 2, GoodAdministrator 3, Energetic 3, Disciplinarian 1, StrategyChivalry 2, LogisticalSkill 3, Cultured 2, Gregarious 2, GoodBuilder 2, GoodTaxman 1, PublicFaith 1, BiologicalSon 1, MilitaryInclination 1, HaleAndHearty 7, House_Ottoman_1_Osmanoglu_t 1, EthnoDetermined 1, Wantschool 32
 			unit 		Silahdar Corps				exp 1 armour 0 weapon_lvl 1
 		end
 		console_command give_ancillary Suleyman1 House_Ottoman_1_Osmanoglu
@@ -4256,7 +4256,7 @@ monitor_event FactionTurnStart FactionIsLocal
 		spawn_army
 			faction ottoman
 			character	Selim Osmanoglu, named character, age 16, x 361, y 266, label Selim2, portrait Selim_II, family
-			traits 		Biography_Selim_II 1, Ethnic_Osman 1, Royal_Blood_Ottoman 1, FathersLegacy 1, LoyaltyStarter 1, ReligionStarter 1, GoodAdministrator 1, NonAuthoritarian 1, NaturalMilitarySkill 2, Drink 3, Generous 2, InspiringSpeaker 1, StrategyChivalry 2, Slothful 2, Cultured 2, Gregarious 1, PublicFaith 2, Loyal 2, BiologicalSon 1, GovernorInclination 1, Eastern_Edu 1, HaleAndHearty 3, FutureHeir 1, House_Ottoman_1_Osmanoglu_t 1, EthnoDetermined 1, Wantschool 32
+			traits 		Biography_Selim_II 1, Ethnic_Osman 1, Royal_Blood_Ottoman 1, FathersLegacy 1, LoyaltyStarter 1, ReligionStarter 1, GoodAdministrator 1, NonAuthoritarian 1, NaturalMilitarySkill 2, Drink 3, Generous 2, InspiringSpeaker 1, StrategyChivalry 2, Slothful 2, Cultured 2, Gregarious 1, PublicFaith 2, Loyal 2, BiologicalSon 1, GovernorInclination 1, Eastern_Edu 1, HaleAndHearty 3, House_Ottoman_1_Osmanoglu_t 1, EthnoDetermined 1, Wantschool 32
 			unit 		Silahdar Corps				exp 1 armour 0 weapon_lvl 1
 		end
 		console_command give_ancillary Selim2 House_Ottoman_1_Osmanoglu
@@ -4429,7 +4429,7 @@ monitor_event FactionTurnStart FactionIsLocal
 	spawn_army
 		faction bohemia
 		character	Vladislav Jagellonsky, named character, age 16, x 167, y 432, label Vladislav_Jagellonsky1, portrait Vladislav_Jagellonsky, family
-		traits		Biography_Vladislav_Jagellonsky 1, Ethnic_Lithuanian 1, LoyaltyStarter 1, ReligionStarter 1, PopeName1 2, Catholic_Religion 1, Royal_Blood_Polish 1, Royal_Relation_Austrian 1, GovernorInclination 1, Western_Edu 1, StrategyChivalry 2, Just 2, GoodTaxman 1, NonAuthoritarian 2, BadDiplomacy 2, Cultured 2, NaturalMilitarySkill 1, TacticalSkill 1, House_Bohemia_5_Jagiellon_t 1, FutureHeir 1, EthnoDetermined 1, HaleAndHearty 4, Wantschool 32, Loyalty_Bonus 2
+		traits		Biography_Vladislav_Jagellonsky 1, Ethnic_Lithuanian 1, LoyaltyStarter 1, ReligionStarter 1, PopeName1 2, Catholic_Religion 1, Royal_Blood_Polish 1, Royal_Relation_Austrian 1, GovernorInclination 1, Western_Edu 1, StrategyChivalry 2, Just 2, GoodTaxman 1, NonAuthoritarian 2, BadDiplomacy 2, Cultured 2, NaturalMilitarySkill 1, TacticalSkill 1, House_Bohemia_5_Jagiellon_t 1, EthnoDetermined 1, HaleAndHearty 4, Wantschool 32, Loyalty_Bonus 2
 		unit 		Bohemian Bodyguard				exp 1 armour 0 weapon_lvl 0
 	end
 	console_command give_ancillary Vladislav_Jagellonsky1 House_Bohemia_5_Jagiellon
@@ -4538,7 +4538,7 @@ monitor_event FactionTurnStart FactionIsLocal
 	spawn_army
 		faction poland
 		character	Jan Jagiellonczyk, named character, age 16, x 250, y 436, label Jan_Olbracht_Jagiellon1, portrait Jan_Olbracht_Jagiellon, family
-		traits		Biography_Jan_Jagiellon 1, Ethnic_Lithuanian 1, LoyaltyStarter 1, ReligionStarter 1, Royal_Blood_Polish 1, Royal_Relation_Austrian 1, MilitaryInclination 1, Western_Edu 1, NaturalMilitarySkill 2, Bloodthirsty 1, Energetic 2, Authoritarian 1, BadDiplomacy 1, Aesthetic 1, Berserker 1, Corrupt 1, PublicFaith 1, House_Poland_1_Jagiellon_t 1, FutureHeir 1, EthnoDetermined 1, HaleAndHearty 2, Wantschool 32
+		traits		Biography_Jan_Jagiellon 1, Ethnic_Lithuanian 1, LoyaltyStarter 1, ReligionStarter 1, Royal_Blood_Polish 1, Royal_Relation_Austrian 1, MilitaryInclination 1, Western_Edu 1, NaturalMilitarySkill 2, Bloodthirsty 1, Energetic 2, Authoritarian 1, BadDiplomacy 1, Aesthetic 1, Berserker 1, Corrupt 1, PublicFaith 1, House_Poland_1_Jagiellon_t 1, EthnoDetermined 1, HaleAndHearty 2, Wantschool 32
 		unit 		Bohemian Bodyguard				exp 0 armour 0 weapon_lvl 0
 	end
 	console_command give_ancillary Jan_Olbracht_Jagiellon1 House_Poland_1_Jagiellon
@@ -4550,7 +4550,7 @@ monitor_event FactionTurnStart FactionIsLocal
 	spawn_army
 		faction poland
 		character	Aleksander Jagiellonczyk, named character, age 16, x 250, y 436, label Aleksander_Jagiellon1, portrait Aleksander_Jagiellon, family
-		traits		Biography_Aleksander_Jagiellon 1, Ethnic_Lithuanian 1, LoyaltyStarter 1, ReligionStarter 1, Royal_Blood_Polish 1, Royal_Relation_Austrian 1, GovernorInclination 1, Western_Edu 1, NaturalMilitarySkill 1, BadDefender 2, BadDiplomacy 2, NonAuthoritarian 1, Trusting 1, House_Poland_1_Jagiellon_t 1, FutureHeir 1, EthnoDetermined 1, HaleAndHearty 2, Wantschool 32
+		traits		Biography_Aleksander_Jagiellon 1, Ethnic_Lithuanian 1, LoyaltyStarter 1, ReligionStarter 1, Royal_Blood_Polish 1, Royal_Relation_Austrian 1, GovernorInclination 1, Western_Edu 1, NaturalMilitarySkill 1, BadDefender 2, BadDiplomacy 2, NonAuthoritarian 1, Trusting 1, House_Poland_1_Jagiellon_t 1, EthnoDetermined 1, HaleAndHearty 2, Wantschool 32
 		unit 		Bohemian Bodyguard				exp 0 armour 0 weapon_lvl 0
 	end
 	console_command give_ancillary Aleksander_Jagiellon1 House_Poland_1_Jagiellon
@@ -4562,7 +4562,7 @@ monitor_event FactionTurnStart FactionIsLocal
 	spawn_army
 		faction poland
 		character	Zygmunt Jagiellonczyk, named character, age 16, x 250, y 436, label Zygmunt_Jagiellon1, portrait Zygmunt_Jagiellon, family
-		traits		Biography_Zygmunt_Jagiellon 1, Ethnic_Lithuanian 1, LoyaltyStarter 1, ReligionStarter 1, Royal_Blood_Polish 1, Royal_Relation_Austrian 1, MilitaryInclination 1, Western_Edu 1, NaturalMilitarySkill 2, GoodAttacker 1, PoliticsSkill 2, Energetic 3, StrategicSkill 1, Authoritarian 1, StrategyChivalry 1, Cultured 2, GoodAdministrator 1, GoodTaxman 1, PublicFaith 1, House_Poland_1_Jagiellon_t 1, FutureHeir 1, EthnoDetermined 1, HaleAndHearty 7, Wantschool 32
+		traits		Biography_Zygmunt_Jagiellon 1, Ethnic_Lithuanian 1, LoyaltyStarter 1, ReligionStarter 1, Royal_Blood_Polish 1, Royal_Relation_Austrian 1, MilitaryInclination 1, Western_Edu 1, NaturalMilitarySkill 2, GoodAttacker 1, PoliticsSkill 2, Energetic 3, StrategicSkill 1, Authoritarian 1, StrategyChivalry 1, Cultured 2, GoodAdministrator 1, GoodTaxman 1, PublicFaith 1, House_Poland_1_Jagiellon_t 1, EthnoDetermined 1, HaleAndHearty 7, Wantschool 32
 		unit 		Bohemian Bodyguard				exp 0 armour 0 weapon_lvl 0
 	end
 	console_command give_ancillary Zygmunt_Jagiellon1 House_Poland_1_Jagiellon
@@ -4778,7 +4778,7 @@ monitor_event FactionTurnStart FactionIsLocal
 	spawn_army
 		faction moldova
 		character	Bogdan Musat, named character, age 16, x 331, y 391, label Bogdan_III1, portrait Bogdan_III, family
-		traits 		Biography_Bogdan_III 1, Ethnic_Moldovan 1, Royal_Blood_Moldovan 1, LoyaltyStarter 1, ReligionStarter 1, NaturalMilitarySkill 1, TacticalSkill 1, StrategicSkill 1, StrategyChivalry 2, HatesTatars 1, HaleAndHearty 2, GoodAmbusher 1, BiologicalSon 1, PublicFaith 1, MilitaryInclination 1, FutureHeir 1, House_Moldova_1_Bogdan-Musat_t 1, EthnoDetermined 1
+		traits 		Biography_Bogdan_III 1, Ethnic_Moldovan 1, Royal_Blood_Moldovan 1, LoyaltyStarter 1, ReligionStarter 1, NaturalMilitarySkill 1, TacticalSkill 1, StrategicSkill 1, StrategyChivalry 2, HatesTatars 1, HaleAndHearty 2, GoodAmbusher 1, BiologicalSon 1, PublicFaith 1, MilitaryInclination 1, House_Moldova_1_Bogdan-Musat_t 1, EthnoDetermined 1
 		unit 		Garda Domneasca				exp 0 armour 0 weapon_lvl 0
 	end
 	console_command give_ancillary Bogdan_III1 House_Moldova_1_Bogdan-Musat
@@ -5236,7 +5236,7 @@ monitor_event FactionTurnStart FactionIsLocal
 	spawn_army
 		faction florence
 		character	Lorenzo Medici, named character, age 16, x 111, y 322, label Lorenzo_Medici1, portrait Lorenzo_Medici, family
-		traits 		Biography_Lorenzo_Medici 1, Magnificent 1, Ethnic_Florentine 1, Royal_Blood_Florentine 1, LoyaltyStarter 1, ReligionStarter 1, Ugly 2, GovernorInclination 1, PoliticsSkill 3, GoodAdministrator 2, StrategicSkill 2, TourneyKnight 2, Western_Edu 2, InspiringSpeaker 2, GoodDiplomat 5, GoodTaxman 1, Just 1, KindRuler 1, GoodBuilder 1, StrategyChivalry 2, Cultured 2, Coward 1, House_Florence_1_Medici_t 1, EthnoDetermined 1, Loyalty_Bonus 2, HaleAndHearty 4, FutureHeir 1, Wantschool 32
+		traits 		Biography_Lorenzo_Medici 1, Magnificent 1, Ethnic_Florentine 1, Royal_Blood_Florentine 1, LoyaltyStarter 1, ReligionStarter 1, Ugly 2, GovernorInclination 1, PoliticsSkill 3, GoodAdministrator 2, StrategicSkill 2, TourneyKnight 2, Western_Edu 2, InspiringSpeaker 2, GoodDiplomat 5, GoodTaxman 1, Just 1, KindRuler 1, GoodBuilder 1, StrategyChivalry 2, Cultured 2, Coward 1, House_Florence_1_Medici_t 1, EthnoDetermined 1, Loyalty_Bonus 2, HaleAndHearty 4, Wantschool 32
 		unit 		Late Italian Bodyguard				exp 1 armour 0 weapon_lvl 0
 	end
 	console_command give_ancillary Lorenzo_Medici1 House_Florence_1_Medici
@@ -5262,7 +5262,7 @@ monitor_event FactionTurnStart FactionIsLocal
 	spawn_army
 		faction florence
 		character	Piero Medici, named character, age 16, x 111, y 322, label Piero_the_Unfortunate1, portrait Piero_the_Unfortunate, family
-		traits 		Biography_Piero_the_Unfortunate 1, Ethnic_Florentine 1, LoyaltyStarter 1, Royal_Blood_Florentine 1, ReligionStarter 1, GovernorInclination 1, BadDiplomacy 2, Western_Edu 1, Handsome 2, GoodAdministrator 1, GoodTaxman 1, Coward 2, StrategyDread 2, Bloodthirsty 1, BadDisciplinarian 1, Cultured 1, BattleDread 1, House_Florence_1_Medici_t 1, EthnoDetermined 1, Loyalty_Bonus 1, HaleAndHearty 4, FutureHeir 1, Wantschool 32
+		traits 		Biography_Piero_the_Unfortunate 1, Ethnic_Florentine 1, LoyaltyStarter 1, Royal_Blood_Florentine 1, ReligionStarter 1, GovernorInclination 1, BadDiplomacy 2, Western_Edu 1, Handsome 2, GoodAdministrator 1, GoodTaxman 1, Coward 2, StrategyDread 2, Bloodthirsty 1, BadDisciplinarian 1, Cultured 1, BattleDread 1, House_Florence_1_Medici_t 1, EthnoDetermined 1, Loyalty_Bonus 1, HaleAndHearty 4, Wantschool 32
 		unit 		Late Italian Bodyguard				exp 1 armour 0 weapon_lvl 0
 	end
 	console_command give_ancillary Piero_the_Unfortunate1 House_Florence_1_Medici
@@ -5358,7 +5358,7 @@ monitor_event FactionTurnStart FactionIsLocal
 	spawn_army
 		faction milan
 		character	Ludovico_Maria Sforza, named character, age 16, x 90, y 354, label Ludovico_Maria_Sforza1, portrait Ludovico_Maria_Sforza, family
-		traits 		Biography_Ludovico_Maria_Sforza 1 , Ethnic_Romagnol 1 , Royal_Blood_Milanese 1 , LoyaltyStarter 1 , ReligionStarter 1 , GovernorInclination 1 , Western_Edu 1 , Humane 1 , Intelligent 2 , GoodAdministrator 2 , BadDiplomacy 2 , StrategicSkill 1 , GoodTaxman 1 , GoodFarmer 2 , Just 1 , KindRuler 1 , GoodBuilder 1 , StrategyChivalry 2 , Cultured 2 , Coward 2 , Girls 3 , House_Milan_1_Sforza_t 1 , EthnoDetermined 1 , FutureHeir 1, Wantschool 32, HaleAndHearty 5
+		traits 		Biography_Ludovico_Maria_Sforza 1 , Ethnic_Romagnol 1 , Royal_Blood_Milanese 1 , LoyaltyStarter 1 , ReligionStarter 1 , GovernorInclination 1 , Western_Edu 1 , Humane 1 , Intelligent 2 , GoodAdministrator 2 , BadDiplomacy 2 , StrategicSkill 1 , GoodTaxman 1 , GoodFarmer 2 , Just 1 , KindRuler 1 , GoodBuilder 1 , StrategyChivalry 2 , Cultured 2 , Coward 2 , Girls 3 , House_Milan_1_Sforza_t 1 , EthnoDetermined 1 , Wantschool 32, HaleAndHearty 5
 		unit 		Late Famiglia Ducale				exp 0 armour 0 weapon_lvl 0
 	end
 	console_command give_ancillary Ludovico_Maria_Sforza1 House_Milan_1_Sforza
@@ -5395,7 +5395,7 @@ monitor_event FactionTurnStart FactionIsLocal
 	spawn_army
 		faction ferrara
 		character	Alfonso d'Este, named character, age 16, x 124, y 339, label Alfonso_Este1, portrait Alfonso_Este, family
-		traits 		Biography_Alfonso_Este 1 , Ethnic_Romagnol 1 , Royal_Blood_Ferrarese 1 , Royal_Relation_Trinacrian 1 , LoyaltyStarter 1 , ReligionStarter 1 , Magnanimus_Ruler 1 , NaturalMilitarySkill 2 , MilitaryInclination 1 , Western_Edu 1 , Energetic 1 , Intelligent 1 , GoodDefender 1 , PoliticsSkill 1 , StrategicSkill 1 , Cultured 1, House_Ferrara_1_Este_t 1 , EthnoDetermined 1 , FutureHeir 1, Wantschool 32, HaleAndHearty 5
+		traits 		Biography_Alfonso_Este 1 , Ethnic_Romagnol 1 , Royal_Blood_Ferrarese 1 , Royal_Relation_Trinacrian 1 , LoyaltyStarter 1 , ReligionStarter 1 , Magnanimus_Ruler 1 , NaturalMilitarySkill 2 , MilitaryInclination 1 , Western_Edu 1 , Energetic 1 , Intelligent 1 , GoodDefender 1 , PoliticsSkill 1 , StrategicSkill 1 , Cultured 1, House_Ferrara_1_Este_t 1 , EthnoDetermined 1 , Wantschool 32, HaleAndHearty 5
 		unit 		Late Italian Bodyguard				exp 0 armour 0 weapon_lvl 0
 	end
 	console_command give_ancillary Alfonso_Este1 House_Ferrara_1_Este
@@ -5498,7 +5498,7 @@ monitor_event FactionTurnStart FactionIsLocal
 	spawn_army
 		faction austria
 		character	Maximilian Habsburg, named character, age 16, x 189, y 401, label Maximilian_Habsburg1, portrait Maximilian_Habsburg, family, battle_model emperor_maximilian
-		traits 		Biography_Maximilian_Habsburg 1, TheLastKnight 1, Ethnic_Austrian 1, LoyaltyStarter 1, ReligionStarter 1, Royal_Blood_Austrian 1, NaturalMilitarySkill 3, Intelligent 2, Energetic 3, Brave 1, TourneyKnight 3, Authoritarian 2, ExpensiveTastes 3, Handsome 2, Ignorance 1, StrategyChivalry 1, BattleChivalry 1, GoodDiplomat 4, Western_Edu 1, GoodAdministrator 1, Cultured 2, Liar 1, Drink 2, Gregarious 1, Girls 2, HaleAndHearty 5, PublicFaith 2, MilitaryInclination 1, BiologicalSon 1, FutureHeir 1, House_Austria_1_Habsburg_t 1, EthnoDetermined 1, Wantschool 32
+		traits 		Biography_Maximilian_Habsburg 1, TheLastKnight 1, Ethnic_Austrian 1, LoyaltyStarter 1, ReligionStarter 1, Royal_Blood_Austrian 1, NaturalMilitarySkill 3, Intelligent 2, Energetic 3, Brave 1, TourneyKnight 3, Authoritarian 2, ExpensiveTastes 3, Handsome 2, Ignorance 1, StrategyChivalry 1, BattleChivalry 1, GoodDiplomat 4, Western_Edu 1, GoodAdministrator 1, Cultured 2, Liar 1, Drink 2, Gregarious 1, Girls 2, HaleAndHearty 5, PublicFaith 2, MilitaryInclination 1, BiologicalSon 1, House_Austria_1_Habsburg_t 1, EthnoDetermined 1, Wantschool 32
 		unit 		Austrian Late Bodyguard			exp 1 armour 0 weapon_lvl 0
 	end
 	console_command give_ancillary Maximilian_Habsburg1 House_Austria_1_Habsburg
@@ -5569,7 +5569,7 @@ monitor_event FactionTurnStart FactionIsLocal
 	spawn_army
 		faction austria
 		character	Philipp Habsburg, named character, age 16, x 189, y 401, label Philipp_Habsburg1, portrait Philipp_Habsburg, family
-		traits 		Biography_Philipp_Habsburg 1, Ethnic_Burgundian 1, LoyaltyStarter 1, ReligionStarter 1, Royal_Blood_Austrian 1, Handsome 4, Gregarious 2, NaturalMilitarySkill 1, GoodBuilder 1, GoodAdministrator 1, Western_Edu 1, StrategicSkill 1, StrategyChivalry 1, PublicFaith 1, BiologicalSon 1, GovernorInclination 1, HaleAndHearty 2, FutureHeir 1, House_Austria_1_Habsburg_t 1, EthnoDetermined 1, Wantschool 32
+		traits 		Biography_Philipp_Habsburg 1, Ethnic_Burgundian 1, LoyaltyStarter 1, ReligionStarter 1, Royal_Blood_Austrian 1, Handsome 4, Gregarious 2, NaturalMilitarySkill 1, GoodBuilder 1, GoodAdministrator 1, Western_Edu 1, StrategicSkill 1, StrategyChivalry 1, PublicFaith 1, BiologicalSon 1, GovernorInclination 1, HaleAndHearty 2, House_Austria_1_Habsburg_t 1, EthnoDetermined 1, Wantschool 32
 		unit 		Austrian Late Bodyguard			exp 1 armour 0 weapon_lvl 0
 	end
 	console_command give_ancillary Philipp_Habsburg1 House_Austria_1_Habsburg
@@ -5583,7 +5583,7 @@ monitor_event FactionTurnStart FactionIsLocal
 	spawn_army
 		faction austria
 		character	Karl Habsburg, named character, age 16, x 189, y 401, label Charles_V, portrait Charles_V, family
-		traits 		Biography_Charles_Habsburg 1, PopeName1 5, Ethnic_Burgundian 1, LoyaltyStarter 1, ReligionStarter 1, Royal_Blood_Austrian 1, Energetic 3, Authoritarian 1, Gregarious 2, StrategicSkill 2, Brave 1, NaturalMilitarySkill 1, GoodAttacker 2, Western_Edu 1, ExpensiveTastes 1, GoodAdministrator 2, StrategyChivalry 2, PublicFaith 2, BiologicalSon 1, GovernorInclination 1, HaleAndHearty 5, FutureHeir 1, House_Austria_1_Habsburg_t 1, EthnoDetermined 1, Wantschool 32
+		traits 		Biography_Charles_Habsburg 1, PopeName1 5, Ethnic_Burgundian 1, LoyaltyStarter 1, ReligionStarter 1, Royal_Blood_Austrian 1, Energetic 3, Authoritarian 1, Gregarious 2, StrategicSkill 2, Brave 1, NaturalMilitarySkill 1, GoodAttacker 2, Western_Edu 1, ExpensiveTastes 1, GoodAdministrator 2, StrategyChivalry 2, PublicFaith 2, BiologicalSon 1, GovernorInclination 1, HaleAndHearty 5, House_Austria_1_Habsburg_t 1, EthnoDetermined 1, Wantschool 32
 		unit 		Austrian Late Bodyguard			exp 1 armour 1 weapon_lvl 0
 	end
 	console_command give_ancillary Charles_V House_Austria_1_Habsburg
@@ -5599,7 +5599,7 @@ monitor_event FactionTurnStart FactionIsLocal
 	spawn_army
 		faction austria
 		character	Ferdinand Habsburg, named character, age 16, x 189, y 401, label Ferdinand_Habsburg1, portrait Ferdinand_Habsburg, family
-		traits 		Biography_Ferdinand_Habsburg 1, PopeName1 1, Ethnic_Austrian 1, LoyaltyStarter 1, ReligionStarter 1, Royal_Blood_Austrian 1, MilitaryInclination 1, Gregarious 2, NaturalMilitarySkill 1, GoodDefender 2, IndecisiveAttacker 2, GoodDiplomat 4, Western_Edu 1, StrategicSkill 1, GoodAdministrator 2, StrategyChivalry 2, PublicFaith 2, BiologicalSon 1, HaleAndHearty 5, FutureHeir 1, House_Austria_1_Habsburg_t 1, EthnoDetermined 1, Wantschool 32
+		traits 		Biography_Ferdinand_Habsburg 1, PopeName1 1, Ethnic_Austrian 1, LoyaltyStarter 1, ReligionStarter 1, Royal_Blood_Austrian 1, MilitaryInclination 1, Gregarious 2, NaturalMilitarySkill 1, GoodDefender 2, IndecisiveAttacker 2, GoodDiplomat 4, Western_Edu 1, StrategicSkill 1, GoodAdministrator 2, StrategyChivalry 2, PublicFaith 2, BiologicalSon 1, HaleAndHearty 5, House_Austria_1_Habsburg_t 1, EthnoDetermined 1, Wantschool 32
 		unit 		Austrian Late Bodyguard			exp 1 armour 1 weapon_lvl 0
 	end
 	console_command give_ancillary Ferdinand_Habsburg1 House_Austria_1_Habsburg
@@ -6114,7 +6114,7 @@ monitor_event FactionTurnStart FactionIsLocal
 	spawn_army
 		faction bavaria
 		character	Albrecht Wittelsbach, named character, age 16, x 125, y 405, label Albrecht_Wittelsbach1, portrait Albrecht_Wittelsbach, family
-		traits 		Biography_Albrecht_Wittelsbach 1, Ethnic_Bavarian 1, LoyaltyStarter 1, ReligionStarter 1, Royal_Blood_Bavarian 1, MilitaryInclination 1, NaturalMilitarySkill 2, Western_Edu 1, PoliticsSkill 1, Authoritarian 1, Intelligent 2, Energetic 1, StrategyChivalry 1, BiologicalSon 1, PublicFaith 2, House_Bavaria_1_Wittselbach_t 1, EthnoDetermined 1, FutureHeir 1, HaleAndHearty 6, Wantschool 32
+		traits 		Biography_Albrecht_Wittelsbach 1, Ethnic_Bavarian 1, LoyaltyStarter 1, ReligionStarter 1, Royal_Blood_Bavarian 1, MilitaryInclination 1, NaturalMilitarySkill 2, Western_Edu 1, PoliticsSkill 1, Authoritarian 1, Intelligent 2, Energetic 1, StrategyChivalry 1, BiologicalSon 1, PublicFaith 2, House_Bavaria_1_Wittselbach_t 1, EthnoDetermined 1, HaleAndHearty 6, Wantschool 32
 		unit 		Bavarian Ducal Household			exp 1 armour 0 weapon_lvl 0
 	end
 	console_command give_ancillary Albrecht_Wittelsbach1 House_Bavaria_1_Wittselbach
@@ -6126,7 +6126,7 @@ monitor_event FactionTurnStart FactionIsLocal
 	spawn_army
 		faction bavaria
 		character	Wilhelm Wittelsbach, named character, age 16, x 125, y 405, label Wilhelm_Wittelsbach1, portrait Wilhelm_Wittelsbach, family
-		traits 		Biography_Wilhelm_Wittelsbach 1, PopeName1 4, Ethnic_Bavarian 1, LoyaltyStarter 1, ReligionStarter 1, Royal_Blood_Bavarian 1, Royal_Relation_Austrian 1, NaturalMilitarySkill 2, Western_Edu 1, Authoritarian 1, Intelligent 1, Cultured 2, StrategyChivalry 1, BiologicalSon 1, PublicFaith 2, GovernorInclination 1, House_Bavaria_1_Wittselbach_t 1, EthnoDetermined 1, FutureHeir 1, HaleAndHearty 3, Wantschool 32
+		traits 		Biography_Wilhelm_Wittelsbach 1, PopeName1 4, Ethnic_Bavarian 1, LoyaltyStarter 1, ReligionStarter 1, Royal_Blood_Bavarian 1, Royal_Relation_Austrian 1, NaturalMilitarySkill 2, Western_Edu 1, Authoritarian 1, Intelligent 1, Cultured 2, StrategyChivalry 1, BiologicalSon 1, PublicFaith 2, GovernorInclination 1, House_Bavaria_1_Wittselbach_t 1, EthnoDetermined 1, HaleAndHearty 3, Wantschool 32
 		unit 		Bavarian Ducal Household			exp 1 armour 0 weapon_lvl 0
 	end
 	console_command give_ancillary Wilhelm_Wittelsbach1 House_Bavaria_1_Wittselbach
@@ -6163,7 +6163,7 @@ monitor_event FactionTurnStart FactionIsLocal
 ;	spawn_army
 ;		faction wurttemberg
 ;		character	Eberhard von_Wurttemberg, named character, age 16, x 91, y 538, label Eberhard_Wurttemberg1, portrait Eberhard_Wurttemberg, family
-;		traits 		Biography_Eberhard_von_Wurttemberg 1, Ethnic_Swabian 1, LoyaltyStarter 1, ReligionStarter 1, Royal_Blood_Swabian 1, Energetic 2, Loyal 1, MilitaryInclination 1, NaturalMilitarySkill 2, Western_Edu 1, PoliticsSkill 1, Authoritarian 1, GoodTaxman 1, Intelligent 1, StrategyChivalry 1, Drink 1, BiologicalSon 1, PublicFaith 2, House_Wurttemberg_1_von_Wurttemberg_t 1, EthnoDetermined 1, FutureHeir 1, HaleAndHearty 3, Wantschool 32
+;		traits 		Biography_Eberhard_von_Wurttemberg 1, Ethnic_Swabian 1, LoyaltyStarter 1, ReligionStarter 1, Royal_Blood_Swabian 1, Energetic 2, Loyal 1, MilitaryInclination 1, NaturalMilitarySkill 2, Western_Edu 1, PoliticsSkill 1, Authoritarian 1, GoodTaxman 1, Intelligent 1, StrategyChivalry 1, Drink 1, BiologicalSon 1, PublicFaith 2, House_Wurttemberg_1_von_Wurttemberg_t 1, EthnoDetermined 1, HaleAndHearty 3, Wantschool 32
 ;		unit 		Austrian Late Bodyguard			exp 1 armour 0 weapon_lvl 0
 ;	end
 ;	console_command give_ancillary Eberhard_Wurttemberg1 House_Wurttemberg_1_von_Wurttemberg
@@ -6175,7 +6175,7 @@ monitor_event FactionTurnStart FactionIsLocal
 	spawn_army
 		faction wurttemberg
 		character	Ulrich von_Wurttemberg, named character, age 16, x 91, y 418, label Ulrich_Wurttemberg1, portrait Ulrich_Wurttemberg, family
-		traits 		Biography_Ulrich_von_Wurttemberg2 1, Ethnic_Swabian 1, LoyaltyStarter 1, ReligionStarter 1, Royal_Blood_Swabian 1, Anger 2, Energetic 2, HarshRuler 1, Bloodthirsty 1, ExpensiveTastes 2, MilitaryInclination 1, NaturalMilitarySkill 1, BadTaxman 1, Western_Edu 1, Authoritarian 1, BiologicalSon 1, PublicFaith 2, House_Wurttemberg_1_von_Wurttemberg_t 1, EthnoDetermined 1, FutureHeir 1, HaleAndHearty 3, Wantschool 32
+		traits 		Biography_Ulrich_von_Wurttemberg2 1, Ethnic_Swabian 1, LoyaltyStarter 1, ReligionStarter 1, Royal_Blood_Swabian 1, Anger 2, Energetic 2, HarshRuler 1, Bloodthirsty 1, ExpensiveTastes 2, MilitaryInclination 1, NaturalMilitarySkill 1, BadTaxman 1, Western_Edu 1, Authoritarian 1, BiologicalSon 1, PublicFaith 2, House_Wurttemberg_1_von_Wurttemberg_t 1, EthnoDetermined 1, HaleAndHearty 3, Wantschool 32
 		unit 		Wurttemberg Household			exp 0 armour 1 weapon_lvl 0
 	end
 	console_command give_ancillary Eberhard_Wurttemberg1 House_Wurttemberg_1_von_Wurttemberg
@@ -6603,7 +6603,7 @@ monitor_event FactionTurnStart FactionIsLocal
 	spawn_army
         faction rhodes
         character   Guy de_Blanchefort, named character, age 20, x 365, y 165, label Guy_de_Blanchefort1, portrait Guy_de_Blanchefort
-        traits      Biography_Guy_de_Blanchefort 1, Ethnic_Occitan 1, LoyaltyStarter 1, ReligionStarter 1, Western_Edu 1, MilitaryInclination 1, NaturalMilitarySkill 2, Energetic 1, GoodCommander 1, GoodAttacker 1, Military_Edu 2, Brave 1, PublicFaith 2, GoodBuilder 1, Loyal 3, House_Rhodes_1_Langue_of_Auvergne_t 1, EthnoDetermined 1, FutureHeir 1, HaleAndHearty 7, Wantschool 10
+        traits      Biography_Guy_de_Blanchefort 1, Ethnic_Occitan 1, LoyaltyStarter 1, ReligionStarter 1, Western_Edu 1, MilitaryInclination 1, NaturalMilitarySkill 2, Energetic 1, GoodCommander 1, GoodAttacker 1, Military_Edu 2, Brave 1, PublicFaith 2, GoodBuilder 1, Loyal 3, House_Rhodes_1_Langue_of_Auvergne_t 1, EthnoDetermined 1, HaleAndHearty 7, Wantschool 10
         unit		Late Knights of the Grand Cross			exp 1 armour 0 weapon_lvl 0
     end
 	console_command give_ancillary Guy_de_Blanchefort1 House_Rhodes_1_Langue_of_Auvergne
@@ -6615,7 +6615,7 @@ monitor_event FactionTurnStart FactionIsLocal
 	spawn_army
         faction rhodes
         character   Fabrizio del_Carretto, named character, age 20, x 365, y 165, label Fabrizio_del_Carretto1, portrait Fabrizio_del_Carretto
-        traits      Biography_Fabrizio_del_Carretto 1, Ethnic_Ligurian 1, LoyaltyStarter 1, ReligionStarter 1, Western_Edu 2, GovernorInclination 1, GoodBuilder 2, GoodAdministrator 1, NaturalMilitarySkill 2, GoodDefender 1, Military_Edu 2, BattleChivalry 1, GoodCommander 1, PublicFaith 2, HaleAndHearty 7, EthnoDetermined 1, FutureHeir 1, Wantschool 10, House_Rhodes_7_Langue_of_Italy_t 1
+        traits      Biography_Fabrizio_del_Carretto 1, Ethnic_Ligurian 1, LoyaltyStarter 1, ReligionStarter 1, Western_Edu 2, GovernorInclination 1, GoodBuilder 2, GoodAdministrator 1, NaturalMilitarySkill 2, GoodDefender 1, Military_Edu 2, BattleChivalry 1, GoodCommander 1, PublicFaith 2, HaleAndHearty 7, EthnoDetermined 1, Wantschool 10, House_Rhodes_7_Langue_of_Italy_t 1
         unit		Late Knights of the Grand Cross			exp 1 armour 0 weapon_lvl 0
     end
 	console_command give_ancillary Fabrizio_del_Carretto1 House_Rhodes_7_Langue_of_Italy
@@ -6627,7 +6627,7 @@ monitor_event FactionTurnStart FactionIsLocal
 	spawn_army
         faction rhodes
         character   Phillipe de_Villiers, named character, age 20, x 365, y 165, label Phillipe_de_Villiers1, portrait Phillipe_de_Villiers
-        traits      Biography_Phillipe_de_Villiers 1, Ethnic_Occitan 1, LoyaltyStarter 1, ReligionStarter 1, Western_Edu 1, MilitaryInclination 1, NaturalMilitarySkill 3, Energetic 2, GoodSiegeDefender 1, GoodCommander 1, Military_Edu 2, Brave 2, PublicFaith 2, GoodBuilder 1, Loyal 2, Just 1, BattleChivalry 1, House_Rhodes_1_Langue_of_Auvergne_t 1, EthnoDetermined 1, FutureHeir 1, HaleAndHearty 7, Wantschool 10
+        traits      Biography_Phillipe_de_Villiers 1, Ethnic_Occitan 1, LoyaltyStarter 1, ReligionStarter 1, Western_Edu 1, MilitaryInclination 1, NaturalMilitarySkill 3, Energetic 2, GoodSiegeDefender 1, GoodCommander 1, Military_Edu 2, Brave 2, PublicFaith 2, GoodBuilder 1, Loyal 2, Just 1, BattleChivalry 1, House_Rhodes_1_Langue_of_Auvergne_t 1, EthnoDetermined 1, HaleAndHearty 7, Wantschool 10
         unit		Late Knights of the Grand Cross			exp 1 armour 0 weapon_lvl 0
     end
 	console_command give_ancillary Phillipe_de_Villiers1 House_Rhodes_1_Langue_of_Auvergne
@@ -6639,7 +6639,7 @@ monitor_event FactionTurnStart FactionIsLocal
 	spawn_army
         faction rhodes
         character   Juan de_Homedes, named character, age 20, x 365, y 165, label Juan_de_Homedes1, portrait Juan_de_Homedes
-        traits      Biography_Juan_de_Homedes 1, Ethnic_Aragonese 1, LoyaltyStarter 1, ReligionStarter 1, Western_Edu 1, MilitaryInclination 1, NaturalMilitarySkill 2, Energetic 2, HarshRuler 2, Unforgiving_Ruler 1, GoodCommander 1, Military_Edu 2, Brave 1, StrategyDread 1, PublicFaith 1, GoodBuilder 1, Loyal 1, House_Rhodes_4_Langue_of_Aragon_t 1, EthnoDetermined 1, FutureHeir 1, HaleAndHearty 7, Wantschool 10
+        traits      Biography_Juan_de_Homedes 1, Ethnic_Aragonese 1, LoyaltyStarter 1, ReligionStarter 1, Western_Edu 1, MilitaryInclination 1, NaturalMilitarySkill 2, Energetic 2, HarshRuler 2, Unforgiving_Ruler 1, GoodCommander 1, Military_Edu 2, Brave 1, StrategyDread 1, PublicFaith 1, GoodBuilder 1, Loyal 1, House_Rhodes_4_Langue_of_Aragon_t 1, EthnoDetermined 1, HaleAndHearty 7, Wantschool 10
         unit		Late Knights of the Grand Cross			exp 1 armour 0 weapon_lvl 0
     end
 	console_command give_ancillary Juan_de_Homedes1 House_Rhodes_4_Langue_of_Aragon
@@ -6651,7 +6651,7 @@ monitor_event FactionTurnStart FactionIsLocal
 	spawn_army
         faction rhodes
         character   Jean de_Valette, named character, age 20, x 365, y 165, label Jean_de_Valette1, portrait Jean_de_Valette
-        traits      Biography_Jean_de_Valette 1, Ethnic_Provencal 1, LoyaltyStarter 1, ReligionStarter 1, NaturalMilitarySkill 3, GoodRiskyDefender 2, Handsome 3, GoodBuilder 2, Western_Edu 1, MilitaryInclination 1, Energetic 2, StrategyChivalry 2, Upright 1, Military_Edu 2, Brave 2, PublicFaith 2, Loyal 2, Just 1, House_Rhodes_2_Langue_of_Provence_t 1, EthnoDetermined 1, FutureHeir 1, HaleAndHearty 7, Wantschool 10
+        traits      Biography_Jean_de_Valette 1, Ethnic_Provencal 1, LoyaltyStarter 1, ReligionStarter 1, NaturalMilitarySkill 3, GoodRiskyDefender 2, Handsome 3, GoodBuilder 2, Western_Edu 1, MilitaryInclination 1, Energetic 2, StrategyChivalry 2, Upright 1, Military_Edu 2, Brave 2, PublicFaith 2, Loyal 2, Just 1, House_Rhodes_2_Langue_of_Provence_t 1, EthnoDetermined 1, HaleAndHearty 7, Wantschool 10
         unit		Late Knights of the Grand Cross			exp 2 armour 1 weapon_lvl 1
     end
 	console_command give_ancillary Jean_de_Valette1 House_Rhodes_2_Langue_of_Provence
@@ -6666,7 +6666,7 @@ monitor_event FactionTurnStart FactionIsLocal
 	spawn_army
 		faction trinacria
 		character	Fernando Trastamara, named character, age 16, x 150, y 261, label Fernando_II_Trastamara1, portrait Fernando_II_Trastamara, family
-		traits 		Biography_Fernando_II_Trastamara 1, Ethnic_Aragonese 1, LoyaltyStarter 1, ReligionStarter 1, Royal_Blood_Trinacrian 1, Handsome 3, Brave 2, NaturalMilitarySkill 2, StrategyChivalry 2, GoodAdministrator 1, KindRuler 2, Intelligent 2, Energetic 3, BattleChivalry 1, Cultured 1, BiologicalSon 1, PublicFaith 2, House_Sicily_1_Trastamara_t 1, EthnoDetermined 1, MilitaryInclination 1, Western_Edu 1, FutureHeir 1, HaleAndHearty 3, Wantschool 32
+		traits 		Biography_Fernando_II_Trastamara 1, Ethnic_Aragonese 1, LoyaltyStarter 1, ReligionStarter 1, Royal_Blood_Trinacrian 1, Handsome 3, Brave 2, NaturalMilitarySkill 2, StrategyChivalry 2, GoodAdministrator 1, KindRuler 2, Intelligent 2, Energetic 3, BattleChivalry 1, Cultured 1, BiologicalSon 1, PublicFaith 2, House_Sicily_1_Trastamara_t 1, EthnoDetermined 1, MilitaryInclination 1, Western_Edu 1, HaleAndHearty 3, Wantschool 32
 		unit 		Late Aragonese Bodyguard			exp 1 armour 0 weapon_lvl 0
 	end
 	console_command give_ancillary Fernando_II_Trastamara1 House_Sicily_1_Trastamara
@@ -6678,7 +6678,7 @@ monitor_event FactionTurnStart FactionIsLocal
 	spawn_army
 		faction trinacria
 		character	Carlos Habsburgo, named character, age 16, x 150, y 261, label Charles_V, portrait Charles_V, family
-		traits 		Biography_Charles_Habsburg 1, PopeName1 1, Ethnic_Burgundian 1, LoyaltyStarter 1, ReligionStarter 1, Royal_Blood_Austrian 1, Energetic 3, Authoritarian 1, Gregarious 2, StrategicSkill 2, Brave 1, NaturalMilitarySkill 1, GoodAttacker 2, Western_Edu 1, ExpensiveTastes 1, GoodAdministrator 2, StrategyChivalry 2, PublicFaith 2, BiologicalSon 1, GovernorInclination 1, HaleAndHearty 5, FutureHeir 1, House_Sicily_6_Habsburg_t 1, EthnoDetermined 1, Wantschool 32
+		traits 		Biography_Charles_Habsburg 1, PopeName1 1, Ethnic_Burgundian 1, LoyaltyStarter 1, ReligionStarter 1, Royal_Blood_Austrian 1, Energetic 3, Authoritarian 1, Gregarious 2, StrategicSkill 2, Brave 1, NaturalMilitarySkill 1, GoodAttacker 2, Western_Edu 1, ExpensiveTastes 1, GoodAdministrator 2, StrategyChivalry 2, PublicFaith 2, BiologicalSon 1, GovernorInclination 1, HaleAndHearty 5, House_Sicily_6_Habsburg_t 1, EthnoDetermined 1, Wantschool 32
 		unit 		Late Aragonese Bodyguard			exp 1 armour 1 weapon_lvl 0
 	end
 	console_command give_ancillary Charles_V House_Sicily_6_Habsburg
@@ -6793,7 +6793,7 @@ monitor_event FactionTurnStart FactionIsLocal
 		spawn_army
 		faction hungary
 		character	Matyas Hunyadi, named character, age 16, x 222, y 389, label Matyas_Hunyadi1, portrait Matyas_Hunyadi, family
-		traits		Biography_Matyas_Hunyadi 1, Ethnic_Transilvanian_Vlach 1, LoyaltyStarter 1, FathersLegacy 1, Brave 1, ReligionStarter 1, StrategyChivalry 2, Energetic 2, Just 2, GoodTaxman 3, Authoritarian 2, Cultured 2, NaturalMilitarySkill 3, TacticalSkill 1, Infertile 2, GovernorInclination 1, Western_Edu 1, PublicFaith 1, HaleAndHearty 2, House_Hungary_1_Hunyadi_t 1, FutureHeir 1, EthnoDetermined 1, Loyalty_Bonus 2
+		traits		Biography_Matyas_Hunyadi 1, Ethnic_Transilvanian_Vlach 1, LoyaltyStarter 1, FathersLegacy 1, Brave 1, ReligionStarter 1, StrategyChivalry 2, Energetic 2, Just 2, GoodTaxman 3, Authoritarian 2, Cultured 2, NaturalMilitarySkill 3, TacticalSkill 1, Infertile 2, GovernorInclination 1, Western_Edu 1, PublicFaith 1, HaleAndHearty 2, House_Hungary_1_Hunyadi_t 1, EthnoDetermined 1, Loyalty_Bonus 2
 		unit 		Late Royal Banderium				exp 1 armour 0 weapon_lvl 0
 	end
 	console_command give_ancillary Matyas_Hunyadi1 House_Hungary_1_Hunyadi
@@ -7298,7 +7298,7 @@ monitor_event FactionTurnStart FactionIsLocal
 	spawn_army
 		faction albania
 		character	Gjon Kastrioti, named character, age 16, x 238, y 274, label Gjon_Kastrioti1, portrait Gjon_Kastrioti, family
-		traits 		Biography_Gjon_Kastrioti 1, Ethnic_Gheg 1, LoyaltyStarter 1, ReligionStarter 1, Royal_Blood_Albanian 1, FathersLegacy 2, ChivalryLegacy 1, NaturalMilitarySkill 2, Gregarious 1, LogisticalSkill 1, Loyal 3, Energetic 1, Drink 1, Handsome 1, InspiringSpeaker 1, MilitaryInclination 1, HaleAndHearty 5, House_Albania_2_Kastrioti_t 1, EthnoDetermined 1, FutureHeir 1, Wantschool 32
+		traits 		Biography_Gjon_Kastrioti 1, Ethnic_Gheg 1, LoyaltyStarter 1, ReligionStarter 1, Royal_Blood_Albanian 1, FathersLegacy 2, ChivalryLegacy 1, NaturalMilitarySkill 2, Gregarious 1, LogisticalSkill 1, Loyal 3, Energetic 1, Drink 1, Handsome 1, InspiringSpeaker 1, MilitaryInclination 1, HaleAndHearty 5, House_Albania_2_Kastrioti_t 1, EthnoDetermined 1, Wantschool 32
 		unit 		Albanian Bodyguards			exp 0 armour 0 weapon_lvl 0
 	end
 	console_command give_ancillary Gjon_Kastrioti1 House_Albania_2_Kastrioti
@@ -8061,7 +8061,7 @@ monitor_event FactionTurnStart FactionType bohemia
 				spawn_army
 					faction bohemia
 					character	Vladislav Jagellonsky, named character, age 16, x 167, y 432, label Vladislav_Jagellonsky1, portrait Vladislav_Jagellonsky, family
-					traits		Biography_Vladislav_Jagellonsky 1, Ethnic_Lithuanian 1, LoyaltyStarter 1, ReligionStarter 1, PopeName1 2, Catholic_Religion 1, Royal_Blood_Polish 1, Royal_Relation_Austrian 1, GovernorInclination 1, Western_Edu 1, StrategyChivalry 1, Just 2, GoodTaxman 1, NonAuthoritarian 2, BadDiplomacy 2, Cultured 2, NaturalMilitarySkill 1, TacticalSkill 1, House_Bohemia_5_Jagiellon_t 1, FutureHeir 1, EthnoDetermined 1, HaleAndHearty 4, Wantschool 32, Loyalty_Bonus 2
+					traits		Biography_Vladislav_Jagellonsky 1, Ethnic_Lithuanian 1, LoyaltyStarter 1, ReligionStarter 1, PopeName1 2, Catholic_Religion 1, Royal_Blood_Polish 1, Royal_Relation_Austrian 1, GovernorInclination 1, Western_Edu 1, StrategyChivalry 1, Just 2, GoodTaxman 1, NonAuthoritarian 2, BadDiplomacy 2, Cultured 2, NaturalMilitarySkill 1, TacticalSkill 1, House_Bohemia_5_Jagiellon_t 1, EthnoDetermined 1, HaleAndHearty 4, Wantschool 32, Loyalty_Bonus 2
 					unit 		Bohemian Bodyguard				exp 1 armour 0 weapon_lvl 0
 				end
 				console_command give_ancillary Vladislav_Jagellonsky1 House_Bohemia_5_Jagiellon
@@ -8086,7 +8086,7 @@ monitor_event FactionTurnStart FactionType bohemia
 				spawn_army
 					faction bohemia
 					character	Vladislav Jagellonsky, named character, age 16, x 167, y 432, label Vladislav_Jagellonsky1, portrait Vladislav_Jagellonsky, family
-					traits		Biography_Vladislav_Jagellonsky 1, Ethnic_Lithuanian 1, LoyaltyStarter 1, ReligionStarter 1, PopeName1 2, Catholic_Religion 1, Royal_Blood_Polish 1, Royal_Relation_Austrian 1, GovernorInclination 1, Western_Edu 1, StrategyChivalry 1, Just 2, GoodTaxman 1, NonAuthoritarian 2, BadDiplomacy 2, Cultured 2, NaturalMilitarySkill 1, TacticalSkill 1, House_Bohemia_5_Jagiellon_t 1, FutureHeir 1, EthnoDetermined 1, HaleAndHearty 4, Wantschool 32, Loyalty_Bonus 2
+					traits		Biography_Vladislav_Jagellonsky 1, Ethnic_Lithuanian 1, LoyaltyStarter 1, ReligionStarter 1, PopeName1 2, Catholic_Religion 1, Royal_Blood_Polish 1, Royal_Relation_Austrian 1, GovernorInclination 1, Western_Edu 1, StrategyChivalry 1, Just 2, GoodTaxman 1, NonAuthoritarian 2, BadDiplomacy 2, Cultured 2, NaturalMilitarySkill 1, TacticalSkill 1, House_Bohemia_5_Jagiellon_t 1, EthnoDetermined 1, HaleAndHearty 4, Wantschool 32, Loyalty_Bonus 2
 					unit 		Bohemian Bodyguard				exp 1 armour 0 weapon_lvl 0
 				end
 				console_command give_ancillary Vladislav_Jagellonsky1 House_Bohemia_5_Jagiellon

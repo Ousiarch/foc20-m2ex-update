@@ -103,12 +103,13 @@ local LEGACY_CHAINS = ["guild_thiefs_guild", "guild_assassins_guild", "guild_ass
 
 // Trade-resource seeds (descr_sm_resources.txt `type` order, 0-based) applied per region with
 // the resource node. The points go straight into guild standing; no hidden-resource bits.
+// 2026-12-11: sheep inserted at index 48 in descr_sm_resources, so paper 51->52, dates 49->50.
 local TRADE_SEEDS = [
     { rt = 24, res = "slaves", g = "slave_market_guild", pts = 40 },
-    { rt = 51, res = "paper",  g = "paper_guild",       pts = 30 },
+    { rt = 52, res = "paper",  g = "paper_guild",       pts = 30 },
     { rt = 0,  res = "gold",   g = "gold_road_guild",   pts = 30 },
     { rt = 19, res = "salt",   g = "gold_road_guild",   pts = 20 },
-    { rt = 49, res = "dates",  g = "gold_road_guild",   pts = 10 },
+    { rt = 50, res = "dates",  g = "gold_road_guild",   pts = 10 },
     // Gunfounder seeds (2026-12-07): iron for the guns, tin for the bell metal
     { rt = 2,  res = "iron",   g = "bell_foundry_guild", pts = 20 },
     { rt = 45, res = "tin",    g = "bell_foundry_guild", pts = 30 },

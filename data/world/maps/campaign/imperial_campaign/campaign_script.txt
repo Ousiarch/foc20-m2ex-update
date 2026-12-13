@@ -1528,7 +1528,7 @@ monitor_event FactionTurnStart FactionIsLocal
 	spawn_army
 		faction france
 		character	Louis de_Valois, named character, age 32, x 152, y 265, label Louis_of_France1, portrait Louis_of_France, family, direction E, battle_model luis_xii
-		traits		Biography_Louis_of_France 1, Ethnic_French 1, Royal_Blood_French 1, LoyaltyStarter 1, ReligionStarter 1, StrategyChivalry 2, GoodAdministrator 2, KindRuler 1, Military_Edu 2, GoodRiskyAttacker 1, NaturalMilitarySkill 2, GoodDiplomacy 1, StrategicSkill 2, Gregarious 2 , BattleChivalry 1, PublicFaith 1, GovernorInclination 1, HaleAndHearty 2, House_France_1_Valois_t 1, EthnoDetermined 1, FutureHeir 1
+		traits		Biography_Louis_of_France 1, Ethnic_French 1, Royal_Blood_French 1, LoyaltyStarter 1, ReligionStarter 1, StrategyChivalry 2, GoodAdministrator 2, KindRuler 1, Military_Edu 2, GoodRiskyAttacker 1, NaturalMilitarySkill 2, GoodDiplomacy 1, StrategicSkill 2, Gregarious 2 , BattleChivalry 1, PublicFaith 1, GovernorInclination 1, HaleAndHearty 2, House_France_1_Valois_t 1, EthnoDetermined 1
 		unit 		French Bodyguard			exp 1 armour 0 weapon_lvl 0
 		unit 		Mounted Sergeants			exp 1 armour 0 weapon_lvl 0
 	end
@@ -1872,7 +1872,7 @@ monitor_event FactionTurnStart FactionIsLocal
 	spawn_army
 		faction france
 		character	Francois d_Orleans, named character, age 16, x 72, y 354, label Francis_of_France1, portrait Francis_of_France, family, direction E, battle_model luis_xii
-		traits		Biography_Francis_of_France 1, PopeName1 1, Ethnic_French 1, Royal_Blood_French 1, LoyaltyStarter 1, ReligionStarter 1, GoodRiskyAttacker 1, Energetic 3, Ignorance 1, Brave 1, Military_Edu 2, NaturalMilitarySkill 2, GoodCommander 1, StrategicSkill 1, GoodDiplomacy 1, Gregarious 2, Cultured 2, PublicFaith 1, FearsOttoman 2, MilitaryInclination 1, HaleAndHearty 2, House_France_1_Valois_t 1, EthnoDetermined 1, FutureHeir 1, Loyalty_Bonus 2
+		traits		Biography_Francis_of_France 1, PopeName1 1, Ethnic_French 1, Royal_Blood_French 1, LoyaltyStarter 1, ReligionStarter 1, GoodRiskyAttacker 1, Energetic 3, Ignorance 1, Brave 1, Military_Edu 2, NaturalMilitarySkill 2, GoodCommander 1, StrategicSkill 1, GoodDiplomacy 1, Gregarious 2, Cultured 2, PublicFaith 1, FearsOttoman 2, MilitaryInclination 1, HaleAndHearty 2, House_France_1_Valois_t 1, EthnoDetermined 1, Loyalty_Bonus 2
 		unit 		French Bodyguard			exp 3 armour 0 weapon_lvl 0
 		unit 		French Knights				exp 2 armour 1 weapon_lvl 0
 		unit 		Gendarmes					exp 2 armour 0 weapon_lvl 0
@@ -1900,7 +1900,7 @@ monitor_event FactionTurnStart FactionIsLocal
 		and not	I_CharacterExists Louis_of_France1
 			console_command give_ancillary Francis_of_France1 crown_king_of_france
 			console_command give_trait Francis_of_France1 Anti_Level 1
-			console_command remove_trait Francis_of_France1 FutureHeir 1
+			;console_command remove_trait Francis_of_France1 FutureHeir 1 ;2026-12-12 FutureHeir removed
 		end_if
 
 	spawn_army
@@ -2907,7 +2907,7 @@ monitor_event FactionTurnStart FactionType moldova
 		console_command create_building Braila ros_po_bonus
 		console_command create_building Targoviste ros_po_bonus
 		console_command create_building Kronstadt ros_po_bonus
-		console_command create_building Fagaras ros_po_bonus
+		console_command create_building Sibiu ros_po_bonus
 		console_command create_building Bratzlav ros_po_bonus
 		console_command create_building Cherkasy ros_po_bonus
 		console_command create_building Ozu-Cale ros_po_bonus
@@ -7758,7 +7758,7 @@ monitor_event CityRiots SettlementName Prague
 	spawn_army
 		faction bohemia
 		character	Vladislav Jagellonsky, named character, age 21, x 177, y 439, label Vladislav_Jagellonsky1, portrait Vladislav_Jagellonsky, family
-		traits		Biography_Vladislav_Jagellonsky 1, Ethnic_Lithuanian 1, LoyaltyStarter 1, ReligionStarter 1, PopeName1 2, Catholic_Religion 1, Royal_Blood_Polish 1, Royal_Relation_Austrian 1, GovernorInclination 1, Western_Edu 1, StrategyChivalry 2, Just 2, GoodTaxman 1, NonAuthoritarian 2, BadDiplomacy 2, Cultured 2, NaturalMilitarySkill 1, TacticalSkill 1, StrategicSkill 1, House_Bohemia_5_Jagiellon_t 1, FutureHeir 1, EthnoDetermined 1, Bohemian_King 3, HaleAndHearty 4, Wantschool 32, Anti_Level 5
+		traits		Biography_Vladislav_Jagellonsky 1, Ethnic_Lithuanian 1, LoyaltyStarter 1, ReligionStarter 1, PopeName1 2, Catholic_Religion 1, Royal_Blood_Polish 1, Royal_Relation_Austrian 1, GovernorInclination 1, Western_Edu 1, StrategyChivalry 2, Just 2, GoodTaxman 1, NonAuthoritarian 2, BadDiplomacy 2, Cultured 2, NaturalMilitarySkill 1, TacticalSkill 1, StrategicSkill 1, House_Bohemia_5_Jagiellon_t 1, EthnoDetermined 1, Bohemian_King 3, HaleAndHearty 4, Wantschool 32, Anti_Level 5
 		unit 		Bohemian Bodyguard				exp 1 armour 0 weapon_lvl 0
 		unit		Ritters							exp 6 armour 1 weapon_lvl 0
 		unit 		Ritters							exp 6 armour 1 weapon_lvl 0
@@ -10251,7 +10251,7 @@ monitor_event FactionTurnStart FactionType bohemia
 				spawn_army
 					faction bohemia
 					character	Vladislav Jagellonsky, named character, age 16, x 167, y 432, label Vladislav_Jagellonsky1, portrait Vladislav_Jagellonsky, family
-					traits		Biography_Vladislav_Jagellonsky 1, Ethnic_Lithuanian 1, LoyaltyStarter 1, ReligionStarter 1, PopeName1 2, Catholic_Religion 1, Royal_Blood_Polish 1, Royal_Relation_Austrian 1, GovernorInclination 1, Western_Edu 1, StrategyChivalry 1, Just 2, GoodTaxman 1, NonAuthoritarian 2, BadDiplomacy 2, Cultured 2, NaturalMilitarySkill 1, TacticalSkill 1, House_Bohemia_5_Jagiellon_t 1, FutureHeir 1, EthnoDetermined 1, HaleAndHearty 4, Wantschool 32, Loyalty_Bonus 2
+					traits		Biography_Vladislav_Jagellonsky 1, Ethnic_Lithuanian 1, LoyaltyStarter 1, ReligionStarter 1, PopeName1 2, Catholic_Religion 1, Royal_Blood_Polish 1, Royal_Relation_Austrian 1, GovernorInclination 1, Western_Edu 1, StrategyChivalry 1, Just 2, GoodTaxman 1, NonAuthoritarian 2, BadDiplomacy 2, Cultured 2, NaturalMilitarySkill 1, TacticalSkill 1, House_Bohemia_5_Jagiellon_t 1, EthnoDetermined 1, HaleAndHearty 4, Wantschool 32, Loyalty_Bonus 2
 					unit 		Bohemian Bodyguard				exp 1 armour 0 weapon_lvl 0
 				end
 				console_command give_ancillary Vladislav_Jagellonsky1 House_Bohemia_5_Jagiellon
@@ -10276,7 +10276,7 @@ monitor_event FactionTurnStart FactionType bohemia
 				spawn_army
 					faction bohemia
 					character	Vladislav Jagellonsky, named character, age 16, x 167, y 432, label Vladislav_Jagellonsky1, portrait Vladislav_Jagellonsky, family
-					traits		Biography_Vladislav_Jagellonsky 1, Ethnic_Lithuanian 1, LoyaltyStarter 1, ReligionStarter 1, PopeName1 2, Catholic_Religion 1, Royal_Blood_Polish 1, Royal_Relation_Austrian 1, GovernorInclination 1, Western_Edu 1, StrategyChivalry 1, Just 2, GoodTaxman 1, NonAuthoritarian 2, BadDiplomacy 2, Cultured 2, NaturalMilitarySkill 1, TacticalSkill 1, House_Bohemia_5_Jagiellon_t 1, FutureHeir 1, EthnoDetermined 1, HaleAndHearty 4, Wantschool 32, Loyalty_Bonus 2
+					traits		Biography_Vladislav_Jagellonsky 1, Ethnic_Lithuanian 1, LoyaltyStarter 1, ReligionStarter 1, PopeName1 2, Catholic_Religion 1, Royal_Blood_Polish 1, Royal_Relation_Austrian 1, GovernorInclination 1, Western_Edu 1, StrategyChivalry 1, Just 2, GoodTaxman 1, NonAuthoritarian 2, BadDiplomacy 2, Cultured 2, NaturalMilitarySkill 1, TacticalSkill 1, House_Bohemia_5_Jagiellon_t 1, EthnoDetermined 1, HaleAndHearty 4, Wantschool 32, Loyalty_Bonus 2
 					unit 		Bohemian Bodyguard				exp 1 armour 0 weapon_lvl 0
 				end
 				console_command give_ancillary Vladislav_Jagellonsky1 House_Bohemia_5_Jagiellon
@@ -13942,7 +13942,7 @@ monitor_event FactionTurnStart FactionType trinacria
 		console_command create_building Ston ros_po_bonus
 		console_command create_building Ragusa ros_po_bonus
 		console_command create_building Blagaj ros_po_bonus
-		console_command create_building Cetinje ros_po_bonus
+		console_command create_building Zabljak ros_po_bonus
 		console_command create_building Skadar ros_po_bonus
 		console_command create_building Kruje ros_po_bonus
 		console_command create_building Berat ros_po_bonus

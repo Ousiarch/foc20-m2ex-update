@@ -97,6 +97,16 @@
 // vassal_wars' stances, ai_focus' ltgd writes, mamluk_tribute's cadence).
 //
 // Lives at <mod>/script/modules/turcoman_hegemony.nut; auto-loads with tsardoms_main.
+//
+// 2026-12-12 THE CHRONICLE GOES TO THE ANNALS. Ambient beats no longer raise popups at all
+// (Paul: "the pop-up is the annoying part"); each is appended to a persistent annals list and
+// shown through the ledger icon drawn on the faction summary scroll (ui/ledger_icon.nut, the
+// ::uiTools mechanism), with an unread badge. The icon exists only for an INTERESTED local
+// faction: a direct party (a Sheep, the tribute ring, a foldable clan, a client in bonds,
+// the Ottoman and Mamluk courts) or the owner of a settlement within VICINITY_TILES of a
+// living Sheep settlement. Distant factions - Cyprus was the case that started this - hear
+// nothing. The two asks (the Komnenoi bride, Venice's bargain) stay choice popups: they want
+// answers, and they are aimed at their addressee, not ambient.
 
 // ---- tuning ---------------------------------------------------------------------------------------
 
@@ -112,6 +122,11 @@ const DEFECT_CAP = 25              // the ratio term's cap
 const IDLE_CAP = 4                 // idle years that still count (score and defection both)
 const CRISIS_DEFECT_BONUS = 20    // the crisis pass' bonus on the defection chance
 const PATIENCE = 3                 // turns an unanswered ask waits before its default fires
+// 2026-12-12 the ledger icon and its annals
+const VICINITY_TILES = 30          // a settlement this close to a living Sheep's makes the local faction interested
+const ANNALS_CAP = 60              // ledger panel history, oldest dropped
+const LEDGER_PAGE = 3              // annals entries per panel page (the panel fits three wrapped beats)
+const LEDGER_SCROLL = "faction_summary_scroll"  // the native anchor the icon rides on
 
 local PREFIX = "th_done_"
 local PENDING = "th_pending_"
@@ -205,6 +220,7 @@ local function th() {
     if (!("cannonsTold" in st)) st.cannonsTold <- {}
     if (!("mamlukTold" in st)) st.mamlukTold <- false
     if (!("sheepWarTold" in st)) st.sheepWarTold <- false
+    if (!("saraTold" in st)) st.saraTold <- false          // 2026-12-12 the mother rides once
     if (!("converged" in st)) st.converged <- false
     if (!("ratio" in st)) st.ratio <- 0.0
     if (!("stronger" in st)) st.stronger <- ""
@@ -214,6 +230,9 @@ local function th() {
     if (!("prestigeSeen" in st)) st.prestigeSeen <- {}  // last-seen battlesWon, so deltas credit once
     if (!("prestigeVs" in st)) st.prestigeVs <- {}      // last-seen battlesWon against the rival Sheep
     if (!("renownTold" in st)) st.renownTold <- {}      // chronicle thresholds already told, per Sheep
+    if (!("annals" in st)) st.annals <- []              // 2026-12-12 ledger panel history: { turn, title, body }
+    if (!("unread" in st)) st.unread <- 0               // 2026-12-12 badge, cleared when the panel opens
+    if (!("vicinity" in st)) st.vicinity <- { turn = -1, val = false }  // 2026-12-12 interested() cache
     return st
 }
 
@@ -394,8 +413,80 @@ local function sheepLabel(name) {
     return name == "aq_qoyunlu" ? "the White Sheep" : "the Black Sheep"
 }
 
+// 2026-12-12 who is interested in the ledger: a direct party (a Sheep, the tribute ring, a
+// foldable clan, a client in bonds, the Ottoman or Mamluk courts), or the owner of any
+// settlement within VICINITY_TILES of a living Sheep settlement. Cached per turn.
+local function interested(c) {
+    local st = th()
+    local turn = -1
+    try { turn = c.turnNumber } catch (_e) { return false }
+    if (st.vicinity.turn == turn)
+        return st.vicinity.val
+    local name = localName()
+    local val = inList(SHEEP, name) || (name in TRIBUTE) || inList(RING, name)
+        || name == "ottoman" || name == "mamluks"
+    foreach (m, lord in st.bonds)
+        if (lord != null && m == name)
+            val = true
+    if (!val) {
+        // dynamic: any owned settlement within VICINITY_TILES of a living Sheep settlement
+        local sheepTiles = []
+        foreach (n in SHEEP) {
+            local f = faction(c, n)
+            if (f == null || f.settlementCount == 0) continue
+            for (local i = 0; i < f.settlementCount; i++) {
+                local s = null
+                try { s = f.settlement(i) } catch (_e) {}
+                if (s == null || !s.valid) continue
+                local ok = false
+                local tx = 0
+                local ty = 0
+                try { tx = s.tileX; ty = s.tileY; ok = true } catch (_e) {}
+                if (ok)
+                    sheepTiles.append([tx, ty])
+            }
+        }
+        if (sheepTiles.len() > 0) {
+            local me = null
+            try { me = c.factionByName(name) } catch (_e) {}
+            if (me != null && me.valid && me.settlementCount > 0) {
+                local r2 = VICINITY_TILES * VICINITY_TILES
+                for (local i = 0; i < me.settlementCount && !val; i++) {
+                    local s = null
+                    try { s = me.settlement(i) } catch (_e) {}
+                    if (s == null || !s.valid) continue
+                    local ok = false
+                    local tx = 0
+                    local ty = 0
+                    try { tx = s.tileX; ty = s.tileY; ok = true } catch (_e) {}
+                    if (!ok) continue
+                    foreach (t in sheepTiles) {
+                        local dx = tx - t[0]
+                        local dy = ty - t[1]
+                        if (dx * dx + dy * dy <= r2) {
+                            val = true
+                            break
+                        }
+                    }
+                }
+            }
+        }
+    }
+    st.vicinity.turn = turn
+    st.vicinity.val = val
+    return val
+}
+
+// 2026-12-12 the chronicle no longer pops. Every beat is appended to the persistent annals
+// (capped, oldest dropped) and reaches an interested player through the ledger icon on the
+// faction summary scroll, with an unread badge. A distant player hears nothing at all.
 local function chronicle(c, name, title, body) {
-    raise(c, { name = name, title = title, body = body, factions = null }, false)
+    local st = th()
+    st.annals.append({ turn = c.turnNumber, title = title, body = body })
+    while (st.annals.len() > ANNALS_CAP)
+        st.annals.remove(0)
+    if (!interested(c)) return
+    st.unread = st.unread + 1
 }
 
 // ---- renown (the prestige ledger) ------------------------------------------------------------------
@@ -1371,10 +1462,13 @@ local function springLedger(c, turn) {
         }
 
         // the Sara Khatun intercession: the Ottomans declare on a married Trebizond
-        if (st.hegemon != "" && (st.hegemon in st.married) && st.married[st.hegemon] == true) {
+        // 2026-12-12 told once per campaign: the war was declared twice in a row and the beat
+        // fired twice, once per declaration (Paul's report of the double popup)
+        if (st.hegemon != "" && (st.hegemon in st.married) && st.married[st.hegemon] == true && !st.saraTold) {
             if ((an == "ottoman" && bn == "trebizond") || (an == "trebizond" && bn == "ottoman")) {
                 local hege = faction(c, st.hegemon)
                 if (hege != null && hege.settlementCount > 0) {
+                    st.saraTold = true
                     chronicle(c, "TURCOMAN_SARA", "The mother rides to the Sultan's camp",
                         "The Sultan has declared war on Trebizond, and the hegemon's mother has ridden to his camp to plead for the city of her son's bride. " +
                         "The chronicles say the Sultan granted the hegemon his peace, and refused it to Trebizond.")
@@ -1449,6 +1543,76 @@ if (!("EX" in getroottable()))
                 ", battlesWon " + won + " (seen " + ((n in st.prestigeSeen) ? st.prestigeSeen[n] : won) + ")")
         }
     },
+}
+
+// ---- the ledger icon (2026-12-12) -----------------------------------------------------------------
+//
+// ::uiTools (ui/tools.nut) calls frame() every frame while the overlay scene lives; null
+// hides icon and panel. The icon rides the faction summary scroll's top-right corner and
+// carries the unread badge; toggle() opens the panel, clears the badge and pages back to
+// the newest entries. The panel pages backwards through the annals, newest first.
+
+local function seasonLabel(turn) {
+    local seasons = ["summer", "autumn", "winter", "spring"]
+    return seasons[turn % 4] + " " + (1448 + turn / 4)
+}
+
+local Ledger = {
+    open = false
+    page = 0        // 0 = the newest entries
+
+    function frame() {
+        local c = campaign
+        if (c == null || c.turnNumber < 0) return null
+        local st = th()
+        if (!interested(c)) return null
+        local scroll = null
+        try {
+            local e = ::ui.element(LEDGER_SCROLL)
+            if (e != null && e.valid) scroll = e
+        }
+        catch (_e) {}
+        if (scroll == null) return null
+        local n = st.annals.len()
+        local pages = n == 0 ? 1 : (n + LEDGER_PAGE - 1) / LEDGER_PAGE
+        if (this.page >= pages) this.page = pages - 1
+        if (this.page < 0) this.page = 0
+        local from = n - 1 - this.page * LEDGER_PAGE
+        local entries = []
+        for (local i = from; i > from - LEDGER_PAGE && i >= 0; i--)
+            entries.append({ label = seasonLabel(st.annals[i].turn), title = st.annals[i].title, body = st.annals[i].body })
+        return {
+            key = (this.open ? "open" : "shut") + "|" + st.unread + "|" + n + "|" + this.page +
+                  "|" + scroll.screenX + "," + scroll.screenY + "," + scroll.screenWidth + "," + scroll.screenHeight,
+            sx = scroll.screenX, sy = scroll.screenY, sw = scroll.screenWidth, sh = scroll.screenHeight,
+            unread = st.unread,
+            open = this.open,
+            page = this.page, pages = pages,
+            entries = entries
+        }
+    }
+
+    function toggle() {
+        this.open = !this.open
+        this.page = 0
+        if (this.open)
+            th().unread = 0
+    }
+
+    function turnPage(d) {
+        this.page = this.page + d
+    }
+}
+
+if (!("uiTools" in getroottable()))
+    ::uiTools <- {}
+::uiTools.turcomanLedger <- { module = "ui.ledger_icon", ctl = Ledger }
+
+try {
+    require("game.ui").hud.keepScene(true)
+}
+catch (e) {
+    log("the ui scene could not be kept - " + e)
 }
 
 println("turcoman hegemony: ready (the ledger weighs " + SHEEP[0] + " and " + SHEEP[1] + " each spring, and renown pulls the emirs)")

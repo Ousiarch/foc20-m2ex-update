@@ -15,7 +15,7 @@ Napoli_Region
 	trinacria
 	Neapolitan_Rebels
 	225 37 39
-	core_trinacria, horde_target, aor_italy, regional_capital, coastal, mines, hospitaller_knights_chapter_house, regime_signoria
+	core_trinacria, horde_target, aor_italy, regional_capital, coastal, mines, hospitaller_knights_chapter_house, regime_signoria, naval_latin
 	5
 	22
 	religions { catholic 88 orthodox 4 judaism 5 heretic 3 }
@@ -24,7 +24,7 @@ Rome_Province
 	papal_states
 	Roman_Rebels
 	219 217 227
-	core_papal, aor_italy, regional_capital, coastal, crusade, hospitaller_knights_chapter_house, no_pirates, regime_signoria
+	core_papal, aor_italy, regional_capital, coastal, crusade, hospitaller_knights_chapter_house, no_pirates, regime_signoria, naval_latin
 	5
 	17
 	religions { catholic 92 orthodox 2 krstjani 0 islam 0 shia 0 judaism 6 hussite 0 heretic 0 old_faith 0 }
@@ -33,7 +33,7 @@ Constantinople_Region
 	byzantium
 	Greek_Rebels
 	72 75 102
-	core_byzantine, regional_capital, coastal, jihad, constantinople, silkroad
+	core_byzantine, regional_capital, coastal, jihad, constantinople, silkroad, naval_greek, naval_latin, shipbuilding
 	5
 	18
 	religions { orthodox 83 catholic 6 armenian 4 islam 2 judaism 5 }
@@ -69,7 +69,7 @@ Rhodes_Region
 	rhodes
 	Greek_Rebels
 	95 75 252
-	core_byzantine, regional_capital, coastal, maritime_colony, hospitaller_knights_chapter_house, core_frankish, core_rhodes, warm_winter
+	core_byzantine, regional_capital, coastal, maritime_colony, hospitaller_knights_chapter_house, core_frankish, core_rhodes, warm_winter, naval_latin
 	5
 	1
 	religions { catholic 10 orthodox 78 armenian 4 judaism 8 }
@@ -127,7 +127,7 @@ Senj_Region
 	frankopans
 	Dalmatian_Rebels
 	76 147 208
-	core_croatia, core_hungary, coastal, aor_dalmatia, core_venice, core_frankopans
+	core_croatia, core_hungary, coastal, aor_dalmatia, core_venice, core_frankopans, naval_adriatic
 	5
 	3
 	religions { catholic 96 orthodox 3 heretic 1 }
@@ -136,7 +136,7 @@ Zadar_Region
 	venice
 	Dalmatian_Rebels
 	54 138 54
-	core_croatia, core_hungary, coastal, hospitaller_knights_chapter_house, aor_dalmatia, core_venice
+	core_croatia, core_hungary, coastal, hospitaller_knights_chapter_house, aor_dalmatia, core_venice, naval_adriatic
 	5
 	4
 	religions { catholic 98 heretic 2 }
@@ -145,7 +145,7 @@ Split_Region
 	venice
 	Duchy_of_Split_Rebels
 	131 168 203
-	core_croatia, core_venice, core_hungary, coastal, aor_dalmatia
+	core_croatia, core_venice, core_hungary, coastal, aor_dalmatia, naval_adriatic
 	5
 	1
 	religions { catholic 88 orthodox 8 judaism 3 heretic 1 }
@@ -154,7 +154,7 @@ Sibenik_Region
 	venice
 	Duchy_of_Split_Rebels
 	0 60 30
-	core_croatia, core_venice, core_hungary, coastal, aor_dalmatia
+	core_croatia, core_venice, core_hungary, coastal, aor_dalmatia, naval_adriatic
 	5
 	1
 	religions { catholic 90 orthodox 7 judaism 2 heretic 1 }
@@ -163,7 +163,7 @@ Kotor_Region
 	venice
 	Duchy_of_Split_Rebels
 	240 0 30 
-	core_croatia, core_venice, core_hungary, coastal, aor_dalmatia
+	core_croatia, core_venice, core_hungary, coastal, aor_dalmatia, naval_adriatic
 	5
 	1
 	religions { catholic 82 orthodox 14 judaism 3 heretic 1 }
@@ -172,7 +172,7 @@ Ston_Region
 	ragusa
 	Dalmatian_Rebels
 	210 100 74
-	core_ragusa, coastal, aor_dalmatia, core_croatia, regime_commune
+	core_ragusa, coastal, aor_dalmatia, core_croatia, regime_commune, naval_adriatic
 	5
 	1
 	religions { catholic 40 krstjani 15 orthodox 45 }
@@ -181,7 +181,7 @@ Ragusa_Region
 	ragusa
 	Ragusan_Rebels
 	132 129 101
-	core_ragusa, aor_albania, regional_capital, coastal, aor_dalmatia, core_croatia, regime_commune
+	core_ragusa, aor_albania, regional_capital, coastal, aor_dalmatia, core_croatia, regime_commune, naval_adriatic
 	5
 	1
 	religions { catholic 92 orthodox 5 judaism 2 heretic 1 }
@@ -194,10 +194,11 @@ Blagaj_Region
 	5
 	3
 	religions { orthodox 60 krstjani 18 catholic 10 islam 8 heretic 4 }
+;2026-12-11 rebel type corrected: Jajce is a Bosnian royal seat (was Croatian_Rebels, a leftover)
 Jajce_Region
 	Jajce
 	bosnia
-	Croatian_Rebels
+	Bosnian_Rebels
 	229 224 167
 	core_bosnia, no_pirates
 	5
@@ -221,11 +222,22 @@ Srebrenik_Region
 	5
 	2
 	religions { catholic 45 krstjani 35 orthodox 12 islam 8 }
+;2026-12-13 default faction -> zeta (non-playable Lordship of Zeta, Stefan Crnojević; rebel type unchanged)
 Cetinje_Region
-	Cetinje
-	serbia
+	Zabljak
+	zeta
 	Principality_of_Zeta_Rebels
 	114 19 50
+	core_serbia, no_pirates
+	5
+	1
+	religions { catholic 10 orthodox 85 islam 2 heretic 3 }
+;2026-12-13 default faction -> zeta (carved from Cetinje_Region 2026-12-13; rebel type unchanged)
+Podgorica_Region
+	Podgorica
+	zeta
+	Principality_of_Zeta_Rebels
+	163 47 96
 	core_serbia, no_pirates
 	5
 	1
@@ -235,7 +247,16 @@ Skadar_Region
 	venice
 	Principality_of_Zeta_Rebels
 	195 86 83
-	core_serbia, aor_albania, coastal, core_albania, core_venice, no_pirates
+	core_serbia, aor_albania, coastal, core_albania, core_venice, no_pirates, naval_adriatic
+	5
+	1
+	religions { catholic 58 orthodox 32 islam 8 judaism 2 }
+Antivari_Region
+	Antivari
+	venice
+	Principality_of_Zeta_Rebels
+	237 77 151
+	core_serbia, aor_albania, coastal, core_albania, core_venice, no_pirates, naval_adriatic
 	5
 	1
 	religions { catholic 58 orthodox 32 islam 8 judaism 2 }
@@ -352,7 +373,7 @@ Varna_Region
 	ottoman
 	Despotate_of_Dobrudzha_Rebels
 	193 157 255
-	core_bulgaria, coastal, core_turkish
+	core_bulgaria, coastal, core_turkish, naval_greek
 	5
 	1
 	religions { catholic 5 orthodox 68 islam 18 sufi 5 judaism 4 }
@@ -361,7 +382,7 @@ Konstanta_Region
 	ottoman
 	Despotate_of_Dobrudzha_Rebels
 	60 30 60
-	core_bulgaria, coastal, core_turkish
+	core_bulgaria, coastal, core_turkish, naval_greek
 	5
 	1
 	religions { catholic 5 orthodox 68 islam 18 sufi 5 judaism 4 }
@@ -370,7 +391,7 @@ Kalliakra_Region
 	ottoman
 	Despotate_of_Dobrudzha_Rebels
 	240 120 240
-	core_bulgaria, coastal, core_turkish
+	core_bulgaria, coastal, core_turkish, naval_greek
 	5
 	1
 	religions { catholic 4 orthodox 70 islam 16 sufi 6 judaism 4 }
@@ -388,7 +409,7 @@ Nesebar_Region
 	byzantium
 	Bulgarian_Rebels
 	245 255 81
-	core_bulgaria, core_byzantine, coastal
+	core_bulgaria, core_byzantine, coastal, naval_greek
 	5
 	2
 	religions { orthodox 82 islam 8 catholic 5 sufi 3 judaism 2 }
@@ -406,7 +427,7 @@ Galata_Region
 	genoa
 	Greek_Rebels
 	0 23 223
-	core_genoa, core_byzantine, coastal, maritime_colony
+	core_genoa, core_byzantine, coastal, maritime_colony, naval_latin
 	5
 	1
 	religions { catholic 20 orthodox 62 armenian 3 islam 5 judaism 8 heretic 2 }
@@ -424,7 +445,7 @@ Raidestos_Region
 	ottoman
 	Greek_Rebels
 	220 181 23
-	core_byzantine, core_turkish, coastal
+	core_byzantine, core_turkish, coastal, naval_greek
 	5
 	3
 	religions { catholic 5 orthodox 81 islam 10 judaism 4 }
@@ -442,7 +463,7 @@ Kallipolis_Region
 	ottoman
 	Greek_Rebels
 	35 9 70
-	core_byzantine, core_turkish, coastal
+	core_byzantine, core_turkish, coastal, naval_greek, shipbuilding
 	5
 	5
 	religions { orthodox 80 islam 10 catholic 5 judaism 5 }
@@ -460,7 +481,7 @@ Salonica_Region
 	ottoman
 	Zealots_of_Thessalonica_Rebels
 	219 201 0
-	core_byzantine, coastal, thesallonika, core_turkish, no_pirates
+	core_byzantine, coastal, thesallonika, core_turkish, no_pirates, naval_greek
 	5
 	4
 	religions { catholic 10 orthodox 71 islam 4 judaism 15 }
@@ -505,7 +526,7 @@ Berat_Region
 	albania
 	Albanian_Rebels
 	48 184 160
-	core_albania, core_byzantine, aor_albania, coastal, no_pirates
+	core_albania, core_byzantine, aor_albania, coastal, no_pirates, naval_adriatic
 	5
 	1
 	religions { orthodox 70 catholic 10 islam 12 sufi 5 judaism 3 }
@@ -514,7 +535,7 @@ Durazzo_Region
 	venice
 	Albanian_Rebels
 	228 231 73
-	core_albania, core_byzantine, aor_albania, regional_capital, coastal, core_venice
+	core_albania, core_byzantine, aor_albania, regional_capital, coastal, core_venice, naval_adriatic
 	5
 	1
 	religions { catholic 42 orthodox 45 islam 10 judaism 3 }
@@ -523,7 +544,7 @@ Valona_Region
 	ottoman
 	Despotate_of_Valona_Rebels
 	73 74 22
-	core_albania, core_byzantine, aor_albania, coastal, core_turkish, core_athens
+	core_albania, core_byzantine, aor_albania, coastal, core_turkish, core_athens, naval_adriatic
 	5
 	1
 	religions { orthodox 72 catholic 10 islam 14 sufi 2 judaism 2 }
@@ -532,7 +553,7 @@ Arta_Region
 	epirus
 	Despotate_of_Epirus_Rebels
 	0 120 0
-	core_albania, core_byzantine, aor_albania, coastal, core_athens, core_epirus, core_frankish
+	core_albania, core_byzantine, aor_albania, coastal, core_athens, core_epirus, core_frankish, naval_greek
 	5
 	1
 	religions { orthodox 82 catholic 8 judaism 10 }
@@ -550,7 +571,7 @@ Angelokastro_Region
 	epirus
 	Despotate_of_Epirus_Rebels
 	70 68 100
-	core_byzantine, coastal, core_athens, aor_albania, core_venice, no_pirates, core_epirus, core_frankish
+	core_byzantine, coastal, core_athens, aor_albania, core_venice, no_pirates, core_epirus, core_frankish, naval_greek
 	5
 	1
 	religions { orthodox 88 catholic 8 judaism 3 heretic 1 }
@@ -559,7 +580,7 @@ Cephalonia_Region
 	epirus
 	Despotate_of_Epirus_Rebels
 	0 255 255
-	core_athens, core_venice, core_byzantine, coastal, core_epirus, core_frankish
+	core_athens, core_venice, core_byzantine, coastal, core_epirus, core_frankish, naval_greek
 	5
 	1
 	religions { catholic 10 orthodox 80 judaism 8 heretic 2 }
@@ -568,7 +589,7 @@ Zakynthos_Region
 	epirus
 	Despotate_of_Epirus_Rebels
 	60 0 240
-	core_athens, core_venice, core_byzantine, coastal, core_epirus, core_frankish
+	core_athens, core_venice, core_byzantine, coastal, core_epirus, core_frankish, naval_greek
 	5
 	1
 	religions { catholic 10 orthodox 80 judaism 8 heretic 2 }
@@ -595,7 +616,7 @@ Athens_Region
 	acciaiuoli
 	Greek_Rebels
 	106 99 203
-	core_byzantine, regional_capital, coastal, core_frankish
+	core_byzantine, regional_capital, coastal, core_frankish, naval_greek
 	5
 	2
 	religions { orthodox 84 catholic 8 judaism 5 heretic 3 }
@@ -604,7 +625,7 @@ Corinth_Region
 	byzantium
 	Greek_Rebels
 	219 217 0
-	core_byzantine, coastal, core_frankish
+	core_byzantine, coastal, core_frankish, naval_greek
 	5
 	2
 	religions { catholic 10 orthodox 82 islam 4 judaism 4 }
@@ -613,7 +634,7 @@ Patras_Region
 	byzantium
 	Archbishopric_of_Patras
 	249 81 255
-	core_byzantine, coastal
+	core_byzantine, coastal, naval_greek
 	5
 	2
 	religions { orthodox 86 catholic 8 judaism 5 heretic 1 }
@@ -631,7 +652,7 @@ Kalamata_Region
 	byzantium
 	Principality_of_Achaia
 	0 210 0
-	core_byzantine, coastal, maritime_colony, teutonic_knights_chapter_house
+	core_byzantine, coastal, maritime_colony, teutonic_knights_chapter_house, naval_greek
 	5
 	1
 	religions { catholic 10 orthodox 85 judaism 3 heretic 2 }
@@ -658,7 +679,7 @@ Modon_Region
 	venice
 	Greek_Rebels
 	68 39 100
-	core_byzantine, core_venice, coastal, maritime_colony, teutonic_knights_chapter_house, hospitaller_knights_chapter_house, regime_commune
+	core_byzantine, core_venice, coastal, maritime_colony, teutonic_knights_chapter_house, hospitaller_knights_chapter_house, regime_commune, naval_latin
 	5
 	1
 	religions { catholic 10 orthodox 85 judaism 5 }
@@ -667,7 +688,7 @@ Napflio_Region
 	venice
 	Greek_Rebels
 	0 30 240 
-	core_byzantine, core_venice, coastal, maritime_colony, teutonic_knights_chapter_house, hospitaller_knights_chapter_house, regime_commune, core_frankish
+	core_byzantine, core_venice, coastal, maritime_colony, teutonic_knights_chapter_house, hospitaller_knights_chapter_house, regime_commune, core_frankish, naval_latin
 	5
 	1
 	religions { catholic 10 orthodox 85 judaism 5 }
@@ -676,7 +697,7 @@ Mystras_Region
 	byzantium
 	Despotate_of_Morea
 	167 89 50
-	core_byzantine, regional_capital, coastal, maritime_colony
+	core_byzantine, regional_capital, coastal, maritime_colony, naval_greek
 	5
 	3
 	religions { catholic 5 orthodox 87 judaism 5 heretic 3 }
@@ -806,8 +827,8 @@ Gyulafehervar_Region
 	5
 	5
 	religions { catholic 58 orthodox 35 judaism 5 heretic 2 }
-Fagaras_Region
-	Fagaras
+Sibiu_Region
+	Sibiu
 	hungary
 	Saxon_Rebels
 	201 174 140
@@ -815,6 +836,15 @@ Fagaras_Region
 	5
 	1
 	religions { orthodox 55 catholic 42 heretic 3 }
+Fogaras_Region
+	Fogaras
+	hungary
+	Muntenian_Rebels
+	171 89 51
+	core_romania, core_hungary, aor_transylvania, no_pirates
+	5
+	1
+	religions { orthodox 85 catholic 15 }
 Kronstadt_Region
 	Kronstadt
 	hungary
@@ -829,7 +859,7 @@ Targu_Jiu_Region
 	wallachia
 	Banate_of_Severin_Rebels
 	225 220 92
-	core_romania, core_hungary, river_trade, no_pirates, mines, core_wallachia
+	core_romania, core_hungary, river_trade, no_pirates, mines, core_wallachia, no_roads
 	5
 	1
 	religions { catholic 5 orthodox 88 judaism 4 heretic 3 }
@@ -838,7 +868,7 @@ Craiova_Region
 	wallachia
 	Oltenian_Rebels
 	149 27 35
-	core_romania, core_bulgaria, river_trade, no_pirates, core_wallachia
+	core_romania, core_bulgaria, river_trade, no_pirates, core_wallachia, no_roads
 	5
 	1
 	religions { catholic 7 orthodox 92 heretic 1 }
@@ -847,7 +877,7 @@ Arges_Region
 	wallachia
 	Muntenian_Rebels
 	92 149 68
-	core_romania, core_bulgaria, regional_capital, saxon_quarter, core_wallachia, no_pirates
+	core_romania, core_bulgaria, regional_capital, saxon_quarter, core_wallachia, no_pirates, no_roads
 	5
 	1
 	religions { catholic 5 orthodox 94 heretic 1 }
@@ -856,7 +886,7 @@ Targoviste_Region
 	wallachia
 	Muntenian_Rebels
 	43 127 213
-	core_romania, core_bulgaria, regional_capital, river_trade, no_pirates, core_wallachia
+	core_romania, core_bulgaria, regional_capital, river_trade, no_pirates, core_wallachia, no_roads
 	5
 	3
 	religions { orthodox 88 catholic 8 judaism 3 heretic 1 }
@@ -865,7 +895,7 @@ Bucuresti_Region
 	wallachia
 	Muntenian_Rebels
 	177 255 243
-	core_romania, core_bulgaria, river_trade, no_pirates, core_wallachia, steppe_pastures
+	core_romania, core_bulgaria, river_trade, no_pirates, core_wallachia, steppe_pastures, no_roads
 	5
 	1
 	religions { catholic 5 orthodox 91 islam 2 judaism 1 heretic 1 }
@@ -874,7 +904,7 @@ Braila_Region
 	wallachia
 	Muntenian_Rebels
 	255 177 249
-	core_romania, core_bulgaria, no_pirates, coastal, core_wallachia, steppe_pastures
+	core_romania, core_bulgaria, no_pirates, coastal, core_wallachia, steppe_pastures, no_roads, naval_riverine
 	5
 	1
 	religions { catholic 7 orthodox 80 islam 10 judaism 1 heretic 2 }
@@ -883,7 +913,7 @@ Chilia_Region
 	moldova
 	Bessarabian_Rebels
 	114 0 255
-	core_romania, core_tatar, coastal, core_moldova
+	core_romania, core_tatar, coastal, core_moldova, naval_riverine
 	5
 	1
 	religions { catholic 8 orthodox 70 islam 10 judaism 8 heretic 4 }
@@ -892,7 +922,16 @@ Cetatea_Alba_Region
 	moldova
 	Bessarabian_Rebels
 	176 156 56
-	core_romania, core_tatar, coastal, core_moldova
+	core_romania, core_tatar, coastal, core_moldova, no_roads, naval_riverine
+	5
+	1
+	religions { catholic 6 orthodox 68 islam 14 judaism 8 heretic 4 }
+Tighina_Region
+	Tighina
+	moldova
+	Bessarabian_Rebels
+	201 199 89
+	core_romania, core_tatar, core_moldova, no_pirates, no_roads
 	5
 	1
 	religions { catholic 6 orthodox 68 islam 14 judaism 8 heretic 4 }
@@ -901,7 +940,16 @@ Iasi_Region
 	moldova
 	Moldavian_Rebels
 	146 0 0
-	core_romania, regional_capital, core_moldova, steppe_pastures, no_pirates
+	core_romania, regional_capital, core_moldova, steppe_pastures, no_pirates, no_roads
+	5
+	5
+	religions { catholic 8 orthodox 82 judaism 5 heretic 5 }
+Orhei_Region
+	Orhei
+	moldova
+	Moldavian_Rebels
+	19 211 209
+	core_romania, core_moldova, steppe_pastures, no_pirates, no_roads
 	5
 	5
 	religions { catholic 8 orthodox 82 judaism 5 heretic 5 }
@@ -923,12 +971,30 @@ Suceava_Region
 	5
 	10
 	religions { catholic 8 orthodox 82 judaism 5 heretic 5 }
+Tetina_Region
+	Tetina
+	moldova
+	Moldavian_Rebels
+	31 161 203
+	core_romania, aor_suceava, core_moldova, no_pirates, no_roads
+	5
+	10
+	religions { catholic 8 orthodox 82 judaism 5 heretic 5 }
 Hotin_Region
 	Hotin
 	moldova
 	Moldavian_Rebels
 	103 141 84
-	core_poland, core_romania, core_tatar, core_moldova, no_pirates
+	core_poland, core_romania, core_tatar, core_moldova, no_pirates, no_roads
+	5
+	3
+	religions { catholic 8 orthodox 78 islam 5 judaism 5 heretic 4 }
+Soroca_Region
+	Soroca
+	moldova
+	Moldavian_Rebels
+	121 201 231
+	core_poland, core_romania, core_tatar, core_moldova, no_pirates, no_roads
 	5
 	3
 	religions { catholic 8 orthodox 78 islam 5 judaism 5 heretic 4 }
@@ -937,7 +1003,16 @@ Bacau_Region
 	moldova
 	Moldavian_Rebels
 	81 200 81
-	core_romania, saxon_quarter, coastal, core_moldova, steppe_pastures
+	core_romania, saxon_quarter, coastal, core_moldova, steppe_pastures, naval_riverine
+	5
+	4
+	religions { catholic 10 orthodox 80 judaism 5 heretic 5 }
+Craciuna_Region
+	Craciuna
+	moldova
+	Moldavian_Rebels
+	61 119 41
+	core_romania, coastal, core_moldova, steppe_pastures, no_roads, naval_riverine
 	5
 	4
 	religions { catholic 10 orthodox 80 judaism 5 heretic 5 }
@@ -946,6 +1021,15 @@ Halicz_Region
 	poland
 	Principality_of_Galicia-Volhynia_Rebels
 	219 54 92
+	core_poland, aor_steppe, aor_poland, core_kiev, no_pirates
+	5
+	5
+	religions { catholic 40 orthodox 60 }
+Kolomyia_Region
+	Kolomyia
+	poland
+	Principality_of_Galicia-Volhynia_Rebels
+	91 231 119
 	core_poland, aor_steppe, aor_poland, core_kiev, no_pirates
 	5
 	5
@@ -968,6 +1052,15 @@ Krzemieniec_Region
 	5
 	5
 	religions { orthodox 62 catholic 20 islam 8 old_faith 5 judaism 5 }	
+Zhytomyr_Region
+	Zhytomyr
+	kiev
+	Duchy_of_Lithuania_Rebels
+	229 111 201
+	core_tatar, aor_steppe, core_kiev, no_pirates
+	5
+	5
+	religions { orthodox 62 catholic 20 islam 8 old_faith 5 judaism 5 }
 Bratzlav_Region
 	Bratzlav
 	kiev
@@ -986,6 +1079,24 @@ Kyiv_Region
 	5
 	7
 	religions { orthodox 68 catholic 12 islam 10 old_faith 5 judaism 5 }
+Pereyaslav_Region
+	Pereyaslav
+	kiev
+	Ruthenian_Rebels
+	232 190 21
+	core_tatar, aor_steppe, core_kiev, no_pirates
+	5
+	7
+	religions { orthodox 68 catholic 12 islam 10 old_faith 5 judaism 5 }
+Bila_Tserkva_Region
+	Bila_Tserkva
+	kiev
+	Ruthenian_Rebels
+	203 41 43
+	core_tatar, aor_steppe, core_kiev, no_pirates
+	5
+	7
+	religions { orthodox 68 catholic 12 islam 10 old_faith 5 judaism 5 }
 Cherkasy_Region
 	Cherkasy
 	kiev
@@ -995,12 +1106,21 @@ Cherkasy_Region
 	5
 	2
 	religions { orthodox 60 islam 15 old_faith 15 judaism 5 catholic 5 }
+Zvenyhorodka_Region
+	Zvenyhorodka
+	kiev
+	Ruthenian_Rebels
+	241 139 29
+	core_tatar, aor_steppe, core_kiev, no_pirates
+	5
+	2
+	religions { orthodox 60 islam 15 old_faith 15 judaism 5 catholic 5 }
 Ozu-Cale_Region
 	Ozu-Cale
 	tatars
 	Duchy_of_Lithuania_Rebels
 	216 79 32
-	core_tatar, aor_steppe, coastal, core_kiev, steppe_pastures
+	core_tatar, aor_steppe, coastal, core_kiev, steppe_pastures, no_roads, naval_riverine
 	5
 	1
 	religions { orthodox 35 islam 48 judaism 8 old_faith 9 }
@@ -1009,7 +1129,7 @@ Oleski_Region
 	tatars
 	Tatar_Rebels
 	106 174 163
-	core_tatar, coastal, steppe_pastures
+	core_tatar, coastal, steppe_pastures, naval_riverine
 	5
 	1
 	religions { orthodox 20 islam 65 judaism 3 old_faith 12 }
@@ -1018,7 +1138,7 @@ Qirim_Region
 	tatars
 	Crimean_Rebels
 	63 216 192
-	core_tatar, regional_capital, coastal, maritime_colony, steppe_pastures
+	core_tatar, regional_capital, coastal, maritime_colony, steppe_pastures, no_roads, naval_riverine
 	5
 	3
 	religions { orthodox 5 islam 72 judaism 5 old_faith 18 }
@@ -1027,7 +1147,7 @@ Caffa_Region
 	genoa
 	Crimean_Rebels
 	219 120 0
-	core_genoa, core_byzantine, core_tatar, coastal, maritime_colony
+	core_genoa, core_byzantine, core_tatar, coastal, maritime_colony, naval_latin
 	5
 	3
 	religions { catholic 32 orthodox 30 armenian 10 islam 10 sufi 5 judaism 13 }
@@ -1036,7 +1156,7 @@ Perekop_Region
 	tatars
 	Crimean_Rebels
 	240 210 30 
-	core_tatar, coastal, maritime_colony, steppe_pastures
+	core_tatar, coastal, maritime_colony, steppe_pastures, no_roads, naval_riverine
 	5
 	4
 	religions { orthodox 4 islam 74 judaism 4 old_faith 18 }
@@ -1045,7 +1165,7 @@ Odesa_Region
 	tatars
 	Crimean_Rebels
 	240 30 0 
-	core_tatar, coastal, maritime_colony, steppe_pastures
+	core_tatar, coastal, maritime_colony, steppe_pastures, no_roads, naval_riverine
 	5
 	2
 	religions { orthodox 5 islam 72 judaism 5 old_faith 18 }
@@ -1063,7 +1183,7 @@ Chortyca_Region
 	kiev
 	Kozak_Rebels
 	30 240 0 
-	core_tatar, aor_steppe, core_kiev, steppe_pastures, no_pirates
+	core_tatar, aor_steppe, core_kiev, steppe_pastures, no_pirates, no_roads
 	5
 	2
 	religions { orthodox 58 islam 18 old_faith 15 judaism 5 catholic 4 }
@@ -1072,7 +1192,7 @@ Pola_Region
 	venice
 	Istrian_Rebels
 	201 142 216
-	core_venice, aor_italy, coastal, regime_commune
+	core_venice, aor_italy, coastal, regime_commune, naval_adriatic
 	5
 	2
 	religions { catholic 92 orthodox 5 judaism 2 heretic 1 }
@@ -1081,7 +1201,7 @@ Udine_Region
 	venice
 	Patriarchate_of_Aquileia_Rebels
 	145 125 0
-	core_venice, aor_italy, coastal, mines, regime_commune
+	core_venice, aor_italy, coastal, mines, regime_commune, naval_adriatic
 	5
 	7
 	religions { catholic 94 judaism 4 heretic 2 }
@@ -1090,7 +1210,7 @@ Treviso_Region
 	venice
 	Signoria_of_Treviso_Rebels
 	185 0 35
-	core_venice, aor_italy, coastal, regime_commune
+	core_venice, aor_italy, coastal, regime_commune, naval_adriatic
 	5
 	5
 	religions { catholic 93 judaism 2 heretic 5 }
@@ -1099,7 +1219,7 @@ Venezia_Region
 	venice
 	Venetian_Rebels
 	113 159 124
-	core_venice, aor_italy, regional_capital, coastal, teutonic_knights_chapter_house, hospitaller_knights_chapter_house, venezia, regime_commune
+	core_venice, aor_italy, regional_capital, coastal, teutonic_knights_chapter_house, hospitaller_knights_chapter_house, venezia, regime_commune, naval_latin, naval_adriatic, shipbuilding
 	5
 	16
 	religions { catholic 90 judaism 8 heretic 2 }
@@ -1108,7 +1228,7 @@ Padova_Region
 	venice
 	Commune_of_Padua_Rebels
 	196 49 213
-	core_venice, aor_italy, regional_capital, teutonic_knights_chapter_house, coastal, regime_commune
+	core_venice, aor_italy, regional_capital, teutonic_knights_chapter_house, coastal, regime_commune, naval_adriatic
 	5
 	14
 	religions { catholic 94 judaism 1 heretic 5 }
@@ -1171,7 +1291,7 @@ Genova_Region
 	genoa
 	Ligurian_Rebels
 	12 66 62
-	core_genoa, aor_italy, regional_capital, coastal, hospitaller_knights_chapter_house, regime_commune
+	core_genoa, aor_italy, regional_capital, coastal, hospitaller_knights_chapter_house, regime_commune, naval_latin, shipbuilding
 	5
 	22
 	religions { catholic 95 orthodox 2 judaism 2 heretic 1 }
@@ -1180,7 +1300,7 @@ Sarzano_Region
 	genoa
 	Ligurian_Rebels
 	117 73 92
-	core_genoa, aor_italy, coastal, mines, regime_commune
+	core_genoa, aor_italy, coastal, mines, regime_commune, naval_latin
 	5
 	2
 	religions { catholic 96 judaism 2 heretic 2 }
@@ -1207,7 +1327,7 @@ Ferrara_Region
 	ferrara
 	Duchy_of_Ferrara_Rebels
 	66 192 215
-	core_ferrara, core_papal, aor_italy, coastal, no_pirates, regime_signoria
+	core_ferrara, core_papal, aor_italy, coastal, no_pirates, regime_signoria, naval_latin
 	5
 	15
 	religions { catholic 85 judaism 10 heretic 5 }
@@ -1216,7 +1336,7 @@ Ravenna_Region
 	venice
 	Romagnan_Rebels
 	129 208 75
-	core_papal, aor_italy, coastal, core_venice, regime_commune
+	core_papal, aor_italy, coastal, core_venice, regime_commune, naval_latin
 	5
 	1
 	religions { catholic 98 judaism 1 heretic 1 }
@@ -1288,7 +1408,7 @@ Pisa_Region
 	florence
 	Republic_of_Pisa_Rebels
 	203 159 129
-	core_florence, aor_italy, regional_capital, coastal, mines, hospitaller_knights_chapter_house, pisa, regime_commune
+	core_florence, aor_italy, regional_capital, coastal, mines, hospitaller_knights_chapter_house, pisa, regime_commune, naval_latin
 	5
 	2
 	religions { catholic 89 judaism 10 heretic 1 }
@@ -1306,7 +1426,7 @@ Grosetto_Region
 	siena
 	Republic_of_Siena_Rebels
 	90 240 240
-	core_florence, aor_italy, regional_capital, coastal, mines, core_siena, regime_commune
+	core_florence, aor_italy, regional_capital, coastal, mines, core_siena, regime_commune, naval_latin
 	5
 	2
 	religions { catholic 98 judaism 2 }
@@ -1316,7 +1436,7 @@ Piombino_Region
 	florence
 	Duchy_of_Piombino_Rebels
 	240 0 240
-	core_florence, aor_italy, regional_capital, mines, coastal, regime_signoria
+	core_florence, aor_italy, regional_capital, mines, coastal, regime_signoria, naval_latin
 	5
 	2
 	religions { catholic 98 judaism 2 }
@@ -1325,7 +1445,7 @@ Elba_Region
 	florence
 	Duchy_of_Piombino_Rebels
 	245 245 220
-	aor_italy, coastal, mines
+	aor_italy, coastal, mines, naval_latin
 	5
 	2
 	religions { catholic 97 heretic 3 }
@@ -1361,7 +1481,7 @@ Ancona_Region
 	papal_states
 	March_of_Ancona_Rebels
 	105 135 15
-	core_papal, aor_italy, coastal, regime_commune
+	core_papal, aor_italy, coastal, regime_commune, naval_latin
 	5
 	1
 	religions { catholic 92 orthodox 3 judaism 4 heretic 1 }
@@ -1397,7 +1517,7 @@ Salerno_Region
 	trinacria
 	Principality_of_Salerno_Rebels
 	241 239 78
-	core_trinacria, aor_italy, coastal, regime_signoria
+	core_trinacria, aor_italy, coastal, regime_signoria, naval_latin
 	5
 	2
 	religions { catholic 97 judaism 2 heretic 1 }
@@ -1415,7 +1535,7 @@ Bari_Region
 	trinacria
 	Apulian_Rebels
 	224 129 129
-	core_trinacria, aor_italy, regional_capital, coastal, teutonic_knights_chapter_house, regime_signoria
+	core_trinacria, aor_italy, regional_capital, coastal, teutonic_knights_chapter_house, regime_signoria, naval_adriatic
 	5
 	5
 	religions { catholic 92 orthodox 5 judaism 3 }
@@ -1424,7 +1544,7 @@ Taranto_Region
 	trinacria
 	Principality_of_Taranto_Rebels
 	80 129 171
-	core_trinacria, aor_italy, coastal, teutonic_knights_chapter_house, hospitaller_knights_chapter_house, regime_signoria
+	core_trinacria, aor_italy, coastal, teutonic_knights_chapter_house, hospitaller_knights_chapter_house, regime_signoria, naval_adriatic
 	5
 	1
 	religions { catholic 90 orthodox 9 judaism 1 }
@@ -1712,7 +1832,7 @@ Pegai_Region
 	ottoman
 	Greek_Rebels
 	55 50 133
-	core_byzantine, core_turkish, coastal, mines, aor_anatolia, no_pirates
+	core_byzantine, core_turkish, coastal, mines, aor_anatolia, no_pirates, naval_islamic
 	5
 	2
 	religions { orthodox 30 islam 60 sufi 8 judaism 2 }
@@ -1730,7 +1850,7 @@ Bursa_Region
 	ottoman
 	Osmanli_Rebels
 	165 52 36
-	core_turkish, core_byzantine, regional_capital, coastal, mines, aor_anatolia, silkroad, no_pirates		;mines restored 2026-12-07: Bursa gold node un-commented (user decision)
+	core_turkish, core_byzantine, regional_capital, coastal, mines, aor_anatolia, silkroad, no_pirates		, naval_islamic ;mines restored 2026-12-07: Bursa gold node un-commented (user decision)
 	5
 	18
 	religions { orthodox 20 islam 70 sufi 8 judaism 2 }
@@ -1775,7 +1895,7 @@ Smyrna_Region
 	ottoman
 	Beylik_of_Ladik_Rebels
 	210 120 240
-	core_turkish, aor_anatolia, coastal
+	core_turkish, aor_anatolia, coastal, naval_islamic
 	5
 	2
 	religions { catholic 3 orthodox 22 islam 62 sufi 8 judaism 5 }
@@ -1784,7 +1904,7 @@ Marmaris_Region
 	ottoman
 	Beylik_of_Ladik_Rebels
 	30 0 240
-	core_turkish, aor_anatolia, coastal
+	core_turkish, aor_anatolia, coastal, naval_islamic
 	5
 	2
 	religions { orthodox 22 islam 65 sufi 8 judaism 5 }
@@ -1793,7 +1913,7 @@ Milas_Region
 	ottoman
 	Beylik_of_Ladik_Rebels
 	30 60 60
-	core_turkish, aor_anatolia, coastal
+	core_turkish, aor_anatolia, coastal, naval_islamic
 	5
 	2
 	religions { orthodox 20 islam 67 sufi 8 judaism 5 }
@@ -1802,7 +1922,7 @@ Ephesus_Region
 	ottoman
 	Beylik_of_Ladik_Rebels
 	210 240 90
-	core_turkish, aor_anatolia, coastal
+	core_turkish, aor_anatolia, coastal, naval_islamic
 	5
 	3
 	religions { orthodox 20 islam 67 sufi 8 judaism 5 }
@@ -1811,7 +1931,7 @@ Phocea_Region
 	byzantium
 	Lordship_of_Lesbos_Rebels
 	60 240 210
-	coastal, core_gattilusi, core_frankish, mines	;2026-12-10 alum mining (Phocaea Maona / Tolfa papal monopoly)
+	coastal, core_gattilusi, core_frankish, mines	, naval_latin ;2026-12-10 alum mining (Phocaea Maona / Tolfa papal monopoly)
 	5
 	2
 	religions { catholic 7 orthodox 18 islam 62 sufi 8 judaism 5 }
@@ -1820,7 +1940,7 @@ Adalia_Region
 	ottoman
 	Beylik_of_Teke_Rebels
 	136 152 81
-	core_turkish, coastal, aor_anatolia
+	core_turkish, coastal, aor_anatolia, naval_islamic
 	5
 	4
 	religions { orthodox 18 islam 72 sufi 10 }
@@ -1829,7 +1949,7 @@ Alaiye_Region
 	alaiye
 	Karamanid_Rebels
 	59 62 195
-	coastal, mines, core_alaiye, aor_anatolia, warm_winter
+	coastal, mines, core_alaiye, aor_anatolia, warm_winter, naval_islamic
 	5
 	1
 	religions { orthodox 8 islam 78 sufi 10 judaism 4 }
@@ -1937,7 +2057,7 @@ Sinop_Region
 	aydin
 	Beylik_of_Candar_Rebels
 	223 223 223
-	core_turkish, core_byzantine, regional_capital, coastal, aor_anatolia, aor_pontus
+	core_turkish, core_byzantine, regional_capital, coastal, aor_anatolia, aor_pontus, naval_islamic
 	5
 	4
 	religions { orthodox 35 islam 54 sufi 8 judaism 3 }
@@ -1955,7 +2075,7 @@ Corfu_Region
 	venice
 	Greek_Rebels
 	138 219 152
-	core_byzantine, core_venice, coastal, regime_commune
+	core_byzantine, core_venice, coastal, regime_commune, naval_latin
 	5
 	1
 	religions { orthodox 83 catholic 14 judaism 2 heretic 1 }
@@ -1973,7 +2093,7 @@ Kos_Region
 	rhodes
 	Greek_Rebels
 	3 99 38
-	core_byzantine, coastal, maritime_colony, hospitaller_knights_chapter_house, core_frankish, core_rhodes, warm_winter
+	core_byzantine, coastal, maritime_colony, hospitaller_knights_chapter_house, core_frankish, core_rhodes, warm_winter, naval_latin
 	5
 	1
 	religions { catholic 10 orthodox 85 judaism 5 }
@@ -1982,7 +2102,7 @@ Candia_Region
 	venice
 	Cretan_Rebels
 	42 119 125
-	core_venice, core_byzantine, regional_capital, coastal, maritime_colony, crete, regime_commune, warm_winter
+	core_venice, core_byzantine, regional_capital, coastal, maritime_colony, crete, regime_commune, warm_winter, naval_latin, shipbuilding
 	5
 	10
 	religions { orthodox 78 catholic 15 judaism 6 heretic 1 }
@@ -1991,7 +2111,7 @@ La_Canea_Region
 	venice
 	Cretan_Rebels
 	0 240 210
-	core_venice, core_byzantine, regional_capital, coastal, maritime_colony, crete, regime_commune
+	core_venice, core_byzantine, regional_capital, coastal, maritime_colony, crete, regime_commune, naval_latin
 	5
 	1
 	religions { orthodox 82 catholic 12 judaism 5 heretic 1 }
@@ -2000,7 +2120,7 @@ Nasso_Region
 	archipelago
 	Duchy_of_Naxos_Rebels
 	22 82 57
-	core_venice, core_byzantine, coastal, maritime_colony, core_archipelago, core_frankish
+	core_venice, core_byzantine, coastal, maritime_colony, core_archipelago, core_frankish, naval_latin
 	5
 	1
 	religions { orthodox 86 catholic 8 judaism 5 heretic 1 }
@@ -2009,7 +2129,7 @@ Negroponte_Region
 	venice
 	Triarchy_of_Negroponte_Rebels
 	175 215 40
-	core_venice, core_byzantine, coastal, mines, maritime_colony, regime_commune
+	core_venice, core_byzantine, coastal, mines, maritime_colony, regime_commune, naval_latin
 	5
 	3
 	religions { catholic 8 orthodox 91 judaism 1 }
@@ -2018,7 +2138,7 @@ Chio_Region
 	genoa
 	Lordship_of_Chios_Rebels
 	57 72 42
-	core_genoa, core_byzantine, coastal, maritime_colony, core_frankish
+	core_genoa, core_byzantine, coastal, maritime_colony, core_frankish, naval_latin
 	5
 	2
 	religions { orthodox 80 catholic 10 judaism 8 heretic 2 }
@@ -2045,7 +2165,7 @@ Famagusta_Region
 	genoa
 	Lordship_of_Chios_Rebels
 	30 210 0
-	core_genoa, core_byzantine, coastal, maritime_colony, warm_winter
+	core_genoa, core_byzantine, coastal, maritime_colony, warm_winter, naval_latin
 	5
 	5
 	religions { catholic 22 orthodox 45 armenian 8 melkite 5 jacobite 3 islam 10 judaism 7 }		
@@ -2054,7 +2174,7 @@ Mytilene_Region
 	byzantium
 	Lordship_of_Lesbos_Rebels
 	167 148 168
-	core_byzantine, core_genoa, coastal, maritime_colony, core_gattilusi, core_frankish
+	core_byzantine, core_genoa, coastal, maritime_colony, core_gattilusi, core_frankish, naval_latin
 	5
 	2
 	religions { catholic 3 orthodox 93 islam 4 }
@@ -2072,7 +2192,7 @@ Messina_Region
 	trinacria
 	Sicilian_Rebels
 	243 172 0
-	core_trinacria, coastal, mines, aor_italy, teutonic_knights_chapter_house, hospitaller_knights_chapter_house, regime_signoria, warm_winter
+	core_trinacria, coastal, mines, aor_italy, teutonic_knights_chapter_house, hospitaller_knights_chapter_house, regime_signoria, warm_winter, naval_latin, shipbuilding
 	5
 	13
 	religions { catholic 75 orthodox 12 islam 5 judaism 6 heretic 2 }
@@ -2081,7 +2201,7 @@ Reggio_Region
 	trinacria
 	Sicilian_Rebels
 	0 240 0
-	core_trinacria, coastal, mines, aor_italy, teutonic_knights_chapter_house, hospitaller_knights_chapter_house, regime_signoria
+	core_trinacria, coastal, mines, aor_italy, teutonic_knights_chapter_house, hospitaller_knights_chapter_house, regime_signoria, naval_latin
 	5
 	2
 	religions { catholic 70 orthodox 18 islam 5 judaism 5 heretic 2 }
@@ -2090,7 +2210,7 @@ Palermo_Region
 	trinacria
 	Sicilian_Rebels
 	144 31 0
-	core_trinacria, regional_capital, coastal, aor_italy, teutonic_knights_chapter_house, regime_signoria, warm_winter
+	core_trinacria, regional_capital, coastal, aor_italy, teutonic_knights_chapter_house, regime_signoria, warm_winter, naval_latin, shipbuilding
 	5
 	35
 	religions { catholic 78 orthodox 8 islam 4 judaism 8 heretic 2 }
@@ -2099,7 +2219,7 @@ Catania_Region
 	trinacria
 	Sicilian_Rebels
 	240 240 120
-	core_trinacria, coastal, aor_italy, regime_signoria, warm_winter
+	core_trinacria, coastal, aor_italy, regime_signoria, warm_winter, naval_latin
 	5
 	8
 	religions { catholic 82 orthodox 10 islam 3 judaism 4 heretic 1 }
@@ -2126,7 +2246,7 @@ Nicosie_Region
 	cyprus
 	Kingdom_of_Cyprus_Rebels
 	198 193 238
-	core_byzantine, regional_capital, coastal, maritime_colony, mines, teutonic_knights_chapter_house, hospitaller_knights_chapter_house, core_frankish, warm_winter
+	core_byzantine, regional_capital, coastal, maritime_colony, mines, teutonic_knights_chapter_house, hospitaller_knights_chapter_house, core_frankish, warm_winter, naval_greek
 	5
 	3
 	religions { catholic 14 orthodox 75 armenian 8 islam 1 judaism 2 }	
@@ -2135,7 +2255,7 @@ Kolossi_Region
 	rhodes
 	Kingdom_of_Cyprus_Rebels
 	0 210 210
-	core_byzantine, regional_capital, coastal, maritime_colony, mines, teutonic_knights_chapter_house, hospitaller_knights_chapter_house, core_frankish, core_rhodes, warm_winter
+	core_byzantine, regional_capital, coastal, maritime_colony, mines, teutonic_knights_chapter_house, hospitaller_knights_chapter_house, core_frankish, core_rhodes, warm_winter, naval_greek
 	5
 	1
 	religions { catholic 22 orthodox 75 islam 1 judaism 2 }	
@@ -2144,7 +2264,7 @@ Paphos_Region
 	cyprus
 	Kingdom_of_Cyprus_Rebels
 	240 0 90
-	core_byzantine, regional_capital, coastal, maritime_colony, mines, teutonic_knights_chapter_house, hospitaller_knights_chapter_house, core_frankish, warm_winter
+	core_byzantine, regional_capital, coastal, maritime_colony, mines, teutonic_knights_chapter_house, hospitaller_knights_chapter_house, core_frankish, warm_winter, naval_greek
 	5
 	1
 	religions { orthodox 76 catholic 10 armenian 8 islam 4 judaism 2 }	
@@ -2153,7 +2273,7 @@ Cagliari_Region
 	trinacria
 	Giudicato_of_Cagliari_Rebels
 	23 74 91
-	core_trinacria, regional_capital, coastal, mines, aor_italy
+	core_trinacria, regional_capital, coastal, mines, aor_italy, naval_latin
 	5
 	6
 	religions { catholic 95 judaism 3 heretic 2 }
@@ -2162,7 +2282,7 @@ Sassari_Region
 	trinacria
 	Giudicato_of_Cagliari_Rebels
 	0 30 120 
-	core_trinacria, coastal, mines, aor_italy
+	core_trinacria, coastal, mines, aor_italy, naval_latin
 	5
 	4
 	religions { catholic 96 judaism 2 heretic 2 }
@@ -2171,7 +2291,7 @@ Oristano_Region
 	trinacria
 	Giudicato_of_Cagliari_Rebels
 	240 240 30 
-	core_trinacria, coastal, mines, aor_italy
+	core_trinacria, coastal, mines, aor_italy, naval_latin
 	5
 	3
 	religions { catholic 97 judaism 1 heretic 2 }
@@ -2180,7 +2300,7 @@ Gallura_Region
 	trinacria
 	Giudicato_of_Cagliari_Rebels
 	240 30 240 
-	core_trinacria, coastal, mines, aor_italy
+	core_trinacria, coastal, mines, aor_italy, naval_latin
 	5
 	3
 	religions { catholic 97 heretic 3 }
@@ -2198,7 +2318,7 @@ Bonifacio_Region
 	genoa
 	Corsican_Rebels
 	229 243 56
-	core_genoa, coastal, aor_italy
+	core_genoa, coastal, aor_italy, naval_latin
 	5
 	2
 	religions { catholic 98 heretic 2 }
@@ -2207,7 +2327,7 @@ Corte_Region
 	genoa
 	Corsican_Rebels
 	240 60 0
-	core_genoa, coastal, aor_italy
+	core_genoa, coastal, aor_italy, naval_latin
 	5
 	2
 	religions { catholic 97 heretic 3 }
@@ -2216,7 +2336,7 @@ Bastia_Region
 	genoa
 	Corsican_Rebels
 	60 240 0 
-	core_genoa, coastal, aor_italy
+	core_genoa, coastal, aor_italy, naval_latin
 	5
 	2
 	religions { catholic 97 heretic 3 }
@@ -2225,7 +2345,7 @@ Theodoro_Region
 	byzantium
 	Principality_of_Theodoro_Rebels
 	199 39 19
-	core_byzantine, core_genoa, core_tatar, mines, coastal, maritime_colony
+	core_byzantine, core_genoa, core_tatar, mines, coastal, maritime_colony, naval_greek
 	5
 	1
 	religions { catholic 8 orthodox 65 islam 20 judaism 7 }
@@ -2234,7 +2354,7 @@ Tunis_Region
 	hafsids
 	Ifriqiyan_Rebels
 	0 240 180
-	coastal, core_hafsids, aor_ifriqiya, warm_winter
+	coastal, core_hafsids, aor_ifriqiya, warm_winter, naval_islamic, shipbuilding
 	5
 	32
 	religions { catholic 5 islam 87 judaism 8 }
@@ -2243,7 +2363,7 @@ Sousse_Region
 	hafsids
 	Ifriqiyan_Rebels
 	90 240 0
-	coastal, core_hafsids, aor_ifriqiya, warm_winter
+	coastal, core_hafsids, aor_ifriqiya, warm_winter, naval_islamic
 	5
 	4
 	religions { catholic 3 islam 84 sufi 5 judaism 8 }
@@ -2252,7 +2372,7 @@ Mahdiyyah_Region
 	hafsids
 	Ifriqiyan_Rebels
 	240 60 30
-	coastal, core_hafsids, aor_ifriqiya, warm_winter
+	coastal, core_hafsids, aor_ifriqiya, warm_winter, naval_islamic
 	5
 	3
 	religions { catholic 3 islam 89 judaism 8 }
@@ -2279,7 +2399,7 @@ Trebizond_Region
 	trebizond
 	Pontic_Rebels
 	180 210 210
-	coastal, core_trebizond, aor_pontus, core_byzantine
+	coastal, core_trebizond, aor_pontus, core_byzantine, naval_greek
 	5
 	2
 	religions { orthodox 68 armenian 5 islam 20 sufi 5 judaism 2 }
@@ -2288,7 +2408,7 @@ Kerausos_Region
 	trebizond
 	Pontic_Rebels
 	180 180 0
-	coastal, core_trebizond, aor_pontus, core_byzantine
+	coastal, core_trebizond, aor_pontus, core_byzantine, naval_greek
 	5
 	1
 	religions { orthodox 60 islam 28 sufi 5 judaism 2 old_faith 5 }
@@ -2297,7 +2417,7 @@ Rize_Region
 	trebizond
 	Pontic_Rebels
 	60 0 120
-	coastal, core_trebizond, aor_pontus, core_byzantine
+	coastal, core_trebizond, aor_pontus, core_byzantine, naval_greek
 	5
 	1
 	religions { orthodox 55 islam 32 sufi 5 judaism 2 old_faith 6 }
@@ -2306,7 +2426,7 @@ Samsun_Region
 	ottoman
 	Beylik_of_Ladik_Rebels
 	210 0 30
-	core_turkish, aor_anatolia, coastal, aor_pontus
+	core_turkish, aor_anatolia, coastal, aor_pontus, naval_islamic
 	5
 	5
 	religions { orthodox 45 islam 42 sufi 8 judaism 3 old_faith 2 }
@@ -2378,7 +2498,7 @@ Tarsus_Region
 	ramadanids
 	Beylik_of_Ladik_Rebels
 	60 0 210
-	coastal, core_ramadanids, core_turkmen, aor_cilicia, steppe_pastures, warm_winter
+	coastal, core_ramadanids, core_turkmen, aor_cilicia, steppe_pastures, warm_winter, naval_islamic
 	5
 	5
 	religions { armenian 20 islam 78 judaism 2 }
@@ -2387,7 +2507,7 @@ Adana_Region
 	ramadanids
 	Beylik_of_Ladik_Rebels
 	240 30 180
-	coastal, core_ramadanids, core_turkmen, aor_cilicia, steppe_pastures, warm_winter
+	coastal, core_ramadanids, core_turkmen, aor_cilicia, steppe_pastures, warm_winter, naval_islamic
 	5
 	9
 	religions { armenian 20 islam 78 judaism 2 }
@@ -2405,7 +2525,7 @@ Corycos_Region
 	cyprus
 	Kingdom_of_Cyprus_Rebels
 	210 240 180
-	coastal, core_frankish, core_rhodes, warm_winter
+	coastal, core_frankish, core_rhodes, warm_winter, hospitaller_knights_chapter_house , naval_latin ;2026-12-11 commandery: gates the Hospitaller commandery government levels (only buda_library/vienna_university used this resource before, both gated elsewhere)
 	5
 	1
 	religions { catholic 45 orthodox 12 armenian 35 islam 5 judaism 3 }
@@ -2468,7 +2588,7 @@ Latakia_Region
 	mamluks
 	Syrian_Rebels
 	30 210 210
-	coastal, aor_syria, warm_winter
+	coastal, aor_syria, warm_winter, naval_islamic
 	5
 	4
 	religions { orthodox 4 melkite 6 maronite 2 jacobite 5 islam 63 sufi 15 judaism 5 }
@@ -2477,7 +2597,7 @@ Tripolis_Region
 	mamluks
 	Levantine_Rebels
 	180 240 0
-	coastal, core_mamluks, aor_levant, warm_winter
+	coastal, core_mamluks, aor_levant, warm_winter, naval_islamic
 	5
 	7
 	religions { maronite 16 islam 75 sufi 1 judaism 8 }
@@ -2546,7 +2666,7 @@ Raqqa_Region
 	religions { melkite 4 jacobite 3 islam 85 judaism 8 }
 Tadmur_Region
 	Tadmur
-	mamluks
+	al_fadl	;2026-12-11 was mamluks (nomad camp fix: region creator follows owner)
 	Syrian_Rebels
 	90 0 30
 	aor_syria, steppe_pastures, no_pirates
@@ -2639,7 +2759,7 @@ Saray_Region
 	horde
 	Tatar_Rebels
 	60 240 240
-	core_horde, steppe_pastures, no_pirates
+	core_horde, steppe_pastures, no_pirates, no_roads
 	5
 	4
 	religions { orthodox 20 islam 65 judaism 3 old_faith 12 }
@@ -2657,7 +2777,7 @@ Azov_Region
 	genoa
 	Tatar_Rebels
 	150 240 30
-	coastal
+	coastal, naval_riverine
 	5
 	4
 	religions { orthodox 30 islam 28 judaism 2 old_faith 40 }
@@ -2675,7 +2795,7 @@ Kalmius_Region
 	horde
 	Tatar_Rebels
 	120 30 0
-	coastal, steppe_pastures
+	coastal, steppe_pastures, no_roads, naval_riverine
 	5
 	1
 	religions { orthodox 25 islam 20 judaism 2 old_faith 53 }
@@ -2684,7 +2804,7 @@ Tavan_Region
 	horde
 	Tatar_Rebels
 	0 150 90
-	steppe_pastures, no_pirates
+	steppe_pastures, no_pirates, no_roads
 	5
 	1
 	religions { orthodox 32 islam 30 judaism 3 old_faith 35 }
@@ -2711,7 +2831,7 @@ Beirut_Region
 	mamluks
 	Levantine_Rebels
 	210 0 180
-	coastal, core_mamluks, aor_levant, warm_winter
+	coastal, core_mamluks, aor_levant, warm_winter, naval_islamic
 	5
 	4
 	religions { orthodox 3 maronite 15 islam 66 druze 8 judaism 8 }
@@ -2936,7 +3056,7 @@ Matrega_Region
 	genoa
 	Circassian_Rebels
 	240 0 150
-	coastal
+	coastal, naval_riverine
 	5
 	3
 	religions { orthodox 30 islam 25 judaism 3 old_faith 42 }
@@ -2945,7 +3065,7 @@ Kopa_Region
 	horde
 	Tatar_Rebels
 	30 150 0
-	coastal, steppe_pastures
+	coastal, steppe_pastures, no_roads, naval_riverine
 	5
 	1
 	religions { orthodox 28 islam 20 judaism 2 old_faith 50 }
@@ -2954,7 +3074,7 @@ Anapa_Region
 	genoa
 	Pontic_Rebels
 	0 60 180
-	coastal, aor_pontus
+	coastal, aor_pontus, naval_riverine
 	5
 	1
 	religions { orthodox 20 islam 20 judaism 2 old_faith 58 }
@@ -3098,7 +3218,7 @@ Kabardia_Region
 	circassia
 	Circassian_Rebels
 	0 120 210
-	core_circassia, steppe_pastures, no_pirates
+	core_circassia, steppe_pastures, no_pirates, no_roads
 	5
 	4
 	religions { orthodox 20 islam 20 judaism 2 old_faith 58 }
@@ -3107,7 +3227,7 @@ Karachay_Region
 	circassia
 	Circassian_Rebels
 	210 180 90
-	core_circassia, steppe_pastures, no_pirates
+	core_circassia, steppe_pastures, no_pirates, no_roads
 	5
 	2
 	religions { orthodox 22 islam 18 judaism 2 old_faith 58 }
@@ -3153,7 +3273,7 @@ Manych_Region
 	horde
 	Tatar_Rebels
 	180 90 240
-	coastal, steppe_pastures
+	coastal, steppe_pastures, no_roads, naval_riverine
 	5
 	1
 	religions { orthodox 18 islam 58 judaism 2 old_faith 22 }
@@ -3162,7 +3282,7 @@ Khopyor_Region
 	horde
 	Tatar_Rebels
 	90 30 120
-	steppe_pastures, no_pirates
+	steppe_pastures, no_pirates, no_roads
 	5
 	1
 	religions { orthodox 28 islam 50 judaism 2 old_faith 20 }
@@ -3171,7 +3291,7 @@ Tylihul_Region
 	tatars
 	Tatar_Rebels
 	30 210 30
-	steppe_pastures, no_pirates
+	steppe_pastures, no_pirates, no_roads
 	5
 	1
 	religions { orthodox 22 islam 60 judaism 3 old_faith 15 }
@@ -3180,7 +3300,7 @@ Molochnaya_Region
 	tatars
 	Tatar_Rebels
 	180 90 0
-	coastal, steppe_pastures
+	coastal, steppe_pastures, no_roads, naval_riverine
 	5
 	1
 	religions { orthodox 18 islam 62 judaism 2 old_faith 18 }
@@ -3189,7 +3309,7 @@ Inhul_Region
 	tatars
 	Tatar_Rebels
 	30 90 240
-	steppe_pastures, no_pirates
+	steppe_pastures, no_pirates, no_roads
 	5
 	1
 	religions { orthodox 25 islam 55 judaism 2 old_faith 18 }
@@ -3198,7 +3318,7 @@ Aidar_Region
 	tatars
 	Tatar_Rebels
 	0 90 240
-	steppe_pastures, no_pirates
+	steppe_pastures, no_pirates, no_roads
 	5
 	1
 	religions { orthodox 28 islam 52 judaism 2 old_faith 18 }
@@ -3207,7 +3327,7 @@ Yegorlyk_Region
 	horde
 	Tatar_Rebels
 	240 180 120
-	steppe_pastures, no_pirates
+	steppe_pastures, no_pirates, no_roads
 	5
 	1
 	religions { orthodox 15 islam 60 judaism 2 old_faith 23 }
@@ -3216,7 +3336,7 @@ Sal_Region
 	horde
 	Tatar_Rebels
 	240 210 120
-	coastal, steppe_pastures
+	coastal, steppe_pastures, no_roads, naval_riverine
 	5
 	1
 	religions { orthodox 30 islam 55 judaism 3 old_faith 12 }
@@ -3225,7 +3345,7 @@ Sarai_Berke_Region
 	horde
 	Tatar_Rebels
 	210 90 0
-	core_horde, steppe_pastures, no_pirates
+	core_horde, steppe_pastures, no_pirates, no_roads
 	5
 	4
 	religions { orthodox 30 islam 55 judaism 3 old_faith 12 }
@@ -3243,7 +3363,7 @@ Silfike_Region
 	karaman
 	Beylik_of_Ladik_Rebels
 	210 90 240
-	core_turkish, aor_anatolia, coastal
+	core_turkish, aor_anatolia, coastal, naval_islamic
 	5
 	1
 	religions { armenian 18 islam 80 judaism 2 }
@@ -3292,12 +3412,13 @@ Skyros_Region
 	5
 	1
 	religions { catholic 10 orthodox 82 islam 5 judaism 3 }
+;2026-12-11 rebel type corrected: Cretan port, Candia/La Canea pattern (was Greek_Rebels)
 Sitia_Region
 	Sitia
 	venice
-	Greek_Rebels
+	Cretan_Rebels
 	240 90 30
-	coastal
+	coastal, naval_latin
 	5
 	3
 	religions { catholic 10 orthodox 84 islam 4 judaism 2 }
@@ -3315,7 +3436,7 @@ Monemvasia_Region
 	byzantium
 	Greek_Rebels
 	150 0 180
-	coastal
+	coastal, naval_greek
 	5
 	1
 	religions { catholic 5 orthodox 83 islam 5 judaism 4 heretic 3 }
@@ -3324,7 +3445,7 @@ Finike_Region
 	ottoman
 	Beylik_of_Ladik_Rebels
 	30 90 0
-	core_turkish, aor_anatolia, coastal
+	core_turkish, aor_anatolia, coastal, naval_islamic
 	5
 	1
 	religions { orthodox 20 islam 70 sufi 8 judaism 2 }
@@ -3333,7 +3454,7 @@ Mangavat_Region
 	ottoman
 	Beylik_of_Ladik_Rebels
 	0 90 180
-	core_turkish, aor_anatolia, coastal
+	core_turkish, aor_anatolia, coastal, naval_islamic
 	5
 	1
 	religions { orthodox 15 islam 75 sufi 8 judaism 2 }
@@ -3351,7 +3472,7 @@ Iznikmid_Region
 	ottoman
 	Beylik_of_Ladik_Rebels
 	60 240 150
-	core_turkish, aor_anatolia, coastal
+	core_turkish, aor_anatolia, coastal, naval_islamic
 	5
 	2
 	religions { orthodox 25 islam 65 sufi 8 judaism 2 }
@@ -3423,7 +3544,7 @@ Vosporo_Region
 	genoa
 	Principality_of_Theodoro_Rebels
 	240 150 30
-	coastal
+	coastal, naval_riverine
 	5
 	1
 	religions { orthodox 30 islam 55 judaism 3 old_faith 12 }
@@ -3441,37 +3562,28 @@ Krk_Region
 	frankopans
 	Croatian_Rebels
 	120 60 0
-	core_croatia, coastal, core_frankopans
+	core_croatia, coastal, core_frankopans, naval_adriatic
 	5
 	1
 	religions { catholic 95 orthodox 5 }
-
 Hvar_Region
 	Hvar
 	venice
 	Croatian_Rebels
 	30 60 210
-	core_croatia, coastal
+	core_croatia, coastal, naval_adriatic
 	5
 	1
 	religions { catholic 98 orthodox 2 }
 
-Korcula_Region
-	Korcula
-	venice
-	Croatian_Rebels
-	90 210 0
-	core_croatia, coastal
-	5
-	1
-	religions { catholic 97 orthodox 3 }
+
 
 Makarska_Region
 	Makarska
 	sava
 	Croatian_Rebels
 	0 210 180
-	core_croatia, coastal, core_bosnia
+	core_croatia, coastal, core_bosnia, naval_adriatic
 	5
 	1
 	religions { catholic 96 orthodox 4 }
@@ -3481,7 +3593,7 @@ Cres_Region
 	venice
 	Croatian_Rebels
 	30 210 150
-	core_croatia, coastal
+	core_croatia, coastal, naval_adriatic
 	5
 	1
 	religions { catholic 98 orthodox 2 }
@@ -3511,7 +3623,7 @@ Trsat_Region
 	frankopans
 	Croatian_Rebels
 	240 150 90
-	core_croatia, coastal, core_frankopans
+	core_croatia, coastal, core_frankopans, naval_adriatic
 	5
 	1
 	religions { catholic 95 orthodox 5 }
@@ -3521,7 +3633,7 @@ Trieste_Region
 	austria
 	Croatian_Rebels
 	150 180 240
-	core_croatia, coastal
+	core_croatia, coastal, naval_adriatic
 	5
 	3
 	religions { catholic 96 orthodox 4 }
@@ -3531,7 +3643,7 @@ Mitterburg_Region
 	austria
 	Croatian_Rebels
 	180 0 150
-	core_croatia, coastal
+	core_croatia, coastal, naval_adriatic
 	5
 	1
 	religions { catholic 97 orthodox 3 }
@@ -3561,7 +3673,7 @@ Viterbo_Region
 	papal_states
 	Roman_Rebels
 	0 90 0
-	core_papal, aor_italy, coastal, regime_signoria, mines	;2026-12-10 alum mining (Phocaea Maona / Tolfa papal monopoly)
+	core_papal, aor_italy, coastal, regime_signoria, mines	, naval_latin ;2026-12-10 alum mining (Phocaea Maona / Tolfa papal monopoly)
 	5
 	8
 	religions { catholic 98 judaism 2 }
@@ -3579,7 +3691,7 @@ Gaeta_Region
 	trinacria
 	Neapolitan_Rebels
 	30 240 180
-	core_papal, aor_italy, coastal, regime_signoria
+	core_papal, aor_italy, coastal, regime_signoria, naval_latin
 	5
 	4
 	religions { catholic 97 judaism 2 heretic 1 }
@@ -3588,7 +3700,7 @@ Lecce_Region
 	trinacria
 	Apulian_Rebels
 	150 240 0
-	core_papal, aor_italy, coastal, regime_signoria
+	core_papal, aor_italy, coastal, regime_signoria, naval_adriatic
 	5
 	7
 	religions { catholic 97 judaism 2 heretic 1 }
@@ -3660,7 +3772,7 @@ Otranto_Region
 	trinacria
 	Apulian_Rebels
 	150 240 180
-	core_papal, aor_italy, coastal, regime_signoria
+	core_papal, aor_italy, coastal, regime_signoria, naval_adriatic
 	5
 	2
 	religions { catholic 97 orthodox 1 judaism 2 }
@@ -3768,7 +3880,7 @@ Platamon_Region
 	ottoman
 	Greek_Rebels
 	210 150 0
-	core_hungary, river_trade, no_pirates, coastal
+	core_hungary, river_trade, no_pirates, coastal, naval_greek
 	5
 	1
 	religions { catholic 10 orthodox 88 heretic 2 }
@@ -3786,7 +3898,7 @@ Lepanto_Region
 	venice
 	Greek_Rebels
 	240 90 210
-	core_hungary, river_trade, no_pirates, coastal
+	core_hungary, river_trade, no_pirates, coastal, naval_greek
 	5
 	1
 	religions { catholic 10 orthodox 88 heretic 2 }
@@ -3966,7 +4078,7 @@ Harsova_Region
 	ottoman
 	Bulgarian_Rebels
 	120 180 0
-	core_bulgaria, core_turkish, coastal
+	core_bulgaria, core_turkish, coastal, naval_riverine
 	5
 	3
 	religions { catholic 5 orthodox 66 islam 24 judaism 5 }
@@ -4164,7 +4276,7 @@ Lefkada_Region
 	epirus
 	Greek_Rebels
 	210 30 180
-	core_hungary, river_trade, no_pirates, coastal, core_epirus, core_frankish
+	core_hungary, river_trade, no_pirates, coastal, core_epirus, core_frankish, naval_greek
 	5
 	1
 	religions { orthodox 84 catholic 8 islam 5 judaism 3 }
@@ -4177,21 +4289,23 @@ Sisak_Region
 	5
 	2
 	religions { catholic 74 orthodox 20 judaism 3 heretic 3 }
+;2026-12-11 rebel type corrected: Byzantine-held Marmara coast of Thrace (was Bulgarian_Rebels, a leftover)
 Selymbria_Region
 	Selymbria
 	byzantium
-	Bulgarian_Rebels
+	Greek_Rebels
 	180 30 60
 	core_bulgaria, coastal
 	5
 	2
 	religions { catholic 5 orthodox 68 islam 22 judaism 5 }
+;2026-12-11 rebel type corrected: Qirq Yer is the Crimean khanate's core fortress (was Bulgarian_Rebels, a leftover)
 Qirq_Yer_Region
 	Qirq_Yer
 	tatars
-	Bulgarian_Rebels
+	Crimean_Rebels
 	120 60 30
-	coastal, core_tatar, steppe_pastures
+	coastal, core_tatar, steppe_pastures, no_roads, naval_riverine
 	5
 	2
 	religions { orthodox 30 islam 28 judaism 35 old_faith 7 }
@@ -4470,7 +4584,7 @@ Giurgiu_Region
 	wallachia
 	Muntenian_Rebels
 	120 210 210
-	core_romania, core_bulgaria, no_pirates, steppe_pastures
+	core_romania, core_bulgaria, no_pirates, steppe_pastures, no_roads
 	5
 	1
 	religions { catholic 7 orthodox 80 islam 10 judaism 1 heretic 2 }
@@ -4479,7 +4593,7 @@ Turnu_Region
 	wallachia
 	Muntenian_Rebels
 	0 150 150
-	core_romania, core_bulgaria, no_pirates, steppe_pastures
+	core_romania, core_bulgaria, no_pirates, steppe_pastures, no_roads
 	5
 	1
 	religions { catholic 7 orthodox 80 islam 10 judaism 1 heretic 2 }
@@ -4686,7 +4800,7 @@ Savona_Region
 	genoa
 	Ligurian_Rebels
 	150 0 90
-	core_venice, aor_italy, coastal, regime_commune
+	core_venice, aor_italy, coastal, regime_commune, naval_latin
 	5
 	5
 	religions { catholic 93 judaism 4 heretic 3 }
@@ -4776,7 +4890,7 @@ Rovigo_Region
 	ferrara
 	Lombard_Rebels
 	240 90 60
-	core_venice, aor_italy, coastal, regime_signoria
+	core_venice, aor_italy, coastal, regime_signoria, naval_adriatic
 	5
 	2
 	religions { catholic 95 judaism 4 heretic 1 }
@@ -4803,7 +4917,7 @@ Marseille_Region
 	anjou
 	Provencal_Rebels
 	60 120 30
-	coastal, no_pirates, core_anjou, aor_provence
+	coastal, no_pirates, core_anjou, aor_provence, naval_latin
 	5
 	10
 	religions { catholic 94 judaism 6 }
@@ -4812,7 +4926,7 @@ Nice_Region
 	savoy
 	Savoyard_Rebels
 	0 120 180
-	coastal, no_pirates, core_savoy, aor_alps
+	coastal, no_pirates, core_savoy, aor_alps, naval_latin
 	5
 	4
 	religions { catholic 89 judaism 3 heretic 8 }
@@ -5316,7 +5430,7 @@ Gaza_Region
 	mamluks
 	Levantine_Rebels
 	120 90 60
-	coastal, core_mamluks, aor_levant, warm_winter
+	coastal, core_mamluks, aor_levant, warm_winter, naval_islamic
 	5
 	5
 	religions { melkite 8 islam 82 sufi 3 judaism 7 }
@@ -5325,7 +5439,7 @@ Alexandria_Region
 	mamluks
 	Egyptian_Rebels
 	150 180 150
-	coastal, core_mamluks, aor_egypt, warm_winter, mines		;2026-12-10 mines HR added (mines package)
+	coastal, core_mamluks, aor_egypt, warm_winter, mines		, naval_islamic, shipbuilding ;2026-12-10 mines HR added (mines package)
 	5
 	14
 	religions { orthodox 4 coptic 19 islam 69 judaism 8 }
@@ -5334,7 +5448,7 @@ Dumyat_Region
 	mamluks
 	Egyptian_Rebels
 	30 210 120
-	coastal, core_mamluks, aor_egypt, warm_winter
+	coastal, core_mamluks, aor_egypt, warm_winter, naval_islamic
 	5
 	21
 	religions { coptic 12 islam 80 judaism 8 }
@@ -5343,7 +5457,7 @@ Rashid_Region
 	mamluks
 	Egyptian_Rebels
 	60 180 30
-	coastal, core_mamluks, aor_egypt, warm_winter
+	coastal, core_mamluks, aor_egypt, warm_winter, naval_islamic
 	5
 	14
 	religions { coptic 12 islam 80 judaism 8 }
@@ -5532,7 +5646,7 @@ Tarabulis_Region
 	hafsids
 	Ifriqiyan_Rebels
 	30 180 180
-	coastal, aor_ifriqiya, arid_pasture, warm_winter
+	coastal, aor_ifriqiya, arid_pasture, warm_winter, naval_islamic
 	5
 	6
 	religions { islam 85 sufi 5 judaism 10 }
@@ -5559,7 +5673,7 @@ Bejaia_Region
 	hafsids
 	Berber_Rebels
 	150 180 180
-	coastal, core_hafsids, aor_berber, warm_winter
+	coastal, core_hafsids, aor_berber, warm_winter, naval_islamic
 	5
 	19
 	religions { islam 85 sufi 10 judaism 5 }
@@ -5568,7 +5682,7 @@ Annaba_Region
 	hafsids
 	Berber_Rebels
 	120 60 210
-	coastal, core_hafsids, aor_berber, warm_winter
+	coastal, core_hafsids, aor_berber, warm_winter, naval_islamic
 	5
 	7
 	religions { catholic 3 islam 84 sufi 8 judaism 5 }
@@ -5577,7 +5691,7 @@ Bizerte_Region
 	hafsids
 	Ifriqiyan_Rebels
 	90 60 90
-	coastal, core_hafsids, aor_ifriqiya, warm_winter
+	coastal, core_hafsids, aor_ifriqiya, warm_winter, naval_islamic
 	5
 	5
 	religions { catholic 3 islam 85 sufi 4 judaism 8 }
@@ -5586,7 +5700,7 @@ Jirba_Region
 	hafsids
 	Djerban_Rebels
 	60 150 180
-	coastal, core_hafsids, aor_ifriqiya, aor_djerba, warm_winter
+	coastal, core_hafsids, aor_ifriqiya, aor_djerba, warm_winter, naval_islamic
 	5
 	3
 	religions { ibadi 60 islam 28 judaism 8 sufi 4 }
@@ -5595,7 +5709,7 @@ Gabes_Region
 	hafsids
 	Ifriqiyan_Rebels
 	180 30 150
-	coastal, core_hafsids, aor_ifriqiya, arid_pasture, warm_winter
+	coastal, core_hafsids, aor_ifriqiya, arid_pasture, warm_winter, naval_islamic
 	5
 	2
 	religions { islam 87 sufi 8 judaism 5 }
@@ -5622,7 +5736,7 @@ Sfax_Region
 	hafsids
 	Ifriqiyan_Rebels
 	180 150 150
-	coastal, core_hafsids, aor_ifriqiya, warm_winter
+	coastal, core_hafsids, aor_ifriqiya, warm_winter, naval_islamic
 	5
 	10
 	religions { islam 89 sufi 6 judaism 5 }
@@ -5631,7 +5745,7 @@ Misrata_Region
 	hafsids
 	Ifriqiyan_Rebels
 	150 90 210
-	coastal, aor_ifriqiya, arid_pasture, warm_winter
+	coastal, aor_ifriqiya, arid_pasture, warm_winter, naval_islamic
 	5
 	4
 	religions { islam 90 judaism 5 old_faith 5 }
@@ -5671,37 +5785,41 @@ Awjilah_Region
 	5
 	1
 	religions { islam 90 judaism 4 old_faith 6 }
+;2026-12-11 rebel type corrected: Venetian-held Aegean island (was Patriarchate_of_Aquileia_Rebels, a leftover)
 Kythira_Region
 	Kythira
 	venice
-	Patriarchate_of_Aquileia_Rebels
+	Greek_Rebels
 	90 210 60
 	core_venice, aor_italy, coastal
 	5
 	1
 	religions { catholic 10 orthodox 85 judaism 5 }
+;2026-12-11 rebel type corrected: Duchy of the Archipelago island (was Patriarchate_of_Aquileia_Rebels, a leftover)
 Paros_Region
 	Paros
 	archipelago
-	Patriarchate_of_Aquileia_Rebels
+	Duchy_of_Naxos_Rebels
 	180 180 120
 	core_venice, coastal, core_archipelago, core_frankish
 	5
 	1
 	religions { catholic 10 orthodox 85 judaism 5 }
+;2026-12-11 rebel type corrected: Genoese eastern-Aegean island (was Patriarchate_of_Aquileia_Rebels, a leftover)
 Ikaria_Region
 	Ikaria
 	genoa
-	Patriarchate_of_Aquileia_Rebels
+	Lordship_of_Chios_Rebels
 	120 120 210
 	core_venice, aor_italy, coastal, core_frankish
 	5
 	1
 	religions { catholic 10 orthodox 85 judaism 5 }
+;2026-12-11 rebel type corrected: Knights-era Dodecanese island (was Patriarchate_of_Aquileia_Rebels, a leftover)
 Leros_Region
 	Leros
 	rhodes
-	Patriarchate_of_Aquileia_Rebels
+	Greek_Rebels
 	120 30 120
 	core_venice, coastal, core_frankish, core_rhodes, warm_winter
 	5
@@ -5766,7 +5884,7 @@ Montpellier_Region
 	france
 	Languedoc_Rebels
 	120 30 150
-	no_pirates, coastal, core_france
+	no_pirates, coastal, core_france, naval_latin
 	5
 	5
 	religions { catholic 90 judaism 5 heretic 5 }
@@ -5815,12 +5933,13 @@ Milesevac_Region
 	5
 	1
 	religions { catholic 5 orthodox 74 islam 16 judaism 5 }
+;2026-12-11 rebel type corrected: Volga horde steppe (was Bulgarian_Rebels, a leftover)
 Astrakhan_Region
 	Astrakhan
 	horde
-	Bulgarian_Rebels
+	Tatar_Rebels
 	180 90 180
-	river_trade, no_pirates, core_horde, steppe_pastures
+	river_trade, no_pirates, core_horde, steppe_pastures, no_roads
 	5
 	9
 	religions { islam 60 judaism 5 old_faith 35 }
@@ -5883,7 +6002,7 @@ Kizlyar_Region
 	horde
 	Circassian_Rebels
 	120 120 60
-	aor_caucasus, steppe_pastures, no_pirates
+	aor_caucasus, steppe_pastures, no_pirates, no_roads
 	5
 	2
 	religions { islam 60 judaism 5 old_faith 35 }
@@ -5892,7 +6011,7 @@ Kerkenah_Region
 	hafsids
 	Ifriqiyan_Rebels
 	150 30 150
-	coastal, aor_ifriqiya, warm_winter
+	coastal, aor_ifriqiya, warm_winter, naval_islamic
 	5
 	1
 	religions { islam 88 judaism 8 sufi 4 }
@@ -5941,10 +6060,11 @@ Souf_Region
 	5
 	2
 	religions { islam 85 judaism 3 sufi 8 old_faith 4 }
+;2026-12-11 rebel type corrected: Modrus is the Frankopan seat in Croatia (was Banat_Rebels, a leftover)
 Modrus_Region
 	Modrus
 	frankopans
-	Banat_Rebels
+	Croatian_Rebels
 	120 90 180
 	core_hungary, river_trade, no_pirates, core_frankopans, core_croatia
 	5
@@ -5958,7 +6078,7 @@ Steppe_waste_Region
 	240 180 180
 Bahariya_Oasis_Region
 	Bahariya_Oasis
-	mamluks
+	hawwara	;2026-12-11 was mamluks (nomad camp fix: region creator follows owner)
 	Saharan_Rebels
 	60 180 180
 	no_pirates, aor_sahara, arid_pasture
@@ -6012,7 +6132,7 @@ Tiffeh_Region
 	religions { islam 88 judaism 3 sufi 5 old_faith 4 }
 Hauran_Region
 	Hauran
-	mamluks
+	al_fadl	;2026-12-11 was mamluks (nomad camp fix: region creator follows owner)
 	Levantine_Rebels
 	90 60 150
 	aor_levant, no_pirates, warm_winter
@@ -6021,7 +6141,7 @@ Hauran_Region
 	religions { melkite 6 islam 64 shia 5 druze 18 judaism 7 }
 Chott_el_Jerid_Region
 	Chott_el_Jerid
-	hafsids
+	dhawwawuda	;2026-12-11 was hafsids (nomad camp fix: pastoral chott village)
 	Ifriqiyan_Rebels
 	60 150 150
 	aor_ifriqiya, no_pirates, arid_pasture, warm_winter
@@ -6030,7 +6150,7 @@ Chott_el_Jerid_Region
 	religions { islam 85 sufi 10 judaism 5 }
 Chott_Melrhir_Region
 	Chott_Melrhir
-	hafsids
+	dhawwawuda	;2026-12-11 was hafsids (nomad camp fix: pastoral chott village)
 	Berber_Rebels
 	90 180 120
 	aor_berber, no_pirates, arid_pasture, warm_winter
@@ -6039,7 +6159,7 @@ Chott_Melrhir_Region
 	religions { islam 85 judaism 3 sufi 8 old_faith 4 }
 Chott_el_Hodna_Region
 	Chott_el_Hodna
-	hafsids
+	dhawwawuda	;2026-12-11 was hafsids (nomad camp fix: pastoral chott village)
 	Berber_Rebels
 	150 60 210
 	aor_berber, no_pirates, arid_pasture, warm_winter
@@ -6057,7 +6177,7 @@ Jefara_Pastures_Region
 	religions { ibadi 20 islam 68 judaism 5 old_faith 7 }
 Jebel_Akhdar_Region
 	Jebel_Akhdar
-	mamluks
+	awlad_sulaym	;2026-12-11 was mamluks (nomad camp fix: region creator follows owner)
 	Saharan_Rebels
 	180 150 120
 	no_pirates, aor_sahara, arid_pasture
@@ -6066,7 +6186,7 @@ Jebel_Akhdar_Region
 	religions { islam 90 judaism 5 old_faith 5 }
 Dirj_Region
 	Dirj
-	hafsids
+	dhawwawuda	;2026-12-11 was hafsids (nomad camp fix: pastoral camp village)
 	Saharan_Rebels
 	120 120 180
 	no_pirates, aor_sahara, arid_pasture
@@ -6075,7 +6195,7 @@ Dirj_Region
 	religions { ibadi 15 islam 73 judaism 5 old_faith 7 }
 Al_Farafra_Oasis_Region
 	Al_Farafra_Oasis
-	mamluks
+	hawwara	;2026-12-11 was mamluks (nomad camp fix: region creator follows owner)
 	Saharan_Rebels
 	60 150 90
 	no_pirates, aor_sahara, arid_pasture
@@ -6102,7 +6222,7 @@ Al_Muwaileh_Region
 	religions { melkite 3 islam 92 judaism 5 }
 Tabuk_Region
 	Tabuk
-	mamluks
+	banu_uqba	;2026-12-11 was mamluks (nomad camp fix: region creator follows owner)
 	Arab_Rebels
 	120 180 90
 	aor_bedouin, no_pirates, arid_pasture
@@ -6138,7 +6258,7 @@ Touggourt_Region
 	religions { ibadi 20 islam 65 judaism 3 sufi 8 old_faith 4 }
 Gammouda_Plain_Region
 	Gammouda_Plain
-	hafsids
+	dhawwawuda	;2026-12-11 was hafsids (nomad camp fix: pastoral camp village)
 	Ifriqiyan_Rebels
 	120 60 180
 	aor_ifriqiya, no_pirates, arid_pasture, warm_winter
@@ -6174,7 +6294,7 @@ Gharyan_Region
 	religions { ibadi 30 islam 58 judaism 5 old_faith 7 }
 Waddan_Region
 	Waddan
-	hafsids
+	dhawwawuda	;2026-12-11 was hafsids (nomad camp fix: pastoral camp village)
 	Berber_Rebels
 	180 90 120
 	aor_berber, no_pirates, arid_pasture, warm_winter
@@ -6183,7 +6303,7 @@ Waddan_Region
 	religions { islam 90 judaism 4 old_faith 6 }
 Qasr_Ibn_Maymun_Region
 	Qasr_Ibn_Maymun
-	hafsids
+	dhawwawuda	;2026-12-11 was hafsids (nomad camp fix: pastoral camp village)
 	Saharan_Rebels
 	120 150 150
 	no_pirates, aor_sahara, arid_pasture
@@ -6228,7 +6348,7 @@ Linah_Region
 	religions { melkite 4 islam 72 druze 18 judaism 6 }
 Al_Taff_Region
 	Al_Taff
-	qara_qoyunlu
+	al_mughamis	;2026-12-11 was qara_qoyunlu (nomad camp fix: region creator follows owner)
 	Mushasha_Rebels
 	150 150 120
 	river_trade, core_qara_qoyunlu, aor_mesopotamia, core_turkmen, no_pirates, arid_pasture, warm_winter
@@ -6246,7 +6366,7 @@ Badiyat_al_Iraq_Region
 	religions { jacobite 3 oriental 2 islam 65 shia 23 judaism 7 }
 Al_Bataih_Region
 	Al_Bataih
-	qara_qoyunlu
+	al_mughamis	;2026-12-11 was qara_qoyunlu (nomad camp fix: region creator follows owner)
 	Mushasha_Rebels
 	150 90 120
 	river_trade, aor_mesopotamia, core_turkmen, no_pirates, warm_winter

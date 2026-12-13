@@ -1668,7 +1668,7 @@ local function baronialRebellion(c, f, turn) {
 
 local HUSSITE_PO = ["Buda", "Pest", "Pozsony", "Pecs", "Ujlak", "Knin", "Bihac", "Nandorfehervar",
                     "Temesvar", "Szeged", "Varad", "Debrecen", "Beszterce", "Gyulafehervar",
-                    "Fagaras", "Kronstadt", "Chilia"]
+                    "Sibiu", "Kronstadt", "Chilia"]
 
 local function hussiteRising(c, turn) {
     if (turn > 1) return
@@ -1931,7 +1931,7 @@ local function blackArmyTurn(c, f, turn) {
 })
 
 // the engine may rebuild display names around map load and reload: restamp
-::events.on("campaignMapLoaded", function(ev) {
+::events.on("campaignMapLoaded", function() { // 2026-12-11 hook passes no args (was function(ev); ev unused)
     try {
         if (campaign != null) stampHungary(campaign)
     }
