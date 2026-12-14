@@ -777,6 +777,11 @@ function M.onGameInit() casRestore(); setRoot("main_menu") end
 function M.onExitToMenu() setRoot("main_menu") end
 function M.onLeaveFrontend() setRoot("<game>"); resetPage() end
 function M.onNewGameStart()
+    -- M2EX rebuilds a missing/stale map.rwm at startup by opening the campaign behind the scenes
+    -- (romans.cpp), which fires onNewGameStart with no menu page visited. Leaving the front end here
+    -- would set the root to <game> and the faction page could never be tracked; onCampaignMapLoaded
+    -- covers the real starts that never touch the menu (command-line bypass).
+    if top() == "main_menu" then return end
     if top() == HS_PAGE and #picks > 0 then
         syncPlayers()
         local o1 = M2TWEOP.getOptions1()
@@ -788,7 +793,7 @@ function M.onNewGameStart()
     M.onLeaveFrontend()
 end
 function M.onLoadSaveFile() casRestore(); M.onLeaveFrontend() end
-function M.onCampaignMapLoaded() casRestore() end
+function M.onCampaignMapLoaded() casRestore(); M.onLeaveFrontend() end   -- every real entry to the strat map
 function M.onFactionSymbolSelect()
     if not onFactionPage() then
         if top() ~= "new_game" then setRoot("main_menu"); push("new_game") end
