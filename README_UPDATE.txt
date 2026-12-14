@@ -49,7 +49,9 @@ WHAT'S NEW (summary):
   diplomacy tweaks (Frankopans as Hungarian clients, Moldova as Polish
   clients, Zeta rework, Korcula/Hvar and Lezha fort moves); victory
   conditions pass; roster, building, trait, ancillary, mercenary and
-  character data updates; interface panels refreshed; script updates
+  character data updates; interface panels refreshed, now with their HD
+  texture set included (data/ui_hd, previously missing from the update
+  package); script updates
   (government reform, historical heroes, mercenary camps and bands,
   regime choice, settlement names); previously missing text exports
   now included (ancillaries, historic events)
