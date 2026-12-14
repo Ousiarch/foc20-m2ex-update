@@ -16,7 +16,7 @@
 --     one shows its emblem and name over its capital until the next click (hovering it in diplomacy does too)
 --   * victory targets: hovering the dossier's Victory section raises the target regions on the map and puts a
 --     banner in the faction's own colour on each city (hover one: its region outlined)
---   * dossier: portrait, capital, settlements, religion, outlive, victory + long/short toggle, diplomacy
+--   * dossier: portrait, faction name, capital, settlements, religion, outlive, victory + long/short toggle, diplomacy
 --     (hovering a name lights that realm on the map), strengths / weaknesses
 --   * scroll: emblem, leader portrait + name, official and native name, history (mouse wheel scrolls it)
 -- The choice goes to M2TWEOP.getOptions2().playerFactionID (what the native faction buttons write); the
@@ -300,8 +300,14 @@ local function drawDossier(dl, o, sx, sy, mx, my)
         local a = font("small"); shadowText(dl, X(122), Y(y + 2), C.gold, k); unfont(a)
         local b = font("body"); shadowText(dl, X(212), Y(y), C.light, v); unfont(b)
     end
-    fact(18, "Capital", o.capital); fact(48, "Settlements", tostring(o.settlements)); fact(78, "Religion", o.religion)
-    local yFacts = 108
+    -- the faction's (English) name heads the column; a long one steps down a font size to stay clear of the emblem
+    for _, fn in ipairs({ "label", "body", "small" }) do
+        local f = font(fn)
+        if fn == "small" or textW(o.name) <= 188 * sx then shadowText(dl, X(122), Y(14), C.light, o.name); unfont(f); break end
+        unfont(f)
+    end
+    fact(50, "Capital", o.capital); fact(78, "Settlements", tostring(o.settlements)); fact(106, "Religion", o.religion)
+    local yFacts = 136
     -- the faction's emblem, large (right column)
     local em = texture(o.emblem)
     if em then
