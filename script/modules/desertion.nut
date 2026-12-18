@@ -74,6 +74,16 @@
 //   its last line unit. The chosen units are removed outright, released home: the upkeep is gone
 //   the same turn. AI-only (DEMOB_AI_ONLY); self-limiting, because the melt stops at
 //   DEMOB_DEBT_FLOOR or as soon as the army share falls under DEMOB_MIL_SHARE of income.
+//
+// 2026-12-17: foraging - the upkeep side of the same test (Paul: "one of the consequences of the
+//   same thing"). A stack standing in hostile land feeds itself there: its upkeep is cut
+//   FORAGE_CUT percent (raider factions FORAGE_RAIDER_CUT), written into the engine's own
+//   per-stack wage scale (Army.upkeepModifier, 100 = full wages, saved with the campaign and read
+//   by the round-end payout). It is a general rule for every faction, player and AI alike
+//   (Paul's ruling); rebels are apart in both directions - rebel land grants no cut, and the
+//   slave faction never reaches the pass. The owner/diplomacy walk landFactor did is now
+//   landClass (own/access/allied/neutral/hostile/rebel/nobody); landFactor maps the class onto
+//   the attrition multiplier unchanged, and the foraging pass reads the class directly.
 
 // ---- tuning -------------------------------------------------------------------------------------
 const GRACE = 2             // turns in enemy lands before anyone leaves (4 turns = 1 year)
@@ -104,6 +114,8 @@ const DEMOB_UNITS_PER_TURN = 2      // units released per turn: a slow melt, not
 const LOGISTICS_STEP = 0.25 // each LogisticalSkill level takes this much off, down to LOGISTICS_FLOOR
 const LOGISTICS_FLOOR = 0.25
 const AI_FACTOR = 0.5       // AI factions desert at this share of the player's rate
+const FORAGE_CUT = 50       // 2026-12-17 foraging (Paul): percent off a stack's upkeep in hostile land
+const FORAGE_RAIDER_CUT = 70    // ... raider factions (border_raids' list) live off the land even harder
 
 const FATIGUE_TRAIT = "FieldFatigue"
 const VISIBLE_TRAIT = "LongInTheField"
@@ -133,6 +145,9 @@ local function say(line) {
 local turnReport = require("turn_report")
 turnReport.expect("desertion", "Desertion and attrition", 2, "tsardoms_desertion")   // ui/slavic/eventpics/
 
+// 2026-12-18 (Paul): the disclaimer at the bottom of the section - what is happening, why, how to stop it
+const DESERTION_NOTE = "Men drift from armies held too long in enemy lands, left unpaid, or marched through hard winters - and a host standing in hostile land at least feeds itself cheaper. Bring the armies home, keep the treasury out of arrears, and a general's LogisticalSkill slows the bleed."
+
 // ---- the captain self-check ---------------------------------------------------------------------
 // The trait is declared for captains ("Characters family, general"); this proves the engine keeps
 // points on them. If it does not, captain-led stacks are counted by this script instead, in memory.
@@ -157,20 +172,35 @@ local function testCaptainTraits(faction) {
 }
 
 // ---- where the army stands ----------------------------------------------------------------------
-// 0 own / allied / military access, NEUTRAL_FACTOR neutral, 1 at war, rebel or nobody's.
-local function landFactor(faction, army) {
+// 2026-12-17: the owner/diplomacy walk now returns the class itself (landClass), so both halves
+// of standing on foreign ground - the attrition below and the foraging upkeep cut further down -
+// read one test. Rebel land is classified by its owner (no diplomacy call for the slave faction),
+// which is what the old comment already documented: rebel and nobody's ground count 1.0.
+local function landClass(faction, army) {
     local owner = ::game.regionOwner(army.regionId)
     if (owner == null)
-        return 1.0
+        return "nobody"          // no owner: the open sea (armies aboard a fleet stand there)
+    if (owner.name == "slave")
+        return "rebel"          // rebel land: nobody's to forage an arrangement with
     if (owner.id == faction.id)
-        return 0.0
+        return "own"
     local d = ::game.campaign().diplomacyWith(faction.id, owner.id)
     if (d.hasMilitaryAccess)
-        return 0.0
+        return "access"
     local state = d.state      // 0 allied, 100 suspicious, 200 neutral, 400 hostile, 600 at war
     if (state <= 0)
-        return 0.0
-    return state >= 400 ? 1.0 : NEUTRAL_FACTOR
+        return "allied"
+    return state >= 400 ? "hostile" : "neutral"
+}
+
+// 0 own / allied / military access, NEUTRAL_FACTOR neutral, 1 at war, rebel or nobody's.
+local function landFactor(faction, army) {
+    local c = landClass(faction, army)
+    if (c == "hostile" || c == "rebel" || c == "nobody")
+        return 1.0
+    if (c == "neutral")
+        return NEUTRAL_FACTOR
+    return 0.0
 }
 
 // ---- terrain attrition --------------------------------------------------------------------------
@@ -541,6 +571,61 @@ local function demobilize(faction, isLocal) {
             + faction.money)
 }
 
+// ---- foraging: the upkeep side of the same coin (2026-12-17) --------------------------------------
+// An army standing in hostile land feeds itself there: plunder and local requisition instead of
+// the treasury's silver. The engine bills a stack's upkeep at Army.upkeepModifier percent of its
+// base wages (saved with the campaign; the round-end payout reads it), and this pass writes that
+// modifier from the same landClass the attrition uses, at the same moment - the faction's turn
+// start, so a stack is billed for where it closed the previous turn, the same lag the count runs.
+//   - hostile land (state >= 400, at war included): FORAGE_CUT percent off; raider factions
+//     (border_raids' list, published as ::raiderFactions) FORAGE_RAIDER_CUT percent off
+//   - rebel land, nobody's ground, own/allied/access/neutral land: full wages
+//   - fleets never forage; the slave faction never reaches here (processFaction's own guard)
+// Every land stack is walked, garrisons included: a host that foraged on campaign must go back to
+// full wages the turn it walls itself into a town, and the field pass below returns early for
+// garrisons. Holy-war hosts forage like everyone else standing on hostile ground - the
+// crusade/jihad exemption above is about losses, not wages.
+local raiderWarned = false
+local function isRaiderFaction(name) {
+    local r = null
+    try { r = ::raiderFactions } catch (_e) { }
+    if (r == null) {
+        if (!raiderWarned) {
+            say("foraging: ::raiderFactions is not published (border_raids.nut missing?) - raiders pay the plain cut")
+            raiderWarned = true
+        }
+        return false
+    }
+    return inList(r, name)
+}
+
+local function foragingPass(faction) {
+    local cut = 0                // 0 = not computed yet; the faction is uniformly raider or not
+    for (local i = 0; i < faction.armyCount; i++) {
+        local a = faction.army(i)
+        if (a == null || a.isNavy)
+            continue
+        local mod = 100
+        if (landClass(faction, a) == "hostile") {
+            if (cut == 0)
+                cut = 100 - (isRaiderFaction(faction.name) ? FORAGE_RAIDER_CUT : FORAGE_CUT)
+            mod = cut
+        }
+        try {
+            if (a.upkeepModifier != mod) {
+                a.upkeepModifier = mod
+                if (mod < 100)
+                    say(faction.name + ": foraging - a stack in hostile land pays " + mod + "% upkeep")
+                else
+                    say(faction.name + ": foraging over - a stack back on full wages")
+            }
+        }
+        catch (err) {
+            say("foraging: upkeepModifier write FAILED - " + err)
+        }
+    }
+}
+
 // ---- the faction's turn -------------------------------------------------------------------------
 local function processFaction(faction) {
     if (faction.name == "slave")        // rebels: not a realm, and hundreds of scattered stacks
@@ -549,6 +634,13 @@ local function processFaction(faction) {
     local isLocal = fid == ::game.localFactionId()
     if (S.captainTraits == null)
         testCaptainTraits(faction)
+    // 2026-12-17: the foraging upkeep cut - the same test and the same moment as the count below
+    try {
+        foragingPass(faction)
+    }
+    catch (e) {
+        say("foraging FAILED - " + e)
+    }
 
     local oldMemory = (fid in unitMemory) ? unitMemory[fid] : {}
     local oldLeaders = (fid in armyLeaders) ? armyLeaders[fid] : {}
@@ -635,8 +727,11 @@ local function processFaction(faction) {
         say("FactionTurnStart FAILED - " + err)
     }
     try {
-        if (f != null && f.id == ::game.localFactionId())
+        if (f != null && f.id == ::game.localFactionId()) {
+            if (lines != null && lines.len() > 0)
+                lines.append(DESERTION_NOTE)    // 2026-12-18 (Paul): the disclaimer rides at the bottom of the section
             turnReport.report("desertion", lines)
+        }
     }
     catch (err) {
         say("report FAILED - " + err)

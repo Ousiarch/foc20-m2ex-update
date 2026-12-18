@@ -61,14 +61,16 @@ local TREACHEROUS_FLIP2 = 35 // percent: every missed pay after that
 local LOYAL_FLIP_STRIKES = 3 // missed paydays after which even an honest captain listens to offers
 local LOYAL_FLIP = 25        // percent: the chance he takes one
 local HOME_TRIES = 40       // random home tiles probed per tier before the fallback
-local HOME_OVERSEAS = 1     // 0: no home on the employer's land mass means the capital instead
+local HOME_OVERSEAS = 0     // 0: no home on the employer's land mass means the capital instead
+// 2026-12-15 Paul: overseas muster was a bug (Catalan Company hired by cyprus spawned in
+// Lavoro, unreachable without a fleet); companies now muster at the employer's capital instead.
 
 // ---- the companies --------------------------------------------------------------------------------
 
 local COMPANIES = {
     catalan = {
         display = "Catalan Company",
-        captain = "Roger", captainLast = "de Flor", age = 36,
+        captain = "Bernat", captainLast = "Vidal", age = 36,  // 2026-12-15 Paul: generic 15th-c. Catalan corsair name (was Roger de Flor, the historical 1303 captain)
         origin = "trinacria",
         home = { Palermo_Region = 1, Messina_Region = 1, Catania_Region = 1, Caltanissetta_Region = 1,
                  Malta_Region = 1, Reggio_Region = 1, Napoli_Region = 1, Salerno_Region = 1,

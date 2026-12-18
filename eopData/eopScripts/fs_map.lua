@@ -31,6 +31,9 @@
 -- starts with exactly those factions human. Humans-first turn order: world.open() moves the hotseat factions to the
 -- front of the turn list, but only while the `closeAfterSave` preference is on - so it is switched on just for the
 -- campaign start (onNewGameStart) and put back the moment the map is up, before any handover save could read it.
+-- Each row also carries an AI badge (right edge): clicking it marks that faction for the MCP AI bridge
+-- (ai_bridge.nut) - a red wax seal with "AI" means the bridge plays it, a faint circle means a human does. The
+-- marked set is written to ai_bridge/config.txt (factions = internal names) on every toggle and at campaign start.
 --
 -- PAGE DETECTION. No script event says which front-end page is open, so this follows the menu: every
 -- navigating button's rectangle from mtw2.lnt is baked into fs_map_data.nav; left-button releases and Esc
@@ -231,6 +234,7 @@ local winRect, chipRects = nil, {}
 local histScroll, histMax = 0, 0
 local HS_PAGE = "ImpCam_choose_faction_hotseat"
 local picks = {}             -- hotseat: chosen faction keys, in the order they were picked
+local aiMarks = {}           -- hotseat: picked keys marked for the MCP AI bridge (key = true)
 local hsSynced = false       -- hotseat: the engine's player list has been cleared for this visit
 local CAS_FILE = root .. "/eopData/eopScripts/fs_hotseat_cas.txt"   -- closeAfterSave value to put back
 local hsScroll, hsCount = 0, 0   -- hotseat players list: scroll offset (px) and the pick count last frame
@@ -242,6 +246,7 @@ local function resetPage()
     histScroll = 0
     pageClock, pageReady = 0, false
     picks = {}
+    aiMarks = {}
     hsScroll, hsCount = 0, 0
     hsSynced = false
 end
@@ -503,9 +508,39 @@ local function syncPlayers()
     local ok, err = pcall(syncPlayersRaw)
     if not ok then print("fs_map: hotseat player list FAILED - " .. tostring(err)) end
 end
+-- MCP AI bridge: the AI badge on a players-list row marks that faction for ai_bridge; the set is
+-- written to ai_bridge/config.txt (factions = comma-separated internal names), the file the
+-- ai_bridge.nut module reads at campaign load. Other lines in the file are preserved.
+local AI_FILE = root .. "/ai_bridge/config.txt"
+local function writeAiConfigRaw()
+    local marked = {}
+    for _, k in ipairs(picks) do if aiMarks[k] then marked[#marked + 1] = k end end
+    local kept = {}
+    local f = io.open(AI_FILE, "r")
+    if f then
+        for l in f:lines() do
+            if not l:match("^%s*factions%s*=") and not l:match("^%s*-- ai_bridge config") then kept[#kept + 1] = l end
+        end
+        f:close()
+    end
+    f = io.open(AI_FILE, "w")
+    if not f then print("fs_map: ai_bridge config write FAILED") return end
+    f:write("-- ai_bridge config (factions = comma-separated internal names; written by the hotseat screen)\r\n")
+    for _, l in ipairs(kept) do f:write(l:gsub("\r$", "") .. "\r\n") end
+    f:write("factions = " .. table.concat(marked, ", ") .. "\r\n")
+    f:close()
+end
+local function writeAiConfig()
+    local ok, err = pcall(writeAiConfigRaw)
+    if not ok then print("fs_map: ai_bridge config FAILED - " .. tostring(err)) end
+end
+local function toggleAi(key) aiMarks[key] = (not aiMarks[key]) or nil; writeAiConfig() end
 local function togglePick(o)
     local i = picked(o.key)
-    if i then table.remove(picks, i) else picks[#picks + 1] = o.key end
+    if i then
+        table.remove(picks, i)
+        if aiMarks[o.key] then aiMarks[o.key] = nil; writeAiConfig() end
+    else picks[#picks + 1] = o.key end
     syncPlayers()
 end
 
@@ -527,16 +562,20 @@ local function drawHotseat(W, H, sx, sy, mx, my, bx, by, bw, bh, overMap)
         hsScroll = hsScroll - ImGui.GetIO().MouseWheel * rowH
     end
     hsScroll = math.max(0, math.min(scrollMax, hsScroll))
-    local rowHot = nil
+    local rowHot, aiHot = nil, nil
+    local aiBs = 30 * sy                                   -- AI badge size (design px)
+    local aiX = px + pw - 16 * sx - aiBs                   -- badge left edge (clear of the scroll bar)
     for i = 1, #picks do
         local ry = listTop + (i - 1) * rowH - hsScroll
         if mx >= px and mx < px + pw and my >= math.max(ry, listTop) and my < math.min(ry + rowH, listBot) then rowHot = byKey[picks[i]] end
+        if mx >= aiX and mx < aiX + aiBs and my >= math.max(ry, listTop) and my < math.min(ry + rowH, listBot) then aiHot = picks[i] end
     end
     hoverMap = nil
     if overMap then hoverMap = ownerAt(vb[1] + (mx - bx) / k, vb[2] + (my - by) / k) end
     local mapPlayable = hoverMap and hoverMap.playable and hoverMap or nil
     if ImGui.IsMouseClicked(0, false) then
-        if rowHot then togglePick(rowHot)
+        if aiHot then toggleAi(aiHot)
+        elseif rowHot then togglePick(rowHot)
         elseif mapPlayable then togglePick(mapPlayable); peek = nil
         elseif overMap then peek = (hoverMap and hoverMap ~= peek) and hoverMap or nil end   -- non-playable: tag on / off
     end
@@ -544,6 +583,7 @@ local function drawHotseat(W, H, sx, sy, mx, my, bx, by, bw, bh, overMap)
     local focus = rowHot or mapPlayable or (picks[#picks] and byKey[picks[#picks]]) or nil
 
     hoverPanel, tip = nil, nil
+    if aiHot then tip = { mx, my, aiMarks[aiHot] and "The MCP AI bridge plays this faction - click to take it over" or "Click: the MCP AI bridge plays this faction" } end
     beginWindow("##fs_hs", 0, 0, W, H, PANEL_FLAGS)
     local dl = ImGui.GetWindowDrawList()
     ImGui.SetWindowFontScale(sy)
@@ -567,6 +607,18 @@ local function drawHotseat(W, H, sx, sy, mx, my, bx, by, bw, bh, overMap)
             local ry = listTop + (i - 1) * rowH - hsScroll
             local fill = (o == rowHot) and C.wellHot or ((i % 2 == 0) and C.wellOn or C.well)   -- alternating stripes
             dl:AddRectFilled(px + 8 * sx, ry, px + pw - 12 * sx, ry + rowH - 2 * sy, fill, 0, 0)
+            -- MCP AI bridge badge: wax seal when the AI plays this faction, faint circle when a human does
+            local bcx, bcy, br = aiX + aiBs / 2, ry + (rowH - 2 * sy) / 2, aiBs / 2
+            if aiMarks[key] then
+                dl:AddCircleFilled(bcx + 1.5 * sy, bcy + 2 * sy, br, C.shadowSoft, 18)
+                dl:AddCircleFilled(bcx, bcy, br, C.red, 18)
+                dl:AddCircle(bcx, bcy, br, C.ring, 18, 2)
+            else
+                dl:AddCircle(bcx, bcy, br, C.line, 18, 1.5)
+            end
+            local fa = font("small")
+            shadowText(dl, bcx - textW("AI") / 2, bcy - 8.5 * sy, aiMarks[key] and C.halo or C.muted, "AI")
+            unfont(fa)
             local em = o and texture(o.emblem)
             local es = 36 * sy
             if em then
@@ -790,6 +842,7 @@ function M.onNewGameStart()
     if top() == "main_menu" then return end
     if top() == HS_PAGE and #picks > 0 then
         syncPlayers()
+        writeAiConfig()
         local o1 = M2TWEOP.getOptions1()
         if not o1.closeAfterSave then
             local f = io.open(CAS_FILE, "w")

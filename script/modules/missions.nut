@@ -217,9 +217,24 @@ local function regionsWith(rt) {
 
 // ---- the condition palette ------------------------------------------------------------------------
 
-// FACTOR: pick the target at offer - the first foreign land region with the resource
+// FACTOR: pick the target at offer - the nearest foreign land region with the resource
+// 2026-12-13 cyprus pass (Paul): "smart" variants - score every candidate by its Manhattan distance
+// to the faction's nearest settlement, so a Cyprus merchant is never sent to Lyon while Candaro
+// buys wax next door. First-candidate order stays the tie-break (and the fallback for a faction
+// whose settlement tiles cannot be read).
 local function pickFactor(c, f, m) {
     local target = -1
+    local best = -1
+    local tiles = []
+    try {
+        for (local i = 0; i < f.settlementCount; i++) {
+            local s = null
+            try { s = f.settlement(i) } catch (_e) {}
+            if (s != null && s.valid)
+                tiles.append([s.tileX, s.tileY])
+        }
+    }
+    catch (_e) {}
     foreach (rid in regionsWith(m.rt)) {
         local r = null
         try { r = ::stratMap.region(rid) } catch (_e) {}
@@ -227,8 +242,24 @@ local function pickFactor(c, f, m) {
         local owner = null
         try { owner = r.faction } catch (_e) {}
         if (owner != null && owner.valid && owner.name == f.name) continue
-        target = rid
-        break
+        local st = null
+        try { st = r.settlementAt(0) } catch (_e) {}
+        if (st == null || !st.valid) continue
+        local d = 0
+        if (tiles.len() > 0) {
+            d = -1
+            foreach (t in tiles) {
+                local dx = st.tileX > t[0] ? st.tileX - t[0] : t[0] - st.tileX
+                local dy = st.tileY > t[1] ? st.tileY - t[1] : t[1] - st.tileY
+                local dd = dx + dy
+                if (d < 0 || dd < d)
+                    d = dd
+            }
+        }
+        if (best < 0 || d < best) {
+            best = d
+            target = rid
+        }
     }
     if (target < 0) return false
     c.setEventCounter(PREFIX + m.key + "_target", target)

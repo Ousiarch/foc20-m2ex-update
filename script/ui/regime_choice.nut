@@ -1,8 +1,9 @@
 // Regime choice panel - drawn over the own-settlement scroll. Controller: modules/regime_choice.nut
-// (ctl.frame() returns what to draw, or null). In one Government list, choose the state's first tier
-// (or, at the faction capital, the top tier) or one of the basic regimes offered to your faction
-// type, and the countryside branch, then Confirm; the government chain holds one level per settlement
-// (one-chain trim, 6 Dec 2026), so the administration and regime picks are mutually exclusive.
+// (ctl.frame() returns what to draw, or null). In one Government list, choose the resident
+// administration (or, at the faction capital, the top tier) or one of the basic regimes offered to
+// your faction type, and the countryside branch, then Confirm; the government chain holds one level
+// per settlement (one-chain trim, 6 Dec 2026), so the administration and regime picks are mutually
+// exclusive. One round only (2026-12-15, Paul): the occupation root (Transition) is never a pick.
 // Variants and integration are scroll upgrades, not panel actions; centralization is the Reform
 // button (modules/gov_reform.nut, 12 Dec 2026 - subjugation retired).
 // "Later" hides the panel until the scroll is reopened.

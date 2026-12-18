@@ -74,7 +74,7 @@ local MANAGEMENT_FACTIONS = { venice = 1, genoa = 1, ragusa = 1, florence = 1, s
 
 // the retained seats: the hardest to integrate (Paul: "even patrimony, though this should be the
 // hardest to pull off"). The commanderies are a variant of patrimony (item 79).
-local PATRIMONY = { lord_retain = 1, bey_retain = 1, march_retain = 1, prelate_retain = 1, order_commandery = 1, order_grand_commandery = 1 }
+local PATRIMONY = { lord_retain = 1, bey_retain = 1, march_retain = 1, order_commandery = 1, order_grand_commandery = 1 } // 2026-12-18 prelate_retain cut (Paul, Item 107)
 
 // 2026-12-12 Paul: the circles appear only on TERMINAL branches of the government trees - a seat
 // whose branch is fully built, with no further EDB upgrade edge out of it. Derived from the live
@@ -83,8 +83,18 @@ local PATRIMONY = { lord_retain = 1, bey_retain = 1, march_retain = 1, prelate_r
 // government (gov_basic, sworn_commune, order_commandery...) must first grow its branch out;
 // gov_core is terminal too but sits past the resident tier and never applies. IF THE TREES ARE
 // RE-EDGED IN THE EDB, this set must be re-derived (the buildings API exposes no upgrade list).
+// 2026-12-15 franchise fold (Paul): covenant_council and assize_burgesses are RETIRED levels (non-existent
+// gate) but stay in this set - old-save towns still standing on them keep their integration chips. The royal
+// town first tried an EDB edge gov_resident -> charter_free_town; the parser rejected it the same day (an
+// upgrade target must sit ABOVE its source level in the levels list, and the order is frozen for old-save
+// index stability - boot CTD, EDB line 8079). RULING (Paul, same day): the resident officer t2 is a FORK -
+// either the state ladder or the free royal town - so a NEW level royal_town was appended AFTER gov_core
+// (index 17, index-safe) with charter's gate and capabilities mirrored verbatim, and the legal scroll edge
+// gov_resident -> royal_town carries the fork; charter_free_town stays the legacy level for the 26
+// descr_strat pre-placements and old saves. royal_town sits past the resident tier, so reformable() below
+// never offers integration chips on it (the same state-branch doctrine as gov_resident itself).
 local TERMINAL = { charter_free_town = 1, covenant_council = 1, assize_burgesses = 1,
-                   lord_retain = 1, bey_retain = 1, march_retain = 1, prelate_retain = 1,
+                   lord_retain = 1, bey_retain = 1, march_retain = 1,  // 2026-12-18 prelate_retain cut
                    order_grand_commandery = 1, sworn_capitoli = 1 }
 
 // the moves, in draw order

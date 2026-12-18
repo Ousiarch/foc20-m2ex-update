@@ -164,7 +164,6 @@
     <sprite name="FACTION_LOGO_VENICE" x="75" y="150" w="75" h="75" alpha="1"/>
     <sprite name="FACTION_LOGO_AUSTRIA" x="150" y="150" w="75" h="75" alpha="1"/>
     <sprite name="FACTION_LOGO_SWITZERLAND" x="0" y="76" w="75" h="74" alpha="1"/>
-    <sprite name="FACTION_LOGO_TATARS" x="75" y="76" w="75" h="74" alpha="1"/>
     <sprite name="FACTION_LOGO_CROATIA" x="150" y="76" w="75" h="74" alpha="1"/>
     <sprite name="FACTION_LOGO_BAVARIA" x="225" y="76" w="75" h="74" alpha="1"/>
     <sprite name="FACTION_LOGO_ALBANIA" x="225" y="151" w="75" h="74" alpha="1"/>
@@ -360,7 +359,16 @@
     <sprite name="FACTION_LOGO_HAWWARA" x="225" y="150" w="75" h="75" alpha="1"/>
     <sprite name="FACTION_LOGO_AL_MUGHAMIS" x="300" y="150" w="75" h="75" alpha="1"/>
     <sprite name="FACTION_LOGO_BANU_UQBA" x="375" y="150" w="75" h="75" alpha="1"/>
-    <sprite name="FACTION_LOGO_SAMTSKHE" x="0" y="225" w="75" h="75" alpha="1"/>
     <sprite name="FACTION_LOGO_LANDSHUT" x="75" y="225" w="75" h="75" alpha="1"/>
 </page>
+  <page file="stratpage_07.tga" w="450" h="150">
+    <sprite name="FACTION_LOGO_SAMTSKHE" x="0" y="0" w="75" h="75" alpha="1"/>
+    <sprite name="FACTION_LOGO_ALAIYE" x="75" y="0" w="75" h="75" alpha="1"/>
+    <sprite name="FACTION_LOGO_HORDE" x="150" y="0" w="75" h="75" alpha="1"/>
+    <sprite name="FACTION_LOGO_TATARS" x="225" y="0" w="75" h="75" alpha="1"/>
+    <sprite name="FACTION_LOGO_MUSHASHA" x="300" y="0" w="75" h="75" alpha="1"/>
+    <sprite name="FACTION_LOGO_GILAN" x="375" y="0" w="75" h="75" alpha="1"/>
+    <sprite name="FACTION_LOGO_SHIRVANSHAH" x="0" y="75" w="75" h="75" alpha="1"/>
+    <sprite name="FACTION_LOGO_SAFAVID" x="75" y="75" w="75" h="75" alpha="1"/>
+  </page>
 </sprite_definitions>

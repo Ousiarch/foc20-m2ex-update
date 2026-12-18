@@ -78,6 +78,11 @@ nonplayable
 	al_mughamis
 	banu_uqba
 	samtskhe
+	shirvanshah	;2026-12-14 added with the shirvanshah+safavid pass (campaign-load fatal world.cpp:3597 without a header entry)
+	safavid		;2026-12-14
+	mushasha	;2026-12-14 new east faction pass (AI-only)
+	gilan		;2026-12-14 new east faction pass (AI-only)
+	timurids	;2026-12-15 new east faction pass (AI-only)
 	slave
 	
     
@@ -8114,7 +8119,8 @@ settlement castle
 	faction_creator serbia
 	building
 	{
-		type government prelate_retain
+		;2026-12-18 prelate_retain cut (Paul, Item 107): see re-seated
+		type government lord_retain
 	}
 	building
 	{
@@ -10374,6 +10380,11 @@ settlement
 	{
 		type rus_monastery rus_monastery_2skit
 	}
+	;2026-12-18 Kievan Lavra landmark (Paul): the Caves Lavra as a pre-placed unique; the monastery chain stays buildable
+	building
+	{
+		type hinterland_landmarks_religion kievan_lavra
+	}
 	building
 	{
 		type hinterland_farms farms+1
@@ -10398,10 +10409,7 @@ settlement
 	{
 		type port port
 	}
-	building
-	{
-		type sea_trade merchants_wharf
-	}
+	;2026-12-18 Kyiv wharf removed (Paul): the Dnieper is closed riverine water, no sea access (was sea_trade merchants_wharf, skipped by the parser every load)
 	building
 	{
 		type rural_estates domain1
@@ -11119,6 +11127,62 @@ settlement
 		type rural_estates grant1
 	}
 }
+
+settlement
+{
+	level village
+	region Kalmius_Region
+
+	year_founded 0
+;2026-12-09 population 200 -> 100 (village max, engine clamps to 100)
+	population 100
+	plan_set default_set
+	faction_creator tatars	;2026-12-16 was horde in the slave block: now a starting tatar province (Paul); camp follows region creator
+	building
+	{
+		type government gov_resident
+	}
+	building
+	{
+		type hinterland_pastoralism pasture_camps
+	}
+	building
+	{
+		type rural_estates grant1
+	}
+;	building
+;	{
+;		type temple_[RELIGION] church
+;	}
+}
+
+settlement
+{
+	level village
+	region Molochnaya_Region
+
+	year_founded 0
+;2026-12-09 population 200 -> 100 (village max, engine clamps to 100)
+	population 100
+	plan_set default_set
+	faction_creator tatars	;2026-12-11 was ottoman (nomad camp fix); 2026-12-16 moved from the slave block: starting tatar province (Paul)
+	building
+	{
+		type government gov_resident
+	}
+	building
+	{
+		type hinterland_pastoralism pasture_camps
+	}
+	building
+	{
+		type rural_estates grant1
+	}
+;	building
+;	{
+;		type temple_[RELIGION] church
+;	}
+}
 ;---------------------------------------------------------------------------------------------------------------
 ;TATARS - Armies
 ;---------------------------------------------------------------------------------------------------------------
@@ -11239,6 +11303,18 @@ character	Haci, general, male, age 36, x 435, y 363
 army
 unit		Tatar Light Spearmen			exp 0 armour 0 weapon_lvl 0
 unit		Tatar Light Lancers			exp 0 armour 0 weapon_lvl 0
+
+;;; Kalmius garrison
+character	Berke, general, male, age 41, x 491, y 395
+army
+unit		Tatar Horse Archers						exp 0 armour 0 weapon_lvl 0
+unit		Kishtim									exp 0 armour 0 weapon_lvl 0
+
+;;; Molochnaya garrison
+character	Mamai, general, male, age 44, x 462, y 377
+army
+unit		Tatar Horse Archers						exp 0 armour 0 weapon_lvl 0
+unit		Kishtim									exp 0 armour 0 weapon_lvl 0
 
 character_record	Sarkan,	female,	age	41,	alive,	never_a_leader										;---MOTHER----   ; RANDOM NAME; unknown wife
 ;character_record	Hayder Beg		(...alive, in the map...)											;--1st child--   ;
@@ -11876,7 +11952,8 @@ settlement castle
 	faction_creator byzantium
 	building
 	{
-		type government prelate_retain
+		;2026-12-18 prelate_retain cut (Paul, Item 107): see re-seated
+		type government lord_retain
 	}
 	building
 	{
@@ -11949,7 +12026,8 @@ settlement castle
 	faction_creator byzantium
 	building
 	{
-		type government prelate_retain
+		;2026-12-18 prelate_retain cut (Paul, Item 107): see re-seated
+		type government lord_retain
 	}
 	building
 	{
@@ -12599,6 +12677,54 @@ ai_label	default
 denari	15000
 denari_kings_purse	3000
 
+;2026-12-15 Eastern Georgian towns returned to georgia (revert of the 2026-12-09
+;devastated-land move): Tbilisi is the capital again, government buildings and the
+;Tbilisi hesychast guild restored, court and six eastern garrisons moved back from
+;the rebel list. Poti stays rebel (pre-2026-12-09 setup).
+
+settlement
+{
+	level city
+	region Tbilisi_Region
+
+	year_founded 0
+	population 1600
+	plan_set default_set
+	faction_creator byzantium
+	building
+	{
+		type government gov_core
+	}
+	building
+	{
+		type mercenary_barracks mercenary_camp		;2026-12-12 pre-placed mercenary camp (Paul): generic-band interface; module offers further camps
+	}
+	building
+	{
+		type hinterland_farms farms+1
+	}
+	building
+	{
+		type market market
+	}
+	building
+	{
+		type core_building stone_wall
+	}
+	building
+	{
+		type hinterland_roads roads
+	}
+	building
+	{
+		type rural_estates grant1
+	}
+	building
+	{
+		type guild_hesychasts hesychasts_house
+	}
+}
+
 settlement
 {
 	level city
@@ -12610,7 +12736,7 @@ settlement
 	faction_creator byzantium
 	building
 	{
-		type government gov_core
+		type government gov_regional
 	}
 	building
 	{
@@ -12634,36 +12760,244 @@ settlement
 	}
 }
 
-character	Giorgi Bagrationi, named character, male, leader, age 31, x 575, y 286, portrait Giorgi_VIII
+settlement
+{
+	level town
+	region Roustavi_Region
+
+	year_founded 0
+	population 200
+	plan_set default_set
+	faction_creator byzantium
+	building
+	{
+		type government gov_resident
+	}
+	building
+	{
+		type hinterland_farms farms+1
+	}
+	building
+	{
+		type market corn_exchange
+	}
+	building
+	{
+		type core_building wooden_pallisade
+	}
+	building
+	{
+		type hinterland_roads roads
+	}
+	building
+	{
+		type rural_estates peasants
+	}
+}
+
+settlement castle
+{
+	level castle
+	region Gori_Region
+
+	year_founded 0
+	population 400
+	plan_set default_set
+	faction_creator byzantium
+	building
+	{
+		type government gov_regional
+	}
+	building
+	{
+		type hinterland_farms farms+1
+	}
+	building
+	{
+		type market corn_exchange
+	}
+	building
+	{
+		type core_castle_building castle
+	}
+	building
+	{
+		type hinterland_roads roads
+	}
+}
+
+settlement
+{
+	level town
+	region Telavi_Region
+
+	year_founded 0
+	population 400
+	plan_set default_set
+	faction_creator byzantium
+	building
+	{
+		type government gov_resident
+	}
+	building
+	{
+		type hinterland_farms farms+1
+	}
+	building
+	{
+		type market corn_exchange
+	}
+	building
+	{
+		type core_building wooden_pallisade
+	}
+	building
+	{
+		type hinterland_roads roads
+	}
+	building
+	{
+		type rural_estates peasants
+	}
+}
+
+settlement castle
+{
+	level wooden_castle
+	region Dariali_Region
+
+	year_founded 0
+	population 200
+	plan_set default_set
+	faction_creator byzantium
+	building
+	{
+		type government gov_regional
+	}
+	building
+	{
+		type hinterland_farms farms+1
+	}
+	building
+	{
+		type market corn_exchange
+	}
+	building
+	{
+		type core_castle_building wooden_castle
+	}
+	building
+	{
+		type hinterland_roads roads
+	}
+}
+
+settlement
+{
+	level town
+	region Mtskheta_Region
+
+	year_founded 0
+	population 400
+	plan_set default_set
+	faction_creator byzantium
+	building
+	{
+		type government gov_resident
+	}
+	building
+	{
+		type hinterland_farms farms+1
+	}
+	building
+	{
+		type market corn_exchange
+	}
+	building
+	{
+		type core_building wooden_pallisade
+	}
+	building
+	{
+		type hinterland_roads roads
+	}
+	building
+	{
+		type rural_estates peasants
+	}
+}
+
+character	Giorgi Bagrationi, named character, male, leader, age 31, x 604, y 281, portrait Giorgi_VIII
 traits		GoodCommander 1
 army
 unit		Georgian Royal Guard						exp 1 armour 0 weapon_lvl 0
 
-character	Demetre Bagrationi, named character, male, heir, age 35, x 575, y 286
+character	Demetre Bagrationi, named character, male, heir, age 35, x 598, y 279
 traits		GoodCommander 2, Factionheir 1
 army
-unit		Georgian Royal Guard				exp 1 armour 0 weapon_lvl 0
+unit		Georgian Royal Guard						exp 1 armour 0 weapon_lvl 0
 
-character	Vameq Shaburidze, named character, male, age 45, x 575, y 286
+character	Vameq Shaburidze, named character, male, age 45, x 600, y 296
 traits		GoodCommander 2, GoodDefender 1
 army
-unit		Georgian Royal Guard				exp 0 armour 0 weapon_lvl 0
+unit		Georgian Royal Guard						exp 0 armour 0 weapon_lvl 0
 
-character	Virshel Kvenipneveli, named character, male, age 38, x 575, y 286
+character	Virshel Kvenipneveli, named character, male, age 38, x 604, y 284
 traits		GoodAdministrator 1, Energetic 1
 army
-unit		Georgian Royal Guard				exp 0 armour 0 weapon_lvl 0
+unit		Georgian Royal Guard						exp 0 armour 0 weapon_lvl 0
 
-character	Nikoloz Tbileli, diplomat, male, age 45, x 575, y 286
+character	Nikoloz Tbileli, diplomat, male, age 45, x 605, y 274
 
-character	Davit Chqondideli, priest, male, age 55, x 575, y 286
+character	Davit Chqondideli, priest, male, age 55, x 593, y 279
 
-character	Shalva Avalishvili, spy, male, age 32, x 575, y 286
-;2026-12-09 Eastern Georgia (Kartli, Kakheti) moved to the rebels as devastated land: court at Kutaisi
+character	Shalva Avalishvili, spy, male, age 32, x 600, y 256
+
+;;; 2026-12-15 eastern garrisons returned from the rebel list
+;;; Tbilisi garrison
+character	Zurab, general, male, age 46, x 605, y 279
+army
+unit		Kontaratoi				exp 0 armour 0 weapon_lvl 0
+unit		Khevsur Infantry			exp 0 armour 0 weapon_lvl 0
+unit		Toxotai						exp 0 armour 0 weapon_lvl 0
+unit		Tush Javelinmen			exp 0 armour 0 weapon_lvl 0
+unit		Aznauri Lancers			exp 0 armour 0 weapon_lvl 0
+
+;;; Mtskheta garrison
+character	Avtandil, general, male, age 39, x 604, y 286
+army
+unit		Kontaratoi				exp 0 armour 0 weapon_lvl 0
+unit		Toxotai						exp 0 armour 0 weapon_lvl 0
+
+;;; Gori garrison
+character	Rostom, general, male, age 44, x 592, y 284
+army
+unit		Khevsur Infantry			exp 0 armour 0 weapon_lvl 0
+unit		Khevsur Infantry			exp 0 armour 0 weapon_lvl 0
+unit		Aznauri Lancers			exp 0 armour 0 weapon_lvl 0
+
+;;; Roustavi garrison
+character	Elguja, general, male, age 35, x 609, y 272
+army
+unit		Kontaratoi				exp 0 armour 0 weapon_lvl 0
+unit		Tush Javelinmen			exp 0 armour 0 weapon_lvl 0
+
+;;; Telavi garrison
+character	Archil, general, male, age 41, x 627, y 274
+army
+unit		Kontaratoi				exp 0 armour 0 weapon_lvl 0
+unit		Toxotai						exp 0 armour 0 weapon_lvl 0
+
+;;; Dariali garrison
+character	Ioane, general, male, age 37, x 598, y 296
+army
+unit		Khevsur Infantry			exp 0 armour 0 weapon_lvl 0
+unit		Tush Javelinmen			exp 0 armour 0 weapon_lvl 0
+
 ;;; Kutaisi garrison
 character	Vameq, general, male, age 45, x 575, y 286
 army
-unit		Kontaratoi			exp 0 armour 0 weapon_lvl 0
+unit		Kontaratoi				exp 0 armour 0 weapon_lvl 0
 unit		Tush Javelinmen			exp 0 armour 0 weapon_lvl 0
 
 faction	samtskhe, trader wyvadslaw opportunist
@@ -13323,7 +13657,7 @@ settlement castle
 	}
 	building
 	{
-		type sea_trade merchants_wharf
+		type castle_sea_trade c_merchants_wharf	;2026-12-15 was "sea_trade merchants_wharf": castle chain (Paul)
 	}
 	building
 	{
@@ -13355,7 +13689,7 @@ settlement castle
 	}
 	building
 	{
-		type port port
+		type castle_port c_port		;2026-12-15 was "port port": castle settlements need the c_port chain (Paul)
 	}
 	building
 	{
@@ -13417,7 +13751,7 @@ settlement castle
 	}
 	building
 	{
-		type sea_trade merchants_wharf
+		type castle_sea_trade c_merchants_wharf	;2026-12-15 was "sea_trade merchants_wharf": castle chain (Paul)
 	}
 	building
 	{
@@ -13449,7 +13783,7 @@ settlement castle
 	}
 	building
 	{
-		type port port
+		type castle_port c_port		;2026-12-15 was "port port": castle settlements need the c_port chain (Paul)
 	}
 	building
 	{
@@ -14172,7 +14506,7 @@ settlement
 	}
 	building
 	{
-		type barracks militia_barracks
+		type barracks royal_barracks ;2026-12-18 renamed level (fork merge)
 		creator byzantium
 	}
 	building
@@ -22070,7 +22404,7 @@ settlement
 	region Ganja_Region
 
 	year_founded 0
-	population 1600
+	population 2200
 	plan_set default_set
 	faction_creator ottoman
 	building
@@ -22495,7 +22829,7 @@ settlement
 	level city
 	region Hillah_Region
 	year_founded 0
-	population 1600
+	population 3200
 	plan_set default_set
 	faction_creator mamluks
 	building
@@ -22639,6 +22973,580 @@ settlement
 	building
 	{
 		type rural_estates iqta ;2026-12-12 bey cadastre: was grant1
+	}
+}
+;2026-12-14 Sultaniyya/Qazvin/Hamadan moved to the qara_qoyunlu block: Jahan Shah's 1447-48 central-Iran seizure (Qom/Saveh/Kashan/Isfahan/Rey stay rebel, fell 1452-53)
+settlement castle
+{
+	level castle
+	region Sultaniyya_Region
+	year_founded 0
+	population 1500
+	plan_set default_set
+	faction_creator qara_qoyunlu
+	building
+	{
+		type government gov_regional		;2026-12-15 seeded starting government (1448 map pass, Paul)
+	}
+	building
+	{
+		type hinterland_farms farms+1
+	}
+	building
+	{
+		type market corn_exchange
+	}
+	building
+	{
+		type core_castle_building castle
+	}
+	building
+	{
+		type hinterland_roads roads
+	}
+}
+settlement
+{
+	level large_city
+	region Qazvin_Region
+	year_founded 0
+	population 4000
+	plan_set default_set
+	faction_creator qara_qoyunlu
+	building
+	{
+		type government gov_regional		;2026-12-15 seeded starting government (1448 map pass, Paul)
+	}
+	building
+	{
+		type hinterland_farms farms+1
+	}
+	building
+	{
+		type market corn_exchange
+	}
+	building
+	{
+		type barracks town_guard
+	}
+	building
+	{
+		type core_building large_stone_wall
+	}
+	building
+	{
+		type hinterland_roads roads
+	}
+}
+settlement
+{
+	level large_city
+	region Hamadan_Region
+	year_founded 0
+	population 4000
+	plan_set default_set
+	faction_creator qara_qoyunlu
+	building
+	{
+		type government gov_regional		;2026-12-15 seeded starting government (1448 map pass, Paul)
+	}
+	building
+	{
+		type hinterland_farms farms+1
+	}
+	building
+	{
+		type market corn_exchange
+	}
+	building
+	{
+		type barracks town_guard
+	}
+	building
+	{
+		type core_building large_stone_wall
+	}
+	building
+	{
+		type hinterland_roads roads
+	}
+}
+;2026-12-15 1448 map pass (Paul): QQ also held Khalkhal, Dargazin, Barda (Karabakh), Karbala, Baquba and Kut - moved from the rebels
+
+settlement
+{
+	level large_town
+	region Khalkhal_Region
+	year_founded 0
+	population 850
+	plan_set default_set
+	faction_creator qara_qoyunlu
+	building
+	{
+		type government gov_regional		;2026-12-15 seeded starting government (1448 map pass, Paul)
+	}
+	building
+	{
+		type hinterland_farms farms+1
+	}
+	building
+	{
+		type market corn_exchange
+	}
+	building
+	{
+		type core_building wooden_wall
+	}
+	building
+	{
+		type hinterland_roads roads
+	}
+}
+
+settlement
+{
+	level village
+	region Dargazin_Region
+	year_founded 0
+	population 100
+	plan_set default_set
+	faction_creator qara_qoyunlu
+	building
+	{
+		type government gov_regional		;2026-12-15 seeded starting government (1448 map pass, Paul)
+	}
+	building
+	{
+		type hinterland_pastoralism pasture_camps
+	}
+}
+
+settlement
+{
+	level city
+	region Barda_Region
+	year_founded 0
+	population 1500
+	plan_set default_set
+	faction_creator qara_qoyunlu
+	building
+	{
+		type government gov_regional		;2026-12-15 seeded starting government (1448 map pass, Paul)
+	}
+	building
+	{
+		type hinterland_farms farms+1
+	}
+	building
+	{
+		type market corn_exchange
+	}
+	building
+	{
+		type core_building stone_wall
+	}
+	building
+	{
+		type hinterland_roads roads
+	}
+}
+
+settlement
+{
+	level city
+	region Karbala_Region
+	year_founded 0
+	population 1500
+	plan_set default_set
+	faction_creator qara_qoyunlu
+	building
+	{
+		type government gov_regional		;2026-12-15 seeded starting government (1448 map pass, Paul)
+	}
+	building
+	{
+		type hinterland_farms farms+1
+	}
+	building
+	{
+		type market corn_exchange
+	}
+	building
+	{
+		type core_building stone_wall
+	}
+	building
+	{
+		type hinterland_roads roads
+	}
+}
+
+settlement
+{
+	level large_town
+	region Baquba_Region
+	year_founded 0
+	population 850
+	plan_set default_set
+	faction_creator qara_qoyunlu
+	building
+	{
+		type government gov_regional		;2026-12-15 seeded starting government (1448 map pass, Paul)
+	}
+	building
+	{
+		type hinterland_farms farms+1
+	}
+	building
+	{
+		type market corn_exchange
+	}
+	building
+	{
+		type core_building wooden_wall
+	}
+	building
+	{
+		type hinterland_roads roads
+	}
+}
+
+settlement
+{
+	level town
+	region Kut_Region
+	year_founded 0
+	population 600
+	plan_set default_set
+	faction_creator qara_qoyunlu
+	building
+	{
+		type government gov_regional		;2026-12-15 seeded starting government (1448 map pass, Paul)
+	}
+	building
+	{
+		type hinterland_farms farms+1
+	}
+	building
+	{
+		type market corn_exchange
+	}
+	building
+	{
+		type barracks town_guard
+	}
+	building
+	{
+		type core_building wooden_pallisade
+	}
+	building
+	{
+		type hinterland_roads roads
+	}
+}
+;2026-12-15 1448 map pass 2 (Paul, guide cross-check): QQ also held Wasit (from al_mughamis, strict 1448), Kermanshah, Zanjan, Abhar, Sarab, Ahar, Meshkin, Ujan, Qara Aghaj, Qahqaheh, Shamiran and Surluq - moved from the rebels
+
+;2026-12-15 Wasit moved to the al_mughamis block (client-state pass: Wasit held by the QQ-client Muntafiq house, Paul)
+
+settlement
+{
+	level city
+	region Kermanshah_Region
+	year_founded 0
+	population 1600
+	plan_set default_set
+	faction_creator qara_qoyunlu
+	building
+	{
+		type government gov_regional		;2026-12-15 seeded starting government (1448 map pass, Paul)
+	}
+	building
+	{
+		type hinterland_farms farms+1
+	}
+	building
+	{
+		type market corn_exchange
+	}
+	building
+	{
+		type barracks town_guard
+	}
+	building
+	{
+		type core_building stone_wall
+	}
+	building
+	{
+		type hinterland_roads roads
+	}
+}
+
+settlement
+{
+	level city
+	region Zanjan_Region
+	year_founded 0
+	population 1600
+	plan_set default_set
+	faction_creator qara_qoyunlu
+	building
+	{
+		type government gov_regional		;2026-12-15 seeded starting government (1448 map pass, Paul)
+	}
+	building
+	{
+		type hinterland_farms farms+1
+	}
+	building
+	{
+		type market corn_exchange
+	}
+	building
+	{
+		type barracks town_guard
+	}
+	building
+	{
+		type core_building stone_wall
+	}
+	building
+	{
+		type hinterland_roads roads
+	}
+}
+
+settlement
+{
+	level city
+	region Abhar_Region
+	year_founded 0
+	population 1300
+	plan_set default_set
+	faction_creator qara_qoyunlu
+	building
+	{
+		type government gov_regional		;2026-12-15 seeded starting government (1448 map pass, Paul)
+	}
+	building
+	{
+		type hinterland_farms farms+1
+	}
+	building
+	{
+		type market corn_exchange
+	}
+	building
+	{
+		type core_building stone_wall
+	}
+	building
+	{
+		type hinterland_roads roads
+	}
+}
+
+settlement
+{
+	level city
+	region Sarab_Region
+	year_founded 0
+	population 1400
+	plan_set default_set
+	faction_creator qara_qoyunlu
+	building
+	{
+		type government gov_regional		;2026-12-15 seeded starting government (1448 map pass, Paul)
+	}
+	building
+	{
+		type hinterland_farms farms+1
+	}
+	building
+	{
+		type market corn_exchange
+	}
+	building
+	{
+		type core_building stone_wall
+	}
+	building
+	{
+		type hinterland_roads roads
+	}
+}
+
+settlement
+{
+	level large_town
+	region Ahar_Region
+	year_founded 0
+	population 950
+	plan_set default_set
+	faction_creator qara_qoyunlu
+	building
+	{
+		type government gov_regional		;2026-12-15 seeded starting government (1448 map pass, Paul)
+	}
+	building
+	{
+		type hinterland_farms farms+1
+	}
+	building
+	{
+		type market corn_exchange
+	}
+	building
+	{
+		type core_building wooden_wall
+	}
+	building
+	{
+		type hinterland_roads roads
+	}
+}
+
+settlement
+{
+	level large_town
+	region Meshkin_Region
+	year_founded 0
+	population 800
+	plan_set default_set
+	faction_creator qara_qoyunlu
+	building
+	{
+		type government gov_regional		;2026-12-15 seeded starting government (1448 map pass, Paul)
+	}
+	building
+	{
+		type hinterland_farms farms+1
+	}
+	building
+	{
+		type market corn_exchange
+	}
+	building
+	{
+		type core_building wooden_wall
+	}
+	building
+	{
+		type hinterland_roads roads
+	}
+}
+
+settlement
+{
+	level village
+	region Ujan_Region
+	year_founded 0
+	population 100
+	plan_set default_set
+	faction_creator qara_qoyunlu
+	building
+	{
+		type government gov_regional		;2026-12-15 seeded starting government (1448 map pass, Paul)
+	}
+	building
+	{
+		type hinterland_pastoralism pasture_camps
+	}
+}
+
+settlement
+{
+	level village
+	region Qara_Aghaj_Region
+	year_founded 0
+	population 100
+	plan_set default_set
+	faction_creator qara_qoyunlu
+	building
+	{
+		type government gov_regional		;2026-12-15 seeded starting government (1448 map pass, Paul)
+	}
+	building
+	{
+		type hinterland_pastoralism pasture_camps
+	}
+}
+
+settlement castle
+{
+	level wooden_castle
+	region Qahqaheh_Region
+	year_founded 0
+	population 150
+	plan_set default_set
+	faction_creator qara_qoyunlu
+	building
+	{
+		type government gov_regional		;2026-12-15 seeded starting government (1448 map pass, Paul)
+	}
+	building
+	{
+		type hinterland_farms farms+1
+	}
+	building
+	{
+		type market corn_exchange
+	}
+	building
+	{
+		type core_castle_building wooden_castle
+	}
+	building
+	{
+		type hinterland_roads roads
+	}
+}
+
+settlement castle
+{
+	level wooden_castle
+	region Shamiran_Region
+	year_founded 0
+	population 230
+	plan_set default_set
+	faction_creator qara_qoyunlu
+	building
+	{
+		type government gov_regional		;2026-12-15 seeded starting government (1448 map pass, Paul)
+	}
+	building
+	{
+		type hinterland_farms farms+1
+	}
+	building
+	{
+		type market corn_exchange
+	}
+	building
+	{
+		type core_castle_building wooden_castle
+	}
+	building
+	{
+		type hinterland_roads roads
+	}
+}
+
+settlement
+{
+	level village
+	region Surluq_Region
+	year_founded 0
+	population 100
+	plan_set default_set
+	faction_creator qara_qoyunlu
+	building
+	{
+		type government gov_regional		;2026-12-15 seeded starting government (1448 map pass, Paul)
+	}
+	building
+	{
+		type hinterland_pastoralism pasture_camps
 	}
 }
 
@@ -22790,9 +23698,1245 @@ army
 unit		Noker Retainers			exp 0 armour 0 weapon_lvl 0
 unit		Karamanlu Lancers			exp 0 armour 0 weapon_lvl 0
 
+;2026-12-15 garrisons for the 1448-pass QQ towns + Qazvin/Sultaniyya/Hamadan (Paul): placeholder commanders, 1-2 faction units each ;2026-12-15 client-state pass: the Wasit garrison (Mahmud Beg) went with the city (Paul)
+character	Bayram Beg, general, male, age 34, x 668, y 188	;2026-12-15 Khalkhal_Region garrison (1448 map pass, Paul)
+army
+unit		Noker Retainers			exp 0 armour 0 weapon_lvl 0
+unit		Karamanlu Lancers			exp 0 armour 0 weapon_lvl 0
+
+character	Orhan Baharlu, general, male, age 31, x 675, y 141	;2026-12-15 Dargazin_Region garrison (1448 map pass, Paul)
+army
+unit		Noker Retainers			exp 0 armour 0 weapon_lvl 0
+
+character	Arslan Purnak, general, male, age 36, x 644, y 244	;2026-12-15 Barda_Region garrison (1448 map pass, Paul)
+army
+unit		Noker Retainers			exp 0 armour 0 weapon_lvl 0
+unit		Karamanlu Lancers			exp 0 armour 0 weapon_lvl 0
+
+character	Sarwar Beg, general, male, age 33, x 611, y 110	;2026-12-15 Karbala_Region garrison (1448 map pass, Paul)
+army
+unit		Noker Retainers			exp 0 armour 0 weapon_lvl 0
+unit		Karamanlu Lancers			exp 0 armour 0 weapon_lvl 0
+
+character	Timurtash Beg, general, male, age 29, x 622, y 128	;2026-12-15 Baquba_Region garrison (1448 map pass, Paul)
+army
+unit		Noker Retainers			exp 0 armour 0 weapon_lvl 0
+unit		Karamanlu Lancers			exp 0 armour 0 weapon_lvl 0
+
+character	Dundar Beg, general, male, age 40, x 639, y 105	;2026-12-15 Kut_Region garrison (1448 map pass, Paul)
+army
+unit		Noker Retainers			exp 0 armour 0 weapon_lvl 0
+unit		Karamanlu Lancers			exp 0 armour 0 weapon_lvl 0
+
+;2026-12-15 Mahmud Beg (Wasit QQ garrison) deleted (client-state pass: Wasit to al_mughamis, Paul)
+character	Khidr Beg, general, male, age 42, x 650, y 119	;2026-12-15 Kermanshah_Region garrison (1448 map pass, Paul)
+army
+unit		Noker Retainers			exp 0 armour 0 weapon_lvl 0
+unit		Karamanlu Lancers			exp 0 armour 0 weapon_lvl 0
+
+character	Yolghatgan Beg, general, male, age 28, x 668, y 168	;2026-12-15 Zanjan_Region garrison (1448 map pass, Paul)
+army
+unit		Noker Retainers			exp 0 armour 0 weapon_lvl 0
+unit		Karamanlu Lancers			exp 0 armour 0 weapon_lvl 0
+
+character	Tayir Beg, general, male, age 35, x 677, y 157	;2026-12-15 Abhar_Region garrison (1448 map pass, Paul)
+army
+unit		Noker Retainers			exp 0 armour 0 weapon_lvl 0
+unit		Karamanlu Lancers			exp 0 armour 0 weapon_lvl 0
+
+character	Choban Beg, general, male, age 38, x 654, y 194	;2026-12-15 Sarab_Region garrison (1448 map pass, Paul)
+army
+unit		Noker Retainers			exp 0 armour 0 weapon_lvl 0
+unit		Karamanlu Lancers			exp 0 armour 0 weapon_lvl 0
+
+character	Gharib Beg, general, male, age 30, x 647, y 205	;2026-12-15 Ahar_Region garrison (1448 map pass, Paul)
+army
+unit		Noker Retainers			exp 0 armour 0 weapon_lvl 0
+unit		Karamanlu Lancers			exp 0 armour 0 weapon_lvl 0
+
+character	Izzeddin Beg, general, male, age 33, x 656, y 203	;2026-12-15 Meshkin_Region garrison (1448 map pass, Paul)
+army
+unit		Noker Retainers			exp 0 armour 0 weapon_lvl 0
+unit		Karamanlu Lancers			exp 0 armour 0 weapon_lvl 0
+
+character	Turgut Beg, general, male, age 41, x 644, y 192	;2026-12-15 Ujan_Region garrison (1448 map pass, Paul)
+army
+unit		Noker Retainers			exp 0 armour 0 weapon_lvl 0
+
+character	Kara Beg, general, male, age 44, x 649, y 238	;2026-12-15 Qara_Aghaj_Region garrison (1448 map pass, Paul)
+army
+unit		Noker Retainers			exp 0 armour 0 weapon_lvl 0
+
+character	Suleyman Beg, general, male, age 27, x 651, y 210	;2026-12-15 Qahqaheh_Region garrison (1448 map pass, Paul)
+army
+unit		Noker Retainers			exp 0 armour 0 weapon_lvl 0
+unit		Karamanlu Lancers			exp 0 armour 0 weapon_lvl 0
+
+character	Hamza Beg, general, male, age 32, x 676, y 172	;2026-12-15 Shamiran_Region garrison (1448 map pass, Paul)
+army
+unit		Noker Retainers			exp 0 armour 0 weapon_lvl 0
+unit		Karamanlu Lancers			exp 0 armour 0 weapon_lvl 0
+
+character	Murad Beg, general, male, age 39, x 651, y 166	;2026-12-15 Surluq_Region garrison (1448 map pass, Paul)
+army
+unit		Noker Retainers			exp 0 armour 0 weapon_lvl 0
+
+character	Pir_Ali Beg, general, male, age 45, x 686, y 160	;2026-12-15 Qazvin_Region garrison (1448 map pass, Paul)
+army
+unit		Noker Retainers			exp 0 armour 0 weapon_lvl 0
+unit		Karamanlu Lancers			exp 0 armour 0 weapon_lvl 0
+
+character	Iskender Beg, general, male, age 36, x 672, y 163	;2026-12-15 Sultaniyya_Region garrison (1448 map pass, Paul)
+army
+unit		Noker Retainers			exp 0 armour 0 weapon_lvl 0
+unit		Karamanlu Lancers			exp 0 armour 0 weapon_lvl 0
+
+character	Kutlug Beg, general, male, age 43, x 669, y 129	;2026-12-15 Hamadan_Region garrison (1448 map pass, Paul)
+army
+unit		Noker Retainers			exp 0 armour 0 weapon_lvl 0
+unit		Karamanlu Lancers			exp 0 armour 0 weapon_lvl 0
+
 character_record		Gawhar, female, age 41, alive, never_a_leader
 
 relative 	Jahan Shah, Gawhar, Pir_Budaq Mirza, Hasan_Ali Mirza, Muhammedi Mirza, Abu_Yusuf Mirza, end
+
+;2026-12-14 new faction: SHIRVANSHAH under Khalilullah I (r. 1418-1465, capital Shamakhi; allied aq_qoyunlu, hostile qara_qoyunlu after the 1433/34 Iskandar invasion; towns moved from the slave block)
+faction	shirvanshah, trader subotai opportunist
+ai_label	default
+denari	5000
+denari_kings_purse	1500
+
+settlement
+{
+	level large_city
+	region Shamakhi_Region
+	year_founded 0
+	population 4000
+	plan_set default_set
+	faction_creator shirvanshah
+	building
+	{
+		type hinterland_farms farms+1
+	}
+	building
+	{
+		type market corn_exchange
+	}
+	building
+	{
+		type barracks town_guard
+	}
+	building
+	{
+		type core_building large_stone_wall
+	}
+	building
+	{
+		type hinterland_roads roads
+	}
+}
+settlement
+{
+	level city
+	region Baku_Region
+	year_founded 0
+	population 2300
+	plan_set default_set
+	faction_creator shirvanshah
+	building
+	{
+		type hinterland_farms farms+1
+	}
+	building
+	{
+		type market corn_exchange
+	}
+	building
+	{
+		type barracks town_guard
+	}
+	building
+	{
+		type core_building stone_wall
+	}
+	building
+	{
+		type hinterland_roads roads
+	}
+}
+settlement castle
+{
+	level fortress
+	region Derbent_Region
+	year_founded 0
+	population 2300
+	plan_set default_set
+	faction_creator shirvanshah
+	building
+	{
+		type hinterland_farms farms+1
+	}
+	building
+	{
+		type market corn_exchange
+	}
+	building
+	{
+		type core_castle_building fortress
+	}
+	building
+	{
+		type hinterland_roads roads
+	}
+}
+;2026-12-15 1448 map pass (Paul): the Shirvanshahs also held Mahmudabad, Shabran and Qabala - moved from the rebels
+
+settlement
+{
+	level city
+	region Mahmudabad_Region
+	year_founded 0
+	population 1600
+	plan_set default_set
+	faction_creator shirvanshah
+	building
+	{
+		type government bey_retain		;2026-12-15 seeded starting government (1448 map pass, Paul)
+	}
+	building
+	{
+		type hinterland_farms farms+1
+	}
+	building
+	{
+		type market corn_exchange
+	}
+	building
+	{
+		type core_building stone_wall
+	}
+	building
+	{
+		type hinterland_roads roads
+	}
+}
+
+settlement
+{
+	level large_town
+	region Shabran_Region
+	year_founded 0
+	population 900
+	plan_set default_set
+	faction_creator shirvanshah
+	building
+	{
+		type government bey_retain		;2026-12-15 seeded starting government (1448 map pass, Paul)
+	}
+	building
+	{
+		type hinterland_farms farms+1
+	}
+	building
+	{
+		type market corn_exchange
+	}
+	building
+	{
+		type core_building wooden_wall
+	}
+	building
+	{
+		type hinterland_roads roads
+	}
+}
+
+settlement castle
+{
+	level castle
+	region Qabala_Region
+	year_founded 0
+	population 750
+	plan_set default_set
+	faction_creator shirvanshah
+	building
+	{
+		type government bey_retain		;2026-12-15 seeded starting government (1448 map pass, Paul)
+	}
+	building
+	{
+		type hinterland_farms farms+1
+	}
+	building
+	{
+		type market corn_exchange
+	}
+	building
+	{
+		type core_castle_building castle
+	}
+	building
+	{
+		type hinterland_roads roads
+	}
+}
+
+character	Khalilullah, named character, male, leader, age 50, x 666, y 249
+army
+unit		Shirvan Mail Cavalry			exp 1 armour 0 weapon_lvl 0
+unit		Shirvan Mail Cavalry			exp 0 armour 0 weapon_lvl 0
+unit		Isfahani Footmen			exp 1 armour 0 weapon_lvl 0
+unit		Isfahani Footmen			exp 0 armour 0 weapon_lvl 0
+unit		Kamandaran Archers			exp 1 armour 0 weapon_lvl 0
+unit		Kamandaran Archers			exp 0 armour 0 weapon_lvl 0
+unit		Zirihgaran Highlanders			exp 0 armour 0 weapon_lvl 0
+unit		Talish Skirmishers			exp 0 armour 0 weapon_lvl 0
+
+character	Farrukh_Yasar, named character, male, heir, age 18, x 685, y 244
+army
+unit		Shirvan Mail Cavalry			exp 0 armour 0 weapon_lvl 0
+unit		Isfahani Footmen			exp 0 armour 0 weapon_lvl 0
+unit		Kamandaran Archers			exp 0 armour 0 weapon_lvl 0
+
+character	Ahsitan, general, male, age 30, x 656, y 278
+army
+unit		Zirihgaran Highlanders			exp 0 armour 0 weapon_lvl 0
+unit		Talish Skirmishers			exp 0 armour 0 weapon_lvl 0
+unit		Isfahani Footmen			exp 0 armour 0 weapon_lvl 0
+
+;2026-12-15 garrisons for the 1448-pass shirvanshah towns (Paul): placeholder commanders, 1-2 faction units each
+character	Manuchihr, general, male, age 38, x 674, y 226	;2026-12-15 Mahmudabad_Region garrison (1448 map pass, Paul)
+army
+unit		Isfahani Footmen			exp 0 armour 0 weapon_lvl 0
+unit		Kamandaran Archers			exp 0 armour 0 weapon_lvl 0
+
+character	Fariburz, general, male, age 33, x 670, y 261	;2026-12-15 Shabran_Region garrison (1448 map pass, Paul)
+army
+unit		Isfahani Footmen			exp 0 armour 0 weapon_lvl 0
+unit		Kamandaran Archers			exp 0 armour 0 weapon_lvl 0
+
+character	Kayqubad, general, male, age 44, x 654, y 256	;2026-12-15 Qabala_Region garrison (1448 map pass, Paul)
+army
+unit		Isfahani Footmen			exp 0 armour 0 weapon_lvl 0
+unit		Kamandaran Archers			exp 0 armour 0 weapon_lvl 0
+
+character_record		Shirin, female, age 38, alive, never_a_leader
+
+relative 	Khalilullah, Shirin, Farrukh_Yasar, end
+
+
+;2026-12-14 new faction: SAFAVIYYA ORDER under Shaykh Ja'far (1448: shrine-state at Ardabil inside the Qara Qoyunlu zone; Junayd b. Ja'far, future shaykh 1453-60, as heir)
+faction	safavid, trader saladin loyal
+ai_label	default
+denari	2500
+denari_kings_purse	1000
+
+settlement
+{
+	level city
+	region Ardabil_Region
+	year_founded 0
+	population 2800
+	plan_set default_set
+	faction_creator safavid
+	building
+	{
+		type hinterland_farms farms+1
+	}
+	building
+	{
+		type market corn_exchange
+	}
+	building
+	{
+		type barracks town_guard
+	}
+	building
+	{
+		type core_building stone_wall
+	}
+	building
+	{
+		type hinterland_roads roads
+	}
+}
+
+character	Jafar, named character, male, leader, age 50, x 665, y 200
+army
+unit		Ardabil Sufis			exp 0 armour 0 weapon_lvl 0
+unit		Ardabil Sufis			exp 0 armour 0 weapon_lvl 0
+unit		Ghazi Veterans			exp 0 armour 0 weapon_lvl 0
+unit		Ghazi Veterans			exp 0 armour 0 weapon_lvl 0
+unit		Murid Horsemen			exp 1 armour 0 weapon_lvl 0
+unit		Sufi Fidais			exp 0 armour 0 weapon_lvl 0
+unit		Talish Skirmishers			exp 0 armour 0 weapon_lvl 0
+unit		Isfahani Footmen			exp 0 armour 0 weapon_lvl 0
+
+character	Junayd, named character, male, heir, age 20, x 666, y 199
+army
+unit		Murid Horsemen			exp 0 armour 0 weapon_lvl 0
+unit		Ardabil Sufis			exp 0 armour 0 weapon_lvl 0
+unit		Talish Skirmishers			exp 0 armour 0 weapon_lvl 0
+
+character_record		Zahra, female, age 45, alive, never_a_leader
+
+relative 	Jafar, Zahra, Junayd, end
+
+
+;2026-12-14 new faction: MUSHA'SHA under Sayyid Muhammad ibn Falah (1448: ghulat Shi'a theocracy at Hoveyzeh in the Huwayza marshes; heir Mawla Ali, the de facto warlord; Hoveyzeh moved from the slave block; AI-only per Paul)
+faction	mushasha, trader saladin opportunist
+ai_label	default
+denari	5000
+denari_kings_purse	1500
+
+settlement
+{
+	level city
+	region Hoveyzeh_Region
+	year_founded 0
+	population 2300
+	plan_set default_set
+	faction_creator mushasha
+	building
+	{
+		type government bey_retain
+	}
+	building
+	{
+		type hinterland_farms farms+1
+	}
+	building
+	{
+		type market corn_exchange
+	}
+	building
+	{
+		type barracks town_guard
+	}
+	building
+	{
+		type core_building stone_wall
+	}
+	building
+	{
+		type hinterland_roads roads
+	}
+}
+;2026-12-15 1448 map pass 2 (Paul): the Mushasha state also held Jazair (seized 1440), Ramahiyya, Ahvaz and Basra - moved from the rebels (Basra per Paul: the 1454 siege concession)
+
+settlement castle
+{
+	level castle
+	region Jazair_Region
+	year_founded 0
+	population 600
+	plan_set default_set
+	faction_creator mushasha
+	building
+	{
+		type government bey_retain		;2026-12-15 seeded starting government (1448 map pass, Paul)
+	}
+	building
+	{
+		type hinterland_farms farms+1
+	}
+	building
+	{
+		type market corn_exchange
+	}
+	building
+	{
+		type hinterland_roads roads
+	}
+	building
+	{
+		type core_castle_building castle
+	}
+}
+
+settlement
+{
+	level large_town
+	region Ramahiyya_Region
+	year_founded 0
+	population 750
+	plan_set default_set
+	faction_creator mushasha
+	building
+	{
+		type government bey_retain		;2026-12-15 seeded starting government (1448 map pass, Paul)
+	}
+	building
+	{
+		type hinterland_farms farms+1
+	}
+	building
+	{
+		type market corn_exchange
+	}
+	building
+	{
+		type core_building wooden_wall
+	}
+	building
+	{
+		type hinterland_roads roads
+	}
+}
+
+settlement
+{
+	level large_town
+	region Ahvaz_Region
+	year_founded 0
+	population 900
+	plan_set default_set
+	faction_creator mushasha
+	building
+	{
+		type government bey_retain		;2026-12-15 seeded starting government (1448 map pass, Paul)
+	}
+	building
+	{
+		type hinterland_farms farms+1
+	}
+	building
+	{
+		type market corn_exchange
+	}
+	building
+	{
+		type core_building wooden_wall
+	}
+	building
+	{
+		type hinterland_roads roads
+	}
+}
+
+;2026-12-15 Basra moved to the al_mughamis block (client-state pass: Basra under the Muntafiq house until 1546, Paul)
+
+character	Seyyid_Muhammad ibn_Falah, named character, male, leader, age 47, x 662, y 61
+army
+unit		Khayyala al-Musha'sha			exp 0 armour 0 weapon_lvl 0
+unit		Ghuzat Bani Tayy			exp 0 armour 0 weapon_lvl 0
+unit		Rijal al-Jaza'ir			exp 0 armour 0 weapon_lvl 0
+unit		Muqatilat al-Ma'adi			exp 0 armour 0 weapon_lvl 0
+unit		Hashar al-Bathq			exp 0 armour 0 weapon_lvl 0
+unit		Ramiyan-i Huwayza			exp 0 armour 0 weapon_lvl 0
+unit		Fada'iyyan-i Sha'sha'a			exp 0 armour 0 weapon_lvl 0
+unit		Mushasha Marsh Fighters			exp 0 armour 0 weapon_lvl 0
+
+;2026-12-14 crashfix: tile (663,62) is invalid (waste pixel in map_regions); moved heir to land tile NW of Hoveyzeh (log 16:04/16:08 runs)
+character	Mawla_Ali, named character, male, heir, age 28, x 659, y 60
+army
+unit		Furstan Bani Asad			exp 0 armour 0 weapon_lvl 0
+unit		Ghuzat Bani Tayy			exp 0 armour 0 weapon_lvl 0
+unit		Hashar al-Bathq			exp 0 armour 0 weapon_lvl 0
+
+character	Darraj Wasiti, general, male, age 34, x 661, y 60
+army
+unit		Akrad-i Fayli			exp 0 armour 0 weapon_lvl 0
+unit		Muqatilat al-Ma'adi			exp 0 armour 0 weapon_lvl 0
+
+character	Shahl Jazairi, general, male, age 40, x 663, y 60
+army
+unit		Rijal al-Jaza'ir			exp 0 armour 0 weapon_lvl 0
+unit		Ramiyan-i Huwayza			exp 0 armour 0 weapon_lvl 0
+
+;2026-12-15 garrisons for the 1448-pass mushasha towns (Paul): placeholder commanders, 1-2 faction units each ;2026-12-15 client-state pass: the Basra garrison (Hamza al-Basri) went with the city (Paul)
+character	Sulayman al-Jazairi, general, male, age 36, x 653, y 55	;2026-12-15 Jazair_Region garrison (1448 map pass, Paul)
+army
+unit		Ghuzat Bani Tayy			exp 0 armour 0 weapon_lvl 0
+unit		Hashar al-Bathq			exp 0 armour 0 weapon_lvl 0
+
+character	Salih ibn_Mansur, general, male, age 40, x 626, y 91	;2026-12-15 Ramahiyya_Region garrison (1448 map pass, Paul)
+army
+unit		Hashar al-Bathq			exp 0 armour 0 weapon_lvl 0
+unit		Mushasha Marsh Fighters			exp 0 armour 0 weapon_lvl 0
+
+character	Fadl al-Ahwazi, general, male, age 31, x 669, y 58	;2026-12-15 Ahvaz_Region garrison (1448 map pass, Paul)
+army
+unit		Mushasha Marsh Fighters			exp 0 armour 0 weapon_lvl 0
+unit		Ramiyan-i Huwayza			exp 0 armour 0 weapon_lvl 0
+
+;2026-12-15 Hamza al-Basri (Basra mushasha garrison) deleted (client-state pass: Basra to al_mughamis, Paul)
+;2026-12-14 crashfix: under-16 characters cannot be placed on the map; court record instead (hungary precedent)
+character_record	Muhsin, male, age 8, alive, never_a_leader
+
+character_record	Zahra, female, age 42, alive, never_a_leader
+
+relative 	Seyyid_Muhammad ibn_Falah, Zahra, Mawla_Ali, Muhsin, end
+
+
+;2026-12-14 new faction: GILAN (KARKIYA) under Sultan Muhammad II (crowned 19 Jan 1448; Zaydi sayyid state at Lahijan in silk-rich Biya-Pish; heir Shah Yahya; Rasht stays rebel under Amira Muhammad Tajaspi, sub_faction gilan; Lahijan moved from the slave block; AI-only per Paul)
+faction	gilan, trader saladin steadfast
+ai_label	default
+denari	4000
+denari_kings_purse	1200
+
+settlement
+{
+	level city
+	region Lahijan_Region
+	year_founded 0
+	population 2800
+	plan_set default_set
+	faction_creator gilan
+	building
+	{
+		type government bey_retain
+	}
+	building
+	{
+		type hinterland_farms farms+1
+	}
+	building
+	{
+		type market corn_exchange
+	}
+	building
+	{
+		type barracks town_guard
+	}
+	building
+	{
+		type core_building stone_wall
+	}
+	building
+	{
+		type hinterland_roads roads
+	}
+}
+
+character	Muhammad Karkiya, named character, male, leader, age 26, x 688, y 179
+army
+unit		Hashar-i Gil			exp 0 armour 0 weapon_lvl 0
+unit		Piyada-ha-yi Shakur			exp 0 armour 0 weapon_lvl 0
+unit		Daylami Zubin-Andazan			exp 0 armour 0 weapon_lvl 0
+unit		Khalabaran va Rastars			exp 0 armour 0 weapon_lvl 0
+unit		Parah-nishinan			exp 0 armour 0 weapon_lvl 0
+unit		Pishdar-daran			exp 0 armour 0 weapon_lvl 0
+unit		Tir-afganan-i Tonekabon			exp 0 armour 0 weapon_lvl 0
+
+character	Yahya Shah, named character, male, heir, age 23, x 689, y 178
+army
+unit		Aswaran-i Gil			exp 0 armour 0 weapon_lvl 0
+unit		Hashar-i Gil			exp 0 armour 0 weapon_lvl 0
+unit		Piyada-ha-yi Shakur			exp 0 armour 0 weapon_lvl 0
+
+character	Zahir Marashi, general, male, age 35, x 687, y 178
+army
+unit		Daylami Zubin-Andazan			exp 0 armour 0 weapon_lvl 0
+unit		Pishdar-daran			exp 0 armour 0 weapon_lvl 0
+unit		Parah-nishinan			exp 0 armour 0 weapon_lvl 0
+
+character	Rikabzan Kiya, general, male, age 47, x 690, y 177
+army
+unit		Kabud-rakhtan-i Talish			exp 0 armour 0 weapon_lvl 0
+unit		Hashar-i Gil			exp 0 armour 0 weapon_lvl 0
+
+;2026-12-14 crashfix: placed named characters need an army; moved off the garrisoned settlement tile to open land
+character	Sharaf al_Din, named character, male, age 19, x 686, y 178
+army
+unit		Hashar-i Gil			exp 0 armour 0 weapon_lvl 0
+unit		Piyada-ha-yi Shakur			exp 0 armour 0 weapon_lvl 0
+
+;2026-12-14 crashfix3: two armies on one open-land tile abort the rest of descr_strat parsing (every faction after gilan went unsupplied, garrisons merge but open-land stacks do not); Bazi Kiya moved to free Lahijan tile (688,178), FERTILE_LOW, west of Yahya Shah
+character	Bazi Kiya, named character, male, age 20, x 688, y 178
+army
+unit		Kabud-rakhtan-i Talish			exp 0 armour 0 weapon_lvl 0
+unit		Aswaran-i Gil			exp 0 armour 0 weapon_lvl 0
+
+character_record	Hadi Kiya, male, age 13, alive, never_a_leader
+character_record	Ali Mirza, male, age 4, alive, never_a_leader
+
+character_record	Nafisa, female, age 38, alive, never_a_leader
+;2026-12-14 crashfix: parents' generation records so the brothers enter the family tree legally (hungary precedent); children listed eldest-first
+character_record	Nasir Kiya, male, age 58, dead 12, never_a_leader
+character_record	Maryam, female, age 54, alive, never_a_leader
+
+relative 	Nasir Kiya, Maryam, Muhammad Karkiya, Yahya Shah, Bazi Kiya, Sharaf al_Din, Hadi Kiya, end
+relative 	Muhammad Karkiya, Nafisa, Ali Mirza, end
+
+
+;2026-12-15 new faction: TIMURIDS under Sultan Muhammad Mirza (b. 1418; Iraq-i Ajam rallied at Qom 1447; five towns per Paul ruling; Saveh = 1448 pact frontier vs qara_qoyunlu; heir per Paul: none at start, decide later via adoption; Gowharshad + Ala al-Dawla refugee court at Qom; AI-only per Paul)
+faction	timurids, trader saladin opportunist
+ai_label	default
+denari	8000
+denari_kings_purse	2000
+
+settlement
+{
+	level large_city
+	region Qom_Region
+	year_founded 0
+	population 1200	;2026-12-15 royal seat (bumped from 400)
+	plan_set default_set
+	faction_creator timurids
+	building
+	{
+		type government bey_retain
+	}
+	building
+	{
+		type hinterland_farms farms+1
+	}
+	building
+	{
+		type market corn_exchange
+	}
+	building
+	{
+		type barracks town_guard
+	}
+	building
+	{
+		type core_building large_stone_wall
+	}
+	building
+	{
+		type hinterland_roads roads
+	}
+}
+
+settlement
+{
+	level city
+	region Saveh_Region
+	year_founded 0
+	population 1700
+	plan_set default_set
+	faction_creator timurids
+	building
+	{
+		type government bey_retain
+	}
+	building
+	{
+		type hinterland_farms farms+1
+	}
+	building
+	{
+		type market corn_exchange
+	}
+	building
+	{
+		type barracks town_guard
+	}
+	building
+	{
+		type core_building stone_wall
+	}
+	building
+	{
+		type hinterland_roads roads
+	}
+}
+
+settlement
+{
+	level large_city
+	region Kashan_Region
+	year_founded 0
+	population 5000
+	plan_set default_set
+	faction_creator timurids
+	building
+	{
+		type government bey_retain
+	}
+	building
+	{
+		type hinterland_farms farms+1
+	}
+	building
+	{
+		type market corn_exchange
+	}
+	building
+	{
+		type barracks town_guard
+	}
+	building
+	{
+		type core_building large_stone_wall
+	}
+	building
+	{
+		type hinterland_roads roads
+	}
+}
+
+settlement
+{
+	level large_city
+	region Isfahan_Region
+	year_founded 0
+	population 1500	;2026-12-15 metropolis (bumped from 900)
+	plan_set default_set
+	faction_creator timurids
+	building
+	{
+		type government bey_retain
+	}
+	building
+	{
+		type hinterland_farms farms+1
+	}
+	building
+	{
+		type market corn_exchange
+	}
+	building
+	{
+		type barracks town_guard
+	}
+	building
+	{
+		type core_building large_stone_wall
+	}
+	building
+	{
+		type hinterland_roads roads
+	}
+}
+
+settlement
+{
+	level city
+	region Rey_Region
+	year_founded 0
+	population 2400
+	plan_set default_set
+	faction_creator timurids
+	building
+	{
+		type government bey_retain
+	}
+	building
+	{
+		type hinterland_farms farms+1
+	}
+	building
+	{
+		type market corn_exchange
+	}
+	building
+	{
+		type barracks town_guard
+	}
+	building
+	{
+		type core_building stone_wall
+	}
+	building
+	{
+		type hinterland_roads roads
+	}
+}
+;2026-12-15 1448 map pass (Paul): the southern Timurid block of Sultan Muhammad - Nahavand, Borujerd, Golpayegan, Farahan, Dezful, Shushtar, Behbahan, Kazerun, Ramhormoz, Bakhtiari (Gandoman fort) - moved from the rebels
+
+settlement
+{
+	level large_town
+	region Nahavand_Region
+	year_founded 0
+	population 1100
+	plan_set default_set
+	faction_creator timurids
+	building
+	{
+		type government bey_retain		;2026-12-15 seeded starting government (1448 map pass, Paul)
+	}
+	building
+	{
+		type hinterland_farms farms+1
+	}
+	building
+	{
+		type market corn_exchange
+	}
+	building
+	{
+		type core_building wooden_wall
+	}
+	building
+	{
+		type hinterland_roads roads
+	}
+}
+
+settlement
+{
+	level city
+	region Borujerd_Region
+	year_founded 0
+	population 1700
+	plan_set default_set
+	faction_creator timurids
+	building
+	{
+		type government bey_retain		;2026-12-15 seeded starting government (1448 map pass, Paul)
+	}
+	building
+	{
+		type hinterland_farms farms+1
+	}
+	building
+	{
+		type market corn_exchange
+	}
+	building
+	{
+		type barracks town_guard
+	}
+	building
+	{
+		type core_building stone_wall
+	}
+	building
+	{
+		type hinterland_roads roads
+	}
+}
+
+settlement
+{
+	level city
+	region Golpayegan_Region
+	year_founded 0
+	population 1300
+	plan_set default_set
+	faction_creator timurids
+	building
+	{
+		type government bey_retain		;2026-12-15 seeded starting government (1448 map pass, Paul)
+	}
+	building
+	{
+		type hinterland_farms farms+1
+	}
+	building
+	{
+		type market corn_exchange
+	}
+	building
+	{
+		type core_building stone_wall
+	}
+	building
+	{
+		type hinterland_roads roads
+	}
+}
+
+settlement
+{
+	level large_town
+	region Farahan_Region
+	year_founded 0
+	population 950
+	plan_set default_set
+	faction_creator timurids
+	building
+	{
+		type government bey_retain		;2026-12-15 seeded starting government (1448 map pass, Paul)
+	}
+	building
+	{
+		type hinterland_farms farms+1
+	}
+	building
+	{
+		type market corn_exchange
+	}
+	building
+	{
+		type core_building wooden_wall
+	}
+	building
+	{
+		type hinterland_roads roads
+	}
+}
+
+settlement
+{
+	level city
+	region Dezful_Region
+	year_founded 0
+	population 2200
+	plan_set default_set
+	faction_creator timurids
+	building
+	{
+		type government bey_retain		;2026-12-15 seeded starting government (1448 map pass, Paul)
+	}
+	building
+	{
+		type hinterland_farms farms+1
+	}
+	building
+	{
+		type market corn_exchange
+	}
+	building
+	{
+		type barracks town_guard
+	}
+	building
+	{
+		type core_building stone_wall
+	}
+	building
+	{
+		type hinterland_roads roads
+	}
+}
+
+settlement
+{
+	level city
+	region Shushtar_Region
+	year_founded 0
+	population 2800
+	plan_set default_set
+	faction_creator timurids
+	building
+	{
+		type government bey_retain		;2026-12-15 seeded starting government (1448 map pass, Paul)
+	}
+	building
+	{
+		type hinterland_farms farms+1
+	}
+	building
+	{
+		type market corn_exchange
+	}
+	building
+	{
+		type barracks town_guard
+	}
+	building
+	{
+		type core_building stone_wall
+	}
+	building
+	{
+		type hinterland_roads roads
+	}
+}
+
+settlement
+{
+	level city
+	region Behbahan_Region
+	year_founded 0
+	population 1400
+	plan_set default_set
+	faction_creator timurids
+	building
+	{
+		type government bey_retain		;2026-12-15 seeded starting government (1448 map pass, Paul)
+	}
+	building
+	{
+		type hinterland_farms farms+1
+	}
+	building
+	{
+		type market corn_exchange
+	}
+	building
+	{
+		type barracks town_guard
+	}
+	building
+	{
+		type core_building stone_wall
+	}
+	building
+	{
+		type hinterland_roads roads
+	}
+}
+
+settlement
+{
+	level city
+	region Kazerun_Region
+	year_founded 0
+	population 1600
+	plan_set default_set
+	faction_creator timurids
+	building
+	{
+		type government bey_retain		;2026-12-15 seeded starting government (1448 map pass, Paul)
+	}
+	building
+	{
+		type hinterland_farms farms+1
+	}
+	building
+	{
+		type market corn_exchange
+	}
+	building
+	{
+		type barracks town_guard
+	}
+	building
+	{
+		type core_building stone_wall
+	}
+	building
+	{
+		type hinterland_roads roads
+	}
+}
+
+settlement
+{
+	level large_town
+	region Ramhormoz_Region
+	year_founded 0
+	population 1250
+	plan_set default_set
+	faction_creator timurids
+	building
+	{
+		type government bey_retain		;2026-12-15 seeded starting government (1448 map pass, Paul)
+	}
+	building
+	{
+		type hinterland_farms farms+1
+	}
+	building
+	{
+		type market corn_exchange
+	}
+	building
+	{
+		type core_building wooden_wall
+	}
+	building
+	{
+		type hinterland_roads roads
+	}
+}
+
+settlement
+{
+	level village
+	region Bakhtiari_Region
+	year_founded 0
+	population 100
+	plan_set default_set
+	faction_creator timurids
+	building
+	{
+		type government bey_retain		;2026-12-15 seeded starting government (1448 map pass, Paul)
+	}
+	building
+	{
+		type hinterland_pastoralism pasture_camps
+	}
+}
+
+;2026-12-15 tile audit: every character sits ON its settlement tile (695,128 Qom / 703,87 Isfahan / 701,148 Rey / 701,115 Kashan / 690,135 Saveh); settlement-tile armies merge (Cairo 411,43 precedent: 6 armies + 3 agents); no open-land stack anywhere in this block
+character	Sultan_Muhammad Mirza, named character, male, leader, age 30, x 695, y 128
+army
+unit		Amir Guard			exp 1 armour 0 weapon_lvl 0
+unit		Amir Guard			exp 0 armour 0 weapon_lvl 0
+unit		Timurid Assault Infantry			exp 0 armour 0 weapon_lvl 0
+unit		Noker Swordsmen			exp 0 armour 0 weapon_lvl 0
+
+character	Hajji_Muhammad Beg, general, male, age 50, x 695, y 128
+army
+unit		Amir Guard			exp 0 armour 0 weapon_lvl 0
+unit		Noker Swordsmen			exp 0 armour 0 weapon_lvl 0
+
+;2026-12-15 placed named characters must carry an army (engine drops army-less ones, Teodor Muzaka precedent); Ala al-Dawla's refugee escort
+character	Ala_al-Dawla Mirza, named character, male, age 31, x 695, y 128
+army
+unit		Noker Swordsmen			exp 0 armour 0 weapon_lvl 0
+
+character	Gowharshad, princess, female, age 68, x 695, y 128
+
+character	Jamal, diplomat, male, age 40, x 695, y 128
+
+character	Saadat_Firuzshah Aqa, general, male, age 45, x 703, y 87
+army
+unit		Noker Swordsmen			exp 0 armour 0 weapon_lvl 0
+unit		Turkmen Axemen			exp 0 armour 0 weapon_lvl 0
+
+character	Yusuf Tarkhan, general, male, age 55, x 701, y 148
+army
+unit		Timurid Assault Infantry			exp 0 armour 0 weapon_lvl 0
+unit		Turkmen Axemen			exp 0 armour 0 weapon_lvl 0
+
+character	Rustam Bahadur, general, male, age 40, x 701, y 115
+army
+unit		Noker Swordsmen			exp 0 armour 0 weapon_lvl 0
+unit		Turkmen Axemen			exp 0 armour 0 weapon_lvl 0
+
+character	Qasim Sultan, general, male, age 35, x 690, y 135
+army
+unit		Turkmen Axemen			exp 0 armour 0 weapon_lvl 0
+unit		Noker Swordsmen			exp 0 armour 0 weapon_lvl 0
+
+
+;2026-12-15 garrisons for the 1448-pass timurid towns (Paul): placeholder commanders, 1-2 faction units each
+character	Khwaja Ali, general, male, age 44, x 667, y 117	;2026-12-15 Nahavand_Region garrison (1448 map pass, Paul)
+army
+unit		Noker Swordsmen			exp 0 armour 0 weapon_lvl 0
+unit		Turkmen Axemen			exp 0 armour 0 weapon_lvl 0
+
+character	Shams al-Din, general, male, age 39, x 672, y 111	;2026-12-15 Borujerd_Region garrison (1448 map pass, Paul)
+army
+unit		Noker Swordsmen			exp 0 armour 0 weapon_lvl 0
+unit		Turkmen Axemen			exp 0 armour 0 weapon_lvl 0
+
+character	Amir Suyunuch, general, male, age 35, x 689, y 103	;2026-12-15 Golpayegan_Region garrison (1448 map pass, Paul)
+army
+unit		Noker Swordsmen			exp 0 armour 0 weapon_lvl 0
+unit		Turkmen Axemen			exp 0 armour 0 weapon_lvl 0
+
+character	Idiku Bahadur, general, male, age 41, x 682, y 123	;2026-12-15 Farahan_Region garrison (1448 map pass, Paul)
+army
+unit		Noker Swordsmen			exp 0 armour 0 weapon_lvl 0
+unit		Turkmen Axemen			exp 0 armour 0 weapon_lvl 0
+
+character	Ali_Dost Taghai, general, male, age 37, x 667, y 81	;2026-12-15 Dezful_Region garrison (1448 map pass, Paul)
+army
+unit		Noker Swordsmen			exp 0 armour 0 weapon_lvl 0
+unit		Turkmen Axemen			exp 0 armour 0 weapon_lvl 0
+
+character	Husayn Suvari, general, male, age 33, x 672, y 73	;2026-12-15 Shushtar_Region garrison (1448 map pass, Paul)
+army
+unit		Noker Swordsmen			exp 0 armour 0 weapon_lvl 0
+unit		Turkmen Axemen			exp 0 armour 0 weapon_lvl 0
+
+character	Dawlat Kukeltash, general, male, age 30, x 687, y 44	;2026-12-15 Behbahan_Region garrison (1448 map pass, Paul)
+army
+unit		Noker Swordsmen			exp 0 armour 0 weapon_lvl 0
+unit		Turkmen Axemen			exp 0 armour 0 weapon_lvl 0
+
+character	Badi al-Zaman, general, male, age 43, x 701, y 26	;2026-12-15 Kazerun_Region garrison (1448 map pass, Paul)
+army
+unit		Noker Swordsmen			exp 0 armour 0 weapon_lvl 0
+unit		Turkmen Axemen			exp 0 armour 0 weapon_lvl 0
+
+character	Sarik Bugha, general, male, age 36, x 681, y 58	;2026-12-15 Ramhormoz_Region garrison (1448 map pass, Paul)
+army
+unit		Noker Swordsmen			exp 0 armour 0 weapon_lvl 0
+unit		Turkmen Axemen			exp 0 armour 0 weapon_lvl 0
+
+character	Amir Bandu, general, male, age 45, x 692, y 79	;2026-12-15 Bakhtiari_Region garrison (1448 map pass, Paul)
+army
+unit		Turkmen Axemen			exp 0 armour 0 weapon_lvl 0
 
 faction	archipelago, trader napoleon opportunist
 ai_label	default
@@ -26926,7 +29070,8 @@ settlement
 	faction_creator tatars
 	building
 	{
-		type government prelate_retain
+		;2026-12-18 prelate_retain cut (Paul, Item 107): see re-seated
+		type government sworn_commune
 	}
 	building
 	{
@@ -26957,7 +29102,8 @@ settlement
 	faction_creator rhodes
 	building
 	{
-		type government prelate_retain
+		;2026-12-18 prelate_retain cut (Paul, Item 107): see re-seated
+		type government sworn_commune
 	}
 	building
 	{
@@ -26996,7 +29142,8 @@ year_founded 0
 	faction_creator rhodes
 	building
 	{
-		type government prelate_retain
+		;2026-12-18 prelate_retain cut (Paul, Item 107): see re-seated
+		type government lord_retain
 	}
 	building
 	{
@@ -27084,7 +29231,8 @@ settlement
 	}
 	building
 	{
-		type government prelate_retain
+		;2026-12-18 prelate_retain cut (Paul, Item 107): see re-seated
+		type government sworn_commune
 	}
 	building
 	{
@@ -27362,7 +29510,7 @@ settlement
 	}
 	building
 	{
-		type port port
+		type port shipwright		;2026-12-13 cyprus pass: Famagusta starts with the shipyard (Paul) - the island warship yard
 	}
 	building
 	{
@@ -29288,8 +31436,9 @@ settlement castle
 ;		type temple_[RELIGION]_castle chapel
 ;	}
 }
-settlement castle
+settlement
 {
+;2026-12-17 paphos city (Paul): converted castle->city - the episcopal city, charter_free_town legalized; walls->stone_wall, castle_barracks->city_watch, roads/port/sea_trade to city chains; missiles chain is castle-only, archery_range removed
 	level large_town
 	region Paphos_Region
 
@@ -29303,7 +31452,7 @@ settlement castle
 	}
 	building
 	{
-		type core_castle_building castle
+		type core_building stone_wall
 	}
 	building
 	{
@@ -29315,15 +31464,15 @@ settlement castle
 	}
 	building
 	{
-		type castle_barracks barracks
+		type barracks city_watch
 	}
+;	building
+;	{
+;		type missiles archery_range
+;	}
 	building
 	{
-		type missiles archery_range
-	}
-	building
-	{
-		type hinterland_castle_roads c_roads
+		type hinterland_roads roads
 	}
 	building
 	{
@@ -29331,11 +31480,11 @@ settlement castle
 	}
 	building
 	{
-		type castle_port c_port
+		type port port
 	}
 	building
 	{
-		type castle_sea_trade c_merchants_wharf
+		type sea_trade merchants_wharf
 	}
 	building
 	{
@@ -29368,11 +31517,7 @@ settlement castle
 		type government order_commandery
 	}
 	;2026-12-11 commandery: Korikos granted to the Knights Hospitaller: hospitaller commandery government instead of the free royal town
-	building
-	{
-		type rural_estates grant1
-	}
-	;2026-12-11 commandery: frontier estate pre-placed (grant1): the Order holds the Cilician coast as a march
+	;2026-12-13 cyprus pass (Paul): rural_estates grant1 removed - a commandery holds its land, no countryside regime under it (the 2026-12-11 frontier estate pre-placement is reverted)
 	building
 	{
 		type hinterland_farms farms+1
@@ -29387,11 +31532,11 @@ settlement castle
 	}
 	building
 	{
-		type port port
+		type castle_port c_port		;2026-12-15 was "port port": castle settlements need the c_port chain (Paul)
 	}
 	building
 	{
-		type sea_trade merchants_wharf
+		type castle_sea_trade c_merchants_wharf	;2026-12-15 was "sea_trade merchants_wharf": castle chain (Paul)
 	}
 	
 }
@@ -31412,24 +33557,7 @@ ai_label	nomad
 denari	3000
 denari_kings_purse	1000
 
-settlement
-{
-	level village
-	region Al_Bataih_Region
-	year_founded 0
-;2026-12-09 population 580 -> 100 (village max, engine clamps to 100)
-	population 100
-	plan_set default_set
-	faction_creator al_mughamis	;2026-12-11 was qara_qoyunlu (strat model follows creator: nomad camp fix)
-	building
-	{
-		type government gov_core
-	}
-	building
-	{
-		type hinterland_farms farms
-	}
-}
+;2026-12-15 Wasit moved to the qara_qoyunlu block (1448 map pass 2; was al_mughamis, strict 1448 per Paul)
 	;2026-12-12 fix: restored the settlement's closing '}' (deleted with the rural-estates block)
 	;and commented out the dangling 'building' keyword left behind - the broken parse unclosed
 	;Al_Bataih and skipped the Al_Taff settlement -> campaign-start CTD
@@ -31437,16 +33565,110 @@ settlement
 
 settlement
 {
-	level village
-	region Al_Taff_Region
+	level city
+	region Najaf_Region
 	year_founded 0
-;2026-12-09 population 740 -> 100 (village max, engine clamps to 100)
-	population 100
+	population 1700
 	plan_set default_set
-	faction_creator al_mughamis	;2026-12-11 was qara_qoyunlu (strat model follows creator: nomad camp fix)
+	faction_creator mamluks
 	building
 	{
-		type government bey_retain
+		type government gov_core		;2026-12-15 was bey_retain; promoted to the capital seat (al_mughamis capital = Najaf after the 1448 passes; one gov_core per faction at the capital, Paul)
+	}
+	building
+	{
+		type hinterland_farms farms+1
+	}
+	building
+	{
+		type market corn_exchange
+	}
+	building
+	{
+		type hinterland_roads roads
+	}
+	building
+	{
+		type core_building stone_wall
+	}
+}
+
+;2026-12-15 client-state pass (Paul): Wasit and Basra moved here from the QQ and mushasha blocks, Kazima from the slave block; al_mughamis is the QQ-client emirate (bey lordships; Najaf keeps the gov_core capital seat)
+settlement
+{
+	level city
+	region Wasit_Region
+	year_founded 0
+	population 2200
+	plan_set default_set
+	faction_creator mamluks	;2026-12-15 client-state pass: Wasit to the QQ-client Muntafiq house (mamluks creator keeps the city strat model per the Najaf precedent, Paul)
+	building
+	{
+		type government bey_retain		;2026-12-15 client-state pass: bey lordship held from the QQ overlord (Paul); earlier: gov_core capital seat, then gov_resident (1448 pass)
+	}
+	building
+	{
+		type hinterland_farms farms+1
+	}
+	building
+	{
+		type market corn_exchange
+	}
+	building
+	{
+		type hinterland_roads roads
+	}
+	building
+	{
+		type core_building stone_wall
+	}
+}
+
+settlement
+{
+	level large_city
+	region Basra_Region
+	year_founded 0
+	population 4000
+	plan_set default_set
+	faction_creator mamluks	;2026-12-15 client-state pass: Basra to the Muntafiq house, under them until 1546 (mamluks creator keeps the city strat model, Paul)
+	building
+	{
+		type government bey_retain		;2026-12-15 seeded (1448 map pass, Paul); 2026-12-15 client-state pass: holder al_mughamis
+	}
+	building
+	{
+		type hinterland_farms farms+1
+	}
+	building
+	{
+		type market corn_exchange
+	}
+	building
+	{
+		type barracks town_guard
+	}
+	building
+	{
+		type core_building large_stone_wall
+	}
+	building
+	{
+		type hinterland_roads roads
+	}
+}
+
+settlement
+{
+	level village
+	region Kazima_Region
+	year_founded 0
+	population 100
+	plan_set default_set
+	faction_creator al_mughamis
+	building
+	{
+		type government bey_retain		;2026-12-15 client-state pass seeded government (village under the bey lordship, Paul)
 	}
 	building
 	{
@@ -31454,22 +33676,84 @@ settlement
 	}
 }
 
-; placeholder characters - replace with researched 1448 chiefs
-character	Madyan ibn_Abi_Qattaya, named character, male, leader, age 44, x 632, y 96
+settlement
+{
+	level village
+	region Linah_Region
+	year_founded 0
+;2026-12-09 population 490 -> 100 (village max, engine clamps to 100)
+	population 100
+	plan_set default_set
+	faction_creator al_mughamis	;2026-12-16 desert towns pass (Paul): Linah oasis, nomad camp look; was mamluks (rebel village)
+	building
+	{
+		type government bey_retain		;2026-12-16 desert towns pass seeded government (village under the bey lordship, Paul)
+	}
+	building
+	{
+		type hinterland_pastoralism pasture_camps
+	}
+}
+
+settlement
+{
+	level village
+	region Shithatha_Region
+	year_founded 0
+;2026-12-09 population 500 -> 100 (village max, engine clamps to 100)
+	population 100
+	plan_set default_set
+	faction_creator al_mughamis	;2026-12-16 desert towns pass (Paul): Shithatha oasis, nomad camp look; was qara_qoyunlu (rebel village)
+	building
+	{
+		type government bey_retain		;2026-12-16 desert towns pass seeded government (village under the bey lordship, Paul)
+	}
+	building
+	{
+		type hinterland_pastoralism pasture_camps
+	}
+}
+
+; placeholder characters - replace with researched 1448 chiefs ;2026-12-15 update: research done, no 1448 chiefs documented; renamed to attested-form Al Shabib names (Paul)
+character	Manea al_Mughamsi, named character, male, leader, age 44, x 616, y 110		;2026-12-15 moved from the Wasit tile (635,96): Wasit went to qara_qoyunlu in the 1448 map pass 2; field tile S of Najaf per Paul (two stacks kept) ;2026-12-15 renamed from the placeholder Madyan ibn_Abi_Qattaya (attested-form Al Shabib name; no 1448 chiefs documented; Paul)
 traits Factionleader 1 , GoodCommander 1
 army
 unit		Shaykh Askar						exp 2 armour 0 weapon_lvl 0
-unit		Kurdish Javelinmen					exp 1 armour 0 weapon_lvl 0
-unit		Kurdish Javelinmen					exp 1 armour 0 weapon_lvl 0
-unit		Kurdish Javelinmen					exp 0 armour 0 weapon_lvl 0
+unit		Bedouin Cavalry						exp 1 armour 0 weapon_lvl 0
+unit		Bedouin Cavalry						exp 0 armour 0 weapon_lvl 0
+unit		Arab Auxiliaries						exp 0 armour 0 weapon_lvl 0
 
-character	Futuh al_Fasi, named character, male, age 31, x 614, y 105
+character	Rashid al_Mughamsi, named character, male, age 31, x 616, y 107	;2026-12-15 renamed from the placeholder Futuh al_Fasi (attested-form Al Shabib name, Paul)
 traits GoodCommander 1
 army
 unit		Shaykh Askar						exp 1 armour 0 weapon_lvl 0
-unit		Kurdish Javelinmen					exp 0 armour 0 weapon_lvl 0
-unit		Kurdish Javelinmen					exp 0 armour 0 weapon_lvl 0
+unit		Arab Cavalry						exp 0 armour 0 weapon_lvl 0
+unit		Arab Auxiliaries						exp 0 armour 0 weapon_lvl 0
 
+
+;2026-12-15 client-state pass garrisons (Paul): Wasit, Basra, Kazima
+character	Saqr al_Mughamsi, general, male, age 38, x 635, y 96	;2026-12-15 Wasit_Region garrison (client-state pass, Paul)
+army
+unit		Bedouin Cavalry			exp 1 armour 0 weapon_lvl 0
+unit		Arab Auxiliaries			exp 0 armour 0 weapon_lvl 0
+
+character	Said al_Mughamsi, general, male, age 41, x 658, y 42	;2026-12-15 Basra_Region garrison (client-state pass, Paul)
+army
+unit		Arab Cavalry			exp 0 armour 0 weapon_lvl 0
+unit		Arab Auxiliaries			exp 0 armour 0 weapon_lvl 0
+
+character	Badr al_Mughamsi, general, male, age 33, x 652, y 24	;2026-12-15 Kazima_Region garrison (client-state pass, Paul)
+army
+unit		Bedouin Cavalry			exp 0 armour 0 weapon_lvl 0
+
+;2026-12-16 desert towns pass garrisons (Paul): Linah, Shithatha
+character	Yahya al_Mughamsi, general, male, age 36, x 602, y 80	;2026-12-16 Linah_Region garrison (desert towns pass, Paul)
+army
+unit		Bedouin Cavalry			exp 0 armour 0 weapon_lvl 0
+
+character	Uthman al_Mughamsi, general, male, age 34, x 602, y 103	;2026-12-16 Shithatha_Region garrison (desert towns pass, Paul)
+army
+unit		Bedouin Cavalry			exp 0 armour 0 weapon_lvl 0
 
 faction	banu_uqba, trader arslan opportunist
 ai_label	nomad
@@ -31585,6 +33869,20 @@ settlement
 	{
 		type hinterland_mines mines+2
 	}
+	;2026-12-18 Cairo waqf landmarks (Paul): al-Azhar + Sultan Hasan madrasa, monastery-style bonuses + taxable malus
+	building
+	{
+		type hinterland_landmarks_waqf al_azhar_waqf
+	}
+	building
+	{
+		type hinterland_landmarks_waqf2 sultan_hasan_waqf
+	}
+	;2026-12-18 batch-A landmarks (Paul, Item 110): the Citadel of Cairo
+	building
+	{
+		type hinterland_landmark_cairo_citadel cairo_citadel
+	}
 }
 
 settlement
@@ -31632,6 +33930,11 @@ settlement
 	{
 		type guild_sufis sufis_zaviya
 	}
+	;2026-12-18 batch-A landmarks (Paul, Item 110): Umayyad Mosque
+	building
+	{
+		type hinterland_landmark_umayyad_mosque umayyad_mosque
+	}
 }
 
 settlement
@@ -31666,6 +33969,11 @@ settlement
 	{
 		type rural_estates farm_malikane
 	}
+	;2026-12-18 batch-A landmarks (Paul, Item 110): the Haram al-Sharif
+	building
+	{
+		type hinterland_landmark_haram_al_sharif haram_al_sharif
+	}
 }
 
 settlement
@@ -31678,7 +33986,7 @@ settlement
 	faction_creator mamluks
 	building
 	{
-		type government bey_retain
+		type government gov_resident ;2026-12-14 mamluk gov redesign (Paul): inner bey city -> state administration
 	}
 	building
 	{
@@ -31708,7 +34016,7 @@ settlement castle
 	faction_creator mamluks
 	building
 	{
-		type government gov_basic
+		type government gov_resident ;2026-12-14 mamluk v2 (Paul): bey cut to Raqqa/Siwa/Tobruk - direct state control
 	}
 	building
 	{
@@ -31738,7 +34046,7 @@ settlement
 	faction_creator mamluks
 	building
 	{
-		type government bey_retain
+		type government gov_resident ;2026-12-14 mamluk gov redesign (Paul): inner bey city -> state administration
 	}
 	building
 	{
@@ -31768,7 +34076,7 @@ settlement castle
 	faction_creator mamluks
 	building
 	{
-		type government gov_basic
+		type government gov_resident ;2026-12-14 mamluk gov redesign (Paul): inner fortress -> state administration
 	}
 	building
 	{
@@ -31786,6 +34094,11 @@ settlement castle
 	{
 		type hinterland_roads roads
 	}
+	;2026-12-18 batch-A landmarks (Paul, Item 110): Qal'at al-Rabad (Ajloun)
+	building
+	{
+		type hinterland_landmark_ajloun_castle ajloun_castle
+	}
 }
 
 settlement castle
@@ -31798,7 +34111,7 @@ settlement castle
 	faction_creator mamluks
 	building
 	{
-		type government gov_basic
+		type government gov_resident ;2026-12-14 mamluk v2 (Paul): bey cut to Raqqa/Siwa/Tobruk - direct state control
 	}
 	building
 	{
@@ -31824,7 +34137,7 @@ settlement
 	faction_creator mamluks
 	building
 	{
-		type government bey_retain
+		type government gov_resident ;2026-12-14 mamluk v2 (Paul): bey cut to Raqqa/Siwa/Tobruk - direct state control
 	}
 	building
 	{
@@ -32015,7 +34328,7 @@ settlement
 	faction_creator mamluks
 	building
 	{
-		type government bey_retain
+		type government gov_resident ;2026-12-14 mamluk v2 (Paul): bey cut to Raqqa/Siwa/Tobruk - direct state control
 	}
 	building
 	{
@@ -32034,6 +34347,11 @@ settlement
 	{
 		type hinterland_mines mines
 	}
+	;2026-12-18 batch-A landmarks (Paul, Item 110): St Catherine's Monastery
+	building
+	{
+		type hinterland_landmark_st_catherines st_catherines_monastery
+	}
 }
 
 settlement
@@ -32046,7 +34364,7 @@ settlement
 	faction_creator mamluks
 	building
 	{
-		type government bey_retain
+		type government gov_resident ;2026-12-14 mamluk gov redesign (Paul): inner bey city -> state administration
 	}
 	building
 	{
@@ -32076,7 +34394,7 @@ settlement
 	faction_creator mamluks
 	building
 	{
-		type government bey_retain
+		type government sworn_commune ;2026-12-14 mamluk v2 (Paul): covenant council of urban notables (no client ruler); 2026-12-15 franchise fold (Paul): the covenant council is the negotiated town's islamic variant now - sworn_commune carries it
 	}
 	building
 	{
@@ -32106,7 +34424,7 @@ settlement castle
 	faction_creator mamluks
 	building
 	{
-		type government gov_basic
+		type government gov_resident ;2026-12-14 mamluk gov redesign (Paul): inner fortress -> state administration
 	}
 	building
 	{
@@ -32124,6 +34442,11 @@ settlement castle
 	{
 		type hinterland_roads roads
 	}
+	;2026-12-18 batch-A landmarks (Paul, Item 110): the Roman theater of Bosra
+	building
+	{
+		type hinterland_landmark_bosra bosra_theater
+	}
 }
 
 settlement castle
@@ -32136,7 +34459,7 @@ settlement castle
 	faction_creator mamluks
 	building
 	{
-		type government gov_basic
+		type government gov_resident ;2026-12-14 mamluk gov redesign (Paul): inner fortress -> state administration
 	}
 	building
 	{
@@ -32166,7 +34489,7 @@ settlement castle
 	faction_creator mamluks
 	building
 	{
-		type government gov_basic
+		type government gov_resident ;2026-12-14 mamluk gov redesign (Paul): inner fortress -> state administration
 	}
 	building
 	{
@@ -32196,7 +34519,7 @@ settlement
 	faction_creator mamluks
 	building
 	{
-		type government bey_retain
+		type government gov_resident ;2026-12-14 mamluk gov redesign (Paul): inner bey city -> state administration
 	}
 	building
 	{
@@ -32226,7 +34549,7 @@ settlement
 	faction_creator mamluks
 	building
 	{
-		type government bey_retain
+		type government gov_resident ;2026-12-14 mamluk gov redesign (Paul): inner bey city -> state administration
 	}
 	building
 	{
@@ -32260,7 +34583,7 @@ settlement castle
 	faction_creator mamluks
 	building
 	{
-		type government gov_basic
+		type government gov_resident ;2026-12-14 mamluk gov redesign (Paul): inner fortress -> state administration
 	}
 	building
 	{
@@ -32290,7 +34613,7 @@ settlement
 	faction_creator mamluks
 	building
 	{
-		type government bey_retain
+		type government gov_resident ;2026-12-14 mamluk gov redesign (Paul): inner bey city -> state administration
 	}
 	building
 	{
@@ -32320,7 +34643,7 @@ settlement castle
 	faction_creator mamluks
 	building
 	{
-		type government gov_basic
+		type government gov_resident ;2026-12-14 mamluk gov redesign (Paul): inner fortress -> state administration
 	}
 	building
 	{
@@ -32346,7 +34669,7 @@ settlement castle
 	faction_creator mamluks
 	building
 	{
-		type government gov_basic
+		type government gov_resident ;2026-12-14 mamluk v2 (Paul): bey cut to Raqqa/Siwa/Tobruk - direct state control
 	}
 	building
 	{
@@ -32376,7 +34699,7 @@ settlement castle
 	faction_creator mamluks
 	building
 	{
-		type government gov_basic
+		type government gov_resident ;2026-12-14 mamluk gov redesign (Paul): inner fortress -> state administration
 	}
 	building
 	{
@@ -32406,7 +34729,7 @@ settlement
 	faction_creator mamluks
 	building
 	{
-		type government bey_retain
+		type government gov_resident ;2026-12-14 mamluk gov redesign (Paul): inner bey city -> state administration
 	}
 	building
 	{
@@ -32502,7 +34825,7 @@ settlement
 	faction_creator mamluks
 	building
 	{
-		type government bey_retain
+		type government gov_resident ;2026-12-14 mamluk v2 (Paul): chokepoint fort under direct state control
 	}
 	building
 	{
@@ -32545,7 +34868,7 @@ settlement
 	faction_creator mamluks
 	building
 	{
-		type government bey_retain
+		type government sworn_commune ;2026-12-14 mamluk v2 (Paul): covenant council of urban notables (no client ruler); 2026-12-15 franchise fold (Paul): the covenant council is the negotiated town's islamic variant now - sworn_commune carries it
 	}
 	building
 	{
@@ -32678,6 +35001,15 @@ settlement
 	{
 		type hinterland_mines mines+2
 	}
+	;2026-12-18 batch-A landmarks (Paul, Item 110): the Great Mosque + the Citadel of Aleppo
+	building
+	{
+		type hinterland_landmark_aleppo_great_mosque aleppo_great_mosque
+	}
+	building
+	{
+		type hinterland_landmark_aleppo_citadel aleppo_citadel
+	}
 }
 
 settlement
@@ -32721,6 +35053,11 @@ settlement
 ;	{
 ;		type temple_[RELIGION] church
 ;	}
+	;2026-12-18 batch-A landmarks (Paul, Item 110): the norias of Hama
+	building
+	{
+		type hinterland_landmark_hama_norias hama_norias
+	}
 }
 
 settlement
@@ -32777,7 +35114,7 @@ settlement castle
 	faction_creator mamluks
 	building
 	{
-		type government gov_basic
+		type government gov_resident ;2026-12-14 mamluk v2 (Paul): chokepoint fort under direct state control
 	}
 	building
 	{
@@ -32816,7 +35153,7 @@ settlement castle
 	faction_creator mamluks
 	building
 	{
-		type government gov_basic
+		type government gov_resident ;2026-12-14 mamluk v2 (Paul): chokepoint fort under direct state control
 	}
 	building
 	{
@@ -32894,7 +35231,7 @@ settlement castle
 	faction_creator mamluks
 	building
 	{
-		type government gov_basic
+		type government gov_resident ;2026-12-14 mamluk v2 (Paul): chokepoint fort under direct state control
 	}
 	building
 	{
@@ -32933,7 +35270,7 @@ settlement castle
 	faction_creator mamluks
 	building
 	{
-		type government gov_basic
+		type government gov_resident ;2026-12-14 mamluk v2 (Paul): chokepoint fort under direct state control
 	}
 	building
 	{
@@ -33015,7 +35352,7 @@ settlement castle
 	faction_creator mamluks
 	building
 	{
-		type government gov_basic
+		type government gov_resident ;2026-12-14 mamluk gov redesign (Paul): inner fortress -> state administration
 	}
 	building
 	{
@@ -33041,6 +35378,11 @@ settlement castle
 ;	{
 ;		type temple_[RELIGION] church
 ;	}
+	;2026-12-18 batch-A landmarks (Paul, Item 110): Krak des Chevaliers
+	building
+	{
+		type hinterland_landmark_krak_des_chevaliers krak_des_chevaliers
+	}
 }
 
 settlement
@@ -33054,7 +35396,7 @@ settlement
 	faction_creator mamluks
 	building
 	{
-		type government bey_retain
+		type government sworn_commune ;2026-12-14 mamluk v2 (Paul): covenant council of urban notables (no client ruler); 2026-12-15 franchise fold (Paul): the covenant council is the negotiated town's islamic variant now - sworn_commune carries it
 	}
 	building
 	{
@@ -33080,6 +35422,11 @@ settlement
 ;	{
 ;		type temple_[RELIGION] church
 ;	}
+	;2026-12-18 batch-A landmarks (Paul, Item 110): the temples of Heliopolis (Baalbek)
+	building
+	{
+		type hinterland_landmark_baalbek baalbek_temples
+	}
 }
 
 settlement castle
@@ -33093,7 +35440,7 @@ settlement castle
 	faction_creator mamluks
 	building
 	{
-		type government gov_basic
+		type government gov_resident ;2026-12-14 mamluk gov redesign (Paul): inner fortress -> state administration
 	}
 	building
 	{
@@ -33119,6 +35466,11 @@ settlement castle
 ;	{
 ;		type temple_[RELIGION] church
 ;	}
+	;2026-12-18 batch-A landmarks (Paul, Item 110): Margat / Marqab fortress
+	building
+	{
+		type hinterland_landmark_margat margat_fortress
+	}
 }
 
 settlement castle
@@ -33132,7 +35484,7 @@ settlement castle
 	faction_creator mamluks
 	building
 	{
-		type government gov_basic
+		type government gov_resident ;2026-12-14 mamluk v2 (Paul): bey cut to Raqqa/Siwa/Tobruk - direct state control
 	}
 	building
 	{
@@ -33171,7 +35523,7 @@ settlement
 	faction_creator mamluks
 	building
 	{
-		type government gov_basic
+		type government gov_resident ;2026-12-14 mamluk gov redesign (Paul): inner city off Transition -> state administration
 	}
 	building
 	{
@@ -33214,7 +35566,7 @@ settlement
 	faction_creator mamluks
 	building
 	{
-		type government bey_retain
+		type government gov_resident ;2026-12-14 mamluk gov redesign (Paul): inner bey city -> state administration
 	}
 	building
 	{
@@ -33253,7 +35605,7 @@ settlement castle
 	faction_creator mamluks
 	building
 	{
-		type government gov_basic
+		type government gov_resident ;2026-12-14 mamluk v2 (Paul): chokepoint fort under direct state control
 	}
 	building
 	{
@@ -34026,7 +36378,7 @@ settlement
 	}
 	building
 	{
-		type barracks militia_barracks
+		type barracks royal_barracks ;2026-12-18 renamed level (fork merge)
 	}
 	building
 	{
@@ -42836,7 +45188,7 @@ settlement castle
 	}
 	building
 	{
-		type port shipwright
+		type castle_port c_shipwright	;2026-12-15 was "port shipwright": castle settlements need the c_port chain (Paul)
 	}
 	building
 	{
@@ -42844,7 +45196,7 @@ settlement castle
 	}
 	building
 	{
-		type sea_trade merchants_wharf
+		type castle_sea_trade c_merchants_wharf	;2026-12-15 was "sea_trade merchants_wharf": castle chain (Paul)
 	}
 }
 
@@ -43621,16 +45973,16 @@ settlement castle
 
 settlement
 {
-	level town
+	level large_town
 	region Anah_Region
 
 	year_founded 0
-	population 200
+	population 850
 	plan_set default_set
 	faction_creator ottoman
 	building
 	{
-		type core_building wooden_pallisade
+		type core_building wooden_wall
 	}
 	building
 	{
@@ -43775,35 +46127,17 @@ settlement castle
 	}
 	building
 	{
-		type port port
+		type castle_port c_port		;2026-12-15 was "port port": castle settlements need the c_port chain (Paul)
 	}
 	building
 	{
-		type sea_trade merchants_wharf
+		type castle_sea_trade c_merchants_wharf	;2026-12-15 was "sea_trade merchants_wharf": castle chain (Paul)
 	}
 }
 
 
 
-settlement
-{
-	level village
-	region Kalmius_Region
-
-	year_founded 0
-;2026-12-09 population 200 -> 100 (village max, engine clamps to 100)
-	population 100
-	plan_set default_set
-	faction_creator horde	;2026-12-11 was ottoman (nomad camp fix: camp follows region creator)
-	building
-	{
-		type hinterland_pastoralism pasture_camps
-	}
-;	building
-;	{
-;		type temple_[RELIGION] church
-;	}
-}
+;2026-12-16 Kalmius_Region moved to the tatars block (starting tatar provinces pass, Paul)
 
 settlement castle
 {
@@ -43859,197 +46193,8 @@ settlement
 	}
 }
 
-;2026-12-09 Eastern Georgia (Kartli and Kakheti) moved from georgia to rebels: devastated
-;land after Timur's sackings and the Turkoman raids. Government buildings and the Tbilisi
-;hesychast guild house were left out: the administration collapsed with the countryside.
-
-;2026-12-09 Tbilisi moved from georgia to rebels: the Timur-sacked former capital
-settlement
-{
-	level city
-	region Tbilisi_Region
-
-	year_founded 0
-	population 1600
-	plan_set default_set
-	faction_creator byzantium
-	building
-	{
-		type mercenary_barracks mercenary_camp		;2026-12-12 pre-placed mercenary camp (Paul): generic-band interface; module offers further camps
-	}
-	building
-	{
-		type hinterland_farms farms+1
-	}
-	building
-	{
-		type market market
-	}
-	building
-	{
-		type core_building stone_wall
-	}
-	building
-	{
-		type hinterland_roads roads
-	}
-	building
-	{
-		type rural_estates grant1
-	}
-}
-
-;2026-12-09 Mtskheta moved from georgia to rebels: devastated Kartli
-settlement
-{
-	level town
-	region Mtskheta_Region
-
-	year_founded 0
-	population 400
-	plan_set default_set
-	faction_creator byzantium
-	building
-	{
-		type hinterland_farms farms+1
-	}
-	building
-	{
-		type market corn_exchange
-	}
-	building
-	{
-		type core_building wooden_pallisade
-	}
-	building
-	{
-		type hinterland_roads roads
-	}
-	building
-	{
-		type rural_estates peasants
-	}
-}
-
-;2026-12-09 Gori moved from georgia to rebels: devastated Kartli
-settlement castle
-{
-	level castle
-	region Gori_Region
-
-	year_founded 0
-	population 400
-	plan_set default_set
-	faction_creator byzantium
-	building
-	{
-		type hinterland_farms farms+1
-	}
-	building
-	{
-		type market corn_exchange
-	}
-	building
-	{
-		type core_castle_building castle
-	}
-	building
-	{
-		type hinterland_roads roads
-	}
-}
-
-;2026-12-09 Roustavi moved from georgia to rebels: ruined border march
-settlement
-{
-	level town
-	region Roustavi_Region
-
-	year_founded 0
-	population 200
-	plan_set default_set
-	faction_creator byzantium
-	building
-	{
-		type hinterland_farms farms+1
-	}
-	building
-	{
-		type market corn_exchange
-	}
-	building
-	{
-		type core_building wooden_pallisade
-	}
-	building
-	{
-		type hinterland_roads roads
-	}
-	building
-	{
-		type rural_estates peasants
-	}
-}
-
-;2026-12-09 Telavi moved from georgia to rebels: Kakheti left to its own devices
-settlement
-{
-	level town
-	region Telavi_Region
-
-	year_founded 0
-	population 400
-	plan_set default_set
-	faction_creator byzantium
-	building
-	{
-		type hinterland_farms farms+1
-	}
-	building
-	{
-		type market corn_exchange
-	}
-	building
-	{
-		type core_building wooden_pallisade
-	}
-	building
-	{
-		type hinterland_roads roads
-	}
-	building
-	{
-		type rural_estates peasants
-	}
-}
-
-;2026-12-09 Dariali moved from georgia to rebels: the pass fort answers to no crown
-settlement castle
-{
-	level wooden_castle
-	region Dariali_Region
-
-	year_founded 0
-	population 200
-	plan_set default_set
-	faction_creator byzantium
-	building
-	{
-		type hinterland_farms farms+1
-	}
-	building
-	{
-		type market corn_exchange
-	}
-	building
-	{
-		type core_castle_building wooden_castle
-	}
-	building
-	{
-		type hinterland_roads roads
-	}
-}
+;2026-12-15 Eastern Georgian towns (Tbilisi, Mtskheta, Gori, Roustavi, Telavi, Dariali)
+;returned to the georgia faction block: revert of the 2026-12-09 devastated-land move.
 
 settlement
 {
@@ -44202,25 +46347,7 @@ settlement
 ;	}
 }
 
-settlement
-{
-	level village
-	region Molochnaya_Region
-
-	year_founded 0
-;2026-12-09 population 200 -> 100 (village max, engine clamps to 100)
-	population 100
-	plan_set default_set
-	faction_creator tatars	;2026-12-11 was ottoman (nomad camp fix: camp follows region creator)
-	building
-	{
-		type hinterland_pastoralism pasture_camps
-	}
-;	building
-;	{
-;		type temple_[RELIGION] church
-;	}
-}
+;2026-12-16 Molochnaya_Region moved to the tatars block (starting tatar provinces pass, Paul)
 
 settlement
 {
@@ -45622,14 +47749,50 @@ settlement castle
 }
 
 
+;2026-12-15 Kut moved to the qara_qoyunlu block (1448 map pass)
+;2026-12-13 east extension test: 15 new rebel towns
+;2026-12-14 Shamakhi/Baku/Derbent moved to the new shirvanshah block, Ardabil to safavid, Sultaniyya/Qazvin/Hamadan to qara_qoyunlu; remaining towns stay rebel
+;2026-12-14 Lahijan moved to the new gilan block (new east faction pass); Rasht stays rebel with the Tajaspi court below
+;2026-12-15 Qom moved to the new timurids block (new east faction pass)
+;2026-12-15 Kashan moved to the new timurids block (new east faction pass)
+;2026-12-15 Isfahan moved to the new timurids block (new east faction pass)
+settlement castle
+{
+	level castle
+	region Khorramabad_Region
+	year_founded 0
+	population 1100
+	plan_set default_set
+	faction_creator ottoman
+	building
+	{
+		type hinterland_farms farms+1
+	}
+	building
+	{
+		type market corn_exchange
+	}
+	building
+	{
+		type core_castle_building castle
+	}
+	building
+	{
+		type hinterland_roads roads
+	}
+}
+;2026-12-14 Hoveyzeh moved to the new mushasha block (new east faction pass)
+;2026-12-15 Shushtar moved to the timurids block (1448 map pass)
+;2026-12-15 Basra moved to the mushasha block (1448 map pass 2)
+;2026-12-13 east extension, second pass: 12 regional rebel towns
 settlement
 {
-	level town
-	region Kut_Region
+	level city
+	region Shaki_Region
 	year_founded 0
-	population 400
+	population 1600
 	plan_set default_set
-	faction_creator mamluks
+	faction_creator ottoman
 	building
 	{
 		type hinterland_farms farms+1
@@ -45644,7 +47807,465 @@ settlement
 	}
 	building
 	{
-		type core_building wooden_pallisade
+		type core_building stone_wall
+	}
+	building
+	{
+		type hinterland_roads roads
+	}
+}
+settlement castle
+{
+	level castle
+	region Ghazi_Kumukh_Region
+	year_founded 0
+	population 600
+	plan_set default_set
+	faction_creator ottoman
+	building
+	{
+		type hinterland_farms farms+1
+	}
+	building
+	{
+		type market corn_exchange
+	}
+	building
+	{
+		type core_castle_building castle
+	}
+	building
+	{
+		type hinterland_roads roads
+	}
+}
+settlement
+{
+	level village
+	region Saraychik_Region
+	year_founded 0
+	population 100
+	plan_set default_set
+	faction_creator tatars
+	building
+	{
+		type hinterland_pastoralism pasture_camps
+	}
+}
+;2026-12-15 Zanjan moved to the qara_qoyunlu block (1448 map pass 2)
+settlement
+{
+	level city
+	region Rasht_Region
+	year_founded 0
+	population 2300
+	plan_set default_set
+	faction_creator ottoman
+	building
+	{
+		type hinterland_farms farms+1
+	}
+	building
+	{
+		type market corn_exchange
+	}
+	building
+	{
+		type barracks town_guard
+	}
+	building
+	{
+		type core_building stone_wall
+	}
+	building
+	{
+		type hinterland_roads roads
+	}
+}
+;2026-12-15 east redo 2: new settlements (rebels)
+;2026-12-15 Karbala moved to the qara_qoyunlu block (1448 map pass)
+
+;2026-12-15 Baquba moved to the qara_qoyunlu block (1448 map pass)
+
+;2026-12-15 Khalkhal moved to the qara_qoyunlu block (1448 map pass)
+
+settlement
+{
+	level city
+	region Fuman_Region
+	year_founded 0
+	population 1400
+	plan_set default_set
+	faction_creator ottoman
+	building
+	{
+		type hinterland_farms farms+1
+	}
+	building
+	{
+		type market corn_exchange
+	}
+	building
+	{
+		type core_building stone_wall
+	}
+	building
+	{
+		type hinterland_roads roads
+	}
+}
+
+settlement castle
+{
+	level wooden_castle
+	region Baneh_Region
+	year_founded 0
+	population 250
+	plan_set default_set
+	faction_creator ottoman
+	building
+	{
+		type hinterland_farms farms+1
+	}
+	building
+	{
+		type market corn_exchange
+	}
+	building
+	{
+		type core_castle_building wooden_castle
+	}
+	building
+	{
+		type hinterland_roads roads
+	}
+}
+;2026-12-15 east redo: new settlements (rebels)
+;2026-12-15 Mahmudabad moved to the shirvanshah block (1448 map pass)
+
+;2026-12-15 Qara_Aghaj moved to the qara_qoyunlu block (1448 map pass 2)
+
+;2026-12-15 Meshkin moved to the qara_qoyunlu block (1448 map pass 2)
+
+;2026-12-15 Qahqaheh moved to the qara_qoyunlu block (1448 map pass 2)
+
+settlement castle
+{
+	level wooden_castle
+	region Chalpert_Region
+	year_founded 0
+	population 300
+	plan_set default_set
+	faction_creator ottoman
+	building
+	{
+		type hinterland_farms farms+1
+	}
+	building
+	{
+		type market corn_exchange
+	}
+	building
+	{
+		type core_castle_building wooden_castle
+	}
+	building
+	{
+		type hinterland_roads roads
+	}
+}
+
+;2026-12-15 Shamiran moved to the qara_qoyunlu block (1448 map pass 2)
+
+;2026-12-15 Farahan moved to the timurids block (1448 map pass)
+
+;2026-12-15 Dargazin moved to the qara_qoyunlu block (1448 map pass)
+
+settlement castle
+{
+	level wooden_castle
+	region Lirav_Region
+	year_founded 0
+	population 230
+	plan_set default_set
+	faction_creator ottoman
+	building
+	{
+		type hinterland_farms farms+1
+	}
+	building
+	{
+		type market corn_exchange
+	}
+	building
+	{
+		type core_castle_building wooden_castle
+	}
+	building
+	{
+		type hinterland_roads roads
+	}
+}
+
+;2026-12-15 Ramahiyya moved to the mushasha block (1448 map pass 2)
+;2026-12-15 Rey moved to the new timurids block (new east faction pass)
+;2026-12-15 Saveh moved to the new timurids block (new east faction pass)
+;2026-12-15 Borujerd moved to the timurids block (1448 map pass)
+;2026-12-15 Kermanshah moved to the qara_qoyunlu block (1448 map pass 2)
+;2026-12-15 Dezful moved to the timurids block (1448 map pass)
+;2026-12-15 Behbahan moved to the timurids block (1448 map pass)
+;2026-12-15 Kazerun moved to the timurids block (1448 map pass)
+;2026-12-13 east extension, third pass: towns, Kurdish/Lur/Alamut forts, pasture and marsh camps
+settlement
+{
+	level large_town
+	region Mianeh_Region
+	year_founded 0
+	population 1250
+	plan_set default_set
+	faction_creator ottoman
+	building
+	{
+		type hinterland_farms farms+1
+	}
+	building
+	{
+		type market corn_exchange
+	}
+	building
+	{
+		type core_building wooden_wall
+	}
+	building
+	{
+		type hinterland_roads roads
+	}
+}
+;2026-12-15 Ahar moved to the qara_qoyunlu block (1448 map pass 2)
+;2026-12-15 Sarab moved to the qara_qoyunlu block (1448 map pass 2)
+settlement
+{
+	level large_town
+	region Astara_Region
+	year_founded 0
+	population 1100
+	plan_set default_set
+	faction_creator ottoman
+	building
+	{
+		type hinterland_farms farms+1
+	}
+	building
+	{
+		type market corn_exchange
+	}
+	building
+	{
+		type core_building wooden_wall
+	}
+	building
+	{
+		type hinterland_roads roads
+	}
+}
+;2026-12-15 Shabran moved to the shirvanshah block (1448 map pass)
+;2026-12-15 Qabala moved to the shirvanshah block (1448 map pass)
+settlement
+{
+	level large_town
+	region Tarki_Region
+	year_founded 0
+	population 1100
+	plan_set default_set
+	faction_creator ottoman
+	building
+	{
+		type hinterland_farms farms+1
+	}
+	building
+	{
+		type market corn_exchange
+	}
+	building
+	{
+		type core_building wooden_wall
+	}
+	building
+	{
+		type hinterland_roads roads
+	}
+}
+;2026-12-15 Nahavand moved to the timurids block (1448 map pass)
+;2026-12-15 Abhar moved to the qara_qoyunlu block (1448 map pass 2)
+;2026-12-15 Golpayegan moved to the timurids block (1448 map pass)
+;2026-12-15 Ahvaz moved to the mushasha block (1448 map pass 2)
+;2026-12-15 Ramhormoz moved to the timurids block (1448 map pass)
+;2026-12-15 Jazair moved to the mushasha block (1448 map pass 2)
+settlement castle
+{
+	level wooden_castle
+	region Palangan_Region
+	year_founded 0
+	population 230
+	plan_set default_set
+	faction_creator ottoman
+	building
+	{
+		type hinterland_farms farms+1
+	}
+	building
+	{
+		type market corn_exchange
+	}
+	building
+	{
+		type core_castle_building wooden_castle
+	}
+	building
+	{
+		type hinterland_roads roads
+	}
+}
+settlement
+{
+	level village
+	region Mughan_Region
+	year_founded 0
+	population 100
+	plan_set default_set
+	faction_creator tatars
+	building
+	{
+		type hinterland_pastoralism pasture_camps
+	}
+}
+;2026-12-15 Bakhtiari moved to the timurids block (1448 map pass)
+;2026-12-15 Kazima moved to the al_mughamis block (client-state pass, Paul)
+settlement
+{
+	level village
+	region Kara_Nogai_Region
+	year_founded 0
+	population 100
+	plan_set default_set
+	faction_creator tatars
+	building
+	{
+		type hinterland_pastoralism pasture_camps
+	}
+}
+;2026-12-13 east extension, fourth pass: Turkmen pasture camps and Kurdish forts
+;2026-12-15 Surluq moved to the qara_qoyunlu block (1448 map pass 2)
+settlement castle
+{
+	level wooden_castle
+	region Gavrud_Region
+	year_founded 0
+	population 300
+	plan_set default_set
+	faction_creator ottoman
+	building
+	{
+		type hinterland_farms farms+1
+	}
+	building
+	{
+		type market corn_exchange
+	}
+	building
+	{
+		type core_castle_building wooden_castle
+	}
+	building
+	{
+		type hinterland_roads roads
+	}
+}
+settlement castle
+{
+	level wooden_castle
+	region Mukriyan_Region
+	year_founded 0
+	population 250
+	plan_set default_set
+	faction_creator ottoman
+	building
+	{
+		type hinterland_farms farms+1
+	}
+	building
+	{
+		type market corn_exchange
+	}
+	building
+	{
+		type core_castle_building wooden_castle
+	}
+	building
+	{
+		type hinterland_roads roads
+	}
+}
+;2026-12-13 east extension, fifth pass: seam settlements, Shahrizur and Alinja forts
+;2026-12-15 Barda moved to the qara_qoyunlu block (1448 map pass)
+;2026-12-15 Ujan moved to the qara_qoyunlu block (1448 map pass 2)
+settlement
+{
+	level village
+	region Pusht_e_Kuh_Region
+	year_founded 0
+	population 100
+	plan_set default_set
+	faction_creator tatars
+	building
+	{
+		type hinterland_pastoralism pasture_camps
+	}
+}
+settlement castle
+{
+	level castle
+	region Shahrizur_Region
+	year_founded 0
+	population 750
+	plan_set default_set
+	faction_creator ottoman
+	building
+	{
+		type hinterland_farms farms+1
+	}
+	building
+	{
+		type market corn_exchange
+	}
+	building
+	{
+		type core_castle_building castle
+	}
+	building
+	{
+		type hinterland_roads roads
+	}
+}
+settlement castle
+{
+	level wooden_castle
+	region Alinja_Region
+	year_founded 0
+	population 250
+	plan_set default_set
+	faction_creator ottoman
+	building
+	{
+		type hinterland_farms farms+1
+	}
+	building
+	{
+		type market corn_exchange
+	}
+	building
+	{
+		type core_castle_building wooden_castle
 	}
 	building
 	{
@@ -46007,50 +48628,35 @@ settlement
 	}
 }
 
+;2026-12-16 desert towns pass: the Linah_Region settlement block moved to the al_mughamis section (Paul)
+
 settlement
 {
-	level village
-	region Linah_Region
+	level town
+	region Haditha_Region
 	year_founded 0
-;2026-12-09 population 490 -> 100 (village max, engine clamps to 100)
-	population 100
+	population 600
 	plan_set default_set
 	faction_creator mamluks
 	building
 	{
-		type hinterland_pastoralism pasture_camps
+		type hinterland_farms farms+1
+	}
+	building
+	{
+		type market corn_exchange
+	}
+	building
+	{
+		type hinterland_roads roads
+	}
+	building
+	{
+		type core_building wooden_pallisade
 	}
 }
 
-settlement
-{
-	level village
-	region Badiyat_al_Iraq_Region
-	year_founded 0
-;2026-12-09 population 460 -> 100 (village max, engine clamps to 100)
-	population 100
-	plan_set default_set
-	faction_creator qara_qoyunlu
-	building
-	{
-		type hinterland_pastoralism pasture_camps
-	}
-}
-
-settlement
-{
-	level village
-	region Shithatha_Region
-	year_founded 0
-;2026-12-09 population 500 -> 100 (village max, engine clamps to 100)
-	population 100
-	plan_set default_set
-	faction_creator qara_qoyunlu
-	building
-	{
-		type hinterland_pastoralism pasture_camps
-	}
-}
+;2026-12-16 desert towns pass: the Shithatha_Region settlement block moved to the al_mughamis section (Paul)
 
 
 
@@ -46070,6 +48676,17 @@ unit		Landwehr Halberdiers				exp 0 armour 0 weapon_lvl 0
 unit		Landwehr Halberdiers				exp 0 armour 0 weapon_lvl 0
 unit		Swiss Crossbowmen					exp 0 armour 0 weapon_lvl 0
 unit		Swiss Crossbowmen					exp 0 armour 0 weapon_lvl 0
+
+;;; Rasht - Amira Muhammad Tajaspi (2026-12-14 gilan pass: Biya-Pas rebel court, Georgia/Demetre precedent; the blood-feud neighbor)
+;2026-12-14 crashfix: character labels must contain a digit (Zurich_Rebel1 precedent)
+character	sub_faction gilan, Muhammad Tajaspi, named character, male, age 42, x 683, y 180, label Rasht_Tajaspi1
+army
+unit		Shirvan Mail Cavalry			exp 1 armour 0 weapon_lvl 0
+unit		Talish Skirmishers			exp 0 armour 0 weapon_lvl 0
+unit		Talish Skirmishers			exp 0 armour 0 weapon_lvl 0
+unit		Kamandaran Archers			exp 0 armour 0 weapon_lvl 0
+unit		Kamandaran Archers			exp 0 armour 0 weapon_lvl 0
+unit		Isfahani Footmen			exp 0 armour 0 weapon_lvl 0
 
 ;;; Heidelberg PSF
 character	sub_faction bavaria, Friedrich Wittelsbach, named character, male, age 23, x 85, y 430, label Friedrich_Wittelsbach1, portrait Friedrich_Wittelsbach
@@ -46542,11 +49159,7 @@ unit		Tatar Foot Archers						exp 0 armour 1 weapon_lvl 0
 
 ;;; 2026-12-11 steppe roam stacks: token tatar warbands next to the villages of the
 ;;; empty Tatar_Rebels regions, so their tamgas display on the campaign map (Paul)
-;;; Kalmius - garrison inside the village dot (491,395)
-character	sub_faction tatars, Berke, general, male, age 41, x 491, y 395
-army
-unit		Tatar Horse Archers						exp 0 armour 1 weapon_lvl 0
-unit		Kishtim								exp 0 armour 0 weapon_lvl 0
+;2026-12-16 Kalmius stack removed: now a tatar province, the garrison is seeded in the tatars block (Paul)
 
 ;;; Tylihul - garrison inside the village dot (387,389)
 character	sub_faction tatars, Nogai, general, male, age 39, x 387, y 389
@@ -46554,11 +49167,7 @@ army
 unit		Tatar Horse Archers						exp 0 armour 1 weapon_lvl 0
 unit		Kishtim								exp 0 armour 0 weapon_lvl 0
 
-;;; Molochnaya - garrison inside the village dot (462,377)
-character	sub_faction tatars, Mamai, general, male, age 44, x 462, y 377
-army
-unit		Tatar Horse Archers						exp 0 armour 1 weapon_lvl 0
-unit		Kishtim								exp 0 armour 0 weapon_lvl 0
+;2026-12-16 Molochnaya stack removed: now a tatar province, the garrison is seeded in the tatars block (Paul)
 
 ;;; Aidar - garrison inside the village dot (501,431)
 character	sub_faction tatars, Urus, general, male, age 36, x 501, y 431
@@ -47151,12 +49760,7 @@ army
 unit		Arab Cavalry			exp 0 armour 0 weapon_lvl 0
 unit		Arab Auxiliaries			exp 0 armour 0 weapon_lvl 0
 
-character	Spartacus, general, male, age 35, x 602, y 80
-traits		LoyaltyStarter 1 , ReligionStarter 1
-army
-unit		Arab Cavalry			exp 0 armour 0 weapon_lvl 0
-unit		Arab Auxiliaries			exp 0 armour 0 weapon_lvl 0
-
+;2026-12-16 desert towns pass: rebel village garrison deleted, Linah went to al_mughamis (Paul)
 character	Primus, general, male, age 35, x 152, y 62
 traits		LoyaltyStarter 1 , ReligionStarter 1
 army
@@ -47169,12 +49773,7 @@ army
 unit		Arab Cavalry			exp 0 armour 0 weapon_lvl 0
 unit		Arab Auxiliaries			exp 0 armour 0 weapon_lvl 0
 
-character	Sextus, general, male, age 35, x 602, y 103
-traits		LoyaltyStarter 1 , ReligionStarter 1
-army
-unit		Arab Cavalry			exp 0 armour 0 weapon_lvl 0
-unit		Arab Auxiliaries			exp 0 armour 0 weapon_lvl 0
-
+;2026-12-16 desert towns pass: rebel village garrison deleted, Shithatha went to al_mughamis (Paul)
 character	Sahkulu, general, male, age 35, x 1, y 37
 traits		LoyaltyStarter 1 , ReligionStarter 1
 army
@@ -47405,47 +50004,8 @@ army
 unit		Tatar Horse Archers			exp 0 armour 0 weapon_lvl 0
 unit		Tribal Skirmishers			exp 0 armour 0 weapon_lvl 0
 
-;;; 2026-12-09 Eastern Georgia garrisons (moved from the georgia faction block)
-;;; Tbilisi garrison
-character	sub_faction georgia, Zurab, general, male, age 46, x 605, y 279
-army
-unit		Kontaratoi				exp 0 armour 0 weapon_lvl 0
-unit		Khevsur Infantry			exp 0 armour 0 weapon_lvl 0
-unit		Toxotai					exp 0 armour 0 weapon_lvl 0
-unit		Tush Javelinmen			exp 0 armour 0 weapon_lvl 0
-unit		Aznauri Lancers			exp 0 armour 0 weapon_lvl 0
-
-;;; Mtskheta garrison
-character	sub_faction georgia, Avtandil, general, male, age 39, x 604, y 286
-army
-unit		Kontaratoi				exp 0 armour 0 weapon_lvl 0
-unit		Toxotai					exp 0 armour 0 weapon_lvl 0
-
-;;; Gori garrison
-character	sub_faction georgia, Rostom, general, male, age 44, x 592, y 284
-army
-unit		Khevsur Infantry			exp 0 armour 0 weapon_lvl 0
-unit		Khevsur Infantry			exp 0 armour 0 weapon_lvl 0
-unit		Aznauri Lancers			exp 0 armour 0 weapon_lvl 0
-
-;;; Roustavi garrison
-character	sub_faction georgia, Elguja, general, male, age 35, x 609, y 272
-army
-unit		Kontaratoi				exp 0 armour 0 weapon_lvl 0
-unit		Tush Javelinmen			exp 0 armour 0 weapon_lvl 0
-
-;;; Telavi garrison
-character	sub_faction georgia, Archil, general, male, age 41, x 627, y 274
-army
-unit		Kontaratoi				exp 0 armour 0 weapon_lvl 0
-unit		Toxotai					exp 0 armour 0 weapon_lvl 0
-
-;;; Dariali garrison
-character	sub_faction georgia, Ioane, general, male, age 37, x 598, y 296
-army
-unit		Khevsur Infantry			exp 0 armour 0 weapon_lvl 0
-unit		Tush Javelinmen			exp 0 armour 0 weapon_lvl 0
-
+;2026-12-15 the six Eastern Georgia garrisons (Zurab, Avtandil, Rostom, Elguja, Archil,
+;Ioane) moved back to the georgia faction block.
 ;;; Pontremoli garrison
 character	sub_faction genoa, Catalano, general, male, age 53, x 94, y 332
 army
@@ -47526,12 +50086,7 @@ army
 unit		Pavise Spearmen			exp 0 armour 0 weapon_lvl 0
 unit		Burg Crossbowmen			exp 0 armour 0 weapon_lvl 0
 
-;;; Kut garrison
-character	sub_faction al_mughamis, Madyan, general, male, age 43, x 639, y 105
-army
-unit		Arab Cavalry			exp 0 armour 0 weapon_lvl 0
-unit		Arab Auxiliaries			exp 0 armour 0 weapon_lvl 0
-
+;2026-12-15 Kut garrison deleted (Paul): Kut moved to qara_qoyunlu in the 1448 map pass; the rebel stack stood on the city tile and would have besieged it at start
 ;;; Kigi garrison
 character	sub_faction aq_qoyunlu, Uways, general, male, age 36, x 548, y 227
 army
@@ -47678,7 +50233,7 @@ faction_standings	byzantium,		1.0		genoa			; Galata/Pera — lifeline, deeply em
 ; ── SERBIA ───────────────────────────────────────────────────────────────────────
 ; Serbia: Ottoman vassal since Kosovo (1389), internally divided post-Branković
 ; Allied Ottoman but culturally Orthodox, tensions with Catholic neighbours
-faction_standings	serbia,			-1.0	ottoman			; nominal vassal but existential threat
+faction_standings	serbia,			1.0	ottoman				;2026-12-16 vassal standings pass (Paul): mutual 1.0 because they are vassals; was -1.0
 faction_standings	serbia,			-0.6	albania			; Skanderbeg's revolt spilled into Serbian lands
 faction_standings	serbia,			-0.5	 epirus			; Epirote competition in the Balkans
 faction_standings	serbia,			-0.5	papal_states	; Catholic pressure
@@ -47763,7 +50318,7 @@ faction_standings	 epirus,			-0.2	aydin
 faction_standings	 epirus,			-0.2	karaman
 faction_standings	 epirus,			-0.2	hungary
 faction_standings	 epirus,			-0.2	rhodes
-faction_standings	 epirus,			-0.1	venice
+faction_standings	 epirus,			1.0	venice	;2026-12-16 vassal standings pass (Paul): mutual 1.0 because they are vassals; was -0.1
 faction_standings	 epirus,			-0.1	moldova
 faction_standings	 epirus,			-0.1	wallachia
 faction_standings	 epirus,			0.1		ragusa
@@ -47804,7 +50359,8 @@ faction_standings	archipelago,	0.2		ragusa
 faction_standings	archipelago,	0.3		rhodes
 faction_standings	archipelago,	0.4		trinacria
 faction_standings	archipelago,	0.4		florence
-faction_standings	archipelago,	0.5		venice			; Venetian dependency
+faction_standings	archipelago,	1.0		venice				;2026-12-16 vassal standings pass (Paul): mutual 1.0 because they are vassals; was 0.5
+faction_standings	venice,		1.0		archipelago		;2026-12-16 vassal standings pass (Paul): mirror line added, archipelago is a Venetian dependency
 faction_standings	archipelago,	0.5		papal_states
 faction_standings	archipelago,	0.6		milan
 
@@ -47848,7 +50404,7 @@ faction_standings	rhodes,			1.0		papal_states
 ; Lusignan kingdom, Venetian commercial partner, Genoese rivals (Famagusta)
 faction_standings	cyprus,			-0.8	ottoman
 faction_standings	cyprus,			-0.6	karaman
-faction_standings	cyprus,			0.6	mamluks			; 2026-12-11: tributary kingdom since the 1426 invasion - now a real client (client_of); the money still flows via script/modules/mamluk_tribute.nut
+faction_standings	cyprus,			1.0	mamluks				;2026-12-16 vassal standings pass (Paul): mutual 1.0 because they are vassals; was 0.6
 faction_standings	cyprus,			-0.4	aydin
 faction_standings	cyprus,			-0.3	genoa			; Genoese held Famagusta 1373–1464
 faction_standings	cyprus,			0.2		archipelago
@@ -47875,7 +50431,7 @@ faction_standings	trebizond,		0.5		byzantium		; fellow Greek Orthodox empire
 ; ── WALLACHIA ────────────────────────────────────────────────────────────────────
 ; Wallachia: squeezed between Hungary and Ottoman, forced tribute payer to both
 ; In 1448 under Vladislav II — Ottoman client, hostile to Hunyadi/Hungary
-faction_standings	wallachia,		-0.6	ottoman			; nominal vassal but existential threat
+faction_standings	wallachia,		1.0	ottoman				;2026-12-16 vassal standings pass (Paul): mutual 1.0 because they are vassals; was -0.6
 faction_standings	wallachia,		-0.2	austria
 faction_standings	wallachia,		-0.2	bohemia
 faction_standings	wallachia,		-0.1	 epirus
@@ -47990,7 +50546,8 @@ faction_standings	frankopans,		0.2		austria
 faction_standings	frankopans,		0.3		ragusa
 faction_standings	frankopans,		0.4		bosnia
 faction_standings	frankopans,		0.5		serbia
-faction_standings	frankopans,		0.6		hungary
+faction_standings	frankopans,		1.0		hungary	;2026-12-16 vassal standings pass (Paul): mutual 1.0 because they are vassals; was 0.6
+faction_standings	hungary,		1.0		frankopans		;2026-12-16 vassal standings pass (Paul): mirror line added, Frankopan vassals of the Hungarian crown
 faction_standings	frankopans,		0.6		papal_states
 
 ; ── SAVA ─────────────────────────────────────────────────────────────────────────
@@ -48021,13 +50578,13 @@ faction_standings	ottoman,		-0.8	venice
 faction_standings	ottoman,		-0.7	acciaiuoli		; Duchy under constant pressure; 2026-12-11 protectorate accepted under duress: the Porte will not ride to Athens' defence (below SUZERAIN_MIN 0.2)
 faction_standings	ottoman,		-0.7	trebizond		; Pontic campaign pending
 faction_standings	ottoman,		-0.6	georgia			; Caucasus frontier
-faction_standings	ottoman,		-0.6	serbia			; nominal vassal but hostile
+faction_standings	ottoman,		1.0	serbia				;2026-12-16 vassal standings pass (Paul): mutual 1.0 because they are vassals; was -0.6
 faction_standings	ottoman,		-0.5	trinacria
 faction_standings	ottoman,		-0.5	archipelago
 faction_standings	ottoman,		-0.4	qara_qoyunlu	; Anatolian-eastern competition
 faction_standings	ottoman,		-0.2	aq_qoyunlu
 faction_standings	ottoman,		0.2		genoa			; Ottoman-Genoese commercial pragmatism
-faction_standings	ottoman,		0.3		wallachia		; Ottoman client
+faction_standings	ottoman,		1.0		wallachia			;2026-12-16 vassal standings pass (Paul): mutual 1.0 because they are vassals; was 0.3
 faction_standings	ottoman,		0.3		moldova			; Ottoman suzerainty beginning
 faction_standings	ottoman,		0.5		tatars			; Crimean Tatar alliance
 faction_standings	ottoman,		0.6		ragusa			; tribute payer, useful neutral
@@ -48057,7 +50614,7 @@ faction_standings	karaman,		-0.2	serbia
 faction_standings	karaman,		-0.2	switzerland
 faction_standings	karaman,		-0.2	wallachia
 faction_standings	karaman,		0.2		dulkadirs		; fellow Anatolian Muslim beylik
-faction_standings	karaman,		0.5		mamluks			; 2026-12-09 client beylik: Cairo's protection against the Ottomans, follows Cairo's wars (vassal_wars VASSAL_MIN -0.2)
+faction_standings	karaman,		1.0		mamluks				;2026-12-16 vassal standings pass (Paul): mutual 1.0 because they are vassals; was 0.5
 faction_standings	karaman,		0.4		hafsids
 
 ; ── AYDIN ────────────────────────────────────────────────────────────────────────
@@ -48123,7 +50680,7 @@ faction_standings	ramadanids,		-0.3	aq_qoyunlu
 faction_standings	ramadanids,		-0.2	rhodes
 faction_standings	ramadanids,		0.2		dulkadirs
 faction_standings	ramadanids,		0.2		alaiye
-faction_standings	ramadanids,		0.7		mamluks			; firmly in the Mamluk orbit
+faction_standings	ramadanids,		1.0		mamluks				;2026-12-16 vassal standings pass (Paul): mutual 1.0 because they are vassals; was 0.7
 
 ; ── KARA QOYUNLU (BLACK SHEEP TURKMEN) ───────────────────────────────────────────
 ; Black Sheep: lords of Azerbaijan and Iraq, fighting Timurids and White Sheep
@@ -48139,6 +50696,9 @@ faction_standings	qara_qoyunlu,	-0.2	dulkadirs
 faction_standings	qara_qoyunlu,	0.2		hafsids			; Islamic solidarity, anti-Timurid
 faction_standings	qara_qoyunlu,	0.3		tatars			; steppe connection, anti-Timurid
 faction_standings	qara_qoyunlu,	0.4		karaman			; shared Ottoman opposition
+faction_standings	qara_qoyunlu,	-0.6	shirvanshah		; Iskandar 1433/34 invasions of Shirvan
+faction_standings	qara_qoyunlu,	1.0		safavid				;2026-12-16 vassal standings pass (Paul): mutual 1.0 because they are vassals; was 0.3
+faction_standings	qara_qoyunlu,	0.3		timurids			; 2026-12-15 the 1448 pact (Gowharshad correspondence; expires with Jahan Shah's Aug 1452 conquests)
 
 ; ── AQ QOYUNLU (WHITE SHEEP TURKMEN) ─────────────────────────────────────────────
 ; White Sheep: eastern Anatolia, rivals of Black Sheep, Timurid clients initially
@@ -48151,6 +50711,7 @@ faction_standings	aq_qoyunlu,		0.2		dulkadirs
 faction_standings	aq_qoyunlu,		0.3		karaman			; shared opposition to both Ottoman and Black Sheep
 faction_standings	aq_qoyunlu,		0.4		rhodes			; western Christian contacts (Uzun Hasan)
 faction_standings	aq_qoyunlu,		0.4		venice			; anti-Ottoman alignment
+faction_standings	aq_qoyunlu,		0.4	shirvanshah		; 1434 cooperation with Uthman Beg, anti-Black Sheep
 
 ; ── BITLIS ───────────────────────────────────────────────────────────────────────
 ; Kurdish highland principality, squeezed between Turkmen powers
@@ -48235,15 +50796,15 @@ faction_standings	mamluks,		-0.4	aq_qoyunlu
 faction_standings	mamluks,		-0.4	ottoman			; Ottoman expansion threatens Syria
 faction_standings	mamluks,		-0.4		dulkadirs		; 2026-12-11 folded back to client beylik per Paul; the resentment is mutual, Cairo defends it only grudgingly (below SUZERAIN_MIN 0.2)
 faction_standings	mamluks,		-0.3	rhodes			; Hospitaller-Mamluk friction
-faction_standings	mamluks,		0.6	karaman			; 2026-12-09 client beylik under Cairo's protection: the Sultan defends his vassal (vassal_wars SUZERAIN_MIN 0.2)
-faction_standings	mamluks,		0.5	cyprus			; 2026-12-11: the Lusignan tribute flows - now a real client (client_of); the raids ended with the settlement
+faction_standings	mamluks,		1.0	karaman				;2026-12-16 vassal standings pass (Paul): mutual 1.0 because they are vassals; was 0.6
+faction_standings	mamluks,		1.0	cyprus				;2026-12-16 vassal standings pass (Paul): mutual 1.0 because they are vassals; was 0.5
 faction_standings	mamluks,		0.1		byzantium
 faction_standings	mamluks,		0.1		genoa
 faction_standings	mamluks,		0.2		hafsids			; fellow Sunni powers
-faction_standings	mamluks,		0.9		al_fadl			; amir al-arab: loyal bedouin vassals of Cairo
+faction_standings	mamluks,		1.0		al_fadl				;2026-12-16 vassal standings pass (Paul): mutual 1.0 because they are vassals; was 0.9
 faction_standings	mamluks,		0.2		circassia		; Circassian dynasty — ethnic solidarity
 faction_standings	mamluks,		0.3		venice			; indispensable spice trade
-faction_standings	mamluks,		0.6		ramadanids		; Mamluk vassals in Cilicia, guard the Taurus passes
+faction_standings	mamluks,		1.0		ramadanids			;2026-12-16 vassal standings pass (Paul): mutual 1.0 because they are vassals; was 0.6
 faction_standings	mamluks,		0.5		florence		; Florentine banking and commerce in Egypt
 
 ; ── HAFSIDS ──────────────────────────────────────────────────────────────────────
@@ -48285,7 +50846,7 @@ faction_standings	venice,			0.1		serbia
 faction_standings	venice,			0.1		wallachia
 faction_standings	venice,			0.2		papal_states
 faction_standings	venice,			0.2		trinacria
-faction_standings	venice,			0.3		 epirus
+faction_standings	venice,			1.0		 epirus	;2026-12-16 vassal standings pass (Paul): mutual 1.0 because they are vassals; was 0.3
 faction_standings	venice,			0.3		bosnia
 faction_standings	venice,			0.3		mamluks
 faction_standings	venice,			0.4		aq_qoyunlu		; anti-Ottoman alignment
@@ -48735,15 +51296,15 @@ faction_standings	al_fadl,		0.1		al_mughamis		; fellow Bedouin
 faction_standings	al_fadl,		-0.2		ottoman
 faction_standings	al_fadl,		-0.3		aq_qoyunlu
 faction_standings	al_fadl,		-0.4		qara_qoyunlu		; Turkmen pressure on the Euphrates steppe
-faction_standings	mamluks,		0.5		al_fadl		; loyal desert wardens, periodically unruly
+;2026-12-16 duplicate line removed, merged into the single 1.0 mamluks-al_fadl line (vassal standings pass, Paul)
 faction_standings	ramadanids,		0.2		al_fadl
 faction_standings	dulkadirs,		0.2		al_fadl
 faction_standings	qara_qoyunlu,		-0.3		al_fadl
 ; Hawwara: Berber emirs ruling Upper Egypt for the sultan since the 1380s
-faction_standings	hawwara,		0.6		mamluks		; Mamluk-recognised emirs of Upper Egypt
+faction_standings	hawwara,		1.0		mamluks			;2026-12-16 vassal standings pass (Paul): mutual 1.0 because they are vassals; was 0.6
 faction_standings	hawwara,		0.2		awlad_sulaym
 faction_standings	hawwara,		0.2		al_fadl
-faction_standings	mamluks,		0.4		hawwara		; indispensable but restless; history of Upper Egyptian revolts
+faction_standings	mamluks,		1.0		hawwara			;2026-12-16 vassal standings pass (Paul): mutual 1.0 because they are vassals; was 0.4
 ; Awlad Sulaym (Barqa) and Dabbab (Tripolitania): Sulaymi tribes between Egypt and the Hafsids
 faction_standings	awlad_sulaym,		0.3		mamluks		; Barqa caravan and grain trade with Alexandria
 faction_standings	awlad_sulaym,		0.3		dabbab		; fellow Sulaym
@@ -48757,21 +51318,26 @@ faction_standings	dabbab,		-0.4		hafsids		; nominal tributaries of Hafsid Tripol
 faction_standings	hafsids,		-0.3		dabbab
 faction_standings	hafsids,		-0.1		awlad_sulaym
 ;2026-12-07 Dhawwawuda: Dawawida (Banu Hilal) nomads of the Zab (Biskra/Constantine), Hafsid tributaries
-faction_standings	dhawwawuda,		0.8		hafsids		; tribute-paying Dawawida shaykhs under Hafsid protection
+faction_standings	dhawwawuda,		1.0		hafsids			;2026-12-16 vassal standings pass (Paul): mutual 1.0 because they are vassals; was 0.8
 faction_standings	dhawwawuda,		0.2		awlad_sulaym		; fellow Banu Hilal
 faction_standings	dhawwawuda,		-0.5		bejaia		; foes of their Hafsid patrons
-faction_standings	hafsids,		0.5		dhawwawuda
+faction_standings	hafsids,		1.0		dhawwawuda	;2026-12-16 vassal standings pass (Paul): mutual 1.0 because they are vassals; was 0.5
 faction_standings	bejaia,		-0.5		dhawwawuda
 ; Touggourt: Banu Jallab of the Oued Righ, Hafsid tributaries
 faction_standings	touggourt,		0.0		hafsids		;2026-12-12 neutral to Tunis (Paul): the war stance is lifted, the standing re-centred
 faction_standings	touggourt,		0.1		dabbab
 faction_standings	touggourt,		-0.2		bejaia
 faction_standings	hafsids,		0.0		touggourt		;2026-12-12 neutral to Touggourt (Paul)
-; Al Mughamis: Bedouin emirs of the lower Euphrates marshes, under Turkmen Baghdad and the Musha'sha'
-faction_standings	al_mughamis,		-0.3		qara_qoyunlu		; Turkmen governors of Baghdad and Hilla
+; Al Mughamis: QQ-client Bedouin emirs of Basra, Wasit and Najaf plus the Linah and Shithatha desert oases (client-state pass 2026-12-15 + desert towns pass 2026-12-16, Paul); the marsh sect is the rising threat (1454 war hook)
+faction_standings	al_mughamis,		1.0		qara_qoyunlu			;2026-12-16 vassal standings pass (Paul): mutual 1.0 because they are vassals; was 0.4 (2026-12-15 client-state pass)
 faction_standings	al_mughamis,		0.1		al_fadl
 faction_standings	al_mughamis,		0.1		mamluks
-faction_standings	qara_qoyunlu,		-0.2		al_mughamis
+faction_standings	qara_qoyunlu,		1.0		al_mughamis			;2026-12-16 vassal standings pass (Paul): mutual 1.0 because they are vassals; was 0.3 (2026-12-15 client-state pass)
+faction_standings	al_mughamis,		-0.4		mushasha		;2026-12-15 client-state pass: the marsh sect threatens Basra and Wasit, 1454 war hook (Paul)
+faction_standings	mushasha,		-0.3		al_mughamis		;2026-12-15 client-state pass (Paul)
+;2026-12-16 Khuzestan frontier standings (Paul): the sect raids the decaying Timurid garrisons, the Shushtar line holds for now
+faction_standings	mushasha,		-0.3		timurids		;the armed Karun frontier
+faction_standings	timurids,		-0.2		mushasha		;decaying frontier rule, weak local governors
 
 ; -- BANU UQBA and SAMTSKHE (added 2026-12-03) ----------------------------------
 ; Banu Uqba: Hisma Bedouin, neutral; fellow Bedouin goodwill only
@@ -48785,6 +51351,15 @@ faction_standings	samtskhe,		-0.3		aq_qoyunlu
 faction_standings	samtskhe,		-0.3		ottoman
 faction_standings	samtskhe,		0.3		trebizond
 faction_standings	qara_qoyunlu,	-0.4		samtskhe
+;2026-12-14 shirvanshah+safavid start standings (feud with Safaviyya only begins with Junayd 1456-60)
+faction_standings	shirvanshah,	-0.6	qara_qoyunlu	; Iskandar 1433/34 invasions of Shirvan
+faction_standings	shirvanshah,	0.4		aq_qoyunlu		; alliance after the 1434 Uthman Beg cooperation
+
+faction_standings	safavid,		1.0	qara_qoyunlu		;2026-12-16 vassal standings pass (Paul): mutual 1.0 because they are vassals; was 0.3
+
+;2026-12-15 timurids start standings (the 1448 Jahan Shah pact: Hamadan/Qazvin/Sultaniyya confirmed qara as the bride-price; frontier at Saveh)
+faction_standings	timurids,	0.3		qara_qoyunlu	; pact line, negotiated by Gowharshad
+faction_standings	timurids,	0.2		aq_qoyunlu	; common Black Sheep opposition (Uzun Hasan alignment)
 
 faction_relationships	hungary,					allied_to		papal_states
 faction_relationships	hungary,					allied_to		albania
@@ -49020,6 +51595,11 @@ faction_relationships	slave,						at_war_with		bohemia
 faction_relationships	slave,						at_war_with		bavaria
 faction_relationships	slave,						at_war_with		switzerland
 faction_relationships	slave,						at_war_with		wurttemberg
+;2026-12-14 shirvanshah+safavid start relations
+faction_relationships	shirvanshah,					allied_to		aq_qoyunlu
+
+;2026-12-14 Safaviyya as a Qara Qoyunlu client (vassal-tone per Paul; frankopans-hungary precedent for the mechanic)
+faction_relationships	safavid,					client_of			qara_qoyunlu
 
 
 
@@ -49331,7 +51911,7 @@ region Kruje_Region
 farming_level 0
 famine_threat 0
 ;2026-12-13 Lezha fort moved to Skadar_Region block: tile 236,276 is Skadar paint after the 09:39 map_regions repaint (engine would skip it here: region mismatch)
-fort 237 266 stone_fort_a culture slavic permanent name Petrele		; Petrele
+fort 240 265 stone_fort_a culture slavic permanent name Petrele		; Petrele	; 2026-12-15 moved 237,266 -> 240,265 (Paul; stays in Kruje_Region, coords checked)
 fort 246 270 stone_fort_a culture slavic permanent name Diber		; Diber
 
 
@@ -49344,8 +51924,13 @@ famine_threat 0
 region Pogradec_Region
 farming_level 0
 famine_threat 0
-fort 248 264 stone_fort_a culture slavic permanent name Sfetigrad		; Sfetigrad
-;2026-12-10 moved from Berat_Region block: tile paint is Pogradec_Region
+;2026-12-15 Sfetigrad fort now in its own Ohrid_Region block below (tile 249,267 is Ohrid paint, displayed as Pelagonia; it stood here at 248,264 since the 2026-12-10 Berat move)
+
+region Ohrid_Region
+farming_level 0
+famine_threat 0
+;2026-12-15 new block: engine skips a fort whose coords sit in another region's paint; Ohrid_Region is displayed in-game as Pelagonia
+fort 249 267 stone_fort_a culture slavic permanent name Sfetigrad		; Sfetigrad	; 2026-12-15 moved 248,264 -> 249,267 (Paul; tile is Ohrid paint = display Pelagonia, owner serbia via Ohrid settlement)
 
 ;region Lwow_Region
 ;farming_level 0
@@ -51085,6 +53670,7 @@ famine_threat 0
 region Monastir_Region
 farming_level 0
 famine_threat 0
+;2026-12-15 Sfetigrad fort moved from here to the Ohrid_Region block: tile 249,267 is painted Ohrid_Region (displayed as Pelagonia), so this block skipped it (region mismatch)
 
 region Stip_Region
 farming_level 0
@@ -52081,21 +54667,105 @@ region Linah_Region
 farming_level 0
 famine_threat 0
 
-region Al_Taff_Region
+region Najaf_Region
 farming_level 0
 famine_threat 0
 
-region Badiyat_al_Iraq_Region
+region Haditha_Region
 farming_level 0
 famine_threat 0
 
-region Al_Bataih_Region
+region Wasit_Region
 farming_level 0
 famine_threat 0
 
 region Shithatha_Region
 farming_level 0
 famine_threat 0
+
+;2026-12-15 east redo: named forts
+region Kazerun_Region
+farming_level 0
+famine_threat 0
+fort 700 36 stone_fort_a culture middle_eastern permanent name Qalat_Sefid
+
+;2026-12-15 east redo 3: named forts in regions without a region block
+region Shamakhi_Region
+farming_level 0
+famine_threat 0
+fort 665 251 stone_fort_a culture middle_eastern permanent name Gulistan
+
+region Mughan_Region
+farming_level 0
+famine_threat 0
+fort 665 236 stone_fort_a culture middle_eastern permanent name Javad
+
+region Derbent_Region
+farming_level 0
+famine_threat 0
+fort 648 279 stone_fort_a culture middle_eastern permanent name Kubachi
+fort 652 276 stone_fort_a culture middle_eastern permanent name Tabarsaran
+
+region Ardabil_Region
+farming_level 0
+famine_threat 0
+fort 668 201 stone_fort_a culture middle_eastern permanent name Shandan
+
+region Qazvin_Region
+farming_level 0
+famine_threat 0
+fort 693 164 stone_fort_a culture middle_eastern permanent name Lamasar
+;2026-12-15 Alamut fort removed (Paul): sat at 695,163, two tiles from Lamasar at 693,164; kept Lamasar, the T1 Kiya'i gateway (Alamut was T2 per the 1448 guide)
+
+region Shamiran_Region
+farming_level 0
+famine_threat 0
+fort 678 176 stone_fort_a culture middle_eastern permanent name Rudkhan
+
+region Rey_Region
+farming_level 0
+famine_threat 0
+fort 696 148 stone_fort_a culture middle_eastern permanent name Shahriyar
+
+region Sultaniyya_Region
+farming_level 0
+famine_threat 0
+fort 673 167 stone_fort_a culture middle_eastern permanent name Sarjahan
+
+region Bakhtiari_Region
+farming_level 0
+famine_threat 0
+fort 698 70 stone_fort_a culture middle_eastern permanent name Gandoman
+
+region Palangan_Region
+farming_level 0
+famine_threat 0
+fort 635 124 stone_fort_a culture middle_eastern permanent name Dertenk
+
+region Shushtar_Region
+farming_level 0
+famine_threat 0
+fort 674 72 stone_fort_a culture middle_eastern permanent name Salasil
+
+region Shabran_Region
+farming_level 0
+famine_threat 0
+fort 673 256 stone_fort_a culture middle_eastern permanent name Beshbarmag
+
+region Lahijan_Region
+farming_level 0
+famine_threat 0
+fort 685 176 stone_fort_a culture middle_eastern permanent name Kuhdom
+
+region Hoveyzeh_Region
+farming_level 0
+famine_threat 0
+fort 659 66 stone_fort_a culture middle_eastern permanent name Al_Muzayyana
+
+region Qabala_Region
+farming_level 0
+famine_threat 0
+fort 660 253 stone_fort_a culture middle_eastern permanent name Salut
 
 ;script
 ;campaign_script.txt

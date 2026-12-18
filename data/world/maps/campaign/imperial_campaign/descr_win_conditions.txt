@@ -265,6 +265,29 @@ take_regions 16
 short_campaign hold_regions Akhaltsike_Region Batumi_Region Tbilisi_Region Kars_Region
 take_regions 10
 outlive georgia
+;2026-12-14 shirvanshah+safavid win conditions (Khalilullah I / Shaykh Jafar start)
+shirvanshah
+hold_regions Shaki_Region Ganja_Region Tabriz_Region Tbilisi_Region
+take_regions 16
+short_campaign hold_regions Shaki_Region Ganja_Region
+take_regions 8
+outlive qara_qoyunlu
+
+safavid
+hold_regions Tabriz_Region Qazvin_Region Hamadan_Region Isfahan_Region
+take_regions 16
+short_campaign hold_regions Tabriz_Region Hamadan_Region
+take_regions 6
+outlive qara_qoyunlu
+
+;2026-12-15 timurids win conditions (Sultan Muhammad Mirza start: restore the Iraq-i Ajam sultanate; short holds are all unowned at start)
+timurids
+hold_regions Qom_Region Saveh_Region Kashan_Region Isfahan_Region Rey_Region Tabriz_Region Hamadan_Region Sultaniyya_Region Qazvin_Region
+take_regions 30
+short_campaign hold_regions Tabriz_Region Hamadan_Region Sultaniyya_Region
+take_regions 12
+outlive qara_qoyunlu
+
 
 circassia
 hold_regions Anapa_Region Caffa_Region Azov_Region Sarai_Berke_Region
@@ -276,10 +299,9 @@ outlive horde
 horde
 hold_regions Qirim_Region Caffa_Region Ozu-Cale_Region Kyiv_Region
 take_regions 50
-; 2026-12-12 Saray_Region temporarily removed from horde short holds: its map_regions.tga city
-; pixel (634,376) is an invalid tile, so on some loads the region exists with NO settlement and
-; HOLD_REGIONS::init CTDs the campaign start (reports 10:36 + 10:45). Restore after the pixel fix.
-short_campaign hold_regions Sarai_Berke_Region Astrakhan_Region Qirim_Region Caffa_Region
+; 2026-12-14 Saray_Region restored to horde short holds (was removed 2026-12-12): the map_regions
+; pixel fix makes Saray (634,376) placeable again, verified by a full clean load (crashfix).
+short_campaign hold_regions Sarai_Berke_Region Astrakhan_Region Saray_Region Qirim_Region Caffa_Region
 take_regions 24
 outlive tatars
 
@@ -358,7 +380,7 @@ outlive mamluks
 al_mughamis
 hold_regions Kut_Region Baghdad_Region Hillah_Region
 take_regions 20
-short_campaign hold_regions Al_Bataih_Region Al_Taff_Region Baghdad_Region Kut_Region
+short_campaign hold_regions Wasit_Region Najaf_Region Baghdad_Region Kut_Region
 take_regions 12
 outlive qara_qoyunlu
 
@@ -423,10 +445,9 @@ outlive papal_states
 anjou
 hold_regions Napoli_Region Salerno_Region Palermo_Region Durazzo_Region
 take_regions 40
-; 2026-12-12 Arles_Region temporarily removed from anjou short holds: its map_regions.tga city
-; pixel (17,314) is an invalid tile, so the region exists with NO settlement and HOLD_REGIONS::init
-; would CTD the campaign start at anjou's init. Restore after the pixel fix.
-short_campaign hold_regions Napoli_Region Palermo_Region
+; 2026-12-14 Arles_Region restored to anjou short holds (was removed 2026-12-12): the map_regions
+; pixel fix makes Arles (17,314) placeable again, verified by a full clean load (crashfix).
+short_campaign hold_regions Napoli_Region Arles_Region Palermo_Region
 take_regions 22
 outlive trinacria
 

@@ -339,7 +339,6 @@
     <sprite name="SMALL_FACTION_LOGO_VENICE" x="124" y="93" w="31" h="31" alpha="1"/>
     <sprite name="SMALL_FACTION_LOGO_AUSTRIA" x="155" y="93" w="31" h="31" alpha="1"/>
     <sprite name="SMALL_FACTION_LOGO_SWITZERLAND" x="0" y="124" w="31" h="31" alpha="1"/>
-    <sprite name="SMALL_FACTION_LOGO_TATARS" x="31" y="124" w="31" h="31" alpha="1"/>
     <sprite name="SMALL_FACTION_LOGO_CROATIA" x="62" y="124" w="31" h="31" alpha="1"/>
     <sprite name="SMALL_FACTION_LOGO_BAVARIA" x="93" y="124" w="31" h="31" alpha="1"/>
     <sprite name="SMALL_FACTION_LOGO_ALBANIA" x="124" y="124" w="31" h="31" alpha="1"/>
@@ -385,9 +384,18 @@
     <sprite name="SMALL_FACTION_LOGO_HAWWARA" x="124" y="124" w="31" h="31" alpha="1"/>
     <sprite name="SMALL_FACTION_LOGO_AL_MUGHAMIS" x="155" y="124" w="31" h="31" alpha="1"/>
     <sprite name="SMALL_FACTION_LOGO_BANU_UQBA" x="0" y="155" w="31" h="31" alpha="1"/>
-    <sprite name="SMALL_FACTION_LOGO_SAMTSKHE" x="31" y="155" w="31" h="31" alpha="1"/>
     <sprite name="SMALL_FACTION_LOGO_LANDSHUT" x="62" y="155" w="31" h="31" alpha="1"/>
 </page>
   <page file="editor_shared01.tga" w="256" h="256">
+  </page>
+  <page file="sharedpage_04.tga" w="186" h="62">
+    <sprite name="SMALL_FACTION_LOGO_SAMTSKHE" x="0" y="0" w="31" h="31" alpha="1"/>
+    <sprite name="SMALL_FACTION_LOGO_ALAIYE" x="31" y="0" w="31" h="31" alpha="1"/>
+    <sprite name="SMALL_FACTION_LOGO_HORDE" x="62" y="0" w="31" h="31" alpha="1"/>
+    <sprite name="SMALL_FACTION_LOGO_TATARS" x="93" y="0" w="31" h="31" alpha="1"/>
+    <sprite name="SMALL_FACTION_LOGO_MUSHASHA" x="124" y="0" w="31" h="31" alpha="1"/>
+    <sprite name="SMALL_FACTION_LOGO_GILAN" x="155" y="0" w="31" h="31" alpha="1"/>
+    <sprite name="SMALL_FACTION_LOGO_SHIRVANSHAH" x="0" y="31" w="31" h="31" alpha="1"/>
+    <sprite name="SMALL_FACTION_LOGO_SAFAVID" x="31" y="31" w="31" h="31" alpha="1"/>
   </page>
 </sprite_definitions>

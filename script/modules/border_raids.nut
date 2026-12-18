@@ -4,6 +4,8 @@
 // a border settlement. Each turn of its owner it
 //   - loses FLIGHT_PER_NEIGHBOUR of its people per raider-held neighbouring region (up to
 //     MAX_FLIGHT), doubled while a raider army stands in its own region or a neighbouring one;
+//     a castle loses none of it - the walls hold the people (2026-12-18, Paul: CASTLE_FLIGHT 0);
+//     the flight itself was raised 50% the same day (Paul: "up the migrations");
 //   - has its turmoil held at TURMOIL_HOLD or more (steady unrest, fading once the war ends);
 //   - sends those who fled to the nearest of its owner's settlements that is not on the border.
 // Raiders themselves are not affected. The population floor of the settlement's level is kept.
@@ -67,9 +69,13 @@ local RAIDERS = [
     "dabbab", "al_fadl", "banu_uqba", "awlad_sulaym", "hawwara", "al_mughamis",
     "albania"
 ]
+// 2026-12-17: the one raider list, published for the other modules - desertion's foraging cut
+// sizes itself from it. Root-table publishes are last-writer-wins; nothing else publishes this.
+::raiderFactions <- RAIDERS
 const AT_WAR = 600              // diplomacy state for war
-const FLIGHT_PER_NEIGHBOUR = 0.01
-const MAX_FLIGHT = 0.03         // before the raider-army doubling
+const FLIGHT_PER_NEIGHBOUR = 0.015  // 2026-12-18 (Paul): migrations up 50% - the frontier bleeds harder
+const MAX_FLIGHT = 0.045            // before the raider-army doubling; 2026-12-18 (Paul): scaled with the 50% rise
+const CASTLE_FLIGHT = 0.0           // 2026-12-18 (Paul): castles prevent depopulation - full immunity from raiding flight
 const ARMY_FACTOR = 2.0
 const TURMOIL_HOLD = 2
 const REFUGEES = true           // false: those who flee are simply lost
@@ -493,6 +499,10 @@ local turnReport = require("turn_report")
 turnReport.expect("raids", "Raids on the frontier", 1, "tsardoms_border_raids")   // ui/slavic/eventpics/
 turnReport.expect("famine", "Hunger in the provinces", 2, "tsardoms_border_raids")
 
+// 2026-12-18 (Paul): disclaimers at the bottom of each section - what is happening, why, how to stop it
+const RAID_NOTE = "Riding war: while a raider realm holds a neighbouring region, its people flee the frontier each turn - raider armies riding through double the flight, and the raiders grow rich on what they carry off. The fled are not lost: they migrate to your interior towns. A castle holds its people behind its walls - no one flees a fortified seat. End the war, or fortify the frontier."
+const FAMINE_NOTE = "Hunger follows failed harvests and fields devastated by war; while it lasts it takes its share of the people each turn, and a granary-less winter is four times as deadly. Build granaries - against the winter famine a granary is full immunity - and when the crowds gather keep the bread cheap: low taxes calm them, and markets and open ports bring grain in."
+
 // ---- the faction's turn: raids ------------------------------------------------------------------
 local function processFaction(faction) {
     if (faction.name == "slave")        // rebels: not a realm, and hundreds of scattered stacks
@@ -545,6 +555,8 @@ local function processFaction(faction) {
         flight = flight > MAX_FLIGHT ? MAX_FLIGHT : flight
         if (b.armies)
             flight *= ARMY_FACTOR
+        if (s.isCastle)
+            flight *= CASTLE_FLIGHT    // 2026-12-18 (Paul): the walls hold the people - turmoil still rises, no one flees
         local pop = s.population
         local floor = s.populationMin
         local fled = (pop * flight).tointeger()
@@ -633,6 +645,10 @@ local function processFaction(faction) {
     }
     try {
         if (f != null && f.id == ::game.localFactionId()) {
+            if (lines != null && lines.len() > 0)
+                lines.append(RAID_NOTE)    // 2026-12-18 (Paul): the disclaimer rides at the bottom of the section
+            if (famine != null && famine.len() > 0)
+                famine.append(FAMINE_NOTE)
             turnReport.report("raids", lines)
             turnReport.report("famine", famine)
         }

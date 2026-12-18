@@ -4,6 +4,12 @@
 
 local fsMap = require("fs_map")
 
+-- 2026-12-14 ai_bridge: relay between the Squirrel executor (script/modules/ai_bridge.nut)
+-- and the MCP server on the PC. Squirrel has no file IO and its syslog tap only sees lines
+-- the engine itself writes, so this side re-posts ai_bridge/orders.txt and ai_bridge/
+-- config.txt into the log via M2TWEOP.logGame. See mcp/README-ai-bridge.txt.
+local aiIo = require("ai_bridge_io")
+
 -- 2026-12-11 retreat fix: fled stacks no longer lose their movement. Root cause of the
 -- "retreating generals lose all movement in the next turn" bug: FLEE::end (common_actions.cpp)
 -- zeroes the general AND every unit in his army, but units only regain movement at round
@@ -26,17 +32,18 @@ local function guarded(name, fn)
 end
 
 -- once per rendered frame, inside the ImGui frame
-draw = guarded("draw", fsMap.draw)
+draw = guarded("draw", function(...) fsMap.draw(...); aiIo.draw(...) end)
 
--- front-end page tracking reset points
-onGameInit            = guarded("onGameInit", fsMap.onGameInit)
-onExitToMenu          = guarded("onExitToMenu", fsMap.onExitToMenu)
-onNewGameStart        = guarded("onNewGameStart", fsMap.onNewGameStart)       -- also carries hotseat picks into the campaign
+-- front-end page tracking reset points (fs_map) + ai_bridge campaign-open/cfg sync
+onGameInit            = guarded("onGameInit", function(...) fsMap.onGameInit(...); aiIo.onGameInit(...) end)
+onExitToMenu          = guarded("onExitToMenu", function(...) fsMap.onExitToMenu(...); aiIo.onExitToMenu(...) end)
+onNewGameStart        = guarded("onNewGameStart", function(...) fsMap.onNewGameStart(...); aiIo.onNewGameStart(...) end)       -- also carries hotseat picks into the campaign
 onLoadSaveFile        = guarded("onLoadSaveFile", fsMap.onLoadSaveFile)
-onCampaignMapLoaded   = guarded("onCampaignMapLoaded", function(...) setNoMovementResetOnFlee(); fsMap.onCampaignMapLoaded(...) end)   -- applies hotseat picks once; re-arms the flee flag
+onCampaignMapLoaded   = guarded("onCampaignMapLoaded", function(...) setNoMovementResetOnFlee(); fsMap.onCampaignMapLoaded(...); aiIo.onCampaignMapLoaded(...) end)   -- applies hotseat picks once; re-arms the flee flag; arms the ai_bridge relay
 onFactionSymbolSelect = guarded("onFactionSymbolSelect", fsMap.onFactionSymbolSelect)
 
 -- the ImGui font atlas is (re)built: add the Lazarus faces the faction-select screen uses
 onLoadingFonts        = guarded("onLoadingFonts", fsMap.onLoadingFonts)
 
 print("fs_map: faction-select map loaded")
+print("ai_bridge_io: relay loaded")

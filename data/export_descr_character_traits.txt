@@ -26438,6 +26438,49 @@ Trait Ethnic_Turkoman
 		Effect Unrest 1
 
 ;------------------------------------------
+;2026-12-15 east factions pass (Paul: the five new east factions received no ethnic traits): three missing identities of the east
+Trait Ethnic_Persian
+    Characters family, princess, priest, diplomat
+
+    Level Ethnic_Persian
+	    Description Ethnic_Persian_desc
+	    EffectsDescription Ethnic_Persian_effects_desc
+	    Threshold 1
+
+		Effect TaxCollection 5
+		Effect Trading 10
+		Effect Influence 1
+		Effect Loyalty -1
+
+;------------------------------------------
+Trait Ethnic_Arab
+    Characters family, princess, priest, diplomat
+
+    Level Ethnic_Arab
+	    Description Ethnic_Arab_desc
+	    EffectsDescription Ethnic_Arab_effects_desc
+	    Threshold 1
+
+		Effect Piety 1
+		Effect Influence 1
+		Effect Trading 10
+		Effect Unrest 1
+
+;------------------------------------------
+Trait Ethnic_Gilaki
+    Characters family, princess, priest, diplomat
+
+    Level Ethnic_Gilaki
+	    Description Ethnic_Gilaki_desc
+	    EffectsDescription Ethnic_Gilaki_effects_desc
+	    Threshold 1
+
+		Effect Attack 1
+		Effect TroopMorale 1
+		Effect Defence 1
+		Effect Law -1
+
+;------------------------------------------
 Trait Ethnic_Aydinid
     Characters family, princess, priest, diplomat
 
@@ -57300,3 +57343,245 @@ Trigger Steppe_Rider_bitlis
 
     Affects Steppe_Rider 1  Chance  100
 
+
+;;;;;;;;;;;;;;;;; timurids characters ethno-determination ;;;;;;;;;;;;;;;;
+;2026-12-15 east factions pass (Paul: the five new east factions received no ethnic traits -)
+;each character draws exactly one ethnicity at his first turn start, then EthnoDetermined locks it
+;2026-12-15 the Barlas dynasty rules a Persian land: Persianate majority, Turkoman military, Mongol court clans
+
+Trigger Timurids_Ethno_TriggerA
+ WhenToTest CharacterTurnStart
+
+    Condition not Trait EthnoDetermined > 0
+    and FactionType timurids
+    and RandomPercent <= 45
+
+Affects Ethnic_Persian  1 Chance 100
+Affects EthnoDetermined 1 Chance 100
+
+Trigger Timurids_Ethno_TriggerB
+ WhenToTest CharacterTurnStart
+
+    Condition not Trait EthnoDetermined > 0
+    and FactionType timurids
+    and RandomPercent <= 75
+
+Affects Ethnic_Turkoman  1 Chance 100
+Affects EthnoDetermined 1 Chance 100
+
+Trigger Timurids_Ethno_TriggerC
+ WhenToTest CharacterTurnStart
+
+    Condition not Trait EthnoDetermined > 0
+    and FactionType timurids
+    and RandomPercent <= 85
+
+Affects Ethnic_Borjigin  1 Chance 100
+Affects EthnoDetermined 1 Chance 100
+
+Trigger Timurids_Ethno_TriggerD
+ WhenToTest CharacterTurnStart
+
+    Condition not Trait EthnoDetermined > 0
+    and FactionType timurids
+    and RandomPercent <= 95
+
+Affects Ethnic_Mangud  1 Chance 100
+Affects EthnoDetermined 1 Chance 100
+
+Trigger Timurids_Ethno_TriggerE
+ WhenToTest CharacterTurnStart
+
+    Condition not Trait EthnoDetermined > 0
+    and FactionType timurids
+    and RandomPercent <= 100
+
+Affects Ethnic_Qongirat  1 Chance 100
+Affects EthnoDetermined 1 Chance 100
+
+Trigger Timurids_Ethno_Cleanup
+ WhenToTest CharacterTurnStart
+
+    Condition not Trait EthnoDetermined > 0
+    and FactionType timurids
+
+Affects Ethnic_Persian  1 Chance 100
+Affects EthnoDetermined 1 Chance 100
+
+;;;;;;;;;;;;;;;;; safavid characters ethno-determination ;;;;;;;;;;;;;;;;
+;2026-12-15 Ardabil before the order turned empire: Azerbaijani Turkomans and Talysh Persians
+
+Trigger Safavid_Ethno_TriggerA
+ WhenToTest CharacterTurnStart
+
+    Condition not Trait EthnoDetermined > 0
+    and FactionType safavid
+    and RandomPercent <= 50
+
+Affects Ethnic_Turkoman  1 Chance 100
+Affects EthnoDetermined 1 Chance 100
+
+Trigger Safavid_Ethno_TriggerB
+ WhenToTest CharacterTurnStart
+
+    Condition not Trait EthnoDetermined > 0
+    and FactionType safavid
+    and RandomPercent <= 90
+
+Affects Ethnic_Persian  1 Chance 100
+Affects EthnoDetermined 1 Chance 100
+
+Trigger Safavid_Ethno_TriggerC
+ WhenToTest CharacterTurnStart
+
+    Condition not Trait EthnoDetermined > 0
+    and FactionType safavid
+    and RandomPercent <= 100
+
+Affects Ethnic_Armenian  1 Chance 100
+Affects EthnoDetermined 1 Chance 100
+
+Trigger Safavid_Ethno_Cleanup
+ WhenToTest CharacterTurnStart
+
+    Condition not Trait EthnoDetermined > 0
+    and FactionType safavid
+
+Affects Ethnic_Turkoman  1 Chance 100
+Affects EthnoDetermined 1 Chance 100
+
+;;;;;;;;;;;;;;;;; shirvanshah characters ethno-determination ;;;;;;;;;;;;;;;;
+;2026-12-15 Shirvan: Persianate Shirvanis, Turkoman nomads, Armenians, Alans of the Caucasus
+
+Trigger Shirvanshah_Ethno_TriggerA
+ WhenToTest CharacterTurnStart
+
+    Condition not Trait EthnoDetermined > 0
+    and FactionType shirvanshah
+    and RandomPercent <= 40
+
+Affects Ethnic_Persian  1 Chance 100
+Affects EthnoDetermined 1 Chance 100
+
+Trigger Shirvanshah_Ethno_TriggerB
+ WhenToTest CharacterTurnStart
+
+    Condition not Trait EthnoDetermined > 0
+    and FactionType shirvanshah
+    and RandomPercent <= 70
+
+Affects Ethnic_Turkoman  1 Chance 100
+Affects EthnoDetermined 1 Chance 100
+
+Trigger Shirvanshah_Ethno_TriggerC
+ WhenToTest CharacterTurnStart
+
+    Condition not Trait EthnoDetermined > 0
+    and FactionType shirvanshah
+    and RandomPercent <= 85
+
+Affects Ethnic_Armenian  1 Chance 100
+Affects EthnoDetermined 1 Chance 100
+
+Trigger Shirvanshah_Ethno_TriggerD
+ WhenToTest CharacterTurnStart
+
+    Condition not Trait EthnoDetermined > 0
+    and FactionType shirvanshah
+    and RandomPercent <= 100
+
+Affects Ethnic_Alan  1 Chance 100
+Affects EthnoDetermined 1 Chance 100
+
+Trigger Shirvanshah_Ethno_Cleanup
+ WhenToTest CharacterTurnStart
+
+    Condition not Trait EthnoDetermined > 0
+    and FactionType shirvanshah
+
+Affects Ethnic_Persian  1 Chance 100
+Affects EthnoDetermined 1 Chance 100
+
+;;;;;;;;;;;;;;;;; mushasha characters ethno-determination ;;;;;;;;;;;;;;;;
+;2026-12-15 Khuzestan: the Mushasha's Arab tribes over Iranian (Lur/Persian) peasants
+
+Trigger Mushasha_Ethno_TriggerA
+ WhenToTest CharacterTurnStart
+
+    Condition not Trait EthnoDetermined > 0
+    and FactionType mushasha
+    and RandomPercent <= 55
+
+Affects Ethnic_Arab  1 Chance 100
+Affects EthnoDetermined 1 Chance 100
+
+Trigger Mushasha_Ethno_TriggerB
+ WhenToTest CharacterTurnStart
+
+    Condition not Trait EthnoDetermined > 0
+    and FactionType mushasha
+    and RandomPercent <= 85
+
+Affects Ethnic_Persian  1 Chance 100
+Affects EthnoDetermined 1 Chance 100
+
+Trigger Mushasha_Ethno_TriggerC
+ WhenToTest CharacterTurnStart
+
+    Condition not Trait EthnoDetermined > 0
+    and FactionType mushasha
+    and RandomPercent <= 100
+
+Affects Ethnic_Turkoman  1 Chance 100
+Affects EthnoDetermined 1 Chance 100
+
+Trigger Mushasha_Ethno_Cleanup
+ WhenToTest CharacterTurnStart
+
+    Condition not Trait EthnoDetermined > 0
+    and FactionType mushasha
+
+Affects Ethnic_Arab  1 Chance 100
+Affects EthnoDetermined 1 Chance 100
+
+;;;;;;;;;;;;;;;;; gilan characters ethno-determination ;;;;;;;;;;;;;;;;
+;2026-12-15 Gilan: Gilak (Daylamite) majority, Talysh Persians, Turkoman frontier folk
+
+Trigger Gilan_Ethno_TriggerA
+ WhenToTest CharacterTurnStart
+
+    Condition not Trait EthnoDetermined > 0
+    and FactionType gilan
+    and RandomPercent <= 60
+
+Affects Ethnic_Gilaki  1 Chance 100
+Affects EthnoDetermined 1 Chance 100
+
+Trigger Gilan_Ethno_TriggerB
+ WhenToTest CharacterTurnStart
+
+    Condition not Trait EthnoDetermined > 0
+    and FactionType gilan
+    and RandomPercent <= 90
+
+Affects Ethnic_Persian  1 Chance 100
+Affects EthnoDetermined 1 Chance 100
+
+Trigger Gilan_Ethno_TriggerC
+ WhenToTest CharacterTurnStart
+
+    Condition not Trait EthnoDetermined > 0
+    and FactionType gilan
+    and RandomPercent <= 100
+
+Affects Ethnic_Turkoman  1 Chance 100
+Affects EthnoDetermined 1 Chance 100
+
+Trigger Gilan_Ethno_Cleanup
+ WhenToTest CharacterTurnStart
+
+    Condition not Trait EthnoDetermined > 0
+    and FactionType gilan
+
+Affects Ethnic_Gilaki  1 Chance 100
+Affects EthnoDetermined 1 Chance 100

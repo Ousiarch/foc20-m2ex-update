@@ -69,14 +69,15 @@ local DECAY = {
     free_peasantry = "peasants",                                    // the free village falls to the common register
     second_serfdom = "peasants",                                    // the serfdom sinks to the common register
     colonist_towns = "colonisation",                                // the colonist towns stay charter land
-    colonist_march = "colonisation"                                 // the colonist march stays charter land
+    colonist_march = "colonisation",                               // the colonist march stays charter land
+    money_fief = "grant_hereditary"                                // 2026-12-13 cyprus pass (Paul): the commuted fief calcifies back into hereditary grants under a weak ruler
 }
 
 // the five magnate crowns: grants and domain land both decay into private magnate hands
 local MAGNATE_FACTIONS = { poland = 1, hungary = 1, kiev = 1, bohemia = 1, byzantium = 1 }
 local MAGNATE_CAPTURE = {
     // hereditary grant family: the magnates swallow fiefs held of blood
-    grant_hereditary = 1, grant2_a = 1, grant2_b = 1,
+    grant_hereditary = 1, grant2_a = 1, grant2_b = 1, money_fief = 1, // 2026-12-13 cyprus pass: the commuted fief is swallowed too
     // domain family: the domains decay into private hands too
     domain1 = 1, domain_demense = 1, domain_leasehold = 1
 }

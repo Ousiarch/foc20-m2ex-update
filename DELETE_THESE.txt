@@ -1,4 +1,4 @@
-FALL OF CONSTANTINOPLE 2.0 - UPDATE CLEANUP LIST (2026-12-08)
+FALL OF CONSTANTINOPLE 2.0 - UPDATE CLEANUP LIST (2026-12-18)
 
 These 24 obsolete engine files are part of the 2.0 m2ex base package
 but were removed from the mod in this update. They must be deleted
@@ -39,3 +39,10 @@ module loader runs every script/modules/*.nut, so both versions would
 load and the invasion logic would double.
 
 script/modules/ottoman_campaigns.nut
+
+Update 2026-12-18: the campaign map was regenerated for the east
+extension and the mod no longer ships its own desert_regions.tga.
+The vanilla file from the main game data folder now applies - delete
+the old copy from the mod folder or it will override the vanilla map:
+
+data/world/maps/base/desert_regions.tga

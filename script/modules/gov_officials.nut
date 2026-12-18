@@ -98,6 +98,16 @@ local KINDS = [
 // of each kind. Paul's rule: general_unit bodyguards never enter this pool - the leader's
 // household keeps to its own channels - and neither do mercenaries or agents.
 local function retinueOptions(s) {
+    // 2026-12-15 ghost-settlement guard (CTD report-Miszel-16764, campaign 7 turn 0):
+    // a settlement can sit in a faction's list with a NULL faction pointer; the engine's
+    // recruitment row builder (recruitmentOption -> queue_card_get -> rebel_remapped_
+    // faction_type_get, settlement.cpp:254) dereferences it and takes the game down -
+    // Squirrel try/catch cannot catch a native access violation. owner reads null safely
+    // (refTo is noexcept on a null guest_ptr), so screen the ghost out here. The engine-side
+    // null guard is prepared in m2tw-2022; this script guard is the no-rebuild stopgap.
+    local ow = null
+    try { ow = s.owner } catch (_e) { return [] }
+    if (ow == null || !ow.valid) return []
     local best = {}
     local summary = null
     try {

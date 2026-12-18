@@ -502,9 +502,17 @@
 		
 			<decision_entry>
 				<!--
-					Not interested in factions that are not our neighbour, use defaults, may be overridden by forced/naval attacks
+					Not interested in factions that are not our neighbour, use defaults.
+					2026-12-17 naval range gate: can_force_invade=false - the naval invasion
+					planner accepts any at-war target with can_force_invade within its hardcoded
+					reach (240 sea-mp x map scale 2.82 = ~677 on this map), which is how the
+					Mamluks attacked Gattilusi Bergama from the Levant. Non-neighbour targets
+					are naval-ineligible for this label, humans included (ruling 2026-12-17).
+					Slave (rebel) regions stay naval-invadable (the rater exempts slaves);
+					trinacria/ottoman/genoa labels and script-steered landings are unaffected.
 				-->
 				<max_entry	is_neighbour="false"/>
+				<faction_attitude	can_force_invade="false"/>
 			</decision_entry>
 				
 			<decision_entry>

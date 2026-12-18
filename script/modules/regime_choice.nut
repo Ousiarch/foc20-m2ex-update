@@ -4,11 +4,24 @@
 // variants -> gov_resident -> gov_regional -> gov_core). A settlement holds either a state tier
 // or an urban regime, never both.
 //
+// 2026-12-13 cyprus pass (Paul): gov_basic is the military occupation root (evening ruling: display
+// name "Transition"). 2026-12-15 (Paul): the occupation itself must bite - happiness bonus cut from
+// +7 (matched the state tier, so a conquered town felt no disorder at all) to +2, five pips under
+// every fork branch. Every capture replaces the government with it (see
+// occupy() at the bottom): +2 happiness (EDB) and every chain outside the government fork locked
+// while it stands. The panel then offers the fork - the regime picks of the faction's preset, or
+// integration straight into gov_resident - and the pick replaces the root, lifting the lock. The
+// prelate's see is no longer a pick anywhere (pre-placed sees keep working through RETAINED_SEATS).
+//
 // Player: when the settlement scroll of one of your own settlements opens and that settlement lacks
-// a government level or (town and up) a countryside regime, a panel over the scroll offers the first
-// choice only: in one Government list, the state's first tier (gov_basic, Confirmation of Rights) and
-// the basic regimes of the faction's type (feudals charter their towns - no sworn commune), plus the
-// countryside branch. At the faction capital the top tier (gov_core, Core administration) can be
+// a government level or (town and up) a countryside regime, a panel over the scroll offers the fork
+// in ONE round (2026-12-15, Paul: "there should be no 2 rounds. Transition is the root - it gets
+// generated automatically on settlement taking"): in one Government list, the resident
+// administration (gov_resident - a governor), the basic regimes of the faction's type (feudals
+// charter their towns - no sworn commune), plus the
+// countryside branch. The occupation root (gov_basic, Transition) is never a pick: a capture
+// generates it by itself (occupy() at the bottom), an ungoverned settlement spawns the chosen fork
+// level straight from empty, an occupied one has its root moved to the pick. At the faction capital the top tier (gov_core, Core administration) can be
 // founded outright instead of climbing the ladder. Confirm
 // spawns the chosen level, free; picking nothing founds nothing (use "Later" to defer). Later steps
 // are not panel actions: a commune upgrades to the capitoli variant in the scroll (12 Dec 2026:
@@ -38,27 +51,26 @@ local SPRING_TURN = 3
 // the capitoli variant and integration (gov_resident) are manual upgrades; subjugation is retired
 // (12 Dec 2026, gov_reform.nut owns centralization now)
 local URBAN_FIRST = [
-    ["sworn_commune", "Sworn commune"],
-    ["charter_free_town", "Chartered town"],
-    ["covenant_council", "Covenant town"],
-    ["assize_burgesses", "Assize court"],
+    ["sworn_commune", "Negotiated town"], // 2026-12-15 franchise fold (Paul): ONE negotiated town for every tradition - covenant (islamic) and assize (latin maritime) are its culture variants in the EDB now, both levels retired
     ["lord_retain", "Retained lord"],
-    ["bey_retain", "Retained bey"],
-    ["march_retain", "Frontier lord"],
-    ["prelate_retain", "Prelate's see"],
+    ["bey_retain", "Bey lordship"], // 2026-12-13 cyprus pass (Paul): renamed from "Retained bey"; the card reads Bey Lordship (Retained)
+    ["march_retain", "Frontier lordship"], // 2026-12-13 cyprus pass (Paul): aligned with the card's Frontier Lordship (Retained)
+    // 2026-12-13 cyprus pass (Paul): prelate_retain is no longer a first pick - the level stays in
+    // the chain for the pre-placed sees only (RETAINED_SEATS still honors them); no new sees are founded
     ["order_commandery", "Hospitaller commandery"], // 2026-12-11 Corycos commandery: gated to hospitaller_knights_chapter_house regions, cyprus/rhodes only
 ]
 local RURAL_FIRST = [
     ["iqta", "Iqta"], // 2026-12-12 iqta cadastre: revocable service tenure for the nine, listed ahead of the grants
     ["grant1", "Military grants"],
     ["grant_hereditary", "Hereditary fief"], // 2026-12-12 the two fief kinds (Paul): service grants above, the hereditary fief below
+    ["burgess_tenure", "Burgess tenure"], // 2026-12-13 cyprus pass (Paul): hereditary burgher countryside under the Cour de Bourgeois; EDB-gated to the Latin East states, so it shows for them only
     ["colonisation", "Colonisation"],
     ["peasants", "Free peasant land"],
     ["domain1", "Crown land"],
 ]
 // 2026-12-12 magnate_fiefs is NOT a first pick (Paul): it is the decay form of the demesne and the
 // grants (rural_decay.nut) plus a few pre-built starts (descr_strat), never a fresh build
-local RETAINED_SEATS = { lord_retain = 1, bey_retain = 1, march_retain = 1, prelate_retain = 1, order_commandery = 1, order_grand_commandery = 1 } // 2026-12-12 a commandery holds its land like a retained seat: no countryside regime under it (Paul's ruling)
+local RETAINED_SEATS = { lord_retain = 1, bey_retain = 1, march_retain = 1, order_commandery = 1, order_grand_commandery = 1 } // 2026-12-12 a commandery holds its land like a retained seat: no countryside regime under it (Paul's ruling) // 2026-12-18 prelate_retain cut (Paul, Item 107): the level died; sees re-seated in descr_strat
 // 2026-12-12 Paul: commanderies are castle houses - a town hall never hosts the Order. allowed()
 // reads this for the panel, the AI presets and every other script pick; the EDB `castle` token
 // on the two level headers locks the manual scroll path the same way.
@@ -66,7 +78,7 @@ local RETAINED_SEATS = { lord_retain = 1, bey_retain = 1, march_retain = 1, prel
 // commandery - and the charter regimes (the sworn commune and the free town) are city houses:
 // charters are urban, a town never hosts a march. The EDB settlement-type tokens match.
 local CASTLE_ONLY = { order_commandery = 1, order_grand_commandery = 1, lord_retain = 1, march_retain = 1 }
-local CITY_ONLY = { sworn_commune = 1, charter_free_town = 1 }
+local CITY_ONLY = { sworn_commune = 1 } // 2026-12-15 franchise fold (Paul): charter_free_town is state-branch t2 now (an upgrade from gov_resident, never a panel pick)
 local TAHRIR = { ottoman = 1 }
 // 2026-12-12 iqta cadastre: the nine service-tenure states get iqta, never a first outright grant
 local IQTA_POWERS = { mamluks = 1, karaman = 1, aydin = 1, alaiye = 1, ramadanids = 1, dulkadirs = 1, bitlis = 1, qara_qoyunlu = 1, aq_qoyunlu = 1 }
@@ -98,12 +110,13 @@ foreach (t, fs in {
         TYPE[f] <- t
 // basic regime candidates outside the state ladder, first one the settlement allows wins
 local URBAN_PRESET = {
-    SUL = ["covenant_council", "bey_retain", "lord_retain"], BEY = ["covenant_council", "bey_retain", "lord_retain"],
-    NOM = ["covenant_council", "bey_retain", "lord_retain"], NOC = ["bey_retain", "lord_retain"],
-    FEU = ["order_commandery", "charter_free_town", "lord_retain", "prelate_retain"], // 2026-12-11 commandery first: the gate makes it Corycos-only for cyprus
-    SIG = ["sworn_commune", "lord_retain", "prelate_retain"],
-    REP = ["sworn_commune", "lord_retain", "prelate_retain"],
-    BYZ = ["lord_retain", "prelate_retain"], CONF = ["sworn_commune", "charter_free_town", "lord_retain"], ORD = ["order_commandery", "assize_burgesses", "prelate_retain"] // 2026-12-11 the Order takes its own houses first
+    // 2026-12-15 franchise fold (Paul): covenant_council/assize_burgesses presets now point at the folded negotiated town (sworn_commune); charter_free_town is state-branch t2, so it leaves the fork presets (the crown reaches the royal town through the resident officer, not the panel)
+    SUL = ["sworn_commune", "bey_retain", "lord_retain"], BEY = ["sworn_commune", "bey_retain", "lord_retain"],
+    NOM = ["sworn_commune", "bey_retain", "lord_retain"], NOC = ["bey_retain", "lord_retain"],
+    FEU = ["order_commandery", "lord_retain", "bey_retain"], // 2026-12-11 commandery first: the gate makes it Corycos-only for cyprus; 2026-12-13 bey lordship appended (Paul): the EDB bey gate is regional now (trad_islamic/trad_steppe), so feudals confirming bey-land houses see it (cyprus at Silfike); 2026-12-15 charter_free_town removed (franchise fold: royal towns are state-branch t2 now)
+    SIG = ["sworn_commune", "lord_retain"],
+    REP = ["sworn_commune", "lord_retain"],
+    BYZ = ["lord_retain", "bey_retain"], CONF = ["sworn_commune", "lord_retain"], ORD = ["order_commandery", "sworn_commune", "bey_retain"] // 2026-12-11 the Order takes its own houses first; 2026-12-13 bey lordship for BYZ/ORD too (Paul: trebizond and the hospitallers may confirm bey-land houses, region-gated) ; prelate_retain removed from every preset (13 Dec); 2026-12-15 franchise fold: charter out of CONF (state-branch t2), assize folded into the negotiated town for ORD
 }
 local RURAL_PRESET = {
     SUL = "peasants", BEY = "grant1", NOM = "grant1", NOC = "grant1", FEU = "grant1", SIG = "peasants", REP = "peasants",
@@ -200,13 +213,17 @@ local function retainedHolds(s, lv) {
 
 local function needs(s) {
     local seat = s.buildingOfChain(URBAN)
+    local lv = seat != null ? seat.levelName : null
     return {
         gov = !has(s, GOV)
-        urban = !has(s, URBAN)
+        // 2026-12-13 cyprus pass (Paul): a captured settlement stands occupied at gov_basic; the fork
+        // (the regime picks, or state integration) is offered from there until a pick replaces it
+        occupied = lv == "gov_basic"
+        urban = !has(s, URBAN) || lv == "gov_basic"
         // 2026-12-12 Paul: while a retained lord holds the land his seat IS the countryside
         // decision, so the panel must not reappear every time the city is opened.
         rural = !has(s, RURAL) && s.level >= RURAL_LEVEL
-              && !retainedHolds(s, seat != null ? seat.levelName : null)
+              && !retainedHolds(s, lv)
     }
 }
 
@@ -235,8 +252,13 @@ local function urbanOptions(s) {
 
 // the state tiers are explicit picks too, in the same Government list as the regimes; a regime and a
 // state tier cannot stack, so the two picks are mutually exclusive in the controller
-local STATE_FIRST = [
-    ["gov_basic", "State administration"],
+// 2026-12-15 (Paul: "there should be no 2 rounds. Transition is the root - it gets generated
+// automatically on settlement taking. And even if its not there gov script should lead directly to
+// a choice between governor, autonomous city or vassal"): gov_basic is never a panel pick - the old
+// STATE_FIRST list is gone. The occupation root stands only as what a capture generates (occupy()
+// at the bottom); the panel leads straight to the fork.
+local STATE_NEXT = [
+    ["gov_resident", "State administration"], // the fork's state branch: a governor's administration, offered occupied and ungoverned alike (2026-12-15: one round, no Transition step between)
 ]
 // The faction capital may found the top tier (gov_core) outright (Paul's ruling 6 Dec 2026): no ladder
 // climb needed there. Like every panel pick it is spawned by script, so the EDB build guard (which asks
@@ -257,9 +279,13 @@ local function coreAllowed(s) {
 }
 local function stateOptions(s) {
     local out = []
-    foreach (o in STATE_FIRST)
-        if (allowed(s, o[0]))
-            out.append({ level = o[0], label = o[1], name = displayName(o[0], s), desc = levelText(o[0], s, 1) })
+    // 2026-12-15 (Paul): one round, one list. The resident administration is offered the same way
+    // occupied (gov_basic stands; the pick moves the building's level) and ungoverned (no government
+    // at all; the pick spawns it straight from empty, the AI fallback's proven path). Transition is
+    // never offered. The manual scroll path still asks a governor (gov_resident's EDB guard); the
+    // panel pick bypasses it, so the option is always shown.
+    foreach (o in STATE_NEXT)
+        out.append({ level = o[0], label = o[1], name = displayName(o[0], s), desc = levelText(o[0], s, 1) })
     if (coreAllowed(s))
         out.append({ level = "gov_core", label = "Core administration", name = displayName("gov_core", s), desc = levelText("gov_core", s, 1) })
     return out
@@ -324,6 +350,42 @@ local function clientCheck(s) {
     }
 }
 
+// 2026-12-13 cyprus pass (Paul): the fork from the occupied root - move the government building's
+// level directly (the rural_decay/commandery pattern), which bypasses the EDB requires like every
+// panel pick. The queue guard applies: the chain must not move under a queued item.
+local function isOccupied(s) {
+    local b = s.buildingOfChain(GOV)
+    return b != null && b.levelName == "gov_basic"
+}
+local function setGovLevel(s, name) {
+    local b = s.buildingOfChain(GOV)
+    if (b == null)
+        return false
+    if (queued(s, GOV)) {
+        println("regime choice: " + name + " skipped at " + s.name + " (government chain queued)")
+        return false
+    }
+    // 2026-12-15 (Paul: the Subasi pick at Qazvin logged done yet the card still read Transition):
+    // a Squirrel property write discards the accessor's bool and a stale reference no-ops silently,
+    // so a level move is never trusted without a read-back (the ai_bridge GOV idiom).
+    b.level = levelIdx[name][1]
+    local nb = s.buildingOfChain(GOV)
+    if (nb != null && nb.levelName == name)
+        return true
+    println("regime choice: level write to " + name + " did not stick at " + s.name
+            + " (still " + (nb != null ? nb.levelName : "nothing") + ") - recreating")
+    // the fallback: tear the chain down and rebuild at the target level - createBuilding is the
+    // engine's completion path and cannot silently fail the way a level write can
+    // (s.destroyBuilding(chain, refund) - the colony_fate pattern)
+    if (nb != null)
+        s.destroyBuilding(GOV, false)
+    if (spawn(s, name)) {
+        println("regime choice: " + s.name + " rebuilt at " + name)
+        return true
+    }
+    println("regime choice: recreate(" + name + ") failed at " + s.name)
+    return false
+}
 local function apply(s, urban, rural, govLevel) {
     local done = []
     // one slot: a regime pick or the state's first tier (the picks are mutually exclusive upstream)
@@ -331,9 +393,20 @@ local function apply(s, urban, rural, govLevel) {
         if (!has(s, GOV) && spawn(s, urban)) {
             done.append(urban)
             clientCheck(s)
+        } else if (has(s, GOV) && isOccupied(s) && setGovLevel(s, urban)) {
+            // 2026-12-13 cyprus pass (Paul): confirm the rights, then the fork replaces the occupation
+            done.append(urban)
+            clientCheck(s)
         }
-    } else if (govLevel != null && !has(s, GOV) && spawn(s, govLevel))
-        done.append(govLevel)
+    } else if (govLevel != null) {
+        if (!has(s, GOV) && spawn(s, govLevel))
+            done.append(govLevel)
+        // 2026-12-15 (Paul): the pick replaces the root in one round - the resident administration,
+        // or the core outright at the capital (both ride the hardened level move with its read-back)
+        else if (has(s, GOV) && isOccupied(s) && (govLevel == "gov_resident" || govLevel == "gov_core")
+                 && setGovLevel(s, govLevel))
+            done.append(govLevel)
+    }
     if (rural != null && !has(s, RURAL) && spawn(s, rural))
         done.append(rural)
     return done
@@ -400,7 +473,7 @@ class RegimeChoice {
             return
         local n = needs(s)
         local done = apply(s, n.urban ? this.urban : null, n.rural ? this.rural : null,
-                           n.gov ? this.state : null)
+                           (n.gov || n.occupied) ? this.state : null)
         local txt = ""
         foreach (i, d in done)
             txt += (i > 0 ? ", " : "") + d
@@ -439,7 +512,7 @@ class RegimeChoice {
         if (e == null || !e.valid)
             return null
         local uo = n.urban ? urbanOptions(s) : []
-        local so = n.gov ? stateOptions(s) : []
+        local so = (n.gov || n.occupied) ? stateOptions(s) : []
         // 2026-12-13 (Paul, governor-panel rework): the slots start EMPTY - the player fills each
         // one from its popup; the seal stays dead until every needed slot is filled.
         local ro = n.rural ? ruralOptions(s, this.urban) : []
@@ -550,7 +623,16 @@ local function aiPreset(f, s) {
         if (f.name in IQTA_POWERS)
             rural = allowed(s, "iqta") ? "iqta" : (allowed(s, "peasants") ? "peasants" : null)
         else {
-            rural = (t in RURAL_PRESET) ? RURAL_PRESET[t] : "peasants"
+            // 2026-12-13 cyprus pass (Paul): burgess tenure at home on the Frankish island (the AI
+            // settles Cyprus under its burgesses), military grants abroad - the override sits before
+            // the preset exactly like the iqta one for the nine
+            if (f.name == "cyprus") {
+                local r = ::stratMap.region(s.regionId)
+                if (r != null && r.hasHiddenResource("core_frankish") && allowed(s, "burgess_tenure"))
+                    rural = "burgess_tenure"
+            }
+            if (rural == null)
+                rural = (t in RURAL_PRESET) ? RURAL_PRESET[t] : "peasants"
             // 2026-12-12 fief fallback: a state that cannot take its preset grant falls to the
             // hereditary fief (never to a service grant), except the nine (iqta) and the nomads
             if (!allowed(s, rural)) {
@@ -561,7 +643,9 @@ local function aiPreset(f, s) {
             }
         }
     }
-    local done = apply(s, urban, rural, urban != null ? null : "gov_basic")
+    // 2026-12-13 cyprus pass (Paul): the AI fallback is the stable state root (gov_resident) - the
+    // occupation root (gov_basic) now carries the -15 lock and is never a resting state
+    local done = apply(s, urban, rural, urban != null ? null : "gov_resident")
     if (done.len() > 0)
         println("regime choice: AI " + f.name + " at " + s.name + " (" + t + ")")
 }
@@ -570,12 +654,39 @@ local function isAi(f) {
     return f != null && f.name != "slave" && f.id != ::game.localFactionId() && !f.isPlayerControlled
 }
 
-// a settlement changed hands: the new AI owner applies its preset at once (conquest wipes the administration,
-// the lordship and the countryside regime; a commune only drops a level)
+// 2026-12-13 cyprus pass (Paul): a captured settlement stands occupied - whatever government was
+// there is replaced by the chain's root (gov_basic, Transition): +2 happiness (EDB; cut from +7 on
+// 2026-12-15 so the occupation itself brings disorder) and every chain outside the government fork locked (the EDB sweep of 13 Dec 2026).
+// The player lifts it through the panel fork; an AI owner applies its preset at once and leaves the
+// root the same moment.
+local function occupy(s) {
+    if (s == null || !s.valid)
+        return false
+    if (queued(s, GOV)) {
+        println("regime choice: occupation skipped at " + s.name + " (government chain queued)")
+        return false
+    }
+    local b = s.buildingOfChain(GOV)
+    if (b == null) {
+        local nb = s.createBuilding("gov_basic")
+        if (nb == null)
+            println("regime choice: occupation createBuilding(gov_basic) refused at " + s.name)
+        return nb != null
+    }
+    if (b.levelName == "gov_basic")
+        return true
+    // 2026-12-15: the demote rides the hardened level move (read-back + recreate), so a capture
+    // always leaves the occupation root standing
+    return setGovLevel(s, "gov_basic")
+}
+// a settlement changed hands: occupy it, then the new AI owner applies its preset at once
+// (conquest wipes the administration, the lordship and the countryside regime; a commune only drops a level)
 local function onTaken(s) {
-    if (s == null || !s.valid || s.owner == null || !isAi(s.owner))
+    if (s == null || !s.valid || s.owner == null)
         return
-    aiPreset(s.owner, s)
+    occupy(s)
+    if (isAi(s.owner))
+        aiPreset(s.owner, s)
 }
 
 ::events.on("OccupySettlement", function(e) {
@@ -595,15 +706,43 @@ local function onTaken(s) {
         println("regime choice: GiveSettlement - " + err)
     }
 })
+::events.on("GeneralCaptureSettlement", function(e) {
+    // 2026-12-13 cyprus pass (Paul): the siege-capture anchor - occupy() is idempotent, so a capture
+    // that also fired OccupySettlement is a no-op here
+    try {
+        local s = null
+        if (e.settlement != null && e.settlement.valid)
+            s = e.settlement
+        else if (e.targetSettlement != null && e.targetSettlement.valid)
+            s = e.targetSettlement
+        else if (e.regionId != null) {
+            local r = ::stratMap.region(e.regionId)
+            s = r != null ? r.settlementAt(0) : null
+        }
+        onTaken(s)
+    }
+    catch (err) {
+        println("regime choice: GeneralCaptureSettlement - " + err)
+    }
+})
 
 ::events.on("FactionTurnStart", function(e) {
     try {
         local f = e.faction
-        if (!isAi(f) || (::game.campaign().turnNumber % 4) != SPRING_TURN)
+        if (!isAi(f))
             return
+        local spring = (::game.campaign().turnNumber % 4) == SPRING_TURN
         for (local i = 0; i < f.settlementCount; i++) {
             local s = f.settlement(i)
-            if (s != null)
+            if (s == null)
+                continue
+            // 2026-12-13 cyprus pass (Paul): an AI seat standing occupied forks out the same turn -
+            // this also clears the 36 legacy gov_basic starts on a new campaign's first round
+            if (isOccupied(s)) {
+                aiPreset(f, s)
+                continue
+            }
+            if (spring)
                 aiPreset(f, s)
         }
     }

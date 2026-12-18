@@ -598,7 +598,26 @@ function findAction(actions, id) {
   return null
 }
 
-return function(ctl) {
+return function(ctlScene) {
+  // 2026-12-15 reload fix (Paul: the little recruitment boxes vanished after a mid-campaign script
+  // reload): the controller captured at scene binding dies with its script world. Re-resolve the
+  // LIVE controller from ::uiTools on every frame - each new world rewrites that entry - and fall
+  // back to the scene-bound object when the table is not reachable from here.
+  local ctl = ctlScene
+  local rebind = function() {
+    try {
+      local ent = ::uiTools.mercBands
+      if (ent != null && "ctl" in ent && ent.ctl != null) {
+        if (ent.ctl != ctl) {
+          println("mercenary bands panel: controller re-bound" + (ctl == ctlScene ? " after a script reload" : ""))
+          ctl = ent.ctl
+        }
+        return ent.ctl
+      }
+    }
+    catch (_e) {}
+    return ctl
+  }
   let state = Watched(null)
   let page = Watched(0)           // 2026-12-12: which PAGE of bands the arrows show
   let sel = Watched("")           // 2026-12-12: the picked band id the money bag hires
@@ -609,6 +628,7 @@ return function(ctl) {
   let frameSync = {
     behavior = Behaviors.RtPropUpdate
     update = function() {
+      rebind()
       local st = null
       try {
         st = ctl.frame()

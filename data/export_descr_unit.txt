@@ -9484,10 +9484,10 @@ stat_food        60, 300
 stat_cost        1, 150, 10, 100, 188, 150, 4, 70 ; 1fl x 150m = 150 ; (2fl x 0.5q + 0.05eq) x 150m = 83
 armour_ug_levels 0
 armour_ug_models turkmen_axemen
-ownership        aydin, karaman, ottoman, alaiye, aq_qoyunlu, bitlis, dulkadirs, qara_qoyunlu, mamluks, ramadanids, slave
-era 0            aydin, karaman, ottoman, alaiye, aq_qoyunlu, bitlis, dulkadirs, qara_qoyunlu, mamluks, ramadanids, horde
-era 1            aydin, karaman, ottoman, alaiye, aq_qoyunlu, bitlis, dulkadirs, qara_qoyunlu, mamluks, ramadanids, horde
-era 2            aydin, karaman, ottoman, alaiye, aq_qoyunlu, bitlis, dulkadirs, qara_qoyunlu, mamluks, ramadanids, horde
+ownership        aydin, karaman, ottoman, alaiye, aq_qoyunlu, bitlis, dulkadirs, qara_qoyunlu, mamluks, ramadanids, slave, timurids
+era 0            aydin, karaman, ottoman, alaiye, aq_qoyunlu, bitlis, dulkadirs, qara_qoyunlu, mamluks, ramadanids, horde, timurids
+era 1            aydin, karaman, ottoman, alaiye, aq_qoyunlu, bitlis, dulkadirs, qara_qoyunlu, mamluks, ramadanids, horde, timurids
+era 2            aydin, karaman, ottoman, alaiye, aq_qoyunlu, bitlis, dulkadirs, qara_qoyunlu, mamluks, ramadanids, horde, timurids
 recruit_priority_offset    -10
 
 
@@ -10089,10 +10089,10 @@ stat_food        60, 300
 stat_cost        1, 540, 10, 100, 180, 540, 4, 110 ; 9fl x 60m = 540 ; (2fl x 0.75q + 1.5horse + jav0.25 + 0.1eq) x 60m = 201
 armour_ug_levels 2
 armour_ug_models karavul_javelin_raiders
-ownership        aydin, karaman, aq_qoyunlu, qara_qoyunlu, slave, dulkadirs, ramadanids, alaiye
-era 0            aydin, karaman
-era 1            aydin, karaman
-era 2            aydin, karaman
+ownership        aydin, karaman, aq_qoyunlu, qara_qoyunlu, slave, dulkadirs, ramadanids, alaiye, shirvanshah ;2026-12-14 shirvan roster: qaravulan, Kura frontier scouts
+era 0            aydin, karaman, shirvanshah
+era 1            aydin, karaman, shirvanshah
+era 2            aydin, karaman, shirvanshah
 info_pic_dir     aydin
 card_pic_dir     aydin
 recruit_priority_offset    10
@@ -11778,10 +11778,10 @@ stat_food        60, 300
 stat_cost        1, 500, 172, 85, 488, 500, 3, 200 ; 5fl x 150m = 750 ; (2fl x 0.85q + 0.1eq) x 150m = 298
 armour_ug_levels 27
 armour_ug_models timurid_assault_infantry_ug1
-ownership        tatars, horde, slave
-era 0            tatars, horde
-era 1            tatars, horde
-era 2            tatars, horde
+ownership        tatars, horde, slave, timurids
+era 0            tatars, horde, timurids
+era 1            tatars, horde, timurids
+era 2            tatars, horde, timurids
 info_pic_dir     timurids
 card_pic_dir     timurids
 recruit_priority_offset    20
@@ -18361,10 +18361,10 @@ stat_food        	60, 300
 stat_cost        2, 1200, 250, 90, 70, 730, 4, 180
 armour_ug_levels 	1
 armour_ug_models	ME_Cannon_Crew
-ownership			ottoman, aydin, tatars, slave
-era 0				ottoman, aydin, tatars
-era 1				ottoman, aydin, tatars
-era 2				ottoman, aydin, tatars
+ownership			ottoman, aydin, tatars, mamluks, slave ;2026-12-13 mamluk rework: Ghawri foundry guns from 1507, PDF D1-13
+era 0				ottoman, aydin, tatars, mamluks
+era 1				ottoman, aydin, tatars, mamluks
+era 2				ottoman, aydin, tatars, mamluks
 info_pic_dir     	artillery
 card_pic_dir     	artillery
 recruit_priority_offset    25
@@ -20034,7 +20034,7 @@ officer          turk_officer
 officer          turk_tugh
 mount            late eastern armoured horse charger
 mount_effect     elephant -4, camel -4
-attributes       sea_faring, hide_forest, can_withdraw, can_formed_charge, command, general_unit, horse_archers
+attributes       sea_faring, hide_forest, can_withdraw, can_formed_charge, command, general_unit, horse_archers, bodyguard_pool ;2026-12-13 mamluk rework: bodyguard rotation with Tulb al-Amir, PDF D1-1 vs D1-2
 move_speed_mod	 0.95
 formation        2.5, 4, 3.5, 4, 3, square
 stat_health      1, 3
@@ -20086,7 +20086,7 @@ stat_pri_armour  20, 4, 4, metal ; inner padding 1 + plate mail 11 + quality 2 +
 stat_sec_armour  0, 0, flesh
 stat_heat        10 ; inner padding 1 + plate mail 9 + couched light lance 1 + mace 1 + shield 3 - elite 2 - turk 1 + eastern armoured horse 6
 stat_ground      0, 1, -4, -1
-stat_mental      17, disciplined, highly_trained
+stat_mental      13, impetuous, trained ;2026-12-13 mamluk rework: Julban indiscipline, PDF D1-3 (volatile royal mamluks)
 stat_charge_dist 45
 stat_fire_delay  0
 stat_food        60, 300
@@ -20219,6 +20219,240 @@ era 2            mamluks
 info_pic_dir     merc
 card_pic_dir     mercs
 recruit_priority_offset    -25
+
+
+type             Tulb al-Amir
+dictionary       Tulb_al-Amir      ; Tulb al-Amir, roster v2 (new) cloned from Khassakiyya, mamluk_cavalry model; 2026-12-13 mamluk rework: grand amirs' household guard (PDF D1-2)
+category         cavalry
+class            heavy
+voice_type       General
+banner faction   main_cavalry
+banner holy      crusade_cavalry
+soldier          mamluk_cavalry, 8, 0, 1
+officer          turk_officer
+officer          turk_tugh
+mount            late eastern armoured horse charger
+mount_effect     elephant -4, camel -4
+attributes       sea_faring, hide_forest, can_withdraw, can_formed_charge, command, general_unit, bodyguard_pool, knight
+move_speed_mod	 0.95
+formation        2.5, 4, 3.5, 4, 3, square
+stat_health      1, 3
+stat_pri         5, 11, no, 0, 0, melee, melee_blade, piercing, spear, 90, 1 ; couched light lance 1 + elite mounted 5 - shield 1 ; charge 11 ; lance 90 - elite 30 + plate 15
+stat_pri_attr    no
+stat_sec         7, 3, no, 0, 0, melee, melee_blade, blunt, mace, 60, 1 ; mace 1 + elite mounted 5 + quality 1 ; charge 4 - armoured horse 1 ; mace 75 - elite 30 + plate 15
+stat_sec_attr    ap
+stat_pri_armour  17, 4, 4, metal ; inner padding 1 + plate mail 11 + quality 1 + late eastern armoured horse 4 ; defense 3 + elite mounted 1 - shield 1
+stat_sec_armour  0, 0, flesh
+stat_heat        8 ; inner padding 1 + plate mail 9 + couched light lance 1 + mace 1 + shield 3 - elite 2 - turk 1 + eastern armoured horse 6
+stat_ground      0, 1, -4, -1
+stat_mental      15, disciplined, highly_trained
+stat_charge_dist 45
+stat_fire_delay  0
+stat_food        60, 300
+stat_cost        1, 929, 127, 130, 373, 1000, 1, 280
+armour_ug_levels 20
+armour_ug_models mamluk_cavalry
+ownership        mamluks
+era 0            mamluks
+era 1            mamluks
+era 2            mamluks
+info_pic_dir     ottoman
+card_pic_dir     ottoman
+recruit_priority_offset    55
+
+
+type             Askar al-Sham
+dictionary       Askar_al-Sham      ; Askar al-Sham, roster v2 (new) cloned from Sipahi Horse Archers; 2026-12-13 mamluk rework: Syrian provincial cavalry (PDF D1-6)
+category         cavalry
+class            missile
+voice_type       Heavy
+accent           Arabic
+banner faction   main_cavalry
+banner holy      crusade_cavalry
+soldier          sipahi_horse_archers, 40, 0, 1
+officer          turk_officer
+officer          turk_tugh
+mount            heavy horse lancer
+mount_effect     elephant -4, camel -4
+attributes       sea_faring, hide_forest, can_withdraw, cantabrian_circle, horse_archers, free_upkeep_unit
+move_speed_mod	 1.2	; ha +0.1
+formation        2.5, 4, 3.5, 4, 3, square
+stat_health      1, 3
+stat_pri         4, 4, superior_mounted_missile_composite_arrow, 180, 45, missile, missile_mechanical, piercing, none, 0, 1 ; missile composite bow 3 + average 1
+stat_pri_attr    area
+stat_sec         3, 4, no, 0, 0, melee, melee_blade, blunt, mace, 105, 1 ; mace 1 + militia mounted 1 + quality 1 ; charge 4 ; mace 75 + militia 15 + heavy lamellar 15
+stat_sec_attr    ap
+stat_pri_armour  10, 0, 3, metal ; inner padding 1 + lamellar 7 + quality 2 ; defense 3 - militia mounted 3
+stat_sec_armour  0, 0, flesh
+stat_heat        5 ; inner padding 1 + heavy lamellar 8 + mace 1 + shield 2 - superior 1 - turk 1 - eastern horse 1
+stat_ground      0, 1, -4, -1
+stat_mental      12, normal, trained
+stat_charge_dist 20
+stat_fire_delay  0
+stat_food        60, 300
+stat_cost        1, 1000, 480, 100, 80, 1000, 4, 190
+armour_ug_levels 7, 24
+armour_ug_models sipahi_horse_archers, sipahi_horse_archers_ug1
+ownership        mamluks
+era 0            mamluks
+era 1            mamluks
+era 2            mamluks
+info_pic_dir     ottoman
+card_pic_dir     ottoman
+recruit_priority_offset    30
+
+
+type             Mujahidun
+dictionary       Mujahidun      ; Mujahidun, roster v2 (new) cloned from Halqa Infantry / Arab Auxiliaries; 2026-12-13 mamluk rework: Alexandria fortress garrison from 1479 (PDF D1-8)
+category         infantry
+class            light
+voice_type       Light
+accent           Arabic
+banner faction   main_infantry
+banner holy      crusade
+soldier          arab_auxiliaries, 48, 0, 1.075, 0.45
+officer		 tatar_officer
+attributes       sea_faring, hide_forest, can_withdraw, free_upkeep_unit, hardy
+move_speed_mod	 0.85
+formation        1.3, 1.0, 2.6, 2.0, 3, square
+stat_health      1, 1
+stat_pri         5, 4, no, 0, 0, melee, melee_blade, slashing, sword, 45, 1 ; saber 5 ; charge 4 ; sword 45
+stat_pri_attr    no
+stat_sec         0, 0, no, 0, 0, no, melee_simple, blunt, none, 25, 1
+stat_sec_attr    no
+stat_pri_armour  8, 6, 4, metal ; inner padding 1 + light mail 4 + quality 1 ; defense 4 + armour 1 + agility 1 ; shield 4
+stat_sec_armour  0, 0, flesh
+stat_heat        4 ; inner padding 1 + light mail 4 + shield 3 + saber 1 - arab 1
+stat_ground      1, 1, 1, -1
+stat_mental      10, normal, trained
+stat_charge_dist 6
+stat_fire_delay  0
+stat_food        60, 300
+stat_cost        1, 400, 120, 100, 200, 400, 4, 110
+armour_ug_levels 6
+armour_ug_models arab_auxiliaries
+ownership        mamluks
+era 0            mamluks
+era 1            mamluks
+era 2            mamluks
+info_pic_dir     merc
+card_pic_dir     mercs
+recruit_priority_offset    15
+
+
+type             Awlad al-Nas al-Bunduqiyya
+dictionary       Awlad_al-Nas_al-Bunduqiyya      ; Awlad al-Nas al-Bunduqiyya, roster v2 (new) cloned from Janissary Arquebusiers; 2026-12-13 mamluk rework: arquebusiers from 1488 (PDF D1-9)
+category         infantry
+class            skirmish
+voice_type       Light
+accent           Arabic
+banner faction   main_missile
+banner holy      crusade
+soldier          janissary_arquebusiers, 60, 0, 0.775, 0.35
+officer          turk_officer
+attributes       sea_faring, hide_forest, can_withdraw, gunpowder_unit, start_not_skirmishing, gunmen
+move_speed_mod	 1.05
+formation        1.4, 1.4, 1.4, 1.4, 3, square
+stat_health      1, 2
+stat_pri         14, 2, average_arquebus_bullet, 155, 24, missile, missile_gunpowder, piercing, none, musket_shot_set, 0, 1 ; arquebus 13 + average 1
+stat_pri_attr    area
+stat_sec         4, 2, no, 0, 0, melee, melee_blade, slashing, sword, 0, 1 ; light saber 4 - militia 1 ; charge 2 ; sword 30 - militia 15 - no shield 15
+stat_sec_attr    no
+stat_pri_armour  0, 5, 0, flesh ; defense 2 + agility 3
+stat_sec_armour  0, 0, flesh
+stat_heat        -2 ; arquebus -2 + ethnicity 0
+stat_ground      1, 0, 2, -1
+stat_mental      8, low, untrained
+stat_charge_dist 6
+stat_fire_delay  0
+stat_food        60, 300
+stat_cost        1, 450, 150, 65, 250, 450, 3, 120
+armour_ug_levels 0
+armour_ug_models janissary_arquebusiers
+ownership        mamluks
+era 0            mamluks
+era 1            mamluks
+era 2            mamluks
+info_pic_dir     ottoman
+card_pic_dir     ottoman
+recruit_priority_offset    10
+
+
+type             Fifth Corps
+dictionary       Fifth_Corps      ; Fifth Corps (al-Tabaqa al-Khamsa), roster v2 (new) cloned from Janissary Arquebusiers; 2026-12-13 mamluk rework: standing arquebusiers from 1507 (PDF D1-11)
+category         infantry
+class            skirmish
+voice_type       Heavy
+accent           Arabic
+banner faction   main_missile
+banner holy      crusade
+soldier          janissary_arquebusiers, 60, 0, 0.775, 0.35
+officer          turk_officer
+officer          turk_tugh
+attributes       sea_faring, hide_forest, can_withdraw, gunpowder_unit, start_not_skirmishing, gunmen, stakes, stakes
+move_speed_mod	 1.05
+formation        1.4, 1.4, 1.4, 1.4, 3, square
+stat_health      1, 2
+stat_pri         20, 2, average_late_arquebus_bullet, 155, 24, missile, missile_gunpowder, piercing, none, musket_shot_set, 0, 1 ; arquebus 18 + average 2
+stat_pri_attr    area
+stat_sec         6, 3, no, 0, 0, melee, melee_blade, slashing, sword, 0, 1 ; light saber 4 + average 1 + quality 1 ; charge 2 ; sword 30 - average 15 - no shield 15
+stat_sec_attr    no
+stat_pri_armour  0, 8, 0, flesh ; defense 4 + average 2 + agility 2
+stat_sec_armour  0, 0, flesh
+stat_heat        -2 ; arquebus -2 + ethnicity 0
+stat_ground      1, 0, 2, -1
+stat_mental      11, normal, trained
+stat_charge_dist 6
+stat_fire_delay  0
+stat_food        60, 300
+stat_cost        2, 700, 220, 65, 400, 700, 3, 160
+armour_ug_levels 0
+armour_ug_models janissary_arquebusiers
+ownership        mamluks
+era 0            mamluks
+era 1            mamluks
+era 2            mamluks
+info_pic_dir     ottoman
+card_pic_dir     ottoman
+recruit_priority_offset    20
+
+
+type             Abid al-Bunduqiyya
+dictionary       Abid_al-Bunduqiyya      ; Abid al-Bunduqiyya, roster v2 (new) cloned from Janissary Arquebusiers; 2026-12-13 mamluk rework: scripted event unit, 1496-98 only, no pools (PDF D1-10)
+category         infantry
+class            skirmish
+voice_type       Light
+accent           Arabic
+banner faction   main_missile
+banner holy      crusade
+soldier          janissary_arquebusiers, 60, 0, 0.775, 0.35
+officer          turk_officer
+attributes       sea_faring, hide_forest, can_withdraw, gunpowder_unit, start_not_skirmishing, gunmen
+move_speed_mod	 1.05
+formation        1.4, 1.4, 1.4, 1.4, 3, square
+stat_health      1, 2
+stat_pri         16, 2, average_early_arquebus_bullet, 155, 24, missile, missile_gunpowder, piercing, none, musket_shot_set, 0, 1 ; early arquebus 15 + average 1
+stat_pri_attr    area
+stat_sec         4, 2, no, 0, 0, melee, melee_blade, slashing, sword, 0, 1 ; light saber 4 - militia 1 ; charge 2 ; sword 30 - militia 15 - no shield 15
+stat_sec_attr    no
+stat_pri_armour  0, 5, 0, flesh ; defense 2 + agility 3
+stat_sec_armour  0, 0, flesh
+stat_heat        -2 ; arquebus -2 + ethnicity 0
+stat_ground      1, 0, 2, -1
+stat_mental      9, low, untrained
+stat_charge_dist 6
+stat_fire_delay  0
+stat_food        60, 300
+stat_cost        1, 400, 140, 65, 220, 400, 3, 110
+armour_ug_levels 0
+armour_ug_models janissary_arquebusiers
+ownership        mamluks, slave
+era 0            mamluks
+era 1            mamluks
+era 2            mamluks
+info_pic_dir     ottoman
+card_pic_dir     ottoman
+recruit_priority_offset    0
 
 
 type             Druze Soldiers
@@ -20450,7 +20684,7 @@ stat_food        60, 300
 stat_cost        1, 929, 127, 130, 373, 1000, 1, 280 ; (4fl x 0.95q + 3.5horse + 0.25lances + 0.2eq) x 20m = 159
 armour_ug_levels 27
 armour_ug_models silahdar_corps
-ownership        qara_qoyunlu
+ownership        qara_qoyunlu ;2026-12-14 shirvan roster: borrow retired, the shirvanshah bodyguard is now Qurchiyan-i Shirvanshah
 era 0            qara_qoyunlu
 era 1            qara_qoyunlu
 era 2            qara_qoyunlu
@@ -20650,10 +20884,10 @@ stat_food        60, 300
 stat_cost        1, 500, 172, 85, 488, 500, 3, 200 ; 5fl x 150m = 750 ; (2fl x 0.85q + 0.1eq) x 150m = 298
 armour_ug_levels 27
 armour_ug_models timurid_assault_infantry_ug1
-ownership        qara_qoyunlu
-era 0            qara_qoyunlu
-era 1            qara_qoyunlu
-era 2            qara_qoyunlu
+ownership        qara_qoyunlu, timurids
+era 0            qara_qoyunlu, timurids
+era 1            qara_qoyunlu, timurids
+era 2            qara_qoyunlu, timurids
 card_pic_dir     timurids
 recruit_priority_offset    20
 
@@ -20771,6 +21005,1534 @@ era 2            touggourt, dabbab, al_fadl, banu_uqba, awlad_sulaym, dhawwawuda
 info_pic_dir     merc
 card_pic_dir     mercs
 recruit_priority_offset    15
+
+
+;------------------------------------------------------------------------------
+; 2026-12-13 TURCOMAN PORT (Turcoman Rosters 2.pdf)
+; qara qoyunlu / aq qoyunlu roster completions, parked aq late gunpowder-era
+; units, parked safavid roster (faction pending), persian corridor AOR units
+; and mercenary band units. Pools live in export_descr_buildings.txt; band
+; wiring in script/modules/mercenary_camps.nut. Slingers dropped: no slinger
+; soldier model exists in the mod.
+;------------------------------------------------------------------------------
+
+
+type             Khassa Nokar
+dictionary       Khassa_Nokar      ; Khassa Nokar, roster v2 (new) cloned from Hassa Qorchu ; 2026-12-13 turcoman port: qara leader bodyguard upgrade (general_unit_upgrade)
+category         cavalry
+class            missile
+voice_type       General
+banner faction   main_cavalry
+banner holy      crusade_cavalry
+soldier          silahdar_corps, 8, 0, 1
+officer          turk_officer
+officer          turk_tugh
+mount            late eastern armoured horse charger
+mount_effect     elephant -4, camel -4
+attributes       sea_faring, hide_forest, can_withdraw, can_formed_charge, command, general_unit, general_unit_upgrade, horse_archers
+move_speed_mod   0.95
+formation        2.5, 4, 3.5, 4, 3, square
+stat_health      1, 3
+stat_pri         6, 6, exceptional_mounted_missile_composite_arrow, 200, 45, missile, missile_mechanical, piercing, none, 0, 1 ; missile composite bow 3 + exceptional 2 + quality 1
+stat_pri_attr    area
+stat_sec         6, 3, no, 0, 0, melee, melee_blade, blunt, mace, 45, 1 ; mace 1 + exceptional mounted 6 + quality 1 - bodyguard 2 ; charge 4 - armoured horse 1 ; mace 75 - exceptional 45 + late lamellar 15
+stat_sec_attr    ap
+stat_pri_armour  21, 6, 4, metal ; inner padding 1 + plate mail 11 + quality 2 + late eastern armoured horse 6 ; 2026-12-13 +1 armour over Hassa Qorchu ; defense 3 + exceptional mounted 2 + bodyguard 2 - shield 1
+stat_sec_armour  0, 0, flesh
+stat_heat        8 ; inner padding 1 + plate mail 9 + couched light lance 1 + mace 1 + shield 3 - elite 2 - turk 1 + eastern armoured horse 6
+stat_ground      0, 1, -4, -1
+stat_mental      18, disciplined, highly_trained
+stat_charge_dist 45
+stat_fire_delay  0
+stat_food        60, 300
+stat_cost        1, 929, 127, 130, 373, 1000, 1, 280 ; (4fl x 0.95q + 3.5horse + 0.25lances + 0.2eq) x 20m = 159
+armour_ug_levels 27
+armour_ug_models silahdar_corps
+ownership        qara_qoyunlu
+era 0            qara_qoyunlu
+era 1            qara_qoyunlu
+era 2            qara_qoyunlu
+info_pic_dir     ottoman
+card_pic_dir     ottoman
+recruit_priority_offset    55
+
+
+type             Khassa Qurchi
+dictionary       Khassa_Qurchi      ; Khassa Qurchi, roster v2 (new) cloned from Qurchi ; 2026-12-13 turcoman port: aq leader bodyguard upgrade (general_unit_upgrade)
+category         cavalry
+class            missile
+voice_type       General
+banner faction   main_cavalry
+banner holy      crusade_cavalry
+soldier          silahdar_corps, 8, 0, 1
+officer          turk_officer
+officer          turk_tugh
+mount            late eastern armoured horse charger
+mount_effect     elephant -4, camel -4
+attributes       sea_faring, hide_forest, can_withdraw, can_formed_charge, command, general_unit, general_unit_upgrade, horse_archers
+move_speed_mod   0.95
+formation        2.5, 4, 3.5, 4, 3, square
+stat_health      1, 3
+stat_pri         6, 6, exceptional_mounted_missile_composite_arrow, 200, 45, missile, missile_mechanical, piercing, none, 0, 1 ; missile composite bow 3 + exceptional 2 + quality 1
+stat_pri_attr    area
+stat_sec         6, 3, no, 0, 0, melee, melee_blade, blunt, mace, 45, 1 ; mace 1 + exceptional mounted 6 + quality 1 - bodyguard 2 ; charge 4 - armoured horse 1 ; mace 75 - exceptional 45 + late lamellar 15
+stat_sec_attr    ap
+stat_pri_armour  21, 6, 4, metal ; inner padding 1 + plate mail 11 + quality 2 + late eastern armoured horse 6 ; 2026-12-13 +1 armour over Qurchi ; defense 3 + exceptional mounted 2 + bodyguard 2 - shield 1
+stat_sec_armour  0, 0, flesh
+stat_heat        8 ; inner padding 1 + plate mail 9 + couched light lance 1 + mace 1 + shield 3 - elite 2 - turk 1 + eastern armoured horse 6
+stat_ground      0, 1, -4, -1
+stat_mental      18, disciplined, highly_trained
+stat_charge_dist 45
+stat_fire_delay  0
+stat_food        60, 300
+stat_cost        1, 929, 127, 130, 373, 1000, 1, 280 ; (4fl x 0.95q + 3.5horse + 0.25lances + 0.2eq) x 20m = 159
+armour_ug_levels 27
+armour_ug_models silahdar_corps
+ownership        aq_qoyunlu
+era 0            aq_qoyunlu
+era 1            aq_qoyunlu
+era 2            aq_qoyunlu
+info_pic_dir     ottoman
+card_pic_dir     ottoman
+recruit_priority_offset    55
+
+
+type             Tiyuldar Fief Riders
+dictionary       Tiyuldar_Fief_Riders      ; Tiyuldar Fief Riders, roster v2 (new) cloned from Tiyuldar Tirkeshbends ; 2026-12-13 turcoman port: qara provincial fief cavalry
+category         cavalry
+class            missile
+voice_type       Heavy
+banner faction   main_cavalry
+banner holy      crusade_cavalry
+soldier          sipahi_horse_archers, 40, 0, 1
+officer          turk_officer
+officer          turk_tugh
+mount            heavy horse lancer ; eastern heavy horse lancer and ha
+mount_effect     elephant -4, camel -4
+attributes       sea_faring, hide_forest, can_withdraw, cantabrian_circle, horse_archers, free_upkeep_unit
+move_speed_mod   1.2 ; ha +0.1
+formation        2.5, 4, 3.5, 4, 3, square
+stat_health      1, 3
+stat_pri         5, 5, superior_mounted_missile_composite_arrow, 180, 45, missile, missile_mechanical, piercing, none, 0, 1 ; missile composite bow 3 + superior 1 + quality 1
+stat_pri_attr    area
+stat_sec         3, 4, no, 0, 0, melee, melee_blade, blunt, mace, 105, 1 ; mace 1 + militia mounted 1 + quality 1 ; charge 4 ; mace 75 + militia 15 + heavy lamellar 15
+stat_sec_attr    ap
+stat_pri_armour  10, 0, 3, metal ; inner padding 1 + lamellar 7 + quality 2 ; defense 3 - militia mounted 3
+stat_sec_armour  0, 0, flesh
+stat_heat        5 ; inner padding 1 + heavy lamellar 8 + mace 1 + shield 2 - superior 1 - turk 1 - eastern horse 1
+stat_ground      0, 1, -4, -1
+stat_mental      13, normal, trained
+stat_charge_dist 20
+stat_fire_delay  0
+stat_food        60, 300
+stat_cost        1, 1250, 600, 100, 75, 1250, 4, 190
+armour_ug_levels 7, 24
+armour_ug_models sipahi_horse_archers, sipahi_horse_archers_ug1
+ownership        qara_qoyunlu
+era 0            qara_qoyunlu
+era 1            qara_qoyunlu
+era 2            qara_qoyunlu
+info_pic_dir     ottoman
+card_pic_dir     ottoman
+recruit_priority_offset    35
+
+
+type             Muchi
+dictionary       Muchi      ; Muchi, roster v2 (new) cloned from Turkoman Medium Cavalry ; 2026-12-13 turcoman port: aq close-support screen cavalry
+category         cavalry
+class            skirmish
+voice_type       Light
+accent           Arabic
+banner faction   main_cavalry
+banner holy      crusade_cavalry
+soldier          turkoman_medium_cavalry, 24, 0, 1
+officer          turk_officer
+officer          turk_flag
+mount            medium horse lancer and ha ; eastern horse javelin and HA
+mount_effect     elephant -4, camel -4
+attributes       sea_faring, hide_forest, can_withdraw, hardy, horse_archers, cantabrian_circle, free_upkeep_unit
+move_speed_mod   1.35
+formation        2, 4.5, 3, 6, 3, horde
+stat_health      1, 3
+stat_pri         5, 5, superior_mounted_composite_arrow, 120, 45, missile, missile_mechanical, piercing, none, 0, 1 ; skirmish composite bow 4 + superior 1
+stat_pri_attr    area
+stat_sec         6, 6, no, 0, 0, melee, melee_blade, piercing, sword, 60, 1 ; sword 4 + average mounted 2 ; charge 5 + eastern horse 1 ; sword 45 + lamellar 15
+stat_sec_attr    no
+stat_pri_armour  7, 3, 3, metal ; inner padding 1 + lamellar 5 ; 2026-12-13 lighter screen cavalry ; defense 5 - average mounted 2
+stat_sec_armour  0, 0, flesh
+stat_heat        4 ; inner padding 1 + lamellar 5 + sword 1 + shield 2 - turk 1 - eastern horse 1 - superior 1 - horse archer 2
+stat_ground      0, 1, -4, -1
+stat_mental      10, low, untrained
+stat_charge_dist 20
+stat_fire_delay  0
+stat_food        60, 300
+stat_cost        1, 500, 180, 100, 75, 500, 4, 190 ; scaled from Turkoman Medium Cavalry to 24 men
+armour_ug_levels 24
+armour_ug_models turkoman_medium_cavalry_ug1
+ownership        aq_qoyunlu
+era 0            aq_qoyunlu
+era 1            aq_qoyunlu
+era 2            aq_qoyunlu
+info_pic_dir     ottoman
+card_pic_dir     ottoman
+recruit_priority_offset    25
+
+
+type             Piyadagan Spearmen
+dictionary       Piyadagan_Spearmen      ; Piyadagan Spearmen, roster v2 (new) cloned from Armenian Spearmen ; 2026-12-13 turcoman port: qara/aq garrison infantry
+category         infantry
+class            spearmen
+voice_type       Heavy
+accent           Mediterranean
+banner faction   main_spear
+banner holy      crusade
+soldier          armenian_spearmen, 60, 0, 1.1, 0.3
+mount_effect     horse +4, camel +4
+attributes       sea_faring, hide_forest, can_withdraw, free_upkeep_unit, hardy
+move_speed_mod   0.85
+formation        1.0, 1.0, 2.0, 2.0, 4, square, schiltrom
+stat_health      1, 1
+stat_pri         3, 3, no, 0, 0, melee, melee_blade, piercing, spear, 60, 1 ; spear 3 ; charge 3 ; spear 60
+stat_pri_attr    spear, spear_bonus_4
+stat_sec         0, 0, no, 0, 0, no, melee_simple, blunt, none, 25, 1
+stat_sec_attr    no
+stat_pri_armour  4, 3, 7, metal ; inner padding 1 + partial light mail 3 ; defense 1 + agility 2 ; kite/large round 5 + spearmen 2
+stat_sec_armour  0, 0, flesh
+stat_heat        5 ; inner padding 1 + partial light mail 4 + spear 1 + shield 4 + armenian 0
+stat_ground      0, 0, 0, -2
+stat_mental      7, low, trained
+stat_charge_dist 6
+stat_fire_delay  0
+stat_food        60, 300
+stat_cost        1, 270, 270, 100, 180, 600, 4, 110
+armour_ug_levels 6
+armour_ug_models armenian_spearmen
+ownership        qara_qoyunlu, aq_qoyunlu, slave, shirvanshah ;2026-12-14 shirvan roster: Hashar levy line
+era 0            qara_qoyunlu, aq_qoyunlu, shirvanshah
+era 1            qara_qoyunlu, aq_qoyunlu, shirvanshah
+era 2            qara_qoyunlu, aq_qoyunlu, shirvanshah
+info_pic_dir     ottoman
+card_pic_dir     ottoman
+recruit_priority_offset    5
+
+
+type             Piyadagan Archers
+dictionary       Piyadagan_Archers      ; Piyadagan Archers, roster v2 (new) cloned from Azap Archers ; 2026-12-13 turcoman port: qara/aq garrison infantry
+category         infantry
+class            skirmish
+voice_type       Light
+accent           Arabic
+banner faction   main_missile
+banner holy      crusade
+soldier          azap_archers, 60, 0, 0.675, 0.35
+officer          turk_officer
+attributes       sea_faring, hide_forest, can_withdraw, hardy, free_upkeep_unit, foot_archers
+move_speed_mod   1.05
+formation        1.4, 1.4, 2.8, 2.0, 3, square
+stat_health      1, 1
+stat_pri         3, 1, pesant_militia_composite_arrow, 120, 60, missile, missile_mechanical, piercing, none, 0, 1 ; skirmish composite bow 4 - peasant militia 1
+stat_pri_attr    area
+stat_sec         2, 1, no, 0, 0, melee, melee_blade, slashing, sword, 90, 1 ; light saber 4 - peasant 3 ; charge 2 - peasant 1 ; sword 30 + peasant 45 + (0) attack 15
+stat_sec_attr    no
+stat_pri_armour  0, 5, 2, flesh ; defense 4 - peasant 3 + shield 1 + agility 3
+stat_sec_armour  0, 0, flesh
+stat_heat        2 ; shield 2 + peasant militia 2 - turk 1
+stat_ground      1, 1, 1, -1
+stat_mental      2, low, untrained
+stat_charge_dist 6
+stat_fire_delay  0
+stat_food        60, 300
+stat_cost        1, 160, 105, 65, 100, 150, 4, 70 ; 1fl x 150m = 150 ; (1fl x 0.5q + 0.1arrows + 0.05eq) x 150m = 98
+armour_ug_levels 0, 2, 6
+armour_ug_models azap_archers, azap_archers_ug1, azap_archers_ug2
+ownership        qara_qoyunlu, aq_qoyunlu, slave, shirvanshah ;2026-12-14 shirvan roster: Shamakhi levy archers
+era 0            qara_qoyunlu, aq_qoyunlu, shirvanshah
+era 1            qara_qoyunlu, aq_qoyunlu, shirvanshah
+era 2            qara_qoyunlu, aq_qoyunlu, shirvanshah
+info_pic_dir     ottoman
+card_pic_dir     ottoman
+recruit_priority_offset    0
+
+
+type             Takhsh-Andaz Crossbowmen
+dictionary       Takhsh_Andaz_Crossbowmen      ; Takhsh-Andaz Crossbowmen, roster v2 (new) cloned from Chagrachi Azab Crossbowmen ; 2026-12-13 parked: doc dates aq crossbows 1475+, activate with the gun spread event tracker
+category         infantry
+class            skirmish
+voice_type       Light
+banner faction   main_missile
+banner holy      crusade
+soldier          aydinid_crossbowmen, 48, 0, 0.7, 0.35
+officer          turk_officer
+officer          turk_flag
+attributes       sea_faring, hide_forest, can_withdraw, crossbow, hardy
+move_speed_mod   0.95
+formation        1.4, 1.4, 1.4, 1.4, 4, square
+stat_health      1, 2
+stat_pri         9, 1, average_crossbow_bolt, 140, 40, missile, missile_mechanical, piercing, none, 0, 1 ; composite crossbow 8
+stat_pri_attr    area
+stat_sec         2, 1, no, 0, 0, melee, melee_blade, slashing, axe, 90, 1 ; axe 3 - militia 1 ; charge 2 - militia 1 ; axe 75 + militia 15
+stat_sec_attr    ap
+stat_pri_armour  1, 4, 4, flesh ; kaftan 1 ; defense 2 - militia 1 + agility 3
+stat_sec_armour  0, 0, flesh
+stat_heat        1 ; axe 1 + shield 3 - composite crossbow 2 - turk 1
+stat_ground      1, 1, 1, -1
+stat_mental      7, low, trained
+stat_charge_dist 6
+stat_fire_delay  0
+stat_food        60, 300
+stat_cost        1, 480, 122, 100, 180, 480, 4, 110 ; 4fl x 120m = 480 ; (2fl x 0.75q + 0.25bolts + 0.05eq) x 120m = 153
+armour_ug_levels 0
+armour_ug_models aydinid_crossbowmen
+ownership        aq_qoyunlu, slave
+era 1            aq_qoyunlu
+era 2            aq_qoyunlu
+info_pic_dir     aydin
+card_pic_dir     aydin
+recruit_priority_offset    10
+
+
+type             Topchiyan Handgunners
+dictionary       Topchiyan_Handgunners      ; Topchiyan Handgunners, roster v2 (new) cloned from Eastern Musketeer ; 2026-12-13 parked: doc dates aq tufangdar 1478+ (rare), activate with the gun spread event tracker
+category         infantry
+class            skirmish
+voice_type       Heavy
+banner faction   main_missile
+banner holy      crusade
+soldier          eastern_musketeer, 60, 0, 0.775, 0.35
+attributes       sea_faring, hide_forest, hardy, can_withdraw, gunpowder_unit, start_not_skirmishing, gunmen, stakes, stakes
+move_speed_mod   1.05
+formation        1.4, 1.4, 1.4, 1.4, 4, square
+stat_health      1, 2
+stat_pri         39, 3, superior_caliver_bullet, 175, 24, missile, missile_gunpowder, piercing, none, musket_shot_set, 0, 1
+stat_pri_attr    area
+stat_sec         5, 2, no, 0, 0, melee, melee_blade, slashing, sword, 15, 1 ; light saber 4 + no shield 1 ; charge 22 ; sword 30 - no shield 15
+stat_sec_attr    no
+stat_pri_armour  3, 6, 0, leather ; defense 4 + agility 2
+stat_sec_armour  0, 0, flesh
+stat_heat        -2 ; elite -2 + ethnicity 0
+stat_ground      1, 0, 2, -1
+stat_mental      11, normal, trained
+stat_charge_dist 6
+stat_fire_delay  0
+stat_food        60, 300
+stat_cost        2, 800, 246, 65, 450, 900, 3, 170 ; 6 x 150m = 900 ; (2fl x 0.95q + 0.1ammo + 0.05eq) x 150m = 308
+armour_ug_levels 0
+armour_ug_models eastern_musketeer
+ownership        aq_qoyunlu, slave
+era 2            aq_qoyunlu
+info_pic_dir     ottoman
+card_pic_dir     ottoman
+recruit_priority_offset    45
+
+
+type             Qazghan Mortar
+dictionary       Qazghan_Mortar      ; Qazghan Mortar, roster v2 (new) cloned from ME Mortar ; 2026-12-13 parked: doc dates aq bronze mortars 1485+, activate with the gun spread event tracker
+category         siege
+class            missile
+voice_type       Heavy
+banner faction   main_missile
+banner holy      crusade
+soldier          ME_Mortar_Crew, 16, 2, 0.8, 0.30
+engine           mortar
+attributes       sea_faring, hardy, can_withdraw, gunpowder_unit, mortar, artillery, stakes, stakes
+formation        1.5, 1.5, 3, 3, 3, square
+stat_health      1, 2
+stat_pri         1, 1, no, 0, 0, melee, artillery_gunpowder, piercing, knife, 15, 1
+stat_pri_attr    no
+stat_sec         65, 3, mortar_shot, 300, 30, siege_missile, artillery_gunpowder, blunt, none, 0, 1
+stat_sec_attr    ap, launching, area
+stat_pri_armour  3, 3, 0, leather
+stat_sec_armour  0, 0, flesh
+stat_heat        1
+stat_ground      0, 0, 0, 0
+stat_mental      11, disciplined, highly_trained
+stat_charge_dist 6
+stat_fire_delay  0
+stat_food        60, 300
+stat_cost        2, 800, 250, 90, 70, 520, 4, 130
+armour_ug_levels 1
+armour_ug_models ME_Mortar_Crew
+ownership        aq_qoyunlu, slave
+era 2            aq_qoyunlu
+info_pic_dir     artillery
+card_pic_dir     artillery
+recruit_priority_offset    -10
+
+
+;------------------------------------------------------------------------------
+; SAFAVID/QIZILBASH ROSTER, PARKED 2026-12-13 (Turcoman Rosters 2.pdf)
+; 2026-12-14 ACTIVATED: safavid faction added - ownership+era flipped to safavid, Qurchiyan-i Shahi = general_unit bodyguard.
+; EDB pools and unit cards still pending.
+;------------------------------------------------------------------------------
+
+
+type             Ardabil Sufis
+dictionary       Ardabil_Sufis      ; Ardabil Sufis, safavid roster activated 2026-12-14, cloned from Silahdar Corps
+category         cavalry
+class            missile
+voice_type       General
+banner faction   main_cavalry
+banner holy      crusade_cavalry
+soldier          silahdar_corps, 16, 0, 1
+officer          turk_officer
+officer          turk_tugh
+mount            late eastern armoured horse charger
+mount_effect     elephant -4, camel -4
+attributes       sea_faring, hide_forest, can_withdraw, can_formed_charge, horse_archers
+move_speed_mod   0.95
+formation        2.5, 4, 3.5, 4, 3, square
+stat_health      1, 3
+stat_pri         6, 6, exceptional_mounted_missile_composite_arrow, 200, 45, missile, missile_mechanical, piercing, none, 0, 1 ; missile composite bow 3 + exceptional 2 + quality 1
+stat_pri_attr    area
+stat_sec         6, 3, no, 0, 0, melee, melee_blade, blunt, mace, 45, 1
+stat_sec_attr    ap
+stat_pri_armour  18, 6, 4, metal ; inner padding 1 + plate mail 11 + quality 2 + late eastern armoured horse 6 ; 2026-12-13 parked: lighter than Silahdar Corps
+stat_sec_armour  0, 0, flesh
+stat_heat        8
+stat_ground      0, 1, -4, -1
+stat_mental      15, disciplined, highly_trained
+stat_charge_dist 45
+stat_fire_delay  0
+stat_food        60, 300
+stat_cost        1, 929, 127, 130, 373, 1000, 1, 280
+armour_ug_levels 27
+armour_ug_models silahdar_corps
+ownership        safavid
+era 0            safavid
+era 1            safavid
+era 2            safavid
+info_pic_dir     ottoman
+card_pic_dir     ottoman
+recruit_priority_offset    55
+
+
+type             Murid Horsemen
+dictionary       Murid_Horsemen      ; Murid Horsemen, safavid roster activated 2026-12-14, cloned from Turkmen Tribal Horsemen
+category         cavalry
+class            skirmish
+voice_type       Light
+accent           Arabic
+banner faction   main_cavalry
+banner holy      crusade_cavalry
+soldier          turkmen_tribal_horsemen, 32, 0, 1
+mount            medium horse lancer and ha
+mount_effect     elephant -4, camel -4
+attributes       sea_faring, hide_forest, can_withdraw, cantabrian_circle, horse_archers, hardy, free_upkeep_unit
+move_speed_mod   1.35 ; ha +0.1
+formation        2.5, 4, 3.5, 4, 3, horde
+stat_health      1, 3
+stat_pri         4, 2, average_mounted_composite_arrow, 110, 45, missile, missile_mechanical, piercing, none, 0, 1 ; skirmish composite bow 4
+stat_pri_attr    area
+stat_sec         5, 5, no, 0, 0, melee, melee_blade, slashing, sword, 60, 1 ; light saber 4 + militia mounted 1 ; charge 4 + eastern horse 1 ; sword 45 + militia 15
+stat_sec_attr    no
+stat_pri_armour  0, 2, 2, flesh ; defense 4 - militia mounted 3 + buckler 1
+stat_sec_armour  0, 0, flesh
+stat_heat        -3 ; shield 1 - turk 1 - eastern horse 1 - horsearcher 2
+stat_ground      0, 1, -4, -1
+stat_mental      7, low, untrained
+stat_charge_dist 20
+stat_fire_delay  0
+stat_food        60, 300
+stat_cost        1, 560, 10, 100, 188, 560, 4, 70 ; 7fl x 80m = 560 ; (2fl x 0.75q + 1.5horse + 0.25arrows + 0.10eq) x 80m = 268
+armour_ug_levels 0
+armour_ug_models turkmen_tribal_horsemen
+ownership        safavid
+era 0            safavid
+era 1            safavid
+era 2            safavid
+info_pic_dir     ottoman
+card_pic_dir     ottoman
+recruit_priority_offset    25
+
+
+type             Ghazi Veterans
+dictionary       Ghazi_Veterans      ; Ghazi Veterans, safavid roster activated 2026-12-14, cloned from Sipahi Horse Archers
+category         cavalry
+class            missile
+voice_type       Heavy
+banner faction   main_cavalry
+banner holy      crusade_cavalry
+soldier          sipahi_horse_archers, 40, 0, 1
+officer          turk_officer
+officer          turk_tugh
+mount            heavy horse lancer ; eastern heavy horse lancer and ha
+mount_effect     elephant -4, camel -4
+attributes       sea_faring, hide_forest, can_withdraw, cantabrian_circle, horse_archers
+move_speed_mod   1.2 ; ha +0.1
+formation        2.5, 4, 3.5, 4, 3, square
+stat_health      1, 3
+stat_pri         5, 5, superior_mounted_missile_composite_arrow, 180, 45, missile, missile_mechanical, piercing, none, 0, 1 ; missile composite bow 3 + superior 1 + quality 1
+stat_pri_attr    area
+stat_sec         3, 4, no, 0, 0, melee, melee_blade, blunt, mace, 105, 1
+stat_sec_attr    ap
+stat_pri_armour  10, 0, 3, metal ; inner padding 1 + lamellar 7 + quality 2 ; defense 3 - militia mounted 3
+stat_sec_armour  0, 0, flesh
+stat_heat        5
+stat_ground      0, 1, -4, -1
+stat_mental      13, normal, trained
+stat_charge_dist 20
+stat_fire_delay  0
+stat_food        60, 300
+stat_cost        1, 1250, 600, 100, 75, 1250, 4, 190
+armour_ug_levels 7, 24
+armour_ug_models sipahi_horse_archers, sipahi_horse_archers_ug1
+ownership        safavid
+era 0            safavid
+era 1            safavid
+era 2            safavid
+info_pic_dir     ottoman
+card_pic_dir     ottoman
+recruit_priority_offset    35
+
+
+type             Sufi Fidais
+dictionary       Sufi_Fidais      ; Sufi Fidais, safavid roster activated 2026-12-14, cloned from Kapikulu Sipahis
+category         cavalry
+class            heavy
+voice_type       Heavy
+banner faction   main_cavalry
+banner holy      crusade_cavalry
+soldier          kapikulu_sipahis, 32, 0, 1
+officer          turk_officer
+officer          turk_tugh
+mount            late eastern armoured horse brawler ; late eastern armoured horse brawler charger
+mount_effect     elephant -4, camel -4
+attributes       sea_faring, hide_forest, can_withdraw, can_formed_charge, command
+move_speed_mod   0.9
+formation        2, 4.5, 3, 6, 3, square
+stat_health      1, 3
+stat_pri         5, 11, no, 0, 0, melee, melee_blade, piercing, spear, 75, 1 ; couched light lance 1 + elite mounted 5 - shield 1 ; charge 11 ; lance 90 - elite 30 + plate 15
+stat_pri_attr    no
+stat_sec         7, 3, no, 0, 0, melee, melee_blade, blunt, mace, 60, 1 ; mace 1 + elite mounted 5 + quality 1 ; charge 4 - armoured horse 1 ; mace 75 - elite 30 + plate 15
+stat_sec_attr    ap
+stat_pri_armour  20, 4, 4, metal ; inner padding 1 + plate mail 11 + quality 2 + late eastern armoured horse 6 ; defense 3 + elite mounted 1 + charger 1 - shield 1
+stat_sec_armour  0, 0, flesh
+stat_heat        10
+stat_ground      0, 1, -4, -1
+stat_mental      17, disciplined, highly_trained
+stat_charge_dist 45
+stat_fire_delay  0
+stat_food        60, 300
+stat_cost        2, 2355, 468, 65, 468, 1900, 2, 310
+armour_ug_levels 24
+armour_ug_models kapikulu_sipahis
+ownership        safavid
+era 0            safavid
+era 1            safavid
+era 2            safavid
+info_pic_dir     ottoman
+card_pic_dir     ottoman
+recruit_priority_offset    60
+
+
+type             Safavid Sappers
+dictionary       Safavid_Sappers      ; Safavid Sappers, safavid roster activated 2026-12-14, cloned from Timurid Assault Infantry
+category         infantry
+class            heavy
+voice_type       Heavy
+banner faction   main_infantry
+banner holy      crusade
+soldier          timurid_assault_infantry, 40, 0, 1.15, 0.35
+officer          tatar_officer
+officer          tatar_flag
+attributes       sea_faring, hide_forest, can_withdraw, very_hardy
+move_speed_mod   0.85
+formation        1.1, 1.2, 2.2, 2.4, 4, square
+stat_health      1, 1
+stat_pri         4, 3, no, 0, 0, melee, melee_blade, slashing, axe, 75, 1 ; axe 3 + superior 1 ; charge 2 + superior 1 ; axe 75 - superior 15 + armour 15
+stat_pri_attr    ap
+stat_sec         0, 0, no, 0, 0, no, melee_simple, blunt, none, 25, 1
+stat_sec_attr    no
+stat_pri_armour  11, 3, 4, metal ; inner padding 1 + lamellar 7 + quality 1 ; defense 2 + superior 1
+stat_sec_armour  0, 0, flesh
+stat_heat        7
+stat_ground      0, -1, 1, -1
+stat_mental      12, disciplined, trained
+stat_charge_dist 6
+stat_fire_delay  0
+stat_food        60, 300
+stat_cost        1, 500, 172, 85, 488, 500, 3, 200
+armour_ug_levels 27
+armour_ug_models timurid_assault_infantry_ug1
+ownership        safavid
+era 0            safavid
+era 1            safavid
+era 2            safavid
+info_pic_dir     ottoman
+card_pic_dir     ottoman
+recruit_priority_offset    20
+
+
+type             Qurchiyan-i Shahi
+dictionary       Qurchiyan_i_Shahi      ; Qurchiyan-i Shahi, safavid roster activated 2026-12-14, cloned from Silahdar Corps (top stats, future royal guard)
+category         cavalry
+class            missile
+voice_type       General
+banner faction   main_cavalry
+banner holy      crusade_cavalry
+soldier          silahdar_corps, 24, 0, 1
+officer          turk_officer
+officer          turk_tugh
+mount            late eastern armoured horse charger
+mount_effect     elephant -4, camel -4
+attributes       sea_faring, hide_forest, can_withdraw, can_formed_charge, command, general_unit, horse_archers
+move_speed_mod   0.95
+formation        2.5, 4, 3.5, 4, 3, square
+stat_health      1, 3
+stat_pri         7, 6, exceptional_mounted_missile_composite_arrow, 200, 45, missile, missile_mechanical, piercing, none, 0, 1 ; missile composite bow 3 + exceptional 2 + quality 2
+stat_pri_attr    area
+stat_sec         7, 3, no, 0, 0, melee, melee_blade, blunt, mace, 45, 1
+stat_sec_attr    ap
+stat_pri_armour  21, 6, 4, metal ; inner padding 1 + plate mail 11 + quality 2 + late eastern armoured horse 6 ; 2026-12-13 parked: royal guard grade
+stat_sec_armour  0, 0, flesh
+stat_heat        8
+stat_ground      0, 1, -4, -1
+stat_mental      19, disciplined, highly_trained
+stat_charge_dist 45
+stat_fire_delay  0
+stat_food        60, 300
+stat_cost        1, 929, 127, 130, 373, 1000, 1, 280
+armour_ug_levels 27
+armour_ug_models silahdar_corps
+ownership        safavid
+era 0            safavid
+era 1            safavid
+era 2            safavid
+info_pic_dir     ottoman
+card_pic_dir     ottoman
+recruit_priority_offset    55
+
+
+type             Sufi Palace Guard
+dictionary       Sufi_Palace_Guard      ; Sufi Palace Guard, safavid roster activated 2026-12-14, cloned from Turkmen Axemen
+category         infantry
+class            light
+voice_type       Light
+accent           Arabic
+banner faction   main_infantry
+banner holy      crusade
+soldier          turkmen_axemen, 60, 0, 0.675, 0.35
+attributes       sea_faring, hide_forest, hardy, can_withdraw, free_upkeep_unit
+formation        1.1, 1.2, 2.2, 2.4, 5, square
+stat_health      1, 1
+stat_pri         2, 2, no, 0, 0, melee, melee_blade, slashing, axe, 90, 1 ; axe 3 - militia 1 ; charge 2 - militia 1 ; axe 75 + militia 15
+stat_pri_attr    ap
+stat_sec         0, 0, no, 0, 0, no, melee_simple, blunt, none, 25, 1
+stat_sec_attr    no
+stat_pri_armour  2, 5, 2, metal ; padded 2 ; 2026-12-13 parked: guard grade ; defense 2 - militia 1 + small round 1 + agility 3
+stat_sec_armour  0, 0, flesh
+stat_heat        1 ; axe 1 + militia 1 + shield 1 - turk 1
+stat_ground      1, 1, 1, -1
+stat_mental      8, normal, trained
+stat_charge_dist 6
+stat_fire_delay  0
+stat_food        60, 300
+stat_cost        1, 220, 10, 100, 188, 220, 4, 70
+armour_ug_levels 3
+armour_ug_models turkmen_axemen
+ownership        safavid
+era 0            safavid
+era 1            safavid
+era 2            safavid
+info_pic_dir     ottoman
+card_pic_dir     ottoman
+recruit_priority_offset    15
+
+
+type             Qizilbash Fidaiyan
+dictionary       Qizilbash_Fidaiyan      ; Qizilbash Fidaiyan, safavid roster activated 2026-12-14, cloned from Turkoman Lancers (unarmored fanatics, high charge)
+category         cavalry
+class            light
+voice_type       Light
+banner faction   main_cavalry
+banner holy      crusade_cavalry
+soldier          turkoman_lancers, 32, 0, 1
+officer          turk_officer
+officer          turk_flag
+mount            medium horse lancer and ha ; eastern horse lancer charger
+mount_effect     elephant -4, camel -4
+attributes       sea_faring, hide_forest, can_withdraw, hardy, free_upkeep_unit
+move_speed_mod   1.3
+formation        2, 4.5, 3, 6, 3, square
+stat_health      1, 2
+stat_pri         4, 12, no, 0, 0, melee, melee_blade, piercing, spear, 90, 1 ; couched light lance 1 + superior mounted 3 ; 2026-12-13 parked: high charge ; charge 12 ; lance 90 - superior 15 + lamellar 15
+stat_pri_attr    no
+stat_sec         7, 6, no, 0, 0, melee, melee_blade, piercing, sword, 45, 1 ; sword 4 + superior mounted 3 ; charge 5 + eastern horse 1 ; sword 45 - superior 15 + lamellar 15
+stat_sec_attr    no
+stat_pri_armour  0, 6, 3, flesh ; 2026-12-13 parked: unarmored 1500-1514 per doc ; defense 5 + superior mounted 0 + charger 1
+stat_sec_armour  0, 0, flesh
+stat_heat        3
+stat_ground      -1, -2, -3, 0
+stat_mental      12, low, untrained
+stat_charge_dist 45
+stat_fire_delay  0
+stat_food        60, 300
+stat_cost        1, 750, 246, 130, 295, 750, 3, 180
+armour_ug_levels 24
+armour_ug_models turkoman_lancers_ug1
+ownership        safavid
+era 0            safavid
+era 1            safavid
+era 2            safavid
+info_pic_dir     ottoman
+card_pic_dir     ottoman
+recruit_priority_offset    20
+
+
+type             Qizilbash Jawshanpush
+dictionary       Qizilbash_Jawshanpush      ; Qizilbash Jawshanpush, safavid roster activated 2026-12-14, cloned from Kapikulu Sipahis (jawshan mail-and-plate)
+category         cavalry
+class            heavy
+voice_type       Heavy
+banner faction   main_cavalry
+banner holy      crusade_cavalry
+soldier          kapikulu_sipahis, 32, 0, 1
+officer          turk_officer
+officer          turk_tugh
+mount            late eastern armoured horse brawler ; late eastern armoured horse brawler charger
+mount_effect     elephant -4, camel -4
+attributes       sea_faring, hide_forest, can_withdraw, can_formed_charge, command
+move_speed_mod   0.9
+formation        2, 4.5, 3, 6, 3, square
+stat_health      1, 3
+stat_pri         5, 11, no, 0, 0, melee, melee_blade, piercing, spear, 75, 1 ; couched light lance 1 + elite mounted 5 - shield 1 ; charge 11 ; lance 90 - elite 30 + plate 15
+stat_pri_attr    no
+stat_sec         7, 3, no, 0, 0, melee, melee_blade, blunt, mace, 60, 1
+stat_sec_attr    ap
+stat_pri_armour  22, 4, 4, metal ; 2026-12-13 parked: jawshan over mail, +2 over Kapikulu Sipahis ; defense 3 + elite mounted 1 + charger 1 - shield 1
+stat_sec_armour  0, 0, flesh
+stat_heat        9
+stat_ground      0, 1, -4, -1
+stat_mental      17, disciplined, highly_trained
+stat_charge_dist 45
+stat_fire_delay  0
+stat_food        60, 300
+stat_cost        2, 2355, 468, 65, 468, 1900, 2, 310
+armour_ug_levels 24
+armour_ug_models kapikulu_sipahis
+ownership        safavid
+era 0            safavid
+era 1            safavid
+era 2            safavid
+info_pic_dir     ottoman
+card_pic_dir     ottoman
+recruit_priority_offset    60
+
+
+type             Cherik Qizilbash
+dictionary       Cherik_Qizilbash      ; Cherik Qizilbash, safavid roster activated 2026-12-14, cloned from Turkmen Tribal Horsemen
+category         cavalry
+class            skirmish
+voice_type       Light
+accent           Arabic
+banner faction   main_cavalry
+banner holy      crusade_cavalry
+soldier          turkmen_tribal_horsemen, 32, 0, 1
+mount            medium horse lancer and ha
+mount_effect     elephant -4, camel -4
+attributes       sea_faring, hide_forest, can_withdraw, cantabrian_circle, horse_archers, hardy, free_upkeep_unit
+move_speed_mod   1.35 ; ha +0.1
+formation        2.5, 4, 3.5, 4, 3, horde
+stat_health      1, 3
+stat_pri         4, 2, average_mounted_composite_arrow, 110, 45, missile, missile_mechanical, piercing, none, 0, 1 ; skirmish composite bow 4
+stat_pri_attr    area
+stat_sec         5, 5, no, 0, 0, melee, melee_blade, slashing, sword, 60, 1
+stat_sec_attr    no
+stat_pri_armour  0, 2, 2, flesh ; defense 4 - militia mounted 3 + buckler 1
+stat_sec_armour  0, 0, flesh
+stat_heat        -3
+stat_ground      0, 1, -4, -1
+stat_mental      7, low, untrained
+stat_charge_dist 20
+stat_fire_delay  0
+stat_food        60, 300
+stat_cost        1, 560, 10, 100, 188, 560, 4, 70
+armour_ug_levels 0
+armour_ug_models turkmen_tribal_horsemen
+ownership        safavid
+era 0            safavid
+era 1            safavid
+era 2            safavid
+info_pic_dir     ottoman
+card_pic_dir     ottoman
+recruit_priority_offset    25
+
+
+type             Sahlov Spearmen
+dictionary       Sahlov_Spearmen      ; Sahlov Spearmen, safavid roster activated 2026-12-14, cloned from Armenian Spearmen
+category         infantry
+class            spearmen
+voice_type       Heavy
+banner faction   main_spear
+banner holy      crusade
+soldier          armenian_spearmen, 60, 0, 1.1, 0.3
+mount_effect     horse +4, camel +4
+attributes       sea_faring, hide_forest, can_withdraw, free_upkeep_unit, hardy
+move_speed_mod   0.85
+formation        1.0, 1.0, 2.0, 2.0, 4, square, schiltrom
+stat_health      1, 1
+stat_pri         3, 3, no, 0, 0, melee, melee_blade, piercing, spear, 60, 1 ; spear 3 ; charge 3 ; spear 60
+stat_pri_attr    spear, spear_bonus_4
+stat_sec         0, 0, no, 0, 0, no, melee_simple, blunt, none, 25, 1
+stat_sec_attr    no
+stat_pri_armour  4, 3, 7, metal ; inner padding 1 + partial light mail 3 ; defense 1 + agility 2 ; kite/large round 5 + spearmen 2
+stat_sec_armour  0, 0, flesh
+stat_heat        5
+stat_ground      0, 0, 0, -2
+stat_mental      7, low, trained
+stat_charge_dist 6
+stat_fire_delay  0
+stat_food        60, 300
+stat_cost        1, 270, 270, 100, 180, 600, 4, 110
+armour_ug_levels 6
+armour_ug_models armenian_spearmen
+ownership        safavid
+era 0            safavid
+era 1            safavid
+era 2            safavid
+info_pic_dir     ottoman
+card_pic_dir     ottoman
+recruit_priority_offset    5
+
+
+type             Sahlov Archers
+dictionary       Sahlov_Archers      ; Sahlov Archers, safavid roster activated 2026-12-14, cloned from Turkoman Bowmen
+category         infantry
+class            skirmish
+voice_type       Light
+banner faction   main_missile
+banner holy      crusade
+soldier          turkoman_bowmen, 60, 0, 0.95, 0.45
+officer          turk_officer
+attributes       sea_faring, hide_forest, can_withdraw, foot_archers, free_upkeep_unit, hardy
+move_speed_mod   1.05
+formation        1.2, 1.2, 2.4, 2.4, 4, square
+stat_health      1, 2
+stat_pri         5, 1, superior_composite_arrow, 150, 60, missile, missile_mechanical, piercing, none, 0, 1 ; skirmish composite bow 4 + superior 1
+stat_pri_attr    area
+stat_sec         4, 2, no, 0, 0, melee, melee_blade, slashing, sword, 30, 1 ; light saber 4 ; sword 2 ; saber 30
+stat_sec_attr    no
+stat_pri_armour  2, 8, 2, metal ; padded 2 ; defense 4 + shield 1 + armour 1 + agility 2 ; shield 2
+stat_sec_armour  0, 0, flesh
+stat_heat        -1
+stat_ground      1, -1, 3, 0
+stat_mental      9, low, untrained
+stat_charge_dist 6
+stat_fire_delay  0
+stat_food        60, 300
+stat_cost        1, 450, 189, 65, 278, 450, 3, 70 ; 5fl x 150m = 750 ; (1.5fl x 0.75q + 0.1arrows + 0.1eq) x 150m = 199
+armour_ug_levels 3
+armour_ug_models turkoman_bowmen
+ownership        safavid
+era 0            safavid
+era 1            safavid
+era 2            safavid
+info_pic_dir     ottoman
+card_pic_dir     ottoman
+recruit_priority_offset    15
+
+
+type             Shatiran Axemen
+dictionary       Shatiran_Axemen      ; Shatiran Axemen, safavid roster activated 2026-12-14, cloned from Turkmen Axemen
+category         infantry
+class            light
+voice_type       Light
+accent           Arabic
+banner faction   main_infantry
+banner holy      crusade
+soldier          turkmen_axemen, 60, 0, 0.675, 0.35
+attributes       sea_faring, hide_forest, hardy, can_withdraw, free_upkeep_unit
+formation        1.1, 1.2, 2.2, 2.4, 5, square
+stat_health      1, 1
+stat_pri         2, 1, no, 0, 0, melee, melee_blade, slashing, axe, 90, 1 ; axe 3 - militia 1 ; charge 2 - militia 1 ; axe 75 + militia 15
+stat_pri_attr    ap
+stat_sec         0, 0, no, 0, 0, no, melee_simple, blunt, none, 25, 1
+stat_sec_attr    no
+stat_pri_armour  0, 5, 2, flesh ; defense 2 - militia 1 + small round 1 + agility 3
+stat_sec_armour  0, 0, flesh
+stat_heat        1
+stat_ground      1, 1, 1, -1
+stat_mental      5, low, untrained
+stat_charge_dist 6
+stat_fire_delay  0
+stat_food        60, 300
+stat_cost        1, 150, 10, 100, 188, 150, 4, 70
+armour_ug_levels 0
+armour_ug_models turkmen_axemen
+ownership        safavid
+era 0            safavid
+era 1            safavid
+era 2            safavid
+info_pic_dir     ottoman
+card_pic_dir     ottoman
+recruit_priority_offset    -10
+
+
+type             Tufakchiyan Matchlockmen
+dictionary       Tufakchiyan_Matchlockmen      ; Tufakchiyan Matchlockmen, safavid roster activated 2026-12-14, cloned from Eastern Musketeer (doc: 1516+)
+category         infantry
+class            skirmish
+voice_type       Heavy
+banner faction   main_missile
+banner holy      crusade
+soldier          eastern_musketeer, 60, 0, 0.775, 0.35
+attributes       sea_faring, hide_forest, hardy, can_withdraw, gunpowder_unit, start_not_skirmishing, gunmen, stakes, stakes
+move_speed_mod   1.05
+formation        1.4, 1.4, 1.4, 1.4, 4, square
+stat_health      1, 2
+stat_pri         39, 3, superior_caliver_bullet, 175, 24, missile, missile_gunpowder, piercing, none, musket_shot_set, 0, 1
+stat_pri_attr    area
+stat_sec         5, 2, no, 0, 0, melee, melee_blade, slashing, sword, 15, 1
+stat_sec_attr    no
+stat_pri_armour  3, 6, 0, leather ; defense 4 + agility 2
+stat_sec_armour  0, 0, flesh
+stat_heat        -2
+stat_ground      1, 0, 2, -1
+stat_mental      11, normal, trained
+stat_charge_dist 6
+stat_fire_delay  0
+stat_food        60, 300
+stat_cost        2, 800, 246, 65, 450, 900, 3, 170
+armour_ug_levels 0
+armour_ug_models eastern_musketeer
+ownership        safavid
+era 0            safavid
+era 1            safavid
+era 2            safavid
+info_pic_dir     ottoman
+card_pic_dir     ottoman
+recruit_priority_offset    45
+
+
+type             Tup-i Havan Mortar
+dictionary       Tup_i_Havan_Mortar      ; Tup-i Havan Mortar, safavid roster activated 2026-12-14, cloned from ME Mortar
+category         siege
+class            missile
+voice_type       Heavy
+banner faction   main_missile
+banner holy      crusade
+soldier          ME_Mortar_Crew, 16, 2, 0.8, 0.30
+engine           mortar
+attributes       sea_faring, hardy, can_withdraw, gunpowder_unit, mortar, artillery, stakes, stakes
+formation        1.5, 1.5, 3, 3, 3, square
+stat_health      1, 2
+stat_pri         1, 1, no, 0, 0, melee, artillery_gunpowder, piercing, knife, 15, 1
+stat_pri_attr    no
+stat_sec         65, 3, mortar_shot, 300, 30, siege_missile, artillery_gunpowder, blunt, none, 0, 1
+stat_sec_attr    ap, launching, area
+stat_pri_armour  3, 3, 0, leather
+stat_sec_armour  0, 0, flesh
+stat_heat        1
+stat_ground      0, 0, 0, 0
+stat_mental      11, disciplined, highly_trained
+stat_charge_dist 6
+stat_fire_delay  0
+stat_food        60, 300
+stat_cost        2, 800, 250, 90, 70, 520, 4, 130
+armour_ug_levels 1
+armour_ug_models ME_Mortar_Crew
+ownership        safavid
+era 0            safavid
+era 1            safavid
+era 2            safavid
+info_pic_dir     artillery
+card_pic_dir     artillery
+recruit_priority_offset    -10
+
+
+;------------------------------------------------------------------------------
+; PERSIAN CORRIDOR + WESTERN AOR UNITS, 2026-12-13 TURCOMAN PORT
+; per Paul: persian regions live in AORs and mercenary bands until the map
+; is extended to Isfahan in a later installment. Pools gated in the EDB.
+;------------------------------------------------------------------------------
+
+
+type             Rozki Fortress Warriors
+dictionary       AoR_Rozki_Warriors      ; Rozki Fortress Warriors, AoR (2026-12-13 turcoman port) cloned from Armenian Spearmen
+category         infantry
+class            spearmen
+voice_type       Heavy
+accent           Mediterranean
+banner faction   main_spear
+banner holy      crusade
+soldier          armenian_spearmen, 60, 0, 1.1, 0.3
+mount_effect     horse +4, camel +4
+attributes       sea_faring, hide_forest, can_withdraw, free_upkeep_unit, hardy
+move_speed_mod   0.85
+formation        1.0, 1.0, 2.0, 2.0, 4, square, schiltrom
+stat_health      1, 1
+stat_pri         4, 3, no, 0, 0, melee, melee_blade, piercing, spear, 60, 1 ; spear 3 + quality 1 ; charge 3 ; spear 60
+stat_pri_attr    spear, spear_bonus_4
+stat_sec         0, 0, no, 0, 0, no, melee_simple, blunt, none, 25, 1
+stat_sec_attr    no
+stat_pri_armour  6, 3, 7, metal ; inner padding 1 + partial light mail 3 + quality 1 ; defense 1 + agility 2 ; kite/large round 5 + spearmen 2
+stat_sec_armour  0, 0, flesh
+stat_heat        5
+stat_ground      0, 0, 0, -2
+stat_mental      9, low, trained
+stat_charge_dist 6
+stat_fire_delay  0
+stat_food        60, 300
+stat_cost        1, 350, 300, 100, 180, 650, 4, 110
+armour_ug_levels 6
+armour_ug_models armenian_spearmen
+ownership        all
+era 0            all
+era 1            all
+era 2            all
+info_pic_dir     aor
+card_pic_dir     aor
+recruit_priority_offset    5
+
+
+type             Kurdish Feudal Cavalry
+dictionary       AoR_Kurdish_Feudal_Cavalry      ; Kurdish Feudal Cavalry, AoR (2026-12-13 turcoman port) cloned from Turkoman Medium Cavalry
+category         cavalry
+class            skirmish
+voice_type       Light
+accent           Arabic
+banner faction   main_cavalry
+banner holy      crusade_cavalry
+soldier          turkoman_medium_cavalry, 32, 0, 1
+officer          turk_officer
+officer          turk_flag
+mount            medium horse lancer and ha ; eastern horse javelin and HA
+mount_effect     elephant -4, camel -4
+attributes       sea_faring, hide_forest, can_withdraw, hardy, horse_archers, cantabrian_circle, free_upkeep_unit, can_formed_charge
+move_speed_mod   1.35
+formation        2, 4.5, 3, 6, 3, horde
+stat_health      1, 3
+stat_pri         5, 5, superior_mounted_composite_arrow, 120, 45, missile, missile_mechanical, piercing, none, 0, 1 ; skirmish composite bow 4 + superior 1
+stat_pri_attr    area
+stat_sec         6, 6, no, 0, 0, melee, melee_blade, piercing, sword, 60, 1 ; sword 4 + average mounted 2 ; charge 5 + eastern horse 1 ; sword 45 + lamellar 15
+stat_sec_attr    no
+stat_pri_armour  9, 3, 3, metal ; inner padding 1 + lamellar 7 + quality 1 ; defense 5 - average mounted 2
+stat_sec_armour  0, 0, flesh
+stat_heat        3
+stat_ground      0, 1, -4, -1
+stat_mental      11, low, trained
+stat_charge_dist 20
+stat_fire_delay  0
+stat_food        60, 300
+stat_cost        1, 750, 260, 100, 75, 750, 4, 190
+armour_ug_levels 24
+armour_ug_models turkoman_medium_cavalry_ug1
+ownership        all
+era 0            all
+era 1            all
+era 2            all
+info_pic_dir     aor
+card_pic_dir     aor
+recruit_priority_offset    25
+
+
+type             Hasankeyf Retainers
+dictionary       AoR_Hasankeyf_Retainers      ; Hasankeyf Retainers, AoR (2026-12-13 turcoman port) cloned from Turkoman Lancers
+category         cavalry
+class            light
+voice_type       Light
+banner faction   main_cavalry
+banner holy      crusade_cavalry
+soldier          turkoman_lancers, 32, 0, 1
+officer          turk_officer
+officer          turk_flag
+mount            medium horse lancer and ha ; eastern horse lancer charger
+mount_effect     elephant -4, camel -4
+attributes       sea_faring, hide_forest, can_withdraw, hardy, free_upkeep_unit, can_formed_charge
+move_speed_mod   1.3
+formation        2, 4.5, 3, 6, 3, square
+stat_health      1, 2
+stat_pri         4, 11, no, 0, 0, melee, melee_blade, piercing, spear, 90, 1 ; couched light lance 1 + superior mounted 3 ; charge 11 ; lance 90 - superior 15 + lamellar 15
+stat_pri_attr    no
+stat_sec         7, 6, no, 0, 0, melee, melee_blade, piercing, sword, 45, 1 ; sword 4 + superior mounted 3 ; charge 5 + eastern horse 1 ; sword 45 - superior 15 + lamellar 15
+stat_sec_attr    no
+stat_pri_armour  9, 6, 3, metal ; inner padding 1 + lamellar 7 + quality 1 ; defense 5 + superior mounted 0 + charger 1
+stat_sec_armour  0, 0, flesh
+stat_heat        5
+stat_ground      -1, -2, -3, 0
+stat_mental      13, low, trained
+stat_charge_dist 45
+stat_fire_delay  0
+stat_food        60, 300
+stat_cost        1, 800, 260, 130, 295, 800, 3, 180
+armour_ug_levels 24
+armour_ug_models turkoman_lancers_ug1
+ownership        all
+era 0            all
+era 1            all
+era 2            all
+info_pic_dir     aor
+card_pic_dir     aor
+recruit_priority_offset    20
+
+
+type             Baghdad Sipahis
+dictionary       AoR_Baghdad_Sipahis      ; Baghdad Sipahis, AoR (2026-12-13 turcoman port) cloned from Mamluk Cavalry
+category         cavalry
+class            heavy
+voice_type       Heavy
+accent           Arabic
+banner faction   main_cavalry
+banner holy      crusade_cavalry
+soldier          mamluk_cavalry, 32, 0, 1
+officer          turk_officer
+mount            eastern barded horse brawler ; eastern barded horse brawler charger
+mount_effect     elephant -4, camel -4
+attributes       sea_faring, hide_forest, can_withdraw, can_formed_charge, knight, free_upkeep_unit
+move_speed_mod   0.9
+formation        2, 4.5, 3, 6, 3, square
+stat_health      1, 3
+stat_pri         6, 11, no, 0, 0, melee, melee_blade, piercing, spear, 75, 1 ; couched light lance 1 + elite mounted 5 ; charge 11 ; lance 90 - elite 30 + heavy lamellar 15
+stat_pri_attr    no
+stat_sec         11, 5, no, 0, 0, melee, melee_blade, slashing, sword, 45, 1 ; saber 5 + elite mounted 5 + quality 1 ; charge 5 ; saber 60 - elite 30 + heavy lamellar 15
+stat_sec_attr    no
+stat_pri_armour  17, 6, 3, metal ; inner padding 1 + plate mail 9 + quality 1 + late eastern armoured horse 6 ; 2026-12-13 lighter than Mamluk Cavalry ; defense 4 + elite mounted 1 + charger 1
+stat_sec_armour  0, 0, flesh
+stat_heat        8
+stat_ground      0, 1, -4, -1
+stat_mental      17, disciplined, highly_trained
+stat_charge_dist 45
+stat_fire_delay  0
+stat_food        60, 300
+stat_cost        1, 2000, 420, 65, 468, 1800, 2, 310
+armour_ug_levels 20
+armour_ug_models mamluk_cavalry
+ownership        all
+era 0            all
+era 1            all
+era 2            all
+info_pic_dir     aor
+card_pic_dir     aor
+recruit_priority_offset    45
+
+
+type             Erzincan Militia
+dictionary       AoR_Erzincan_Militia      ; Erzincan Militia, AoR (2026-12-13 turcoman port) cloned from Azap Archers
+category         infantry
+class            skirmish
+voice_type       Light
+accent           Arabic
+banner faction   main_missile
+banner holy      crusade
+soldier          azap_archers, 60, 0, 0.675, 0.35
+officer          turk_officer
+attributes       sea_faring, hide_forest, can_withdraw, hardy, free_upkeep_unit, foot_archers
+move_speed_mod   1.05
+formation        1.4, 1.4, 2.8, 2.0, 3, square
+stat_health      1, 1
+stat_pri         3, 1, pesant_militia_composite_arrow, 120, 60, missile, missile_mechanical, piercing, none, 0, 1 ; skirmish composite bow 4 - peasant militia 1
+stat_pri_attr    area
+stat_sec         2, 1, no, 0, 0, melee, melee_blade, slashing, sword, 90, 1 ; light saber 4 - peasant 3 ; charge 2 - peasant 1 ; sword 30 + peasant 45 + (0) attack 15
+stat_sec_attr    no
+stat_pri_armour  0, 5, 2, flesh ; defense 4 - peasant 3 + shield 1 + agility 3
+stat_sec_armour  0, 0, flesh
+stat_heat        2 ; shield 2 + peasant militia 2 - turk 1
+stat_ground      1, 1, 1, -1
+stat_mental      2, low, untrained
+stat_charge_dist 6
+stat_fire_delay  0
+stat_food        60, 300
+stat_cost        1, 160, 105, 65, 100, 150, 4, 70 ; 1fl x 150m = 150 ; (1fl x 0.5q + 0.1arrows + 0.05eq) x 150m = 98
+armour_ug_levels 0, 2, 6
+armour_ug_models azap_archers, azap_archers_ug1, azap_archers_ug2
+ownership        all
+era 0            all
+era 1            all
+era 2            all
+info_pic_dir     aor
+card_pic_dir     aor
+recruit_priority_offset    0
+
+
+type             Sham Turki
+dictionary       AoR_Sham_Turki      ; Sham Turki, AoR (2026-12-13 turcoman port) cloned from Turkmen Tribal Horsemen
+category         cavalry
+class            skirmish
+voice_type       Light
+accent           Arabic
+banner faction   main_cavalry
+banner holy      crusade_cavalry
+soldier          turkmen_tribal_horsemen, 32, 0, 1
+mount            medium horse lancer and ha
+mount_effect     elephant -4, camel -4
+attributes       sea_faring, hide_forest, can_withdraw, cantabrian_circle, horse_archers, hardy, free_upkeep_unit
+move_speed_mod   1.35 ; ha +0.1
+formation        2.5, 4, 3.5, 4, 3, horde
+stat_health      1, 3
+stat_pri         4, 2, average_mounted_composite_arrow, 110, 45, missile, missile_mechanical, piercing, none, 0, 1 ; skirmish composite bow 4
+stat_pri_attr    area
+stat_sec         5, 5, no, 0, 0, melee, melee_blade, slashing, sword, 60, 1 ; light saber 4 + militia mounted 1 ; charge 4 + eastern horse 1 ; sword 45 + militia 15
+stat_sec_attr    no
+stat_pri_armour  0, 2, 2, flesh ; defense 4 - militia mounted 3 + buckler 1
+stat_sec_armour  0, 0, flesh
+stat_heat        -3
+stat_ground      0, 1, -4, -1
+stat_mental      7, low, untrained
+stat_charge_dist 20
+stat_fire_delay  0
+stat_food        60, 300
+stat_cost        1, 560, 10, 100, 188, 560, 4, 70 ; 7fl x 80m = 560 ; (2fl x 0.75q + 1.5horse + 0.25arrows + 0.10eq) x 80m = 268
+armour_ug_levels 0
+armour_ug_models turkmen_tribal_horsemen
+ownership        all
+era 0            all
+era 1            all
+era 2            all
+info_pic_dir     aor
+card_pic_dir     aor
+recruit_priority_offset    25
+
+
+type             Bani Rabia Lancers
+dictionary       AoR_Bani_Rabia_Lancers      ; Bani Rabia Lancers, AoR (2026-12-13 turcoman port) cloned from Arab Cavalry
+category         cavalry
+class            light
+voice_type       Light
+accent           Arabic
+banner faction   main_cavalry
+banner holy      crusade_cavalry
+soldier          arab_cavalry, 24, 0, 1
+officer          turk_officer
+mount            medium horse lancer and ha ; eastern horse lancer charger
+mount_effect     elephant -4, camel -4
+attributes       sea_faring, hide_forest, can_withdraw, can_formed_charge
+move_speed_mod   1.1
+formation        2, 4.5, 3, 6, 3, square
+stat_health      1, 2
+stat_pri         3, 11, no, 0, 0, melee, melee_blade, piercing, spear, 105, 1 ; couched light lance 1 + average mounted 2 ; charge 11 ; lance 90 + lamellar 15
+stat_pri_attr    no
+stat_sec         6, 6, no, 0, 0, melee, melee_blade, piercing, sword, 60, 1 ; sword 4 + average mounted 2 ; charge 5 + eastern horse 1 ; sword 45 + lamellar 15
+stat_sec_attr    no
+stat_pri_armour  8, 2, 4, metal ; inner padding 1 + lamellar 7 ; defense 4 - shield 1 - average mounted 2 + charger 1 ; shield 4
+stat_sec_armour  0, 0, flesh
+stat_heat        6
+stat_ground      0, 1, -4, -1
+stat_mental      9, low, trained
+stat_charge_dist 30
+stat_fire_delay  0
+stat_food        60, 300
+stat_cost        1, 370, 10, 100, 180, 540, 4, 110 ; 9fl x 60m = 540 ; (3fl x 0.75q + 1.5horse + 0.25lances + 0.1eq) x 60m = 246
+armour_ug_levels 9
+armour_ug_models arab_cavalry
+ownership        all
+era 0            all
+era 1            all
+era 2            all
+info_pic_dir     aor
+card_pic_dir     aor
+recruit_priority_offset    15
+
+
+type             Isfahani Footmen
+dictionary       AoR_Isfahani_Footmen      ; Isfahani Footmen, AoR (2026-12-13 turcoman port) cloned from Azap Archers
+category         infantry
+class            skirmish
+voice_type       Light
+accent           Arabic
+banner faction   main_missile
+banner holy      crusade
+soldier          azap_archers, 60, 0, 0.675, 0.35
+officer          turk_officer
+attributes       sea_faring, hide_forest, can_withdraw, hardy, free_upkeep_unit, foot_archers
+move_speed_mod   1.05
+formation        1.4, 1.4, 2.8, 2.0, 3, square
+stat_health      1, 1
+stat_pri         3, 1, pesant_militia_composite_arrow, 120, 60, missile, missile_mechanical, piercing, none, 0, 1 ; skirmish composite bow 4 - peasant militia 1
+stat_pri_attr    area
+stat_sec         2, 1, no, 0, 0, melee, melee_blade, slashing, sword, 90, 1 ; light saber 4 - peasant 3 ; charge 2 - peasant 1 ; sword 30 + peasant 45 + (0) attack 15
+stat_sec_attr    no
+stat_pri_armour  0, 5, 2, flesh ; defense 4 - peasant 3 + shield 1 + agility 3
+stat_sec_armour  0, 0, flesh
+stat_heat        2 ; shield 2 + peasant militia 2 - turk 1
+stat_ground      1, 1, 1, -1
+stat_mental      2, low, untrained
+stat_charge_dist 6
+stat_fire_delay  0
+stat_food        60, 300
+stat_cost        1, 160, 105, 65, 100, 150, 4, 70 ; 1fl x 150m = 150 ; (1fl x 0.5q + 0.1arrows + 0.05eq) x 150m = 98
+armour_ug_levels 0, 2, 6
+armour_ug_models azap_archers, azap_archers_ug1, azap_archers_ug2
+ownership        all
+era 0            all
+era 1            all
+era 2            all
+info_pic_dir     aor
+card_pic_dir     aor
+recruit_priority_offset    0
+
+
+type             Kamandaran Archers
+dictionary       AoR_Kamandaran_Archers      ; Kamandaran Archers, AoR (2026-12-13 turcoman port) cloned from Turkoman Bowmen
+category         infantry
+class            skirmish
+voice_type       Light
+banner faction   main_missile
+banner holy      crusade
+soldier          turkoman_bowmen, 60, 0, 0.95, 0.45
+officer          turk_officer
+attributes       sea_faring, hide_forest, can_withdraw, foot_archers, free_upkeep_unit, hardy
+move_speed_mod   1.05
+formation        1.2, 1.2, 2.4, 2.4, 4, square
+stat_health      1, 2
+stat_pri         5, 1, superior_composite_arrow, 150, 60, missile, missile_mechanical, piercing, none, 0, 1 ; skirmish composite bow 4 + superior 1
+stat_pri_attr    area
+stat_sec         4, 2, no, 0, 0, melee, melee_blade, slashing, sword, 30, 1 ; light saber 4 ; sword 2 ; saber 30
+stat_sec_attr    no
+stat_pri_armour  2, 8, 2, metal ; padded 2 ; defense 4 + shield 1 + armour 1 + agility 2 ; shield 2
+stat_sec_armour  0, 0, flesh
+stat_heat        -1
+stat_ground      1, -1, 3, 0
+stat_mental      9, low, untrained
+stat_charge_dist 6
+stat_fire_delay  0
+stat_food        60, 300
+stat_cost        1, 450, 189, 65, 278, 450, 3, 70 ; 5fl x 150m = 750 ; (1.5fl x 0.75q + 0.1arrows + 0.1eq) x 150m = 199
+armour_ug_levels 3
+armour_ug_models turkoman_bowmen
+ownership        all
+era 0            all
+era 1            all
+era 2            all
+info_pic_dir     aor
+card_pic_dir     aor
+recruit_priority_offset    15
+
+
+type             Bildaran Sappers
+dictionary       AoR_Bildaran_Sappers      ; Bildaran Sappers, AoR (2026-12-13 turcoman port) cloned from Timurid Assault Infantry
+category         infantry
+class            heavy
+voice_type       Heavy
+banner faction   main_infantry
+banner holy      crusade
+soldier          timurid_assault_infantry, 40, 0, 1.15, 0.35
+officer          tatar_officer
+officer          tatar_flag
+attributes       sea_faring, hide_forest, can_withdraw, very_hardy
+move_speed_mod   0.85
+formation        1.1, 1.2, 2.2, 2.4, 4, square
+stat_health      1, 1
+stat_pri         4, 3, no, 0, 0, melee, melee_blade, slashing, axe, 75, 1 ; axe 3 + superior 1 ; charge 2 + superior 1 ; axe 75 - superior 15 + armour 15
+stat_pri_attr    ap
+stat_sec         0, 0, no, 0, 0, no, melee_simple, blunt, none, 25, 1
+stat_sec_attr    no
+stat_pri_armour  11, 3, 4, metal ; inner padding 1 + lamellar 7 + quality 1 ; defense 2 + superior 1
+stat_sec_armour  0, 0, flesh
+stat_heat        7
+stat_ground      0, -1, 1, -1
+stat_mental      12, disciplined, trained
+stat_charge_dist 6
+stat_fire_delay  0
+stat_food        60, 300
+stat_cost        1, 500, 172, 85, 488, 500, 3, 200
+armour_ug_levels 27
+armour_ug_models timurid_assault_infantry_ug1
+ownership        all
+era 0            all
+era 1            all
+era 2            all
+info_pic_dir     aor
+card_pic_dir     aor
+recruit_priority_offset    20
+
+
+;------------------------------------------------------------------------------
+; MERCENARY BAND UNITS, 2026-12-13 TURCOMAN PORT
+; band-only (no recruit pools): hired through script/modules/mercenary_camps.nut
+; bands, retrainable at mercenary camps via EDB retrain_pool rows.
+;------------------------------------------------------------------------------
+
+
+type             Gilani Forest Warriors
+dictionary       AoR_Gilani_Forest_Warriors      ; Gilani Forest Warriors, mercenary band (2026-12-13 turcoman port) cloned from Turkmen Axemen
+category         infantry
+class            light
+voice_type       Light
+accent           Arabic
+banner faction   main_infantry
+banner holy      crusade
+soldier          turkmen_axemen, 60, 0, 0.675, 0.35
+attributes       sea_faring, hide_improved_forest, hardy, can_withdraw, free_upkeep_unit, mercenary_unit, mercenary
+formation        1.1, 1.2, 2.2, 2.4, 5, square
+stat_health      1, 1
+stat_pri         2, 1, no, 0, 0, melee, melee_blade, slashing, axe, 90, 1 ; axe 3 - militia 1 ; charge 2 - militia 1 ; axe 75 + militia 15
+stat_pri_attr    ap
+stat_sec         0, 0, no, 0, 0, no, melee_simple, blunt, none, 25, 1
+stat_sec_attr    no
+stat_pri_armour  1, 5, 2, flesh ; padded 1 ; defense 2 - militia 1 + small round 1 + agility 3
+stat_sec_armour  0, 0, flesh
+stat_heat        1
+stat_ground      1, 1, 1, -1
+stat_mental      5, low, untrained
+stat_charge_dist 6
+stat_fire_delay  0
+stat_food        60, 300
+stat_cost        1, 150, 10, 100, 188, 150, 4, 70
+armour_ug_levels 0
+armour_ug_models turkmen_axemen
+ownership        all
+era 0            all
+era 1            all
+era 2            all
+info_pic_dir     aor
+card_pic_dir     aor
+recruit_priority_offset    -10
+
+
+type             Talish Skirmishers
+dictionary       AoR_Talish_Skirmishers      ; Talish Skirmishers, mercenary band (2026-12-13 turcoman port) cloned from Kurdish Javelinmen
+category         infantry
+class            skirmish
+voice_type       Light
+accent           Arabic
+banner faction   main_missile
+banner holy      crusade
+soldier          kurdish_javelinmen, 60, 0, 0.675, 0.35
+officer          turk_officer
+mount_effect     elephant -10
+attributes       sea_faring, hide_forest, can_withdraw, foot_javelinmen, mercenary_unit, free_upkeep_unit, hardy, mercenary
+move_speed_mod   1.05
+formation        1.4, 1.2, 2.8, 1.4, 3, square
+stat_health      1, 2
+stat_pri         11, 1, average_javelin, 65, 4, thrown, missile_mechanical, piercing, spear, 0, 1
+stat_pri_attr    area, thrown
+stat_sec         3, 1, no, 0, 0, melee, melee_blade, blunt, mace, 105, 1 ; mace 3 - militia 1 ; charge 2 - militia 1 ; mace 75 + militia 15 + (0) attack 15
+stat_sec_attr    ap
+stat_pri_armour  0, 5, 3, flesh ; defense 3 + agility 2 - militia 1 + shield 1 ; small round 3
+stat_sec_armour  0, 0, flesh
+stat_heat        0 ; mace 1 + shield 2 - kurd 1
+stat_ground      1, 1, 1, -1
+stat_mental      6, normal, untrained
+stat_charge_dist 6
+stat_fire_delay  0
+stat_food        60, 300
+stat_cost        1, 290, 10, 100, 180, 370, 4, 110 ; 2fl x 150m = 160 ; (2fl x 0.75q + 0.25jav + 0.05eq) x 150m = 153
+armour_ug_levels 0
+armour_ug_models kurdish_javelinmen
+ownership        all
+era 0            all
+era 1            all
+era 2            all
+info_pic_dir     aor
+card_pic_dir     aor
+recruit_priority_offset    -5
+
+
+type             Lur Retainers
+dictionary       AoR_Lur_Retainers      ; Lur Retainers, mercenary band (2026-12-13 turcoman port) cloned from Turkmen Tribal Horsemen
+category         cavalry
+class            skirmish
+voice_type       Light
+accent           Arabic
+banner faction   main_cavalry
+banner holy      crusade_cavalry
+soldier          turkmen_tribal_horsemen, 32, 0, 1
+mount            medium horse lancer and ha
+mount_effect     elephant -4, camel -4
+attributes       sea_faring, hide_forest, can_withdraw, cantabrian_circle, horse_archers, mercenary_unit, free_upkeep_unit, hardy, mercenary
+move_speed_mod   1.35 ; ha +0.1
+formation        2.5, 4, 3.5, 4, 3, horde
+stat_health      1, 3
+stat_pri         4, 2, average_mounted_composite_arrow, 110, 45, missile, missile_mechanical, piercing, none, 0, 1 ; skirmish composite bow 4
+stat_pri_attr    area
+stat_sec         5, 5, no, 0, 0, melee, melee_blade, slashing, sword, 60, 1 ; light saber 4 + militia mounted 1 ; charge 4 + eastern horse 1 ; sword 45 + militia 15
+stat_sec_attr    no
+stat_pri_armour  0, 2, 2, flesh ; defense 4 - militia mounted 3 + buckler 1
+stat_sec_armour  0, 0, flesh
+stat_heat        -3
+stat_ground      0, 1, -4, -1
+stat_mental      7, low, untrained
+stat_charge_dist 20
+stat_fire_delay  0
+stat_food        60, 300
+stat_cost        1, 560, 10, 100, 188, 560, 4, 70 ; 7fl x 80m = 560 ; (2fl x 0.75q + 1.5horse + 0.25arrows + 0.10eq) x 80m = 268
+armour_ug_levels 0
+armour_ug_models turkmen_tribal_horsemen
+ownership        all
+era 0            all
+era 1            all
+era 2            all
+info_pic_dir     aor
+card_pic_dir     aor
+recruit_priority_offset    25
+
+
+type             Shirvan Mail Cavalry
+dictionary       AoR_Shirvan_Mail_Cavalry      ; Shirvan Mail Cavalry, mercenary band (2026-12-13 turcoman port) cloned from Mamluk Cavalry
+category         cavalry
+class            heavy
+voice_type       Heavy
+accent           Arabic
+banner faction   main_cavalry
+banner holy      crusade_cavalry
+soldier          mamluk_cavalry, 32, 0, 1
+officer          turk_officer
+mount            eastern barded horse brawler ; eastern barded horse brawler charger
+mount_effect     elephant -4, camel -4
+attributes       sea_faring, hide_forest, can_withdraw, mercenary_unit, can_formed_charge, knight, mercenary
+move_speed_mod   0.9
+formation        2, 4.5, 3, 6, 3, square
+stat_health      1, 3
+stat_pri         6, 11, no, 0, 0, melee, melee_blade, piercing, spear, 75, 1 ; couched light lance 1 + elite mounted 5 ; charge 11 ; lance 90 - elite 30 + heavy lamellar 15
+stat_pri_attr    no
+stat_sec         11, 5, no, 0, 0, melee, melee_blade, slashing, sword, 45, 1 ; saber 5 + elite mounted 5 + quality 1 ; charge 5 ; saber 60 - elite 30 + heavy lamellar 15
+stat_sec_attr    no
+stat_pri_armour  15, 6, 3, metal ; inner padding 1 + heavy lamellar 7 + quality 1 + late eastern armoured horse 6 ; 2026-12-13 mail, lighter than Mamluk Cavalry ; defense 4 + elite mounted 1 + charger 1
+stat_sec_armour  0, 0, flesh
+stat_heat        8
+stat_ground      0, 1, -4, -1
+stat_mental      17, disciplined, highly_trained
+stat_charge_dist 45
+stat_fire_delay  0
+stat_food        60, 300
+stat_cost        1, 1800, 390, 65, 468, 1600, 2, 310
+armour_ug_levels 20
+armour_ug_models mamluk_cavalry
+ownership        all
+era 0            all
+era 1            all
+era 2            all
+info_pic_dir     aor
+card_pic_dir     aor
+recruit_priority_offset    45
+
+
+type             Zirihgaran Highlanders
+dictionary       AoR_Zirihgaran_Highlanders      ; Zirihgaran Highlanders, mercenary band (2026-12-13 turcoman port) cloned from Armenian Spearmen
+category         infantry
+class            spearmen
+voice_type       Heavy
+accent           Mediterranean
+banner faction   main_spear
+banner holy      crusade
+soldier          armenian_spearmen, 60, 0, 1.1, 0.3
+mount_effect     horse +4, camel +4
+attributes       sea_faring, hide_forest, can_withdraw, mercenary_unit, free_upkeep_unit, hardy, mercenary
+move_speed_mod   0.85
+formation        1.0, 1.0, 2.0, 2.0, 4, square, schiltrom
+stat_health      1, 1
+stat_pri         3, 3, no, 0, 0, melee, melee_blade, piercing, spear, 60, 1 ; spear 3 ; charge 3 ; spear 60
+stat_pri_attr    spear, spear_bonus_4
+stat_sec         0, 0, no, 0, 0, no, melee_simple, blunt, none, 25, 1
+stat_sec_attr    no
+stat_pri_armour  8, 4, 7, metal ; inner padding 1 + light mail 5 + quality 1 ; 2026-12-13 zirih-garan, armorers of the highlands ; defense 1 + agility 2 ; kite/large round 5 + spearmen 2
+stat_sec_armour  0, 0, flesh
+stat_heat        6
+stat_ground      0, 0, 0, -2
+stat_mental      9, low, trained
+stat_charge_dist 6
+stat_fire_delay  0
+stat_food        60, 300
+stat_cost        1, 400, 330, 100, 180, 700, 4, 110
+armour_ug_levels 6
+armour_ug_models armenian_spearmen
+ownership        all
+era 0            all
+era 1            all
+era 2            all
+info_pic_dir     aor
+card_pic_dir     aor
+recruit_priority_offset    5
 
 
 type             Shaykh Kinsmen
@@ -20989,7 +22751,7 @@ banner holy      crusade_cavalry
 soldier          turcopoles, 24, 0, 1
 mount            medium horse lancer and ha ; eastern horse javelin and HA
 mount_effect     elephant -4, camel -4
-attributes       sea_faring, hide_forest, can_withdraw, hardy, horse_archers, mercenary_unit, cantabrian_circle, mercenary
+attributes       sea_faring, hide_forest, can_withdraw, hardy, horse_archers, mercenary_unit, cantabrian_circle, mercenary, free_upkeep_unit ;2026-12-13 cyprus pass: land for service (Paul)
 move_speed_mod	 1.35
 formation        2.5, 4, 3.5, 4, 3, square
 stat_health      1, 3
@@ -23369,3 +25131,1244 @@ info_pic_dir     aor
 card_pic_dir     aor
 recruit_priority_offset    -20
 
+type             Qurchiyan-i Shirvanshah
+dictionary       Qurchiyan_i_Shirvanshah      ; Qurchiyan-i Shirvanshah, shirvan roster activated 2026-12-14, cloned from Khassa Qurchi ; shirvanshah bodyguard, retires the Hassa Qorchu borrow (qurchibashi office attested, Rumlu)
+category         cavalry
+class            missile
+voice_type       General
+banner faction   main_cavalry
+banner holy      crusade_cavalry
+soldier          silahdar_corps, 8, 0, 1
+officer          turk_officer
+officer          turk_tugh
+mount            late eastern armoured horse charger
+mount_effect     elephant -4, camel -4
+attributes       sea_faring, hide_forest, can_withdraw, can_formed_charge, command, general_unit, general_unit_upgrade, horse_archers
+move_speed_mod   0.95
+formation        2.5, 4, 3.5, 4, 3, square
+stat_health      1, 3
+stat_pri         6, 6, exceptional_mounted_missile_composite_arrow, 200, 45, missile, missile_mechanical, piercing, none, 0, 1 ; missile composite bow 3 + exceptional 2 + quality 1
+stat_pri_attr    area
+stat_sec         6, 3, no, 0, 0, melee, melee_blade, blunt, mace, 45, 1 ; mace 1 + exceptional mounted 6 + quality 1 - bodyguard 2 ; charge 4 - armoured horse 1 ; mace 75 - exceptional 45 + late lamellar 15
+stat_sec_attr    ap
+stat_pri_armour  21, 6, 4, metal ; inner padding 1 + plate mail 11 + quality 2 + late eastern armoured horse 6 ; 2026-12-13 +1 armour over Qurchi ; defense 3 + exceptional mounted 2 + bodyguard 2 - shield 1
+stat_sec_armour  0, 0, flesh
+stat_heat        8 ; inner padding 1 + plate mail 9 + couched light lance 1 + mace 1 + shield 3 - elite 2 - turk 1 + eastern armoured horse 6
+stat_ground      0, 1, -4, -1
+stat_mental      18, disciplined, highly_trained
+stat_charge_dist 45
+stat_fire_delay  0
+stat_food        60, 300
+stat_cost        1, 929, 127, 130, 373, 1000, 1, 280 ; (4fl x 0.95q + 3.5horse + 0.25lances + 0.2eq) x 20m = 159
+armour_ug_levels 27
+armour_ug_models silahdar_corps
+ownership        shirvanshah
+era 0            shirvanshah
+era 1            shirvanshah
+era 2            shirvanshah
+info_pic_dir     shirvanshah
+card_pic_dir     shirvanshah
+recruit_priority_offset    55
+
+type             Umaran-i Shirvan
+dictionary       Umaran_i_Shirvan      ; Umaran-i Shirvan, shirvan roster activated 2026-12-14, cloned from Baharlu Nobles ; umara-yi Shirvan, the landed amirs (Farrukh Yasar's 1488-89 covenant, Rumlu)
+category         cavalry
+class            heavy
+voice_type       Heavy
+accent           Arabic
+banner faction   main_cavalry
+banner holy      crusade_cavalry
+soldier          kul_lancers, 32, 0, 1
+officer          turk_officer
+officer          turk_tugh
+mount            roman horse barded brawler ; eastern barded horse brawler charger
+mount_effect     elephant -4, camel -4
+attributes       sea_faring, hide_forest, can_withdraw, can_formed_charge, command, knight
+move_speed_mod   1.0
+formation        2, 4.5, 3, 6, 3, square
+stat_health      1, 3
+stat_pri         5, 11, no, 0, 0, melee, melee_blade, piercing, spear, 75, 1 ; couched light lance 1 + elite mounted 5 - shield 1 ; charge 11 ; lance 90 - elite 30 + late lamellar 15
+stat_pri_attr    no
+stat_sec         7, 4, no, 0, 0, melee, melee_blade, blunt, mace, 60, 1 ; mace 1 + elite mounted 5 + quality 1 ; charge 4 ; mace 75 - elite 30 + late lamellar 15
+stat_sec_attr    ap
+stat_pri_armour  17, 4, 4, metal ; inner padding 1 + heavy lamellar 9 + quality 2 + eastern barded horse 3 ; defense 3 + elite mounted 1 - shield 1 + charger 1
+stat_sec_armour  0, 0, flesh
+stat_heat        8 ; inner padding 1 + plate mail 9 + couched light lance 1 + mace 1 + shield 3 - elite 2 - turk 1 + eastern barded horse 3 + charger 1
+stat_ground      0, 1, -4, -1
+stat_mental      17, disciplined, highly_trained
+stat_charge_dist 45
+stat_fire_delay  0
+stat_food        60, 300
+stat_cost        2, 2155, 428, 65, 428, 1740, 2, 270 ; 18fl x 80m = 1440 ; (3fl x 0.95q + 3horse + 0.25lances + 0.2eq) x 80m = 428
+armour_ug_levels 27
+armour_ug_models kul_lancers
+ownership        shirvanshah
+era 0            shirvanshah
+era 1            shirvanshah
+era 2            shirvanshah
+info_pic_dir     shirvanshah
+card_pic_dir     shirvanshah
+recruit_priority_offset    30
+
+type             Shirvani Foot Archers
+dictionary       Shirvani_Foot_Archers      ; Shirvani Foot Archers, shirvan roster activated 2026-12-14, cloned from Kamandaran Archers ; elite: +1 bow, disciplined volley line (6,000-7,000 foot at Jabani, Khwandamir/Amini)
+category         infantry
+class            skirmish
+voice_type       Light
+banner faction   main_missile
+banner holy      crusade
+soldier          turkoman_bowmen, 60, 0, 0.95, 0.45
+officer          turk_officer
+attributes       sea_faring, hide_forest, can_withdraw, foot_archers, hardy
+move_speed_mod   1.05
+formation        1.2, 1.2, 2.4, 2.4, 4, square
+stat_health      1, 2
+stat_pri         6, 1, superior_composite_arrow, 150, 60, missile, missile_mechanical, piercing, none, 0, 1 ; skirmish composite bow 4 + superior 1 ; 2026-12-14 elite +1
+stat_pri_attr    area
+stat_sec         4, 2, no, 0, 0, melee, melee_blade, slashing, sword, 30, 1 ; light saber 4 ; sword 2 ; saber 30
+stat_sec_attr    no
+stat_pri_armour  2, 8, 2, metal ; padded 2 ; defense 4 + shield 1 + armour 1 + agility 2 ; shield 2
+stat_sec_armour  0, 0, flesh
+stat_heat        -1
+stat_ground      1, -1, 3, 0
+stat_mental      12, disciplined, trained ; 2026-12-14 elite: disciplined volley line (Jabani 1500)
+stat_charge_dist 6
+stat_fire_delay  0
+stat_food        60, 300
+stat_cost        1, 450, 189, 65, 278, 450, 3, 70 ; 5fl x 150m = 750 ; (1.5fl x 0.75q + 0.1arrows + 0.1eq) x 150m = 199
+armour_ug_levels 3
+armour_ug_models turkoman_bowmen
+ownership        shirvanshah
+era 0            shirvanshah
+era 1            shirvanshah
+era 2            shirvanshah
+info_pic_dir     shirvanshah
+card_pic_dir     shirvanshah
+recruit_priority_offset    40
+
+type             Qaladaran Citadel Guard
+dictionary       Qaladaran_Citadel_Guard      ; Qaladaran Citadel Guard, shirvan roster activated 2026-12-14, cloned from Zirihgaran Highlanders ; qal'a-daran of Baku and Darband, professional garrison (kutvalan, Amini/Rumlu)
+category         infantry
+class            spearmen
+voice_type       Heavy
+accent           Mediterranean
+banner faction   main_spear
+banner holy      crusade
+soldier          armenian_spearmen, 60, 0, 1.1, 0.3
+mount_effect     horse +4, camel +4
+attributes       sea_faring, hide_forest, can_withdraw, free_upkeep_unit, hardy
+move_speed_mod   0.85
+formation        1.0, 1.0, 2.0, 2.0, 4, square, schiltrom
+stat_health      1, 1
+stat_pri         3, 3, no, 0, 0, melee, melee_blade, piercing, spear, 60, 1 ; spear 3 ; charge 3 ; spear 60
+stat_pri_attr    spear, spear_bonus_4
+stat_sec         0, 0, no, 0, 0, no, melee_simple, blunt, none, 25, 1
+stat_sec_attr    no
+stat_pri_armour  8, 4, 7, metal ; inner padding 1 + light mail 5 + quality 1 ; defense 1 + agility 2 ; kite/large round 5 + spearmen 2
+stat_sec_armour  0, 0, flesh
+stat_heat        6
+stat_ground      0, 0, 0, -2
+stat_mental      12, disciplined, trained ; 2026-12-14 professional garrison over the highland band
+stat_charge_dist 6
+stat_fire_delay  0
+stat_food        60, 300
+stat_cost        1, 400, 330, 100, 180, 700, 4, 110
+armour_ug_levels 6
+armour_ug_models armenian_spearmen
+ownership        shirvanshah
+era 0            shirvanshah
+era 1            shirvanshah
+era 2            shirvanshah
+info_pic_dir     shirvanshah
+card_pic_dir     shirvanshah
+recruit_priority_offset    25
+
+type             Ghaziyan-i Darband
+dictionary       Ghaziyan_i_Darband      ; Ghaziyan-i Darband, shirvan roster activated 2026-12-14, cloned from Ghazi Infantry ; Darband frontier ghazis, the northern Sunni march (Rumlu)
+category         infantry
+class            light
+voice_type       Light
+accent           Arabic
+banner faction   main_infantry
+banner holy      crusade
+soldier          ghazi_infantry, 60, 0, 0.85, 0.35
+attributes       sea_faring, hide_forest, can_withdraw
+move_speed_mod   0.95
+formation        1.1, 1.0, 2.2, 2.0, 4, square
+stat_health      1, 1
+stat_pri         6, 2, no, 0, 0, melee, melee_blade, slashing, axe, 75, 1 ; axe 3 + reckless 2 + impetuous 1 ; charge 2 ; axe 75
+stat_pri_attr    ap
+stat_sec         0, 0, no, 0, 0, no, melee_simple, blunt, none, 25, 1
+stat_sec_attr    no
+stat_pri_armour  2, 2, 4, leather ; defense 2 + agility 2 + armour 1 - reckless 2 - impetuous 1
+stat_sec_armour  0, 0, flesh
+stat_heat        3 ; gambeson 2 + axe 1 + shield 3 - turk 1
+stat_ground      1, 1, 1, -1
+stat_mental      7, impetuous, untrained ; RECKLESS
+stat_charge_dist 6
+stat_fire_delay  0
+stat_food        60, 300
+stat_cost        1, 195, 10, 100, 188, 450, 4, 70 ; 1fl x 150m = 150 ; (2fl x 0.5q + 0.05eq) x 150m = 83
+armour_ug_levels 2
+armour_ug_models ghazi_infantry
+ownership        shirvanshah
+era 0            shirvanshah
+era 1            shirvanshah
+era 2            shirvanshah
+info_pic_dir     shirvanshah
+card_pic_dir     shirvanshah
+recruit_priority_offset    10
+
+type             Savaran-i Shaki
+dictionary       Savaran_i_Shaki      ; Savaran-i Shaki, shirvan roster activated 2026-12-14, cloned from Karavul Javelin Raiders ; Shaki allied horse, the 5,000-strong tradition of the Shaki lords (Rumlu)
+category         cavalry
+class            skirmish
+voice_type       Light
+accent           Arabic
+banner faction   main_cavalry
+banner holy      crusade_cavalry
+soldier          karavul_javelin_raiders, 24, 0, 1
+officer          turk_officer
+officer          turk_flag
+mount            medium horse lancer and ha ; eastern horse javelin and HA
+mount_effect     elephant -4, camel -4
+attributes       sea_faring, hide_forest, can_withdraw, horse_javelinmen, hardy
+move_speed_mod   1.35 ; javelin +0.1
+formation        2.5, 4, 3.5, 4, 3, square
+stat_health      1, 3
+stat_pri         11, 2, average_mounted_javelin, 65, 6, thrown, missile_mechanical, piercing, spear, 0, 1 ; javelin 11
+stat_pri_attr    area, thrown
+stat_sec         6, 6, no, 0, 0, melee, melee_blade, slashing, sword, 75, 1 ; saber 5 + militia mounted 1 ; charge 5 + eastern horse 1 ; saber 60 + militia 15
+stat_sec_attr    no
+stat_pri_armour  2, 3, 2, leather ; gambeson 2 ; defense 4 - militia mounted 3 + armour 1 + shield 1
+stat_sec_armour  0, 0, flesh
+stat_heat        0 ; gambeson 2 + saber 1 + shield 1 - turk 1 - eastern horse 1 - javelin skirmish 2
+stat_ground      0, 1, -4, -1
+stat_mental      8, low, trained
+stat_charge_dist 20
+stat_fire_delay  0
+stat_food        60, 300
+stat_cost        1, 540, 10, 100, 180, 540, 4, 110 ; 9fl x 60m = 540 ; (2fl x 0.75q + 1.5horse + jav0.25 + 0.1eq) x 60m = 201
+armour_ug_levels 2
+armour_ug_models karavul_javelin_raiders
+ownership        shirvanshah
+era 0            shirvanshah
+era 1            shirvanshah
+era 2            shirvanshah
+info_pic_dir     shirvanshah
+card_pic_dir     shirvanshah
+recruit_priority_offset    15
+
+type             Shirvani Sappers
+dictionary       Shirvani_Sappers      ; Shirvani Sappers, shirvan roster activated 2026-12-14, cloned from Safavid Sappers ; naqbchiyan: every Caucasus siege was mined (Darband 1509, twelve mines in five days, Rumlu)
+category         infantry
+class            heavy
+voice_type       Heavy
+banner faction   main_infantry
+banner holy      crusade
+soldier          timurid_assault_infantry, 40, 0, 1.15, 0.35
+officer          tatar_officer
+officer          tatar_flag
+attributes       sea_faring, hide_forest, can_withdraw, very_hardy
+move_speed_mod   0.85
+formation        1.1, 1.2, 2.2, 2.4, 4, square
+stat_health      1, 1
+stat_pri         4, 3, no, 0, 0, melee, melee_blade, slashing, axe, 75, 1 ; axe 3 + superior 1 ; charge 2 + superior 1 ; axe 75 - superior 15 + armour 15
+stat_pri_attr    ap
+stat_sec         0, 0, no, 0, 0, no, melee_simple, blunt, none, 25, 1
+stat_sec_attr    no
+stat_pri_armour  11, 3, 4, metal ; inner padding 1 + lamellar 7 + quality 1 ; defense 2 + superior 1
+stat_sec_armour  0, 0, flesh
+stat_heat        7
+stat_ground      0, -1, 1, -1
+stat_mental      12, disciplined, trained
+stat_charge_dist 6
+stat_fire_delay  0
+stat_food        60, 300
+stat_cost        1, 500, 172, 85, 488, 500, 3, 200
+armour_ug_levels 27
+armour_ug_models timurid_assault_infantry_ug1
+ownership        shirvanshah
+era 0            shirvanshah
+era 1            shirvanshah
+era 2            shirvanshah
+info_pic_dir     shirvanshah
+card_pic_dir     shirvanshah
+recruit_priority_offset    20
+
+type             Tufangchiyan-i Darband
+dictionary       Tufangchiyan_i_Darband      ; Tufangchiyan-i Darband, shirvan roster activated 2026-12-14, cloned from Tufakchiyan Matchlockmen (doc: Darband tufang 1509-10, Rumlu) ; POOL-LESS pending the gun spread tracker (aq precedent)
+category         infantry
+class            skirmish
+voice_type       Heavy
+banner faction   main_missile
+banner holy      crusade
+soldier          eastern_musketeer, 60, 0, 0.775, 0.35
+attributes       sea_faring, hide_forest, hardy, can_withdraw, gunpowder_unit, start_not_skirmishing, gunmen, stakes, stakes
+move_speed_mod   1.05
+formation        1.4, 1.4, 1.4, 1.4, 4, square
+stat_health      1, 2
+stat_pri         39, 3, superior_caliver_bullet, 175, 24, missile, missile_gunpowder, piercing, none, musket_shot_set, 0, 1
+stat_pri_attr    area
+stat_sec         5, 2, no, 0, 0, melee, melee_blade, slashing, sword, 15, 1
+stat_sec_attr    no
+stat_pri_armour  3, 6, 0, leather ; defense 4 + agility 2
+stat_sec_armour  0, 0, flesh
+stat_heat        -2
+stat_ground      1, 0, 2, -1
+stat_mental      11, normal, trained
+stat_charge_dist 6
+stat_fire_delay  0
+stat_food        60, 300
+stat_cost        2, 800, 246, 65, 450, 900, 3, 170
+armour_ug_levels 0
+armour_ug_models eastern_musketeer
+ownership        shirvanshah
+era 0            shirvanshah
+era 1            shirvanshah
+era 2            shirvanshah
+info_pic_dir     shirvanshah
+card_pic_dir     shirvanshah
+recruit_priority_offset    45
+
+;------------------------------------------------------------------------------
+; MUSHASHA ROSTER, 2026-12-14 (per _design/mushasha_roster.md)
+; AI-only faction, Hoveyzeh start, shia; donors verified 2026-12-14
+;------------------------------------------------------------------------------
+
+type             Mawali al-Mahdi
+dictionary       Mawali_al_Mahdi      ; Mawali al-Mahdi, mushasha roster activated 2026-12-14, cloned from Khassa Qurchi ; sayyid bodyguard, captured-mail Arab heavy cav
+category         cavalry
+class            missile
+voice_type       General
+banner faction   main_cavalry
+banner holy      crusade_cavalry
+soldier          silahdar_corps, 8, 0, 1
+officer          turk_officer
+officer          turk_tugh
+mount            late eastern armoured horse charger
+mount_effect     elephant -4, camel -4
+attributes       sea_faring, hide_forest, can_withdraw, can_formed_charge, command, general_unit, general_unit_upgrade, horse_archers
+move_speed_mod   0.95
+formation        2.5, 4, 3.5, 4, 3, square
+stat_health      1, 3
+stat_pri         6, 6, exceptional_mounted_missile_composite_arrow, 200, 45, missile, missile_mechanical, piercing, none, 0, 1 ; missile composite bow 3 + exceptional 2 + quality 1
+stat_pri_attr    area
+stat_sec         6, 3, no, 0, 0, melee, melee_blade, blunt, mace, 45, 1 ; mace 1 + exceptional mounted 6 + quality 1 - bodyguard 2 ; charge 4 - armoured horse 1 ; mace 75 - exceptional 45 + late lamellar 15
+stat_sec_attr    ap
+stat_pri_armour  21, 6, 4, metal ; inner padding 1 + plate mail 11 + quality 2 + late eastern armoured horse 6 ; defense 3 + exceptional mounted 2 + bodyguard 2 - shield 1
+stat_sec_armour  0, 0, flesh
+stat_heat        8 ; inner padding 1 + plate mail 9 + couched light lance 1 + mace 1 + shield 3 - elite 2 - turk 1 + eastern armoured horse 6
+stat_ground      0, 1, -4, -1
+stat_mental      18, disciplined, highly_trained
+stat_charge_dist 45
+stat_fire_delay  0
+stat_food        60, 300
+stat_cost        1, 929, 127, 130, 373, 1000, 1, 280 ; (4fl x 0.95q + 3.5horse + 0.25lances + 0.2eq) x 20m = 159
+armour_ug_levels 27
+armour_ug_models silahdar_corps
+ownership        mushasha
+era 0            mushasha
+era 1            mushasha
+era 2            mushasha
+info_pic_dir     mushasha
+card_pic_dir     mushasha
+recruit_priority_offset    55
+
+type             Fada'iyyan-i Sha'sha'a
+dictionary       Fedaiyyan_i_Shasaha      ; Fada'iyyan-i Sha'sha'a, mushasha roster activated 2026-12-14, cloned from Ghazi Infantry ; trance zealots, sha'sha'a invulnerability rite (morale + frighten_foot)
+category         infantry
+class            light
+voice_type       Light
+accent           Arabic
+banner faction   main_infantry
+banner holy      crusade
+soldier          ghazi_infantry, 60, 0, 0.85, 0.35
+attributes       sea_faring, hide_forest, can_withdraw, frighten_foot
+move_speed_mod   0.95
+formation        1.1, 1.0, 2.2, 2.0, 4, square
+stat_health      1, 1
+stat_pri         6, 2, no, 0, 0, melee, melee_blade, slashing, axe, 75, 1 ; axe 3 + reckless 2 + impetuous 1 ; charge 2 ; axe 75
+stat_pri_attr    ap
+stat_sec         0, 0, no, 0, 0, no, melee_simple, blunt, none, 25, 1
+stat_sec_attr    no
+stat_pri_armour  2, 2, 4, leather ; defense 2 + agility 2 + armour 1 - reckless 2 - impetuous 1
+stat_sec_armour  0, 0, flesh
+stat_heat        3 ; gambeson 2 + axe 1 + shield 3 - turk 1
+stat_ground      1, 1, 1, -1
+stat_mental      14, impetuous, untrained ; 2026-12-14 trance morale over Ghazi donor (7)
+stat_charge_dist 6
+stat_fire_delay  0
+stat_food        60, 300
+stat_cost        1, 195, 10, 100, 188, 450, 4, 70 ; 1fl x 150m = 150 ; (2fl x 0.5q + 0.05eq) x 150m = 83
+armour_ug_levels 2
+armour_ug_models ghazi_infantry
+ownership        mushasha
+era 0            mushasha
+era 1            mushasha
+era 2            mushasha
+info_pic_dir     mushasha
+card_pic_dir     mushasha
+recruit_priority_offset    10
+
+type             Furstan Bani Asad
+dictionary       Furstan_Bani_Asad      ; Furstan Bani Asad wa Ubada, mushasha roster activated 2026-12-14, cloned from Faris Lancers ; heavy tribal cav of the Asad and Ubada (mail bump)
+category         cavalry
+class            light
+voice_type       Heavy
+banner faction   main_cavalry
+banner holy      crusade_cavalry
+soldier          faris_lancers, 20, 0, 1
+officer          turk_officer
+mount            medium horse charger
+mount_effect     elephant -4, camel -4
+attributes       sea_faring, hide_forest, can_withdraw, free_upkeep_unit
+move_speed_mod   1.0
+formation        2, 4.5, 3, 6, 4, square
+stat_health      1, 2
+stat_pri         2, 11, no, 0, 0, melee, melee_blade, piercing, spear, 105, 1 ; couched light lance 1 + average mounted 2 - shield 1 ; charge 11 ; lance 90 + heavy mail 15
+stat_pri_attr    no
+stat_sec         7, 6, no, 0, 0, melee, melee_blade, slashing, sword, 75, 1 ; saber 5 + average mounted 2 ; charge 5 + eastern horse 1 ; sword 60 + heavy mail 15
+stat_sec_attr    no
+stat_pri_armour  10, 3, 5, metal ; inner padding 1 + heavy mail 9 ; 2026-12-14 mail bump over Faris Lancers ; defense 4 - average mounted 2 + armour 1 - shield 1 + charger 1
+stat_sec_armour  0, 0, flesh
+stat_heat        5 ; inner padding 1 + heavy mail 9 + lance 1 + saber 1 + shield 3 - turk 1 - eastern horse 1
+stat_ground      0, 0, -3, -1
+stat_mental      12, low, untrained
+stat_charge_dist 45
+stat_fire_delay  0
+stat_food        60, 300
+stat_cost        1, 450, 275, 130, 445, 550, 2, 140 ; (3fl x 1q + 1.5horse + 0.25lances + 0.15eq) x 50m = 245
+armour_ug_levels 11
+armour_ug_models faris_lancers
+ownership        mushasha
+era 0            mushasha
+era 1            mushasha
+era 2            mushasha
+info_pic_dir     mushasha
+card_pic_dir     mushasha
+recruit_priority_offset    20
+type             Khayyala al-Musha'sha
+dictionary       Khayala_al_Mushasha      ; Khayyala al-Musha'sha, mushasha roster activated 2026-12-14, cloned from Bedouin Cavalry ; line lancers of the marsh emirate
+category         cavalry
+class            light
+voice_type       Light
+banner faction   main_cavalry
+banner holy      crusade_cavalry
+soldier          faris_lancers, 24, 0, 1
+officer          turk_officer
+mount            medium horse charger
+mount_effect     elephant -4, camel -4
+attributes       sea_faring, hide_forest, can_withdraw, free_upkeep_unit
+move_speed_mod   1.1
+formation        2, 4.5, 3, 6, 4, square
+stat_health      1, 2
+stat_pri         2, 11, no, 0, 0, melee, melee_blade, piercing, spear, 105, 1 ; couched light lance 1 + average mounted 2 - shield 1 ; charge 11 ; lance 90 + heavy mail 15
+stat_pri_attr    no
+stat_sec         7, 6, no, 0, 0, melee, melee_blade, slashing, sword, 75, 1 ; saber 5 + average mounted 2 ; charge 5 + eastern horse 1 ; sword 60 + heavy mail 15
+stat_sec_attr    no
+stat_pri_armour  3, 3, 5, metal ; padded coat and light mail 3 ; defense 3 ; shield 5
+stat_sec_armour  0, 0, flesh
+stat_heat        3
+stat_ground      0, 0, -3, -1
+stat_mental      8, impetuous, untrained
+stat_charge_dist 45
+stat_fire_delay  0
+stat_food        60, 300
+stat_cost        1, 330, 10, 100, 280, 380, 4, 120
+armour_ug_levels 11
+armour_ug_models faris_lancers
+ownership        mushasha
+era 0            mushasha
+era 1            mushasha
+era 2            mushasha
+info_pic_dir     mushasha
+card_pic_dir     mushasha
+recruit_priority_offset    20
+
+type             Ghuzat Bani Tayy
+dictionary       Ghuzat_Bani_Tayy      ; Ghuzat Bani Tayy, mushasha roster activated 2026-12-14, cloned from Arab Cavalry ; bedouin skirmish cav of Tayy (mercenary attributes dropped)
+category         cavalry
+class            light
+accent           Arabic
+banner faction   main_cavalry
+soldier          arab_cavalry, 24, 0, 1
+officer          turk_officer
+mount            medium horse lancer and ha ; eastern horse lancer charger
+mount_effect     elephant -4, camel -4
+attributes       sea_faring, hide_forest, can_withdraw, free_upkeep_unit
+move_speed_mod   1.1
+formation        2, 4.5, 3, 6, 3, square
+stat_health      1, 2
+stat_pri         3, 11, no, 0, 0, melee, melee_blade, piercing, spear, 105, 1 ; couched light lance 1 + average mounted 2 ; charge 11 ; lance 90 + lamellar 15
+stat_pri_attr    no
+stat_sec         6, 6, no, 0, 0, melee, melee_blade, piercing, sword, 60, 1 ; sword 4 + average mounted 2 ; charge 5 + eastern horse 1 ; sword 45 + lamellar 15
+stat_sec_attr    no
+stat_pri_armour  8, 2, 4, metal ; inner padding 1 + lamellar 7 ; defense 4 - shield 1 - average mounted 2 + charger 1 ; shield 4
+stat_sec_armour  0, 0, flesh
+stat_heat        6 ; inner padding 1 + lamellar 7 + lance 1 + saber 1 + shield 3 - turk 1
+stat_ground      0, 1, -4, -1
+stat_mental      9, low, trained
+stat_charge_dist 30
+stat_fire_delay  0
+stat_food        60, 300
+stat_cost        1, 370, 10, 100, 180, 540, 4, 110 ; 9fl x 60m = 540 ; (3fl x 0.75q + 1.5horse + 0.25lances + 0.1eq) x 60m = 246
+armour_ug_levels 9
+armour_ug_models arab_cavalry
+ownership        mushasha
+era 0            mushasha
+era 1            mushasha
+era 2            mushasha
+info_pic_dir     mushasha
+card_pic_dir     mushasha
+recruit_priority_offset    15
+
+type             Nukaran-i Alvand Mirza
+dictionary       Nukaran_i_Alvand_Mirza      ; Nukaran-i Alvand Mirza, mushasha roster activated 2026-12-14, cloned from Qaranisa ; event unit: Alvand Mirza's rebel qara retinue, 1448-49 (spawn script, POOL-LESS)
+category         cavalry
+class            missile
+voice_type       Heavy
+banner faction   main_cavalry
+banner holy      crusade_cavalry
+soldier          kapikulu_horse_archers, 32, 0, 1
+officer          turk_officer
+officer          turk_tugh
+mount            late eastern armoured horse charger
+mount_effect     elephant -4, camel -4
+attributes       sea_faring, hide_forest, can_withdraw, cantabrian_circle, horse_archers, command, knight
+move_speed_mod   1.0
+formation        2.5, 4, 3.5, 5, 5, square
+stat_health      1, 3
+stat_pri         6, 6, elite_mounted_missile_composite_arrow, 190, 45, missile, missile_mechanical, piercing, none, 0, 1 ; missile composite bow 3 + elite 2 + quality 1
+stat_pri_attr    area
+stat_sec         4, 3, no, 0, 0, melee, melee_blade, blunt, mace, 90, 1 ; mace 1 + average mounted 2 + quality 1 ; charge 4 - armoured horse 1 ; mace 75 + plate 15
+stat_sec_attr    ap
+stat_pri_armour  20, 1, 4, metal ; inner padding 1 + heavy lamellar 11 + quality 2 + late eastern armoured horse 6 ; defense 3 - average mounted 2
+stat_sec_armour  0, 0, flesh
+stat_heat        9 ; inner padding 1 + late lamellar 9 + saber 1 - elite 2 + mongol 1 - eastern horse 1 + late eastern armoured horse 6 - horsearcher 2
+stat_ground      0, -1, -2, 0
+stat_mental      15, disciplined, highly_trained
+stat_charge_dist 20
+stat_fire_delay  0
+stat_food        60, 300
+stat_cost        2, 2355, 468, 65, 468, 1900, 2, 310 ; 18fl x 80m = 1440 ; (3fl x 0.95q + 3horse + 0.25lances + 0.2eq) x 80m = 468
+armour_ug_levels 24
+armour_ug_models kapikulu_horse_archers
+ownership        mushasha, slave
+era 0            mushasha, slave
+era 1            mushasha, slave
+era 2            mushasha, slave
+info_pic_dir     mushasha
+card_pic_dir     mushasha
+recruit_priority_offset    40
+type             Muqatilat al-Ma'adi
+dictionary       Muqatilat_al_Maadi      ; Muqatilat al-Ma'adi, mushasha roster activated 2026-12-14, cloned from Mujahidun ; marsh swordsmen (hide_improved_forest)
+category         infantry
+class            light
+voice_type       Light
+accent           Arabic
+banner faction   main_infantry
+banner holy      crusade
+soldier          arab_auxiliaries, 48, 0, 1.075, 0.45
+officer          tatar_officer
+attributes       sea_faring, hide_improved_forest, can_withdraw, free_upkeep_unit, hardy
+move_speed_mod   0.85
+formation        1.3, 1.0, 2.6, 2.0, 3, square
+stat_health      1, 1
+stat_pri         5, 4, no, 0, 0, melee, melee_blade, slashing, sword, 45, 1 ; saber 5 ; charge 4 ; sword 45
+stat_pri_attr    no
+stat_sec         0, 0, no, 0, 0, no, melee_simple, blunt, none, 25, 1
+stat_sec_attr    no
+stat_pri_armour  8, 6, 4, metal ; inner padding 1 + light mail 4 + quality 1 ; defense 4 + armour 1 + agility 1 ; shield 4
+stat_sec_armour  0, 0, flesh
+stat_heat        4 ; inner padding 1 + light mail 4 + shield 3 + saber 1 - arab 1
+stat_ground      1, 1, 1, -1
+stat_mental      10, normal, trained
+stat_charge_dist 6
+stat_fire_delay  0
+stat_food        60, 300
+stat_cost        1, 400, 120, 100, 200, 400, 4, 110
+armour_ug_levels 6
+armour_ug_models arab_auxiliaries
+ownership        mushasha
+era 0            mushasha
+era 1            mushasha
+era 2            mushasha
+info_pic_dir     mushasha
+card_pic_dir     mushasha
+recruit_priority_offset    15
+
+type             Rijal al-Jaza'ir
+dictionary       Rijal_al_Jazair      ; Rijal al-Jaza'ir, mushasha roster activated 2026-12-14, cloned from Djerba Corsairs ; marsh-boat raiders of the Jazair (amphibious skirmishers)
+category         infantry
+class            skirmish
+voice_type       Light
+accent           Arabic
+banner faction   main_missile
+banner holy      crusade
+soldier          almogavar_skirmishers, 60, 0, 0.725, 0.4
+mount_effect     elephant -10
+attributes       sea_faring, hide_forest, very_hardy, can_withdraw, foot_javelinmen, hide_anywhere, free_upkeep_unit
+move_speed_mod   1.05
+formation        1.4, 1.2, 2.8, 1.4, 4, square
+stat_health      1, 2
+stat_pri         15, 3, elite_javelin, 70, 4, thrown, missile_mechanical, piercing, spear, 0, 1 ; heavy javelins +2 + elite 2, -5m
+stat_pri_attr    area, thrown
+stat_sec         4, 3, no, 0, 0, melee, melee_blade, piercing, sword, 0, 1 ; light sword 3 + superior 1 ; charge 2 + superior 1 ; sword 15 - superior 15
+stat_sec_attr    no
+stat_pri_armour  4, 9, 4, leather ; thick cloth 1 ; defense 5 + superior 2 + agility 2 ; adarga 4
+stat_sec_armour  0, 0, flesh
+stat_heat        -2 ; shield 2 - elite 2 + southern europe 0
+stat_ground      1, 0, 2, -1
+stat_mental      11, normal, trained
+stat_charge_dist 6
+stat_fire_delay  0
+stat_food        60, 300
+stat_cost        1, 400, 400, 100, 282, 600, 4, 110
+armour_ug_levels 0
+armour_ug_models almogavar_skirmishers
+ownership        mushasha, slave
+era 0            mushasha, slave
+era 1            mushasha, slave
+era 2            mushasha, slave
+info_pic_dir     mushasha
+card_pic_dir     mushasha
+recruit_priority_offset    15
+
+type             Ramiyan-i Huwayza
+dictionary       Ramiyan_i_Huwayza      ; Ramiyan-i Huwayza, mushasha roster activated 2026-12-14, cloned from Kamandaran Archers ; marsh foot archers of al-Huwayza
+category         infantry
+class            skirmish
+voice_type       Light
+banner faction   main_missile
+banner holy      crusade
+soldier          turkoman_bowmen, 60, 0, 0.95, 0.45
+officer          turk_officer
+attributes       sea_faring, hide_forest, can_withdraw, foot_archers, free_upkeep_unit, hardy
+move_speed_mod   1.05
+formation        1.2, 1.2, 2.4, 2.4, 4, square
+stat_health      1, 2
+stat_pri         5, 1, superior_composite_arrow, 150, 60, missile, missile_mechanical, piercing, none, 0, 1 ; skirmish composite bow 4 + superior 1
+stat_pri_attr    area
+stat_sec         4, 2, no, 0, 0, melee, melee_blade, slashing, sword, 30, 1 ; light saber 4 ; sword 2 ; saber 30
+stat_sec_attr    no
+stat_pri_armour  2, 8, 2, metal ; padded 2 ; defense 4 + shield 1 + armour 1 + agility 2 ; shield 2
+stat_sec_armour  0, 0, flesh
+stat_heat        -1
+stat_ground      1, -1, 3, 0
+stat_mental      9, low, untrained
+stat_charge_dist 6
+stat_fire_delay  0
+stat_food        60, 300
+stat_cost        1, 450, 189, 65, 278, 450, 3, 70 ; 5fl x 150m = 750 ; (1.5fl x 0.75q + 0.1arrows + 0.1eq) x 150m = 199
+armour_ug_levels 3
+armour_ug_models turkoman_bowmen
+ownership        mushasha
+era 0            mushasha
+era 1            mushasha
+era 2            mushasha
+info_pic_dir     mushasha
+card_pic_dir     mushasha
+recruit_priority_offset    15
+
+type             Hashar al-Bathq
+dictionary       Hashar_al_Bathq      ; Hashar al-Bathq wa al-Nazur, mushasha roster activated 2026-12-14, cloned from Halqa Infantry ; marsh levy (sword/shield, arab_auxiliaries soldier)
+category         infantry
+class            light
+voice_type       Light
+accent           Arabic
+banner faction   main_infantry
+banner holy      crusade
+soldier          arab_auxiliaries, 48, 0, 1.075, 0.45
+officer          tatar_officer
+attributes       sea_faring, hide_forest, can_withdraw, free_upkeep_unit
+move_speed_mod   0.85
+formation        1.3, 1.0, 2.6, 2.0, 3, square
+stat_health      1, 1
+stat_pri         5, 4, no, 0, 0, melee, melee_blade, slashing, sword, 45, 1 ; saber 5 ; charge 4 ; sword 45
+stat_pri_attr    no
+stat_sec         0, 0, no, 0, 0, no, melee_simple, blunt, none, 25, 1
+stat_sec_attr    no
+stat_pri_armour  5, 6, 4, metal ; inner padding 1 + light mail 4 ; defense 4 + armour 1 + agility 1 ; shield 4
+stat_sec_armour  0, 0, flesh
+stat_heat        4 ; inner padding 1 + light mail 4 + shield 3 + saber 1 - arab 1
+stat_ground      1, 1, 1, -1
+stat_mental      8, normal, trained
+stat_charge_dist 6
+stat_fire_delay  0
+stat_food        60, 300
+stat_cost        1, 300, 10, 100, 180, 540, 4, 110
+armour_ug_levels 6
+armour_ug_models arab_auxiliaries
+ownership        mushasha
+era 0            mushasha
+era 1            mushasha
+era 2            mushasha
+info_pic_dir     mushasha
+card_pic_dir     mushasha
+recruit_priority_offset    10
+type             Akrad-i Fayli
+dictionary       Akrad_i_Fayli      ; Akrad-i Fayli va Bakhtiyari, mushasha roster activated 2026-12-14, cloned from Kurdish Javelinmen ; Lur/Kurd highland javelinmen (post-1462 unlock via building gate)
+category         infantry
+class            skirmish
+voice_type       Light
+accent           Arabic
+banner faction   main_missile
+banner holy      crusade
+soldier          kurdish_javelinmen, 60, 0, 0.675, 0.35
+officer          turk_officer
+mount_effect     elephant -10
+attributes       sea_faring, hide_improved_forest, can_withdraw, foot_javelinmen, free_upkeep_unit, hardy
+move_speed_mod   1.05
+formation        1.4, 1.2, 2.8, 1.4, 3, square
+stat_health      1, 2
+stat_pri         11, 1, average_javelin, 65, 4, thrown, missile_mechanical, piercing, spear, 0, 1
+stat_pri_attr    area, thrown
+stat_sec         3, 1, no, 0, 0, melee, melee_blade, blunt, mace, 105, 1 ; mace 3 - militia 1 ; charge 2 - militia 1 ; mace 75 + militia 15 + (0) attack 15
+stat_sec_attr    ap
+stat_pri_armour  2, 5, 3, leather ; padded 2 ; 2026-12-14 armour bump over Kurdish Javelinmen ; defense 3 + agility 2 - militia 1 + shield 1 ; small round 3
+stat_sec_armour  0, 0, flesh
+stat_heat        0 ; mace 1 + shield 2 - kurd 1
+stat_ground      1, 1, 1, -1
+stat_mental      6, normal, untrained
+stat_charge_dist 6
+stat_fire_delay  0
+stat_food        60, 300
+stat_cost        1, 290, 10, 100, 180, 370, 4, 110 ; 2fl x 150m = 160 ; (2fl x 0.75q + 0.25jav + 0.05eq) x 150m = 153
+armour_ug_levels 0
+armour_ug_models kurdish_javelinmen
+ownership        mushasha
+era 0            mushasha
+era 1            mushasha
+era 2            mushasha
+info_pic_dir     mushasha
+card_pic_dir     mushasha
+recruit_priority_offset    5
+
+type             Hamiyat al-Muzayna
+dictionary       Hamiyat_al_Muzayna      ; Hamiyat al-Muzayna, mushasha roster activated 2026-12-14, cloned from Zuar ; elite garrison axe guard of the Muzayna quarter (post-1462 unlock via building gate)
+category         infantry
+class            heavy
+voice_type       Heavy
+accent           Arabic
+banner faction   main_infantry
+banner holy      crusade
+soldier          syrian_axemen, 60, 0, 1.125, 0.55
+mount_effect     horse +1, camel +1
+attributes       sea_faring, hide_forest, can_withdraw, hardy
+move_speed_mod   0.95
+formation        1.7, 1.2, 3.4, 2.4, 4, square
+stat_health      1, 1
+stat_pri         8, 5, no, 0, 0, melee, melee_blade, slashing, axe, 90, 1 ; 2h axe 7 + superior 1 ; charge 4 + superior 1 ; axe 90 - superior 15 + lamellar 15
+stat_pri_attr    ap
+stat_sec         0, 0, no, 0, 0, no, melee_simple, blunt, none, 25, 1
+stat_sec_attr    no
+stat_pri_armour  10, 6, 0, metal ; inner padding 1 + lamellar 7 + slung shield 1 + quality 1 ; defense 4 + superior 2
+stat_sec_armour  0, 0, flesh
+stat_heat        5 ; inner padding 1 + lamellar 7 + strapped shield 1 + axe 3 - superior 1 - syrian 1
+stat_ground      -1, -2, 0, -3
+stat_mental      13, normal, highly_trained
+stat_charge_dist 6
+stat_fire_delay  0
+stat_food        60, 300
+stat_cost        1, 500, 500, 75, 55, 700, 4, 60
+armour_ug_levels 7
+armour_ug_models syrian_axemen
+ownership        mushasha
+era 0            mushasha
+era 1            mushasha
+era 2            mushasha
+info_pic_dir     mushasha
+card_pic_dir     mushasha
+recruit_priority_offset    15
+
+;------------------------------------------------------------------------------
+; GILAN (KARKIYA) ROSTER, 2026-12-14 (per _design/gilan_roster.md)
+; AI-only faction, Lahijan start, shia (Zaydi); donors verified 2026-12-14
+;------------------------------------------------------------------------------
+
+type             Khassagiyan-i Sultani
+dictionary       Khassagiyan_i_Sultani      ; Khassagiyan-i Sultani, gilan roster activated 2026-12-14, cloned from Khassa Qurchi ; 1448 court reform corps, brocade/gilded sayyid bodyguard
+category         cavalry
+class            missile
+voice_type       General
+banner faction   main_cavalry
+banner holy      crusade_cavalry
+soldier          silahdar_corps, 8, 0, 1
+officer          turk_officer
+officer          turk_tugh
+mount            late eastern armoured horse charger
+mount_effect     elephant -4, camel -4
+attributes       sea_faring, hide_forest, can_withdraw, can_formed_charge, command, general_unit, general_unit_upgrade, horse_archers
+move_speed_mod   0.95
+formation        2.5, 4, 3.5, 4, 3, square
+stat_health      1, 3
+stat_pri         6, 6, exceptional_mounted_missile_composite_arrow, 200, 45, missile, missile_mechanical, piercing, none, 0, 1 ; missile composite bow 3 + exceptional 2 + quality 1
+stat_pri_attr    area
+stat_sec         6, 3, no, 0, 0, melee, melee_blade, blunt, mace, 45, 1 ; mace 1 + exceptional mounted 6 + quality 1 - bodyguard 2 ; charge 4 - armoured horse 1 ; mace 75 - exceptional 45 + late lamellar 15
+stat_sec_attr    ap
+stat_pri_armour  21, 6, 4, metal ; inner padding 1 + plate mail 11 + quality 2 + late eastern armoured horse 6 ; defense 3 + exceptional mounted 2 + bodyguard 2 - shield 1
+stat_sec_armour  0, 0, flesh
+stat_heat        8 ; inner padding 1 + plate mail 9 + couched light lance 1 + mace 1 + shield 3 - elite 2 - turk 1 + eastern armoured horse 6
+stat_ground      0, 1, -4, -1
+stat_mental      18, disciplined, highly_trained
+stat_charge_dist 45
+stat_fire_delay  0
+stat_food        60, 300
+stat_cost        1, 929, 127, 130, 373, 1000, 1, 280 ; (4fl x 0.95q + 3.5horse + 0.25lances + 0.2eq) x 20m = 159
+armour_ug_levels 27
+armour_ug_models silahdar_corps
+ownership        gilan
+era 0            gilan
+era 1            gilan
+era 2            gilan
+info_pic_dir     gilan
+card_pic_dir     gilan
+recruit_priority_offset    55
+
+type             Hashar-i Gil
+dictionary       Hashar_i_Gil      ; Hashar-i Gil, gilan roster activated 2026-12-14, cloned from Gilani Forest Warriors ; district levies of Biya-Pish (band unit untouched)
+category         infantry
+class            light
+voice_type       Light
+accent           Arabic
+banner faction   main_infantry
+banner holy      crusade
+soldier          turkmen_axemen, 60, 0, 0.675, 0.35
+attributes       sea_faring, hide_improved_forest, hardy, can_withdraw, free_upkeep_unit
+formation        1.1, 1.2, 2.2, 2.4, 5, square
+stat_health      1, 1
+stat_pri         2, 1, no, 0, 0, melee, melee_blade, slashing, axe, 90, 1 ; axe 3 - militia 1 ; charge 2 - militia 1 ; axe 75 + militia 15
+stat_pri_attr    ap
+stat_sec         0, 0, no, 0, 0, no, melee_simple, blunt, none, 25, 1
+stat_sec_attr    no
+stat_pri_armour  1, 5, 2, flesh ; padded 1 ; defense 2 - militia 1 + small round 1 + agility 3
+stat_sec_armour  0, 0, flesh
+stat_heat        1
+stat_ground      1, 1, 1, -1
+stat_mental      5, low, untrained
+stat_charge_dist 6
+stat_fire_delay  0
+stat_food        60, 300
+stat_cost        1, 150, 10, 100, 188, 150, 4, 70
+armour_ug_levels 0
+armour_ug_models turkmen_axemen
+ownership        gilan
+era 0            gilan
+era 1            gilan
+era 2            gilan
+info_pic_dir     gilan
+card_pic_dir     gilan
+recruit_priority_offset    0
+
+type             Piyada-ha-yi Shakur
+dictionary       Piyada_ha_i_Shakur      ; Piyada-ha-yi Shakur, gilan roster activated 2026-12-14, cloned from Kamandaran Archers ; highland skirmisher archers, single kalapushta + shirt, wind-footed
+category         infantry
+class            skirmish
+voice_type       Light
+banner faction   main_missile
+banner holy      crusade
+soldier          turkoman_bowmen, 60, 0, 0.95, 0.45
+officer          turk_officer
+attributes       sea_faring, hide_improved_forest, can_withdraw, foot_archers, free_upkeep_unit, hardy
+move_speed_mod   1.05
+formation        1.2, 1.2, 2.4, 2.4, 4, square
+stat_health      1, 2
+stat_pri         5, 1, superior_composite_arrow, 150, 60, missile, missile_mechanical, piercing, none, 0, 1 ; skirmish composite bow 4 + superior 1
+stat_pri_attr    area
+stat_sec         4, 2, no, 0, 0, melee, melee_blade, slashing, sword, 30, 1 ; light saber 4 ; sword 2 ; saber 30
+stat_sec_attr    no
+stat_pri_armour  0, 4, 0, flesh ; single kalapushta + shirt only, no shield ; 2026-12-14 stripped per dossier ; defense 4 + agility
+stat_sec_armour  0, 0, flesh
+stat_heat        -1
+stat_ground      1, -1, 3, 0
+stat_mental      9, low, untrained
+stat_charge_dist 6
+stat_fire_delay  0
+stat_food        60, 300
+stat_cost        1, 450, 189, 65, 278, 450, 3, 70 ; 5fl x 150m = 750 ; (1.5fl x 0.75q + 0.1arrows + 0.1eq) x 150m = 199
+armour_ug_levels 3
+armour_ug_models turkoman_bowmen
+ownership        gilan
+era 0            gilan
+era 1            gilan
+era 2            gilan
+info_pic_dir     gilan
+card_pic_dir     gilan
+recruit_priority_offset    15
+
+type             Daylami Zubin-Andazan
+dictionary       Daylami_Zubin_Andazan      ; Daylami Zubin-Andazan, gilan roster activated 2026-12-14, cloned from Talish Skirmishers ; attested-weapons Daylami javelinmen (band unit untouched)
+category         infantry
+class            skirmish
+voice_type       Light
+accent           Arabic
+banner faction   main_missile
+banner holy      crusade
+soldier          kurdish_javelinmen, 60, 0, 0.675, 0.35
+officer          turk_officer
+mount_effect     elephant -10
+attributes       sea_faring, hide_forest, can_withdraw, foot_javelinmen, free_upkeep_unit, hardy
+move_speed_mod   1.05
+formation        1.4, 1.2, 2.8, 1.4, 3, square
+stat_health      1, 2
+stat_pri         11, 1, average_javelin, 65, 4, thrown, missile_mechanical, piercing, spear, 0, 1
+stat_pri_attr    area, thrown
+stat_sec         3, 1, no, 0, 0, melee, melee_blade, blunt, mace, 105, 1 ; mace 3 - militia 1 ; charge 2 - militia 1 ; mace 75 + militia 15 + (0) attack 15
+stat_sec_attr    ap
+stat_pri_armour  0, 5, 3, flesh ; defense 3 + agility 2 - militia 1 + shield 1 ; small round 3
+stat_sec_armour  0, 0, flesh
+stat_heat        0 ; mace 1 + shield 2 - kurd 1
+stat_ground      1, 1, 1, -1
+stat_mental      6, normal, untrained
+stat_charge_dist 6
+stat_fire_delay  0
+stat_food        60, 300
+stat_cost        1, 290, 10, 100, 180, 370, 4, 110 ; 2fl x 150m = 160 ; (2fl x 0.75q + 0.25jav + 0.05eq) x 150m = 153
+armour_ug_levels 0
+armour_ug_models kurdish_javelinmen
+ownership        gilan
+era 0            gilan
+era 1            gilan
+era 2            gilan
+info_pic_dir     gilan
+card_pic_dir     gilan
+recruit_priority_offset    5
+type             Parah-nishinan
+dictionary       Parah_nishinan      ; Parah-nishinan, gilan roster activated 2026-12-14, cloned from Kamandaran Archers ; frontier wardens, defensive archer line (1437 Safidrud bridge)
+category         infantry
+class            skirmish
+voice_type       Light
+banner faction   main_missile
+banner holy      crusade
+soldier          turkoman_bowmen, 60, 0, 0.95, 0.45
+officer          turk_officer
+attributes       sea_faring, hide_forest, can_withdraw, foot_archers, free_upkeep_unit, hardy
+move_speed_mod   1.05
+formation        1.2, 1.2, 2.4, 2.4, 4, square
+stat_health      1, 2
+stat_pri         5, 1, superior_composite_arrow, 150, 60, missile, missile_mechanical, piercing, none, 0, 1 ; skirmish composite bow 4 + superior 1
+stat_pri_attr    area
+stat_sec         4, 2, no, 0, 0, melee, melee_blade, slashing, sword, 30, 1 ; light saber 4 ; sword 2 ; saber 30
+stat_sec_attr    no
+stat_pri_armour  5, 8, 4, metal ; padded 2 + light mail 3 ; 2026-12-14 armour+shield bump over donor ; defense 4 + shield 1 + armour 1 + agility 2 ; shield 4
+stat_sec_armour  0, 0, flesh
+stat_heat        -1
+stat_ground      1, -1, 3, 0
+stat_mental      11, normal, trained ; 2026-12-14 trained over donor
+stat_charge_dist 6
+stat_fire_delay  0
+stat_food        60, 300
+stat_cost        1, 450, 189, 65, 278, 450, 3, 70 ; 5fl x 150m = 750 ; (1.5fl x 0.75q + 0.1arrows + 0.1eq) x 150m = 199
+armour_ug_levels 3
+armour_ug_models turkoman_bowmen
+ownership        gilan
+era 0            gilan
+era 1            gilan
+era 2            gilan
+info_pic_dir     gilan
+card_pic_dir     gilan
+recruit_priority_offset    15
+
+type             Pishdar-daran
+dictionary       Pishdar_daran      ; Pishdar-daran, gilan roster activated 2026-12-14, cloned from Zirihgaran Highlanders ; attested-weapons boar spearmen, agile youths (band unit untouched)
+category         infantry
+class            spearmen
+voice_type       Heavy
+accent           Mediterranean
+banner faction   main_spear
+banner holy      crusade
+soldier          armenian_spearmen, 60, 0, 1.1, 0.3
+mount_effect     horse +4, camel +4
+attributes       sea_faring, hide_forest, can_withdraw, free_upkeep_unit, hardy
+move_speed_mod   0.85
+formation        1.0, 1.0, 2.0, 2.0, 4, square, schiltrom
+stat_health      1, 1
+stat_pri         3, 3, no, 0, 0, melee, melee_blade, piercing, spear, 60, 1 ; spear 3 ; charge 3 ; spear 60
+stat_pri_attr    spear, spear_bonus_4
+stat_sec         0, 0, no, 0, 0, no, melee_simple, blunt, none, 25, 1
+stat_sec_attr    no
+stat_pri_armour  8, 4, 7, metal ; inner padding 1 + light mail 5 + quality 1 ; zirih-garan armorers ; defense 1 + agility 2 ; kite/large round 5 + spearmen 2
+stat_sec_armour  0, 0, flesh
+stat_heat        6
+stat_ground      0, 0, 0, -2
+stat_mental      9, low, trained
+stat_charge_dist 6
+stat_fire_delay  0
+stat_food        60, 300
+stat_cost        1, 400, 330, 100, 180, 700, 4, 110
+armour_ug_levels 6
+armour_ug_models armenian_spearmen
+ownership        gilan
+era 0            gilan
+era 1            gilan
+era 2            gilan
+info_pic_dir     gilan
+card_pic_dir     gilan
+recruit_priority_offset    10
+
+type             Khalabaran va Rastars
+dictionary       Khalabaran_va_Rastars      ; Khalabaran va Rastars, gilan roster activated 2026-12-14, cloned from Halqa Infantry ; royal guards of the khalabar, mail/lamellar (small cap pool)
+category         infantry
+class            light
+voice_type       Light
+accent           Arabic
+banner faction   main_infantry
+banner holy      crusade
+soldier          arab_auxiliaries, 48, 0, 1.075, 0.45
+officer          tatar_officer
+attributes       sea_faring, hide_forest, can_withdraw, free_upkeep_unit
+move_speed_mod   0.85
+formation        1.3, 1.0, 2.6, 2.0, 3, square
+stat_health      1, 1
+stat_pri         5, 4, no, 0, 0, melee, melee_blade, slashing, sword, 45, 1 ; saber 5 ; charge 4 ; sword 45
+stat_pri_attr    no
+stat_sec         0, 0, no, 0, 0, no, melee_simple, blunt, none, 25, 1
+stat_sec_attr    no
+stat_pri_armour  12, 6, 4, metal ; inner padding 1 + light mail 4 + quality 1 + lamellar 6 ; 2026-12-14 mail/lamellar bump over donor ; defense 4 + armour 1 + agility 1 ; shield 4
+stat_sec_armour  0, 0, flesh
+stat_heat        4 ; inner padding 1 + light mail 4 + lamellar 6 + shield 3 + saber 1 - arab 1
+stat_ground      1, 1, 1, -1
+stat_mental      14, disciplined, trained ; 2026-12-14 disciplined over donor
+stat_charge_dist 6
+stat_fire_delay  0
+stat_food        60, 300
+stat_cost        1, 400, 120, 100, 200, 400, 4, 110
+armour_ug_levels 6
+armour_ug_models arab_auxiliaries
+ownership        gilan
+era 0            gilan
+era 1            gilan
+era 2            gilan
+info_pic_dir     gilan
+card_pic_dir     gilan
+recruit_priority_offset    15
+
+type             Aswaran-i Gil
+dictionary       Aswaran_i_Gil      ; Aswaran-i Gil va Guka, gilan roster activated 2026-12-14, cloned from Armenian Melik Retainers ; elite noble shock cav of the Gil and Guka (low cap pool)
+category         cavalry
+class            heavy
+voice_type       Heavy
+banner faction   main_cavalry
+banner holy      crusade_cavalry
+soldier          dynatoi_nobles, 20, 0, 1
+officer          byzantine_officer
+officer          byzantine_cavalry_flag
+mount            roman horse barded brawler ; eastern barded horse brawler charger
+mount_effect     elephant -4, camel -4
+attributes       sea_faring, hide_forest, can_withdraw, can_formed_charge, free_upkeep_unit, knight
+move_speed_mod   0.9
+formation        2, 4.5, 3, 6, 3, square
+stat_health      1, 3
+stat_pri         3, 11, no, 0, 0, melee, melee_blade, piercing, spear, 90, 1 ; couched lance 1 + superior mounted 3 - shield 1 ; charge 11 ; lance 90 - superior 15 + late lamellar 15
+stat_pri_attr    no
+stat_sec         5, 4, no, 0, 0, melee, melee_blade, blunt, mace, 75, 1 ; mace 1 + superior mounted 3 + quality 1 ; charge 4 ; mace 75 - superior 15 + late lamellar 15
+stat_sec_attr    ap
+stat_pri_armour  19, 3, 4, metal ; inner padding 1 + late lamellar 13 + quality 2 + roman barded horse 3 ; defense 3 + superior mounted 0 - shield 1 + charger 1 ; large round 4
+stat_sec_armour  0, 0, flesh
+stat_heat        10 ; inner padding 1 + full plate 9 + lance 1 + mace 1 + shield 3 - superior 1 + byzantine 0 + roman barded horse 3
+stat_ground      -1, -1, -4, -2
+stat_mental      16, disciplined, highly_trained
+stat_charge_dist 45
+stat_fire_delay  0
+stat_food        60, 300
+stat_cost        1, 1270, 600, 120, 95, 1270, 4, 300
+armour_ug_levels 28, 30
+armour_ug_models dynatoi_nobles_ug1, dynatoi_nobles_ug2
+ownership        gilan
+era 0            gilan
+era 1            gilan
+era 2            gilan
+info_pic_dir     gilan
+card_pic_dir     gilan
+recruit_priority_offset    45
+type             Tir-afganan-i Tonekabon
+dictionary       Tir_afganan_i_Tonekabon      ; Tir-afganan-i Tonekabon, gilan roster activated 2026-12-14, cloned from Shirvani Foot Archers pattern ; heavy armored marksmen (60 broke the Nur sortie, Mar'ashi)
+category         infantry
+class            skirmish
+voice_type       Light
+banner faction   main_missile
+banner holy      crusade
+soldier          turkoman_bowmen, 60, 0, 0.95, 0.45
+officer          turk_officer
+attributes       sea_faring, hide_forest, can_withdraw, foot_archers, hardy
+move_speed_mod   1.05
+formation        1.2, 1.2, 2.4, 2.4, 4, square
+stat_health      1, 2
+stat_pri         6, 1, superior_composite_arrow, 150, 60, missile, missile_mechanical, piercing, none, 0, 1 ; skirmish composite bow 4 + superior 1 ; +1 bow over Kamandaran
+stat_pri_attr    area
+stat_sec         4, 2, no, 0, 0, melee, melee_blade, slashing, sword, 30, 1 ; light saber 4 ; sword 2 ; saber 30
+stat_sec_attr    no
+stat_pri_armour  2, 8, 2, metal ; padded 2 + mail 1 ; defense 4 + shield 1 + armour 1 + agility 2 ; shield 2
+stat_sec_armour  0, 0, flesh
+stat_heat        -1
+stat_ground      1, -1, 3, 0
+stat_mental      12, disciplined, trained ; disciplined volley line
+stat_charge_dist 6
+stat_fire_delay  0
+stat_food        60, 300
+stat_cost        1, 450, 189, 65, 278, 450, 3, 70 ; 5fl x 150m = 750 ; (1.5fl x 0.75q + 0.1arrows + 0.1eq) x 150m = 199
+armour_ug_levels 3
+armour_ug_models turkoman_bowmen
+ownership        gilan
+era 0            gilan
+era 1            gilan
+era 2            gilan
+info_pic_dir     gilan
+card_pic_dir     gilan
+recruit_priority_offset    40
+
+type             Qurchiyan-i Dargah
+dictionary       Qurchiyan_i_Dargah      ; Qurchiyan-i Dargah, gilan roster activated 2026-12-14, cloned from Qurchiyan-i Shahi ; palace guard (late unlock via building gate; qurchi title post-1448)
+category         cavalry
+class            missile
+voice_type       General
+banner faction   main_cavalry
+banner holy      crusade_cavalry
+soldier          silahdar_corps, 24, 0, 1
+officer          turk_officer
+officer          turk_tugh
+mount            late eastern armoured horse charger
+mount_effect     elephant -4, camel -4
+attributes       sea_faring, hide_forest, can_withdraw, can_formed_charge, command, general_unit, horse_archers
+move_speed_mod   0.95
+formation        2.5, 4, 3.5, 4, 3, square
+stat_health      1, 3
+stat_pri         7, 6, exceptional_mounted_missile_composite_arrow, 200, 45, missile, missile_mechanical, piercing, none, 0, 1 ; missile composite bow 3 + exceptional 2 + quality 2
+stat_pri_attr    area
+stat_sec         7, 3, no, 0, 0, melee, melee_blade, blunt, mace, 45, 1
+stat_sec_attr    ap
+stat_pri_armour  21, 6, 4, metal ; inner padding 1 + plate mail 11 + quality 2 + late eastern armoured horse 6 ; royal guard grade
+stat_sec_armour  0, 0, flesh
+stat_heat        8
+stat_ground      0, 1, -4, -1
+stat_mental      19, disciplined, highly_trained
+stat_charge_dist 45
+stat_fire_delay  0
+stat_food        60, 300
+stat_cost        1, 929, 127, 130, 373, 1000, 1, 280
+armour_ug_levels 27
+armour_ug_models silahdar_corps
+ownership        gilan
+era 0            gilan
+era 1            gilan
+era 2            gilan
+info_pic_dir     gilan
+card_pic_dir     gilan
+recruit_priority_offset    55
+
+type             Kabud-rakhtan-i Talish
+dictionary       Kabud_rakhtan_i_Talish      ; Kabud-rakhtan-i Talish, gilan roster activated 2026-12-14, cloned from Talish Skirmishers ; blue-clad auxiliaries, melee/zeal variant (late unlock via building gate)
+category         infantry
+class            skirmish
+voice_type       Light
+accent           Arabic
+banner faction   main_missile
+banner holy      crusade
+soldier          kurdish_javelinmen, 60, 0, 0.675, 0.35
+officer          turk_officer
+mount_effect     elephant -10
+attributes       sea_faring, hide_forest, can_withdraw, foot_javelinmen, free_upkeep_unit, hardy
+move_speed_mod   1.05
+formation        1.4, 1.2, 2.8, 1.4, 3, square
+stat_health      1, 2
+stat_pri         11, 1, average_javelin, 65, 4, thrown, missile_mechanical, piercing, spear, 0, 1
+stat_pri_attr    area, thrown
+stat_sec         5, 2, no, 0, 0, melee, melee_blade, blunt, mace, 105, 1 ; mace 5 - militia 1 ; charge 3 - militia 1 ; mace 75 + militia 15 + (0) attack 15 ; 2026-12-14 melee bump over donor
+stat_sec_attr    ap
+stat_pri_armour  0, 5, 3, flesh ; defense 3 + agility 2 - militia 1 + shield 1 ; small round 3
+stat_sec_armour  0, 0, flesh
+stat_heat        0 ; mace 1 + shield 2 - kurd 1
+stat_ground      1, 1, 1, -1
+stat_mental      8, impetuous, untrained ; 2026-12-14 zeal variant over donor
+stat_charge_dist 6
+stat_fire_delay  0
+stat_food        60, 300
+stat_cost        1, 290, 10, 100, 180, 370, 4, 110 ; 2fl x 150m = 160 ; (2fl x 0.75q + 0.25jav + 0.05eq) x 150m = 153
+armour_ug_levels 0
+armour_ug_models kurdish_javelinmen
+ownership        gilan
+era 0            gilan
+era 1            gilan
+era 2            gilan
+info_pic_dir     gilan
+card_pic_dir     gilan
+recruit_priority_offset    10
+
+type             Aswaran-i Turkman
+dictionary       Aswaran_i_Turkman      ; Aswaran-i Turkman, gilan roster activated 2026-12-14, cloned from Ghazi Veterans ; plateau horse archers, 1491+ (POOL GATED TO PLATEAU REGIONS ONLY, never in the Gilan forests)
+category         cavalry
+class            missile
+voice_type       Heavy
+banner faction   main_cavalry
+banner holy      crusade_cavalry
+soldier          sipahi_horse_archers, 40, 0, 1
+officer          turk_officer
+officer          turk_tugh
+mount            heavy horse lancer ; eastern heavy horse lancer and ha
+mount_effect     elephant -4, camel -4
+attributes       sea_faring, hide_forest, can_withdraw, cantabrian_circle, horse_archers
+move_speed_mod   1.2 ; ha +0.1
+formation        2.5, 4, 3.5, 4, 3, square
+stat_health      1, 3
+stat_pri         5, 5, superior_mounted_missile_composite_arrow, 180, 45, missile, missile_mechanical, piercing, none, 0, 1 ; missile composite bow 3 + superior 1 + quality 1
+stat_pri_attr    area
+stat_sec         3, 4, no, 0, 0, melee, melee_blade, blunt, mace, 105, 1
+stat_sec_attr    ap
+stat_pri_armour  10, 0, 3, metal ; inner padding 1 + lamellar 7 + quality 2 ; defense 3 - militia mounted 3
+stat_sec_armour  0, 0, flesh
+stat_heat        5
+stat_ground      0, 1, -4, -1
+stat_mental      13, normal, trained
+stat_charge_dist 20
+stat_fire_delay  0
+stat_food        60, 300
+stat_cost        1, 1250, 600, 100, 75, 1250, 4, 190
+armour_ug_levels 7, 24
+armour_ug_models sipahi_horse_archers, sipahi_horse_archers_ug1
+ownership        gilan
+era 0            gilan
+era 1            gilan
+era 2            gilan
+info_pic_dir     gilan
+card_pic_dir     gilan
+recruit_priority_offset    35
+
+type             Amir Guard
+dictionary       Amir_Guard      ; Amir Guard, timurids roster activated 2026-12-15, cloned from Qurchiyan-i Shahi (bodyguard-grade household cavalry)
+category         cavalry
+class            missile
+voice_type       General
+banner faction   main_cavalry
+banner holy      crusade_cavalry
+soldier          silahdar_corps, 24, 0, 1
+officer          turk_officer
+officer          turk_tugh
+mount            late eastern armoured horse charger
+mount_effect     elephant -4, camel -4
+attributes       sea_faring, hide_forest, can_withdraw, can_formed_charge, command, general_unit, horse_archers
+move_speed_mod   0.95
+formation        2.5, 4, 3.5, 4, 3, square
+stat_health      1, 3
+stat_pri         7, 6, exceptional_mounted_missile_composite_arrow, 200, 45, missile, missile_mechanical, piercing, none, 0, 1 ; missile composite bow 3 + exceptional 2 + quality 2
+stat_pri_attr    area
+stat_sec         7, 3, no, 0, 0, melee, melee_blade, blunt, mace, 45, 1
+stat_sec_attr    ap
+stat_pri_armour  21, 6, 4, metal ; inner padding 1 + plate mail 11 + quality 2 + late eastern armoured horse 6 ; 2026-12-15 royal guard grade (Qurchiyan-i Shahi clone)
+stat_sec_armour  0, 0, flesh
+stat_heat        8
+stat_ground      0, 1, -4, -1
+stat_mental      19, disciplined, highly_trained
+stat_charge_dist 45
+stat_fire_delay  0
+stat_food        60, 300
+stat_cost        1, 929, 127, 130, 373, 1000, 1, 280
+armour_ug_levels 27
+armour_ug_models silahdar_corps
+ownership        timurids
+era 0            timurids
+era 1            timurids
+era 2            timurids
+info_pic_dir     timurids
+card_pic_dir     timurids
+recruit_priority_offset    55

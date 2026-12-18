@@ -1,6 +1,6 @@
 @echo off
 echo Fall of Constantinople 2.0 update - cleanup
-echo Deleting 24 obsolete engine files and 1 renamed script module...
+echo Deleting 25 obsolete files and 1 renamed script module...
 echo.
 if exist "%~dp0data\animations\engine\siege_mortar_commence.cas" del /f /q "%~dp0data\animations\engine\siege_mortar_commence.cas"
 if exist "%~dp0data\animations\engine\siege_mortar_default.cas" del /f /q "%~dp0data\animations\engine\siege_mortar_default.cas"
@@ -27,6 +27,7 @@ if exist "%~dp0data\siege_engines\siege_mortar.mesh" del /f /q "%~dp0data\siege_
 if exist "%~dp0data\siege_engines\siege_serpentine.mesh" del /f /q "%~dp0data\siege_engines\siege_serpentine.mesh"
 if exist "%~dp0data\siege_engines\small_ribault.mesh" del /f /q "%~dp0data\siege_engines\small_ribault.mesh"
 if exist "%~dp0script\modules\ottoman_campaigns.nut" del /f /q "%~dp0script\modules\ottoman_campaigns.nut"
+if exist "%~dp0data\world\maps\base\desert_regions.tga" del /f /q "%~dp0data\world\maps\base\desert_regions.tga"
 echo.
 echo Cleanup complete. You can delete this script,
 echo DELETE_THESE.txt and README_UPDATE.txt now.

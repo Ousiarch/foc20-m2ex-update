@@ -21,29 +21,29 @@
 
 pool Germany_1
 	regions Freiburg_Region Stuttgart_Region Strassburg_Region Baden_Region Goppingen_Region Hohenzollern_Region Ravensburg_Region Simmern_Region Zweibrucken_Region Saarbrucken_Region Trier_Region Ulm_Region
-	unit Bohemian Macemen	exp 0 cost 500 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Bohemian Macemen	exp 0 cost 500 replenish 0.16 - 0.2 max 1 initial 0
 	unit German Polearm Militia	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
 	unit German Spearmen	exp 0 cost 600 replenish 0.16 - 0.2 max 2 initial 0 religions { catholic hussite orthodox }
 	unit German Pikemen	exp 0 cost 800 replenish 0.16 - 0.2 max 1 initial 1 start_year 1460 religions { catholic hussite orthodox }
-	unit French Spearmen	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0
-	unit Burgundian Archers	exp 0 cost 650 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): French Spearmen	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Burgundian Archers	exp 0 cost 650 replenish 0.16 - 0.2 max 1 initial 0
 	unit Mercenary Crossbowmen	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0
 	unit Mercenary Arquebusiers	exp 0 cost 520 replenish 0.16 - 0.2 max 1 initial 0 start_year 1471 religions { catholic hussite orthodox }
 
 pool Germany_2
 	regions Chur_Region Konstanz_Region Urach_Region Feldkirch_Region
-	unit Bohemian Macemen	exp 0 cost 500 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Bohemian Macemen	exp 0 cost 500 replenish 0.16 - 0.2 max 1 initial 0
 	unit German Polearm Militia	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
 	unit German Spearmen	exp 0 cost 600 replenish 0.16 - 0.2 max 2 initial 0 religions { catholic hussite orthodox }
 	unit German Pikemen	exp 0 cost 800 replenish 0.16 - 0.2 max 1 initial 1 start_year 1460 religions { catholic hussite orthodox }
-	unit French Spearmen	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0
-	unit Burgundian Archers	exp 0 cost 650 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): French Spearmen	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Burgundian Archers	exp 0 cost 650 replenish 0.16 - 0.2 max 1 initial 0
 	unit Mercenary Crossbowmen	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0
 	unit Mercenary Arquebusiers	exp 0 cost 520 replenish 0.16 - 0.2 max 1 initial 0 start_year 1471 religions { catholic hussite orthodox }
 
 pool Germany_3
 	regions Augsburg_Region Munchen_Region Ingolstadt_Region Landsberg_Region Muhldorf_Region
-	unit Bohemian Macemen	exp 0 cost 500 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Bohemian Macemen	exp 0 cost 500 replenish 0.16 - 0.2 max 1 initial 0
 	unit German Polearm Militia	exp 0 cost 540 replenish 0.16 - 0.2 max 2 initial 0 religions { catholic hussite orthodox }
 	unit German Spearmen	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
 	unit German Pikemen	exp 0 cost 800 replenish 0.16 - 0.2 max 1 initial 1 start_year 1460 religions { catholic hussite orthodox }
@@ -52,36 +52,37 @@ pool Germany_3
 
 pool Germany_4
 	regions Straubing_Region Linz_Region Nurnberg_Region Landshut_Region Passau_Region Weiden_Region Bamberg_Region Ansbach_Region Wurzburg_Region Chemnitz_Region
-	unit Bohemian Macemen	exp 0 cost 500 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Bohemian Macemen	exp 0 cost 500 replenish 0.16 - 0.2 max 1 initial 0
 	unit German Polearm Militia	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
 	unit German Spearmen	exp 0 cost 600 replenish 0.16 - 0.2 max 2 initial 0 religions { catholic hussite orthodox }
 	unit German Pikemen	exp 0 cost 800 replenish 0.16 - 0.2 max 1 initial 1 start_year 1460 religions { catholic hussite orthodox }
-	unit Bohemian Flailmen	exp 0 cost 300 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic orthodox heretic }
+;2026-12-13 trimmed (Paul): Bohemian Flailmen	exp 0 cost 300 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic orthodox heretic }
 	unit Hussite Halberdiers	exp 0 cost 750 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic orthodox heretic }
 	unit Hussite Pavise Crossbowmen	exp 0 cost 650 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic orthodox heretic }
 	unit Hussite Pavise Handgunners	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic orthodox heretic }
 	unit Mercenary Arquebusiers	exp 0 cost 520 replenish 0.16 - 0.2 max 1 initial 0 start_year 1471 religions { catholic hussite orthodox }
-	unit carrohus crew1	exp 0 cost 800 replenish 0.1 - 0.16 max 1 initial 0
+;2026-12-13 trimmed (Paul): carrohus crew1	exp 0 cost 800 replenish 0.1 - 0.16 max 1 initial 0
 
 pool Switzerland
 	regions Zurich_Region Luzern_Region Bern_Region Basel_Region Geneva_Region Vaud_Region Neuchatel_Region Sion_Region
-	unit Bohemian Macemen	exp 0 cost 500 replenish 0.16 - 0.2 max 1 initial 0
-	unit German Polearm Militia	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): Bohemian Macemen	exp 0 cost 500 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): German Polearm Militia	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
 	unit German Spearmen	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
 	unit German Pikemen	exp 0 cost 800 replenish 0.16 - 0.2 max 1 initial 1 start_year 1460 religions { catholic hussite orthodox }
-	unit French Spearmen	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0
-	unit Burgundian Archers	exp 0 cost 650 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): French Spearmen	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Burgundian Archers	exp 0 cost 650 replenish 0.16 - 0.2 max 1 initial 0
 	unit Mercenary Crossbowmen	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0
 	unit Mercenary Arquebusiers	exp 0 cost 520 replenish 0.16 - 0.2 max 1 initial 0 start_year 1471 religions { catholic hussite orthodox }
 
 pool Germany 1
-	regions Konstanz_Region Stuttgart_Region Strassburg_Region
-	unit Bohemian Macemen	exp 0 cost 500 replenish 0.16 - 0.2 max 1 initial 0
+	regions Konstanz_Region
+;2026-12-14 dup fix (Paul ruling): Stuttgart/Strassburg stay in Germany_1; removed here because last-pool-wins had silently overridden Germany_1 for them
+;2026-12-13 trimmed (Paul): Bohemian Macemen	exp 0 cost 500 replenish 0.16 - 0.2 max 1 initial 0
 	unit German Polearm Militia	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
 	unit German Spearmen	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
 	unit German Pikemen	exp 0 cost 800 replenish 0.16 - 0.2 max 1 initial 1 start_year 1460 religions { catholic hussite orthodox }
-	unit French Spearmen	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0
-	unit Burgundian Archers	exp 0 cost 650 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): French Spearmen	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Burgundian Archers	exp 0 cost 650 replenish 0.16 - 0.2 max 1 initial 0
 	unit Mercenary Crossbowmen	exp 0 cost 540 replenish 0.16 - 0.2 max 2 initial 0
 	unit Mercenary Arquebusiers	exp 0 cost 520 replenish 0.16 - 0.2 max 1 initial 0 start_year 1471 religions { catholic hussite orthodox }
 	
@@ -89,20 +90,20 @@ pool Austria
 	regions Wien_Region Gratz_Region Linz_Region Wiener_Neustadt_Region Sankt_Polten_Region Kreuzenstein_Region Marburg_Region Gorz_Region Judenburg_Region
 	unit Bohemian Flailmen	exp 0 cost 300 replenish 0.16 - 0.2 max 1 initial 0
 	unit Hussite Halberdiers	exp 0 cost 750 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic orthodox heretic }
-	unit Bohemian Macemen	exp 0 cost 500 replenish 0.16 - 0.2 max 1 initial 0
-	unit German Polearm Militia	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Bohemian Macemen	exp 0 cost 500 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): German Polearm Militia	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0
 	unit German Spearmen	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0
 	unit German Pikemen	exp 0 cost 800 replenish 0.16 - 0.2 max 1 initial 1 start_year 1460 religions { catholic hussite orthodox }
 	unit Hussite Pavise Crossbowmen	exp 0 cost 650 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic orthodox heretic }
 	unit Hussite Pavise Handgunners	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic orthodox heretic }
 	unit carrohus crew1	exp 0 cost 800 replenish 0.1 - 0.16 max 1 initial 0
-	unit Mercenary Crossbowmen	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0
-	unit Mercenary Arquebusiers	exp 0 cost 520 replenish 0.16 - 0.2 max 1 initial 0 start_year 1471 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): Mercenary Crossbowmen	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Mercenary Arquebusiers	exp 0 cost 520 replenish 0.16 - 0.2 max 1 initial 0 start_year 1471 religions { catholic hussite orthodox }
 
 pool Austria 1
 	regions Salzburg_Region Innsbruck_Region Schwaz_Region
 	unit Bohemian Macemen	exp 0 cost 500 replenish 0.16 - 0.2 max 1 initial 0
-	unit German Polearm Militia	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): German Polearm Militia	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
 	unit German Spearmen	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
 	unit German Pikemen	exp 0 cost 800 replenish 0.16 - 0.2 max 1 initial 1 start_year 1460 religions { catholic hussite orthodox }
 	unit Mercenary Crossbowmen	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0
@@ -111,7 +112,7 @@ pool Austria 1
 pool Austria 2
 	regions Trient_Region Ingolstadt_Region Urach_Region Bolzano_Region Sterzing_Region
 	unit Bohemian Macemen	exp 0 cost 500 replenish 0.16 - 0.2 max 1 initial 0
-	unit German Polearm Militia	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): German Polearm Militia	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
 	unit German Spearmen	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
 	unit German Pikemen	exp 0 cost 800 replenish 0.16 - 0.2 max 1 initial 1 start_year 1460 religions { catholic hussite orthodox }
 	unit Mercenary Crossbowmen	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0
@@ -122,24 +123,24 @@ pool Ragusa
 	unit Dalmatian Sailors	exp 0 cost 250 replenish 0.16 - 0.2 max 2 initial 0
 	unit Albanian Archers	exp 0 cost 400 replenish 0.16 - 0.2 max 1 initial 0
 	unit Albanian Cavalry	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0
-	unit Vlach Warriors	exp 0 cost 500 replenish 0.16 - 0.2 max 1 initial 0
-	unit Hajduks	exp 0 cost 550 replenish 0.16 - 0.2 max 1 initial 0 start_year 1465 religions { catholic hussite orthodox }
-	unit Mercenary Crossbowmen	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0
-	unit Mercenary Arquebusiers	exp 0 cost 520 replenish 0.16 - 0.2 max 1 initial 0 start_year 1471 religions { catholic hussite orthodox }
-	unit Vlach Horsemen	exp 0 cost 400 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Vlach Warriors	exp 0 cost 500 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Hajduks	exp 0 cost 550 replenish 0.16 - 0.2 max 1 initial 0 start_year 1465 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): Mercenary Crossbowmen	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Mercenary Arquebusiers	exp 0 cost 520 replenish 0.16 - 0.2 max 1 initial 0 start_year 1471 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): Vlach Horsemen	exp 0 cost 400 replenish 0.16 - 0.2 max 1 initial 0
 	unit galley	exp 0 cost 1180 replenish 0.16 - 0.2 max 1 initial 0
-	unit galley	exp 0 cost 420 replenish 0.72 - 2 max 1 initial 0 religions { catholic } crusading
+;2026-12-13 trimmed (Paul): galley (crusading)
 	unit Uskok Arquebusiers	exp 0 cost 500 replenish 0.16 - 0.2 max 2 initial 0 start_year 1471
-	unit Dinaric Archers	exp 0 cost 350 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Dinaric Archers	exp 0 cost 350 replenish 0.16 - 0.2 max 1 initial 0
 
 pool Balkan 1
 	regions Novo_Brdo_Region Uzice_Region Sabac_Region Krusevac_Region Rudnik_Region Zvecan_Region Srebrenica_Region Golubac_Region
 	unit Martolos	exp 0 cost 350 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
 	unit Vlach Warriors	exp 0 cost 500 replenish 0.16 - 0.2 max 2 initial 0
-	unit Hajduks	exp 0 cost 550 replenish 0.16 - 0.2 max 1 initial 0 start_year 1465 religions { catholic hussite orthodox }
-	unit Mercenary Crossbowmen	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0
-	unit Mercenary Arquebusiers	exp 0 cost 520 replenish 0.16 - 0.2 max 1 initial 0 start_year 1471 religions { catholic hussite orthodox }
-	unit Vlach Horsemen	exp 0 cost 400 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Hajduks	exp 0 cost 550 replenish 0.16 - 0.2 max 1 initial 0 start_year 1465 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): Mercenary Crossbowmen	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Mercenary Arquebusiers	exp 0 cost 520 replenish 0.16 - 0.2 max 1 initial 0 start_year 1471 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): Vlach Horsemen	exp 0 cost 400 replenish 0.16 - 0.2 max 1 initial 0
 	unit Serbian Gusars Mercs	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0 events { serbia_merc_turn } religions { catholic hussite orthodox }
 	unit Serbian Knights	exp 0 cost 1350 replenish 0.16 - 0.2 max 1 initial 0
 	unit Krajisnici	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0
@@ -149,10 +150,10 @@ pool Balkan 2
 	regions Nis_Region Ras_Region Cetinje_Region Podgorica_Region Pirot_Region
 	unit Martolos	exp 0 cost 350 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
 	unit Vlach Warriors	exp 0 cost 500 replenish 0.16 - 0.2 max 1 initial 0
-	unit Hajduks	exp 0 cost 550 replenish 0.16 - 0.2 max 1 initial 0 start_year 1465 religions { catholic hussite orthodox }
-	unit Mercenary Crossbowmen	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0
-	unit Mercenary Arquebusiers	exp 0 cost 520 replenish 0.16 - 0.2 max 1 initial 0 start_year 1471 religions { catholic hussite orthodox }
-	unit Vlach Horsemen	exp 0 cost 400 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Hajduks	exp 0 cost 550 replenish 0.16 - 0.2 max 1 initial 0 start_year 1465 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): Mercenary Crossbowmen	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Mercenary Arquebusiers	exp 0 cost 520 replenish 0.16 - 0.2 max 1 initial 0 start_year 1471 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): Vlach Horsemen	exp 0 cost 400 replenish 0.16 - 0.2 max 1 initial 0
 	unit Serbian Gusars Mercs	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0 events { serbia_merc_turn } religions { catholic hussite orthodox }
 	unit Serbian Knights	exp 0 cost 1350 replenish 0.16 - 0.2 max 1 initial 0
 	unit Krajisnici	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0
@@ -163,10 +164,10 @@ pool Balkan 3
 	unit Martolos	exp 0 cost 350 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
 	unit Vlach Warriors	exp 0 cost 500 replenish 0.16 - 0.2 max 1 initial 0
 	unit Bulgarian Bowmen	exp 0 cost 450 replenish 0.16 - 0.2 max 1 initial 0
-	unit Hajduks	exp 0 cost 550 replenish 0.16 - 0.2 max 1 initial 0 start_year 1465 religions { catholic hussite orthodox }
-	unit Mercenary Crossbowmen	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0
-	unit Mercenary Arquebusiers	exp 0 cost 520 replenish 0.16 - 0.2 max 1 initial 0 start_year 1471 religions { catholic hussite orthodox }
-	unit Vlach Horsemen	exp 0 cost 400 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Hajduks	exp 0 cost 550 replenish 0.16 - 0.2 max 1 initial 0 start_year 1465 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): Mercenary Crossbowmen	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Mercenary Arquebusiers	exp 0 cost 520 replenish 0.16 - 0.2 max 1 initial 0 start_year 1471 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): Vlach Horsemen	exp 0 cost 400 replenish 0.16 - 0.2 max 1 initial 0
 	unit Voynuk Auxiliaries	exp 0 cost 900 replenish 0.16 - 0.2 max 1 initial 0
 	unit Dinaric Archers	exp 0 cost 350 replenish 0.16 - 0.2 max 1 initial 0
 
@@ -176,44 +177,44 @@ pool Balkan 4
 	unit Vlach Warriors	exp 0 cost 500 replenish 0.16 - 0.2 max 1 initial 0
 	unit Tatar Foot Archers	exp 0 cost 300 replenish 0.16 - 0.2 max 1 initial 0 events { tatars_merc_turn }
 	unit Bulgarian Bowmen	exp 0 cost 450 replenish 0.16 - 0.2 max 2 initial 0
-	unit Hajduks	exp 0 cost 550 replenish 0.16 - 0.2 max 1 initial 0 start_year 1465 religions { catholic hussite orthodox }
-	unit Mercenary Crossbowmen	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0
-	unit Mercenary Arquebusiers	exp 0 cost 520 replenish 0.16 - 0.2 max 1 initial 0 start_year 1471 religions { catholic hussite orthodox }
-	unit Vlach Horsemen	exp 0 cost 400 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Hajduks	exp 0 cost 550 replenish 0.16 - 0.2 max 1 initial 0 start_year 1465 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): Mercenary Crossbowmen	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Mercenary Arquebusiers	exp 0 cost 520 replenish 0.16 - 0.2 max 1 initial 0 start_year 1471 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): Vlach Horsemen	exp 0 cost 400 replenish 0.16 - 0.2 max 1 initial 0
 	unit Tatar Horse Archers Mercs	exp 0 cost 500 replenish 0.16 - 0.2 max 2 initial 0 events { tatars_merc_turn }
 	unit Tatar Lancers	exp 0 cost 780 replenish 0.16 - 0.2 max 2 initial 0 events { tatars_merc_turn }
 	unit Voynuk Auxiliaries	exp 0 cost 900 replenish 0.16 - 0.2 max 1 initial 0
-	unit Dinaric Archers	exp 0 cost 350 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Dinaric Archers	exp 0 cost 350 replenish 0.16 - 0.2 max 1 initial 0
 
 pool Balkan 6
 	regions Nandorfehervar_Region Smederovo_Region
-	unit German Polearm Militia	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
-	unit German Spearmen	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): German Polearm Militia	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): German Spearmen	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
 	unit German Pikemen	exp 0 cost 800 replenish 0.16 - 0.2 max 1 initial 1 start_year 1460 religions { catholic hussite orthodox }
 	unit Hungarian Mercenary Swordsmen	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 events { hungary_merc_turn }
-	unit Hungarian Mercenary Halberdiers	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0 events { hungary_merc_turn }
-	unit Hungarian Mercenary Spearmen	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0 events { hungary_merc_turn }
+;2026-12-13 trimmed (Paul): Hungarian Mercenary Halberdiers	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0 events { hungary_merc_turn }
+;2026-12-13 trimmed (Paul): Hungarian Mercenary Spearmen	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0 events { hungary_merc_turn }
 	unit Hajduks	exp 0 cost 550 replenish 0.16 - 0.2 max 1 initial 0 start_year 1465 religions { catholic hussite orthodox }
-	unit Mercenary Crossbowmen	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0
-	unit Mercenary Arquebusiers	exp 0 cost 520 replenish 0.16 - 0.2 max 1 initial 0 start_year 1471 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): Mercenary Crossbowmen	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Mercenary Arquebusiers	exp 0 cost 520 replenish 0.16 - 0.2 max 1 initial 0 start_year 1471 religions { catholic hussite orthodox }
 	unit Serbian Gusars Mercs	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0 events { serbia_merc_turn } religions { catholic hussite orthodox }
 	unit Serbian Knights	exp 0 cost 1350 replenish 0.16 - 0.2 max 1 initial 0
-	unit Vlach Horsemen	exp 0 cost 400 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Vlach Horsemen	exp 0 cost 400 replenish 0.16 - 0.2 max 1 initial 0
 	unit Krajisnici	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0
 	unit Bosnian Axemen	exp 0 cost 225 replenish 0.16 - 0.2 max 1 initial 0
 	unit Vlach Warriors	exp 0 cost 500 replenish 0.16 - 0.2 max 1 initial 0
 
 pool Croatia
 	regions Knin_Region Krupa_Region Zagreb_Region Modrus_Region Sisak_Region Varasd_Region Trsat_Region Bihac_Region
-	unit German Polearm Militia	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
-	unit German Spearmen	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): German Polearm Militia	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): German Spearmen	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
 	unit German Pikemen	exp 0 cost 800 replenish 0.16 - 0.2 max 1 initial 1 start_year 1460 religions { catholic hussite orthodox }
 	unit Hungarian Mercenary Swordsmen	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 events { hungary_merc_turn }
-	unit Hungarian Mercenary Halberdiers	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0 events { hungary_merc_turn }
-	unit Hungarian Mercenary Spearmen	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0 events { hungary_merc_turn }
+;2026-12-13 trimmed (Paul): Hungarian Mercenary Halberdiers	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0 events { hungary_merc_turn }
+;2026-12-13 trimmed (Paul): Hungarian Mercenary Spearmen	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0 events { hungary_merc_turn }
 	unit Dinaric Archers	exp 0 cost 350 replenish 0.16 - 0.2 max 2 initial 0
 	unit Hajduks	exp 0 cost 550 replenish 0.16 - 0.2 max 1 initial 0 start_year 1465 religions { catholic hussite orthodox }
-	unit Mercenary Crossbowmen	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Mercenary Crossbowmen	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0
 	unit Uskok Arquebusiers	exp 0 cost 500 replenish 0.16 - 0.2 max 2 initial 0 start_year 1471
 	unit Vlach Warriors	exp 0 cost 500 replenish 0.16 - 0.2 max 1 initial 0
 
@@ -221,40 +222,40 @@ pool Bulgaria
 	regions Varna_Region Nesebar_Region Shumen_Region Kalliakra_Region
 	unit Martolos	exp 0 cost 350 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
 	unit Vlach Warriors	exp 0 cost 500 replenish 0.16 - 0.2 max 1 initial 1
-	unit Tatar Foot Archers	exp 0 cost 300 replenish 0.16 - 0.2 max 1 initial 0 events { tatars_merc_turn }
+;2026-12-13 trimmed (Paul): Tatar Foot Archers	exp 0 cost 300 replenish 0.16 - 0.2 max 1 initial 0 events { tatars_merc_turn }
 	unit Bulgarian Bowmen	exp 0 cost 450 replenish 0.16 - 0.2 max 2 initial 1
-	unit Hajduks	exp 0 cost 550 replenish 0.16 - 0.2 max 1 initial 0 start_year 1465 religions { catholic hussite orthodox }
-	unit Vlach Horsemen	exp 0 cost 400 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Hajduks	exp 0 cost 550 replenish 0.16 - 0.2 max 1 initial 0 start_year 1465 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): Vlach Horsemen	exp 0 cost 400 replenish 0.16 - 0.2 max 1 initial 0
 	unit Tatar Horse Archers Mercs	exp 0 cost 500 replenish 0.16 - 0.2 max 2 initial 0 events { tatars_merc_turn }
 	unit Tatar Lancers	exp 0 cost 780 replenish 0.16 - 0.2 max 2 initial 0 events { tatars_merc_turn }
 	unit Voynuk Auxiliaries	exp 0 cost 900 replenish 0.16 - 0.2 max 1 initial 0
-	unit Dinaric Archers	exp 0 cost 350 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Dinaric Archers	exp 0 cost 350 replenish 0.16 - 0.2 max 1 initial 0
 
 pool Bulgaria 1
 	regions Sredets_Region Craiova_Region Yambol_Region
 	unit Martolos	exp 0 cost 350 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
 	unit Bulgarian Bowmen	exp 0 cost 450 replenish 0.16 - 0.2 max 1 initial 0
-	unit Hajduks	exp 0 cost 550 replenish 0.16 - 0.2 max 1 initial 0 start_year 1465 religions { catholic hussite orthodox }
-	unit Mercenary Crossbowmen	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0
-	unit Mercenary Arquebusiers	exp 0 cost 520 replenish 0.16 - 0.2 max 1 initial 0 start_year 1471 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): Hajduks	exp 0 cost 550 replenish 0.16 - 0.2 max 1 initial 0 start_year 1465 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): Mercenary Crossbowmen	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Mercenary Arquebusiers	exp 0 cost 520 replenish 0.16 - 0.2 max 1 initial 0 start_year 1471 religions { catholic hussite orthodox }
 	unit Viteji Horse Archers	exp 0 cost 750 replenish 0.16 - 0.2 max 1 initial 0
 	unit wallachia Calarasi Horse Archers	exp 0 cost 900 replenish 0.16 - 0.2 max 1 initial 0
-	unit wallachia Curteni Light Cavalry	exp 0 cost 980 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): wallachia Curteni Light Cavalry	exp 0 cost 980 replenish 0.16 - 0.2 max 1 initial 0
 	unit Mosneni Archers	exp 0 cost 900 replenish 0.16 - 0.2 max 1 initial 0
 	unit Vlach Warriors	exp 0 cost 500 replenish 0.16 - 0.2 max 1 initial 0
 	unit Voinici Spearmen	exp 0 cost 1130 replenish 0.16 - 0.2 max 1 initial 0
-	unit Vlach Horsemen	exp 0 cost 400 replenish 0.16 - 0.2 max 1 initial 0
-	unit Voynuk Auxiliaries	exp 0 cost 900 replenish 0.16 - 0.2 max 1 initial 0
-	unit Dinaric Archers	exp 0 cost 350 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Vlach Horsemen	exp 0 cost 400 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Voynuk Auxiliaries	exp 0 cost 900 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Dinaric Archers	exp 0 cost 350 replenish 0.16 - 0.2 max 1 initial 0
 
 pool Bohemia
 	regions Prague_Region Ceske_Budejovice_Region Plzen_Region Cheb_Region Chomutov_Region
 	unit Bohemian Macemen	exp 0 cost 500 replenish 0.16 - 0.2 max 1 initial 0
-	unit German Polearm Militia	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): German Polearm Militia	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
 	unit German Spearmen	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
 	unit German Pikemen	exp 0 cost 800 replenish 0.16 - 0.2 max 1 initial 1 start_year 1460 religions { catholic hussite orthodox }
 	unit Bohemian Flailmen	exp 0 cost 300 replenish 0.16 - 0.2 max 2 initial 0
-	unit Hussite Halberdiers	exp 0 cost 750 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic orthodox heretic }
+;2026-12-13 trimmed (Paul): Hussite Halberdiers	exp 0 cost 750 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic orthodox heretic }
 	unit Hussite Pavise Crossbowmen	exp 0 cost 650 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic orthodox heretic }
 	unit Hussite Pavise Handgunners	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic orthodox heretic }
 	unit carrohus crew1	exp 0 cost 800 replenish 0.1 - 0.16 max 1 initial 0
@@ -262,25 +263,25 @@ pool Bohemia
 pool Bohemia 2
 	regions Brunn_Region Opava_Region Hradec_Kralove_Region Kutna_Hora_Region Nysa_Region Ratibor_Region
 	unit Bohemian Macemen	exp 0 cost 500 replenish 0.16 - 0.2 max 1 initial 0
-	unit German Polearm Militia	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): German Polearm Militia	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
 	unit German Spearmen	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
 	unit German Pikemen	exp 0 cost 800 replenish 0.16 - 0.2 max 1 initial 1 start_year 1460 religions { catholic hussite orthodox }
 	unit Bohemian Flailmen	exp 0 cost 300 replenish 0.16 - 0.2 max 2 initial 0
-	unit Hussite Halberdiers	exp 0 cost 750 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic orthodox heretic }
+;2026-12-13 trimmed (Paul): Hussite Halberdiers	exp 0 cost 750 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic orthodox heretic }
 	unit Hussite Pavise Crossbowmen	exp 0 cost 650 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic orthodox heretic }
 	unit Hussite Pavise Handgunners	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic orthodox heretic }
-	unit Mercenary Arquebusiers	exp 0 cost 520 replenish 0.16 - 0.2 max 1 initial 0 start_year 1471 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): Mercenary Arquebusiers	exp 0 cost 520 replenish 0.16 - 0.2 max 1 initial 0 start_year 1471 religions { catholic hussite orthodox }
 	unit carrohus crew1	exp 0 cost 800 replenish 0.1 - 0.16 max 1 initial 0
 
 pool Poland
 	regions Krakow_Region Pilzno_Region Sandomierz_Region
 	unit Bohemian Macemen	exp 0 cost 500 replenish 0.16 - 0.2 max 1 initial 0
 	unit Bohemian Flailmen	exp 0 cost 300 replenish 0.16 - 0.2 max 1 initial 0
-	unit Hussite Halberdiers	exp 0 cost 750 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic orthodox heretic }
+;2026-12-13 trimmed (Paul): Hussite Halberdiers	exp 0 cost 750 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic orthodox heretic }
 	unit Hussite Pavise Crossbowmen	exp 0 cost 650 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic orthodox heretic }
 	unit Hussite Pavise Handgunners	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic orthodox heretic }
-	unit Mercenary Crossbowmen	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0
-	unit Mercenary Arquebusiers	exp 0 cost 520 replenish 0.16 - 0.2 max 1 initial 0 start_year 1471 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): Mercenary Crossbowmen	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Mercenary Arquebusiers	exp 0 cost 520 replenish 0.16 - 0.2 max 1 initial 0 start_year 1471 religions { catholic hussite orthodox }
 	unit carrohus crew1	exp 0 cost 800 replenish 0.1 - 0.16 max 1 initial 0
 	unit Silesian Retainers	exp 0 cost 1350 replenish 0.12 - 0.16 max 1 initial 0 religions { catholic hussite orthodox }
 
@@ -300,22 +301,22 @@ pool Silesia
 
 pool Slovakia
 	regions Pozsony_Region Kassa_Region Cremnicia_Region Trentsen_Region Spis_Region Lucenec_Region Nitra_Region
-	unit Balkan Peasant Spearmen	exp 0 cost 250 replenish 0.16 - 0.2 max 1 initial 0
-	unit Bosnian Axemen	exp 0 cost 225 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Balkan Peasant Spearmen	exp 0 cost 250 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Bosnian Axemen	exp 0 cost 225 replenish 0.16 - 0.2 max 1 initial 0
 	unit Bohemian Macemen	exp 0 cost 500 replenish 0.16 - 0.2 max 1 initial 0
-	unit German Spearmen	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): German Spearmen	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
 	unit German Pikemen	exp 0 cost 800 replenish 0.16 - 0.2 max 1 initial 1 start_year 1460 religions { catholic hussite orthodox }
-	unit German Polearm Militia	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): German Polearm Militia	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
 	unit Bohemian Flailmen	exp 0 cost 300 replenish 0.16 - 0.2 max 2 initial 0
 	unit Hussite Halberdiers	exp 0 cost 750 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic orthodox heretic }
 	unit Hussite Pavise Crossbowmen	exp 0 cost 650 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic orthodox heretic }
 	unit Hussite Pavise Handgunners	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic orthodox heretic }
-	unit carrohus crew1	exp 0 cost 800 replenish 0.1 - 0.16 max 1 initial 0
+;2026-12-13 trimmed (Paul): carrohus crew1	exp 0 cost 800 replenish 0.1 - 0.16 max 1 initial 0
 	unit Hungarian Mercenary Swordsmen	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 events { hungary_merc_turn }
-	unit Hungarian Mercenary Halberdiers	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0 events { hungary_merc_turn }
-	unit Hungarian Mercenary Spearmen	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0 events { hungary_merc_turn }
+;2026-12-13 trimmed (Paul): Hungarian Mercenary Halberdiers	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0 events { hungary_merc_turn }
+;2026-12-13 trimmed (Paul): Hungarian Mercenary Spearmen	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0 events { hungary_merc_turn }
 	unit Plaiesi Border Riders	exp 0 cost 680 replenish 0.16 - 0.2 max 1 initial 0
-	unit Hajduks	exp 0 cost 550 replenish 0.16 - 0.2 max 1 initial 0 start_year 1465 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): Hajduks	exp 0 cost 550 replenish 0.16 - 0.2 max 1 initial 0 start_year 1465 religions { catholic hussite orthodox }
 
 pool Bosnia 1
 	regions Jajce_Region Doboj_Region Bobovac_Region Duvno_Region Pavlovac_Region Milesevac_Region
@@ -341,28 +342,28 @@ pool Bosnia 3
 	regions Blagaj_Region Trebinje_Region
 	unit Bosnian Axemen	exp 0 cost 225 replenish 0.16 - 0.2 max 1 initial 0
 	unit Vlach Warriors	exp 0 cost 500 replenish 0.16 - 0.2 max 1 initial 0
-	unit Hajduks	exp 0 cost 550 replenish 0.16 - 0.2 max 1 initial 0 start_year 1465 religions { catholic hussite orthodox }
-	unit Vlach Horsemen	exp 0 cost 400 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Hajduks	exp 0 cost 550 replenish 0.16 - 0.2 max 1 initial 0 start_year 1465 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): Vlach Horsemen	exp 0 cost 400 replenish 0.16 - 0.2 max 1 initial 0
 	unit Serbian Horsemen	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0
-	unit galley	exp 0 cost 1180 replenish 0.16 - 0.2 max 1 initial 0
-	unit galley	exp 0 cost 420 replenish 0.72 - 2 max 1 initial 0 religions { catholic } crusading
+;2026-12-13 trimmed (Paul): galley	exp 0 cost 1180 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): galley	exp 0 cost 420 replenish 0.72 - 2 max 1 initial 0 religions { catholic } crusading
 	unit Serbian Knights	exp 0 cost 1350 replenish 0.16 - 0.2 max 1 initial 0
 	unit Serbian Gusars Mercs	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0 events { serbia_merc_turn } religions { catholic hussite orthodox }
-	unit Krajisnici	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Krajisnici	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0
 	unit Uskok Arquebusiers	exp 0 cost 500 replenish 0.16 - 0.2 max 2 initial 0 start_year 1471
-	unit Dinaric Archers	exp 0 cost 350 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Dinaric Archers	exp 0 cost 350 replenish 0.16 - 0.2 max 1 initial 0
 
 pool Crete
 	regions Candia_Region La_Canea_Region Sitia_Region
 	unit Martolos	exp 0 cost 350 replenish 0.16 - 0.2 max 2 initial 0 religions { islam }
 	unit Merc Italian Spear Militia	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
 	unit Latin Crossbowmen	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
-	unit Latin Handgunners	exp 0 cost 520 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): Latin Handgunners	exp 0 cost 520 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
 	unit Cretan Archers	exp 0 cost 550 replenish 0.16 - 0.2 max 2 initial 0
 	unit galley	exp 0 cost 1180 replenish 0.16 - 0.2 max 1 initial 0
-	unit galley	exp 0 cost 420 replenish 0.72 - 2 max 1 initial 0 religions { catholic } crusading
+;2026-12-13 trimmed (Paul): galley (crusading)
 	unit Turcopoles	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
-	unit Guastatori Marauders	exp 0 cost 300 replenish 0.16 - 0.2 max 2 initial 0
+;2026-12-13 trimmed (Paul): Guastatori Marauders	exp 0 cost 300 replenish 0.16 - 0.2 max 2 initial 0
 
 pool Constantinople
 	regions Constantinople_Region
@@ -370,51 +371,51 @@ pool Constantinople
 	unit Merc Italian Spear Militia	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
 	unit Condotta Pikemen	exp 0 cost 900 replenish 0.16 - 0.2 max 1 initial 0 start_year 1460 religions { catholic hussite orthodox }
 	unit Dismounted Armigeri	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
-	unit Almogavars	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): Almogavars	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
 	unit Latin Crossbowmen	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
-	unit Latin Handgunners	exp 0 cost 520 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
-	unit Cretan Archers	exp 0 cost 550 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Latin Handgunners	exp 0 cost 520 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): Cretan Archers	exp 0 cost 550 replenish 0.16 - 0.2 max 1 initial 0
 	unit Turcopoles	exp 0 cost 600 replenish 0.16 - 0.2 max 2 initial 0 religions { catholic hussite orthodox }
-	unit Alforrats	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): Alforrats	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
 	unit galley	exp 0 cost 1180 replenish 0.16 - 0.2 max 1 initial 0
 
 pool Peloponnese
 	regions Mystras_Region Corinth_Region Kalamata_Region Monemvasia_Region Napflio_Region
 	unit Martolos	exp 0 cost 350 replenish 0.16 - 0.2 max 2 initial 0 religions { islam }
 	unit Merc Italian Spear Militia	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
-	unit Almogavars	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): Almogavars	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
 	unit Albanian Archers	exp 0 cost 400 replenish 0.16 - 0.2 max 1 initial 0
 	unit Latin Crossbowmen	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
-	unit Latin Handgunners	exp 0 cost 520 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
-	unit Mercenary Arquebusiers	exp 0 cost 520 replenish 0.16 - 0.2 max 1 initial 0 start_year 1475 religions { catholic hussite orthodox }
-	unit Alforrats	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): Latin Handgunners	exp 0 cost 520 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): Mercenary Arquebusiers	exp 0 cost 520 replenish 0.16 - 0.2 max 1 initial 0 start_year 1475 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): Alforrats	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
 	unit Albanian Cavalry	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0
 	unit galley	exp 0 cost 1180 replenish 0.16 - 0.2 max 1 initial 0
-	unit French Knights	exp 0 cost 1430 replenish 0.16 - 0.2 max 1 initial 0
-	unit English Men at Arms	exp 0 cost 850 replenish 0.08 - 0.12 max 1 initial 0 religions { catholic hussite orthodox }
-	unit English Longbowmen	exp 0 cost 700 replenish 0.12 - 0.16 max 1 initial 0 religions { catholic hussite orthodox }
-	unit Flemish Pikemen	exp 0 cost 810 replenish 0.16 - 0.2 max 1 initial 0
-	unit Burgundian Archers	exp 0 cost 650 replenish 0.16 - 0.2 max 1 initial 0
-	unit French Spearmen	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): French Knights	exp 0 cost 1430 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): English Men at Arms	exp 0 cost 850 replenish 0.08 - 0.12 max 1 initial 0 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): English Longbowmen	exp 0 cost 700 replenish 0.12 - 0.16 max 1 initial 0 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): Flemish Pikemen	exp 0 cost 810 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Burgundian Archers	exp 0 cost 650 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): French Spearmen	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0
 	unit Turcopoles	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
 	unit Cretan Archers	exp 0 cost 550 replenish 0.16 - 0.2 max 1 initial 0
-	unit Guastatori Marauders	exp 0 cost 300 replenish 0.16 - 0.2 max 2 initial 0
+;2026-12-13 trimmed (Paul): Guastatori Marauders	exp 0 cost 300 replenish 0.16 - 0.2 max 2 initial 0
 
 pool Peloponnese_2
 	regions Modon_Region Patras_Region Andreville_Region Palaiokastro_Region
 	unit Martolos	exp 0 cost 350 replenish 0.16 - 0.2 max 2 initial 0 religions { islam }
 	unit Merc Italian Spear Militia	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
-	unit Almogavars	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): Almogavars	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
 	unit Albanian Archers	exp 0 cost 400 replenish 0.16 - 0.2 max 1 initial 0
 	unit Latin Crossbowmen	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
-	unit Latin Handgunners	exp 0 cost 520 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
-	unit Mercenary Arquebusiers	exp 0 cost 520 replenish 0.16 - 0.2 max 1 initial 0 start_year 1475 religions { catholic hussite orthodox }
-	unit Alforrats	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): Latin Handgunners	exp 0 cost 520 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): Mercenary Arquebusiers	exp 0 cost 520 replenish 0.16 - 0.2 max 1 initial 0 start_year 1475 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): Alforrats	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
 	unit Albanian Cavalry	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0
 	unit galley	exp 0 cost 1180 replenish 0.16 - 0.2 max 1 initial 0
 	unit Turcopoles	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
 	unit Cretan Archers	exp 0 cost 550 replenish 0.16 - 0.2 max 1 initial 0
-	unit Guastatori Marauders	exp 0 cost 300 replenish 0.16 - 0.2 max 2 initial 0
+;2026-12-13 trimmed (Paul): Guastatori Marauders	exp 0 cost 300 replenish 0.16 - 0.2 max 2 initial 0
 
 pool Attica
 	regions Athens_Region Neopatria_Region Thiva_Region Livadeia_Region
@@ -422,94 +423,94 @@ pool Attica
 	unit Merc Italian Spear Militia	exp 0 cost 600 replenish 0.16 - 0.2 max 2 initial 1 religions { catholic hussite orthodox }
 	unit Dismounted Armigeri	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 1 religions { catholic hussite orthodox }
 	unit Navarrese Infantry	exp 0 cost 750 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
-	unit Almogavars	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): Almogavars	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
 	unit Latin Crossbowmen	exp 0 cost 540 replenish 0.16 - 0.2 max 2 initial 1 religions { catholic hussite orthodox }
-	unit Latin Handgunners	exp 0 cost 520 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
-	unit Mercenary Arquebusiers	exp 0 cost 520 replenish 0.16 - 0.2 max 1 initial 0 start_year 1475 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): Latin Handgunners	exp 0 cost 520 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): Mercenary Arquebusiers	exp 0 cost 520 replenish 0.16 - 0.2 max 1 initial 0 start_year 1475 religions { catholic hussite orthodox }
 	unit Alforrats	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
 	unit galley	exp 0 cost 1180 replenish 0.16 - 0.2 max 1 initial 0
-	unit French Knights	exp 0 cost 1430 replenish 0.16 - 0.2 max 1 initial 0
-	unit English Men at Arms	exp 0 cost 850 replenish 0.08 - 0.12 max 1 initial 0 religions { catholic hussite orthodox }
-	unit English Longbowmen	exp 0 cost 700 replenish 0.12 - 0.16 max 1 initial 0 religions { catholic hussite orthodox }
-	unit Flemish Pikemen	exp 0 cost 810 replenish 0.16 - 0.2 max 1 initial 0
-	unit Burgundian Archers	exp 0 cost 650 replenish 0.16 - 0.2 max 1 initial 0
-	unit French Spearmen	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): French Knights	exp 0 cost 1430 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): English Men at Arms	exp 0 cost 850 replenish 0.08 - 0.12 max 1 initial 0 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): English Longbowmen	exp 0 cost 700 replenish 0.12 - 0.16 max 1 initial 0 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): Flemish Pikemen	exp 0 cost 810 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Burgundian Archers	exp 0 cost 650 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): French Spearmen	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0
 
 pool Epirus
 	regions Arta_Region Lepanto_Region Cephalonia_Region Ioaninna_Region Angelokastro_Region Lefkada_Region Zakynthos_Region
 	unit Martolos	exp 0 cost 350 replenish 0.16 - 0.2 max 2 initial 0 religions { islam }
 	unit Merc Italian Spear Militia	exp 0 cost 600 replenish 0.16 - 0.2 max 2 initial 1 religions { catholic hussite orthodox }
-	unit Condotta Pikemen	exp 0 cost 900 replenish 0.16 - 0.2 max 1 initial 0 start_year 1460 religions { catholic hussite orthodox }
-	unit Dismounted Armigeri	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 1 religions { catholic hussite orthodox }
-	unit Navarrese Infantry	exp 0 cost 750 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): Condotta Pikemen	exp 0 cost 900 replenish 0.16 - 0.2 max 1 initial 0 start_year 1460 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): Dismounted Armigeri	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 1 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): Navarrese Infantry	exp 0 cost 750 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
 	unit Albanian Archers	exp 0 cost 400 replenish 0.16 - 0.2 max 1 initial 0
 	unit Latin Crossbowmen	exp 0 cost 540 replenish 0.16 - 0.2 max 2 initial 1 religions { catholic hussite orthodox }
-	unit Latin Handgunners	exp 0 cost 520 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
-	unit Mercenary Arquebusiers	exp 0 cost 520 replenish 0.16 - 0.2 max 1 initial 0 start_year 1475 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): Latin Handgunners	exp 0 cost 520 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): Mercenary Arquebusiers	exp 0 cost 520 replenish 0.16 - 0.2 max 1 initial 0 start_year 1475 religions { catholic hussite orthodox }
 	unit Albanian Cavalry	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0
 	unit galley	exp 0 cost 1180 replenish 0.16 - 0.2 max 1 initial 0
 	unit Albanian Horse Archers	exp 0 cost 560 replenish 0.16 - 0.2 max 1 initial 0 events { albania_merc_turn }
 	unit Arvanite Heavy Lancers	exp 0 cost 1130 replenish 0.16 - 0.2 max 1 initial 0
-	unit French Knights	exp 0 cost 1430 replenish 0.16 - 0.2 max 1 initial 0
-	unit English Men at Arms	exp 0 cost 850 replenish 0.08 - 0.12 max 1 initial 0 religions { catholic hussite orthodox }
-	unit English Longbowmen	exp 0 cost 700 replenish 0.12 - 0.16 max 1 initial 0 religions { catholic hussite orthodox }
-	unit Flemish Pikemen	exp 0 cost 810 replenish 0.16 - 0.2 max 1 initial 0
-	unit Burgundian Archers	exp 0 cost 650 replenish 0.16 - 0.2 max 1 initial 0
-	unit French Spearmen	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): French Knights	exp 0 cost 1430 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): English Men at Arms	exp 0 cost 850 replenish 0.08 - 0.12 max 1 initial 0 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): English Longbowmen	exp 0 cost 700 replenish 0.12 - 0.16 max 1 initial 0 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): Flemish Pikemen	exp 0 cost 810 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Burgundian Archers	exp 0 cost 650 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): French Spearmen	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0
 
 pool Albania 1
 	regions Kruje_Region Durazzo_Region Berat_Region
 	unit Martolos	exp 0 cost 350 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
 	unit Merc Italian Spear Militia	exp 0 cost 600 replenish 0.16 - 0.2 max 2 initial 0 religions { catholic hussite orthodox }
-	unit Condotta Pikemen	exp 0 cost 900 replenish 0.16 - 0.2 max 1 initial 0 start_year 1460 religions { catholic hussite orthodox }
-	unit Dismounted Armigeri	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
-	unit Navarrese Infantry	exp 0 cost 750 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): Condotta Pikemen	exp 0 cost 900 replenish 0.16 - 0.2 max 1 initial 0 start_year 1460 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): Dismounted Armigeri	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): Navarrese Infantry	exp 0 cost 750 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
 	unit Albanian Archers	exp 0 cost 400 replenish 0.16 - 0.2 max 2 initial 0 events { albania_merc_turn }
-	unit Latin Crossbowmen	exp 0 cost 540 replenish 0.16 - 0.2 max 2 initial 0 religions { catholic hussite orthodox }
-	unit Latin Handgunners	exp 0 cost 520 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
-	unit Mercenary Arquebusiers	exp 0 cost 520 replenish 0.16 - 0.2 max 1 initial 0 start_year 1475 religions { catholic hussite orthodox }
-	unit Alforrats	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): Latin Crossbowmen	exp 0 cost 540 replenish 0.16 - 0.2 max 2 initial 0 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): Latin Handgunners	exp 0 cost 520 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): Mercenary Arquebusiers	exp 0 cost 520 replenish 0.16 - 0.2 max 1 initial 0 start_year 1475 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): Alforrats	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
 	unit Albanian Cavalry	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 events { albania_merc_turn }
-	unit galley	exp 0 cost 1180 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): galley	exp 0 cost 1180 replenish 0.16 - 0.2 max 1 initial 0
 	unit Albanian Horse Archers	exp 0 cost 560 replenish 0.16 - 0.2 max 1 initial 0 events { albania_merc_turn }
 	unit Arvanite Heavy Lancers	exp 0 cost 1130 replenish 0.16 - 0.2 max 1 initial 0
 
 pool Albania 2
 	regions Kastoria_Region Valona_Region Pogradec_Region Argyrokastron_Region
-	unit Martolos	exp 0 cost 350 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
+;2026-12-13 trimmed (Paul): Martolos	exp 0 cost 350 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
 	unit Hajduks	exp 0 cost 550 replenish 0.16 - 0.2 max 1 initial 0 start_year 1465 religions { catholic hussite orthodox }
-	unit Latin Crossbowmen	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
-	unit Latin Handgunners	exp 0 cost 520 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): Latin Crossbowmen	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): Latin Handgunners	exp 0 cost 520 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
 	unit Albanian Horse Archers	exp 0 cost 560 replenish 0.16 - 0.2 max 1 initial 0 events { albania_merc_turn }
 	unit Albanian Cavalry	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 events { albania_merc_turn }
 	unit Turkmen Tribal Horsemen	exp 0 cost 560 replenish 0.16 - 0.2 max 1 initial 0
-	unit Turkoman Medium Cavalry	exp 0 cost 550 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
+;2026-12-13 trimmed (Paul): Turkoman Medium Cavalry	exp 0 cost 550 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
 	unit Turkoman Lancers	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
-	unit Tatar Foot Archers	exp 0 cost 300 replenish 0.16 - 0.2 max 1 initial 0 events { tatars_merc_turn }
+;2026-12-13 trimmed (Paul): Tatar Foot Archers	exp 0 cost 300 replenish 0.16 - 0.2 max 1 initial 0 events { tatars_merc_turn }
 
 pool Crimea
 	regions Caffa_Region Qirim_Region Theodoro_Region Vosporo_Region Azov_Region Qirq_Yer_Region Perekop_Region Matrega_Region Cembalo_Region
 	unit Kishtim	exp 0 cost 220 replenish 0.16 - 0.2 max 2 initial 1
-	unit Tribal Skirmishers	exp 0 cost 405 replenish 0.16 - 0.2 max 2 initial 1
+;2026-12-13 trimmed (Paul): Tribal Skirmishers	exp 0 cost 405 replenish 0.16 - 0.2 max 2 initial 1
 	unit Kipchak Archers	exp 0 cost 250 replenish 0.16 - 0.2 max 2 initial 1
 	unit Alan Light Cavalry	exp 0 cost 550 replenish 0.16 - 0.2 max 2 initial 1
-	unit Merc Italian Spear Militia	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
-	unit Armenian Spearmen	exp 0 cost 500 replenish 0.16 - 0.2 max 1 initial 0
-	unit Armenian Archers	exp 0 cost 550 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Merc Italian Spear Militia	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): Armenian Spearmen	exp 0 cost 500 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Armenian Archers	exp 0 cost 550 replenish 0.16 - 0.2 max 1 initial 0
 	unit Tatar Foot Archers	exp 0 cost 300 replenish 0.16 - 0.2 max 2 initial 0 events { tatars_merc_turn }
-	unit Latin Crossbowmen	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
-	unit Latin Handgunners	exp 0 cost 520 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): Latin Crossbowmen	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): Latin Handgunners	exp 0 cost 520 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
 	unit Tatar Horse Archers Mercs	exp 0 cost 500 replenish 0.16 - 0.2 max 2 initial 0 events { tatars_merc_turn }
 	unit Tatar Lancers	exp 0 cost 780 replenish 0.16 - 0.2 max 2 initial 0 events { tatars_merc_turn }
-	unit Cossack Marauders	exp 0 cost 250 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Cossack Marauders	exp 0 cost 250 replenish 0.16 - 0.2 max 1 initial 0
 	unit galley	exp 0 cost 1180 replenish 0.16 - 0.2 max 1 initial 0
 
 pool Dalmatia
 	regions Zadar_Region Split_Region Senj_Region Makarska_Region Hvar_Region Kotor_Region Sibenik_Region
 	unit Dalmatian Sailors	exp 0 cost 250 replenish 0.16 - 0.2 max 2 initial 0
 	unit Dinaric Archers	exp 0 cost 350 replenish 0.16 - 0.2 max 2 initial 0
-	unit Mercenary Crossbowmen	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0
-	unit Hajduks	exp 0 cost 550 replenish 0.16 - 0.2 max 1 initial 0 start_year 1465 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): Mercenary Crossbowmen	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Hajduks	exp 0 cost 550 replenish 0.16 - 0.2 max 1 initial 0 start_year 1465 religions { catholic hussite orthodox }
 	unit Uskok Arquebusiers	exp 0 cost 500 replenish 0.16 - 0.2 max 2 initial 0 start_year 1471
 	unit galley	exp 0 cost 1180 replenish 0.16 - 0.2 max 1 initial 0
 	unit Vlach Warriors	exp 0 cost 500 replenish 0.16 - 0.2 max 1 initial 0
@@ -519,58 +520,58 @@ pool Greece
 	unit Martolos	exp 0 cost 350 replenish 0.16 - 0.2 max 2 initial 0 religions { islam }
 	unit Turcopoles	exp 0 cost 600 replenish 0.16 - 0.2 max 2 initial 0 religions { catholic hussite orthodox }
 	unit galley	exp 0 cost 1180 replenish 0.16 - 0.2 max 1 initial 0
-	unit galley	exp 0 cost 420 replenish 0.72 - 2 max 1 initial 0 religions { catholic } crusading
+;2026-12-13 trimmed (Paul): galley (crusading)
 	unit Turkmen Tribal Horsemen	exp 0 cost 560 replenish 0.16 - 0.2 max 1 initial 0
-	unit Turkoman Medium Cavalry	exp 0 cost 550 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
+;2026-12-13 trimmed (Paul): Turkoman Medium Cavalry	exp 0 cost 550 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
 	unit Turkoman Lancers	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
-	unit Tatar Foot Archers	exp 0 cost 300 replenish 0.16 - 0.2 max 1 initial 0 events { tatars_merc_turn }
+;2026-12-13 trimmed (Paul): Tatar Foot Archers	exp 0 cost 300 replenish 0.16 - 0.2 max 1 initial 0 events { tatars_merc_turn }
 
 pool Greece 1
 	regions Salonica_Region Adrianople_Region Dyrama_Region Komotini_Region Ormenio_Region Vizyon_Region
 	unit Martolos	exp 0 cost 350 replenish 0.16 - 0.2 max 2 initial 0 religions { islam }
 	unit Turcopoles	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
 	unit galley	exp 0 cost 1180 replenish 0.16 - 0.2 max 1 initial 0
-	unit galley	exp 0 cost 420 replenish 0.72 - 2 max 1 initial 0 religions { catholic } crusading
+;2026-12-13 trimmed (Paul): galley (crusading)
 	unit Voynuk Auxiliaries	exp 0 cost 900 replenish 0.16 - 0.2 max 1 initial 0
 	unit Bulgarian Bowmen	exp 0 cost 450 replenish 0.16 - 0.2 max 1 initial 0
 	unit Vlach Warriors	exp 0 cost 500 replenish 0.16 - 0.2 max 1 initial 0
-	unit Hajduks	exp 0 cost 550 replenish 0.16 - 0.2 max 1 initial 0 start_year 1465 religions { catholic hussite orthodox }
-	unit Dinaric Archers	exp 0 cost 350 replenish 0.16 - 0.2 max 1 initial 0
-	unit Turkmen Tribal Horsemen	exp 0 cost 560 replenish 0.16 - 0.2 max 1 initial 0
-	unit Turkoman Medium Cavalry	exp 0 cost 550 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
-	unit Turkoman Lancers	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
-	unit Tatar Foot Archers	exp 0 cost 300 replenish 0.16 - 0.2 max 1 initial 0 events { tatars_merc_turn }
+;2026-12-13 trimmed (Paul): Hajduks	exp 0 cost 550 replenish 0.16 - 0.2 max 1 initial 0 start_year 1465 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): Dinaric Archers	exp 0 cost 350 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Turkmen Tribal Horsemen	exp 0 cost 560 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Turkoman Medium Cavalry	exp 0 cost 550 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
+;2026-12-13 trimmed (Paul): Turkoman Lancers	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
+;2026-12-13 trimmed (Paul): Tatar Foot Archers	exp 0 cost 300 replenish 0.16 - 0.2 max 1 initial 0 events { tatars_merc_turn }
 
 pool Greece 2
 	regions Serrai_Region Kallipolis_Region
 	unit Martolos	exp 0 cost 350 replenish 0.16 - 0.2 max 2 initial 0 religions { islam }
 	unit Turcopoles	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
 	unit galley	exp 0 cost 1180 replenish 0.16 - 0.2 max 1 initial 0
-	unit galley	exp 0 cost 420 replenish 0.72 - 2 max 1 initial 0 religions { catholic } crusading
+;2026-12-13 trimmed (Paul): galley (crusading)
 	unit Turkmen Tribal Horsemen	exp 0 cost 560 replenish 0.16 - 0.2 max 1 initial 0
-	unit Turkoman Medium Cavalry	exp 0 cost 550 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
+;2026-12-13 trimmed (Paul): Turkoman Medium Cavalry	exp 0 cost 550 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
 	unit Turkoman Lancers	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
-	unit Tatar Foot Archers	exp 0 cost 300 replenish 0.16 - 0.2 max 1 initial 0 events { tatars_merc_turn }
+;2026-12-13 trimmed (Paul): Tatar Foot Archers	exp 0 cost 300 replenish 0.16 - 0.2 max 1 initial 0 events { tatars_merc_turn }
 
 pool Thesally
 	regions Larissa_Region Trikkala_Region Platamon_Region
 	unit Martolos	exp 0 cost 350 replenish 0.16 - 0.2 max 2 initial 0 religions { islam }
 	unit Vlach Warriors	exp 0 cost 500 replenish 0.16 - 0.2 max 1 initial 0
 	unit Vlach Horsemen	exp 0 cost 400 replenish 0.16 - 0.2 max 1 initial 0
-	unit galley	exp 0 cost 1180 replenish 0.16 - 0.2 max 1 initial 0
-	unit galley	exp 0 cost 420 replenish 0.72 - 2 max 1 initial 0 religions { catholic } crusading
+;2026-12-13 trimmed (Paul): galley	exp 0 cost 1180 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): galley	exp 0 cost 420 replenish 0.72 - 2 max 1 initial 0 religions { catholic } crusading
 	unit Hungarian Mercenary Swordsmen	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 events { hungary_merc_turn }
-	unit Hungarian Mercenary Halberdiers	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0 events { hungary_merc_turn }
-	unit Hussite Pavise Handgunners	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic orthodox heretic }
-	unit Hussite Halberdiers	exp 0 cost 750 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic orthodox heretic }
+;2026-12-13 trimmed (Paul): Hungarian Mercenary Halberdiers	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0 events { hungary_merc_turn }
+;2026-12-13 trimmed (Paul): Hussite Pavise Handgunners	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic orthodox heretic }
+;2026-12-13 trimmed (Paul): Hussite Halberdiers	exp 0 cost 750 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic orthodox heretic }
 	unit Hussite Pavise Crossbowmen	exp 0 cost 650 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic orthodox heretic }
-	unit Hungarian Mercenary Spearmen	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0 events { hungary_merc_turn }
+;2026-12-13 trimmed (Paul): Hungarian Mercenary Spearmen	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0 events { hungary_merc_turn }
 	unit Plaiesi Border Riders	exp 0 cost 680 replenish 0.16 - 0.2 max 1 initial 0
 	unit Hajduks	exp 0 cost 550 replenish 0.16 - 0.2 max 1 initial 0 start_year 1465 religions { catholic hussite orthodox }
 
 pool Germany
 	regions Straubing_Region Munchen_Region Augsburg_Region Nurnberg_Region
-	unit Bohemian Macemen	exp 0 cost 500 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Bohemian Macemen	exp 0 cost 500 replenish 0.16 - 0.2 max 1 initial 0
 	unit German Polearm Militia	exp 0 cost 540 replenish 0.16 - 0.2 max 2 initial 0
 	unit German Spearmen	exp 0 cost 600 replenish 0.16 - 0.2 max 2 initial 0
 	unit German Pikemen	exp 0 cost 800 replenish 0.16 - 0.2 max 1 initial 1 start_year 1460 religions { catholic hussite orthodox }
@@ -581,36 +582,36 @@ pool Hungary 1
 	regions Buda_Region Pecs_Region Sopron_Region
 	unit Bohemian Flailmen	exp 0 cost 300 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic orthodox heretic }
 	unit Hussite Halberdiers	exp 0 cost 750 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic orthodox heretic }
-	unit Bohemian Macemen	exp 0 cost 500 replenish 0.16 - 0.2 max 1 initial 0
-	unit German Polearm Militia	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0
-	unit German Spearmen	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Bohemian Macemen	exp 0 cost 500 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): German Polearm Militia	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): German Spearmen	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0
 	unit German Pikemen	exp 0 cost 800 replenish 0.16 - 0.2 max 1 initial 1 start_year 1460 religions { catholic hussite orthodox }
 	unit Hungarian Mercenary Swordsmen	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 events { hungary_merc_turn }
-	unit Hungarian Mercenary Halberdiers	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0 events { hungary_merc_turn }
-	unit Hungarian Mercenary Spearmen	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0 events { hungary_merc_turn }
+;2026-12-13 trimmed (Paul): Hungarian Mercenary Halberdiers	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0 events { hungary_merc_turn }
+;2026-12-13 trimmed (Paul): Hungarian Mercenary Spearmen	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0 events { hungary_merc_turn }
 	unit Hussite Pavise Crossbowmen	exp 0 cost 650 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic orthodox heretic }
 	unit Hussite Pavise Handgunners	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic orthodox heretic }
-	unit Mercenary Crossbowmen	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0
-	unit Mercenary Arquebusiers	exp 0 cost 520 replenish 0.16 - 0.2 max 1 initial 0 start_year 1471 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): Mercenary Crossbowmen	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Mercenary Arquebusiers	exp 0 cost 520 replenish 0.16 - 0.2 max 1 initial 0 start_year 1471 religions { catholic hussite orthodox }
 	unit carrohus crew1	exp 0 cost 800 replenish 0.1 - 0.16 max 1 initial 0
-	unit Plaiesi Border Riders	exp 0 cost 680 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Plaiesi Border Riders	exp 0 cost 680 replenish 0.16 - 0.2 max 1 initial 0
 	unit Hajduks	exp 0 cost 550 replenish 0.16 - 0.2 max 1 initial 0 start_year 1465 religions { catholic hussite orthodox }
 
 pool Hungary 2
 	regions Veszprem_Region
-	unit Bohemian Macemen	exp 0 cost 500 replenish 0.16 - 0.2 max 1 initial 0
-	unit German Spearmen	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Bohemian Macemen	exp 0 cost 500 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): German Spearmen	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0
 	unit German Pikemen	exp 0 cost 800 replenish 0.16 - 0.2 max 1 initial 1 start_year 1460 religions { catholic hussite orthodox }
 	unit Hungarian Mercenary Swordsmen	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 events { hungary_merc_turn }
-	unit Hungarian Mercenary Halberdiers	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0 events { hungary_merc_turn }
-	unit Hungarian Mercenary Spearmen	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0 events { hungary_merc_turn }
+;2026-12-13 trimmed (Paul): Hungarian Mercenary Halberdiers	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0 events { hungary_merc_turn }
+;2026-12-13 trimmed (Paul): Hungarian Mercenary Spearmen	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0 events { hungary_merc_turn }
 	unit Szekely Lancers	exp 0 cost 720 replenish 0.16 - 0.2 max 1 initial 0
 	unit Szekely Archers	exp 0 cost 450 replenish 0.16 - 0.2 max 2 initial 0
 	unit Szekely Horse Archers	exp 0 cost 660 replenish 0.16 - 0.2 max 1 initial 0
-	unit Mercenary Crossbowmen	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0
-	unit Mercenary Arquebusiers	exp 0 cost 520 replenish 0.16 - 0.2 max 1 initial 0 start_year 1471 religions { catholic hussite orthodox }
-	unit Hussite Pavise Handgunners	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic orthodox heretic }
-	unit Hussite Halberdiers	exp 0 cost 750 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic orthodox heretic }
+;2026-12-13 trimmed (Paul): Mercenary Crossbowmen	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Mercenary Arquebusiers	exp 0 cost 520 replenish 0.16 - 0.2 max 1 initial 0 start_year 1471 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): Hussite Pavise Handgunners	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic orthodox heretic }
+;2026-12-13 trimmed (Paul): Hussite Halberdiers	exp 0 cost 750 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic orthodox heretic }
 	unit Hussite Pavise Crossbowmen	exp 0 cost 650 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic orthodox heretic }
 	unit Plaiesi Border Riders	exp 0 cost 680 replenish 0.16 - 0.2 max 1 initial 0
 	unit Hajduks	exp 0 cost 550 replenish 0.16 - 0.2 max 1 initial 0 start_year 1465 religions { catholic hussite orthodox }
@@ -619,14 +620,14 @@ pool Hungary 3
 	regions Ujlak_Region Temesvar_Region Szeged_Region Bacs_Region Gyula_Region Kovin_Region Orsova_Region Pozega_Region
 	unit Bohemian Macemen	exp 0 cost 500 replenish 0.16 - 0.2 max 1 initial 0
 	unit Hungarian Mercenary Swordsmen	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 events { hungary_merc_turn }
-	unit Hungarian Mercenary Halberdiers	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0 events { hungary_merc_turn }
-	unit Hungarian Mercenary Spearmen	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0 events { hungary_merc_turn }
-	unit Mercenary Crossbowmen	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0
-	unit Mercenary Arquebusiers	exp 0 cost 520 replenish 0.16 - 0.2 max 1 initial 0 start_year 1471 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): Hungarian Mercenary Halberdiers	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0 events { hungary_merc_turn }
+;2026-12-13 trimmed (Paul): Hungarian Mercenary Spearmen	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0 events { hungary_merc_turn }
+;2026-12-13 trimmed (Paul): Mercenary Crossbowmen	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Mercenary Arquebusiers	exp 0 cost 520 replenish 0.16 - 0.2 max 1 initial 0 start_year 1471 religions { catholic hussite orthodox }
 	unit Serbian Gusars Mercs	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0 events { serbia_merc_turn } religions { catholic hussite orthodox }
-	unit Hussite Pavise Handgunners	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic orthodox heretic }
+;2026-12-13 trimmed (Paul): Hussite Pavise Handgunners	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic orthodox heretic }
 	unit Hussite Halberdiers	exp 0 cost 750 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic orthodox heretic }
-	unit Hussite Pavise Crossbowmen	exp 0 cost 650 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic orthodox heretic }
+;2026-12-13 trimmed (Paul): Hussite Pavise Crossbowmen	exp 0 cost 650 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic orthodox heretic }
 	unit Plaiesi Border Riders	exp 0 cost 680 replenish 0.16 - 0.2 max 1 initial 0
 	unit Hajduks	exp 0 cost 550 replenish 0.16 - 0.2 max 1 initial 0 start_year 1465 religions { catholic hussite orthodox }
 
@@ -634,13 +635,13 @@ pool Hungary 4
 	regions Debrecen_Region Varad_Region Pest_Region Munkacs_Region Huszt_Region Nagybanya_Region Balvanyosvar_Region Udvarhely_Region Schasbrich_Region Hunyavarad_Region Eger_Region
 	unit Bohemian Macemen	exp 0 cost 500 replenish 0.16 - 0.2 max 1 initial 0
 	unit Hungarian Mercenary Swordsmen	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 events { hungary_merc_turn }
-	unit Hungarian Mercenary Halberdiers	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0 events { hungary_merc_turn }
-	unit Hungarian Mercenary Spearmen	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0 events { hungary_merc_turn }
-	unit Mercenary Crossbowmen	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0
-	unit Mercenary Arquebusiers	exp 0 cost 520 replenish 0.16 - 0.2 max 1 initial 0 start_year 1471 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): Hungarian Mercenary Halberdiers	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0 events { hungary_merc_turn }
+;2026-12-13 trimmed (Paul): Hungarian Mercenary Spearmen	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0 events { hungary_merc_turn }
+;2026-12-13 trimmed (Paul): Mercenary Crossbowmen	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Mercenary Arquebusiers	exp 0 cost 520 replenish 0.16 - 0.2 max 1 initial 0 start_year 1471 religions { catholic hussite orthodox }
 	unit Hussite Pavise Handgunners	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic orthodox heretic }
 	unit Hussite Halberdiers	exp 0 cost 750 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic orthodox heretic }
-	unit Hussite Pavise Crossbowmen	exp 0 cost 650 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic orthodox heretic }
+;2026-12-13 trimmed (Paul): Hussite Pavise Crossbowmen	exp 0 cost 650 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic orthodox heretic }
 	unit Plaiesi Border Riders	exp 0 cost 680 replenish 0.16 - 0.2 max 1 initial 0
 	unit Hajduks	exp 0 cost 550 replenish 0.16 - 0.2 max 1 initial 0 start_year 1465 religions { catholic hussite orthodox }
 
@@ -651,16 +652,16 @@ pool Lombardia_Liguria
 	unit Sforzeschi Targonieri Spearmen	exp 0 cost 650 replenish 0.16 - 0.2 max 1 initial 0
 	unit Condotta Pikemen	exp 0 cost 900 replenish 0.16 - 0.2 max 1 initial 0 start_year 1460
 	unit Dismounted Armigeri	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0
-	unit French Spearmen	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0
-	unit Neapolitan Voulgier Levy	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0
-	unit Burgundian Archers	exp 0 cost 650 replenish 0.16 - 0.2 max 1 initial 0
-	unit Mercenary Crossbowmen	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): French Spearmen	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Neapolitan Voulgier Levy	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Burgundian Archers	exp 0 cost 650 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Mercenary Crossbowmen	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0
 	unit Sienese Pavise Crossbowmen	exp 0 cost 650 replenish 0.16 - 0.2 max 1 initial 0
-	unit Sienese Handgunners	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Sienese Handgunners	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0
 	unit Condotta Handgunners	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0
-	unit Black Band Arquebusiers	exp 0 cost 1200 replenish 0.16 - 0.2 max 2 initial 0 start_year 1516
+;2026-12-13 trimmed (Paul): Black Band Arquebusiers	exp 0 cost 1200 replenish 0.16 - 0.2 max 2 initial 0 start_year 1516
 	unit galley	exp 0 cost 1180 replenish 0.16 - 0.2 max 1 initial 0
-	unit galley	exp 0 cost 420 replenish 0.72 - 2 max 1 initial 0 religions { catholic } crusading
+;2026-12-13 trimmed (Paul): galley (crusading)
 
 pool Emilia_Po
 	regions Parma_Region Modena_Region Ferrara_Region Mantova_Region Cremona_Region Reggio_di_Lombardia_Region Mirandola_Region
@@ -668,12 +669,12 @@ pool Emilia_Po
 	unit Merc Italian Spear Militia	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
 	unit Sforzeschi Targonieri Spearmen	exp 0 cost 650 replenish 0.16 - 0.2 max 1 initial 0
 	unit Condotta Pikemen	exp 0 cost 900 replenish 0.16 - 0.2 max 1 initial 0 start_year 1460
-	unit Dismounted Armigeri	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0
-	unit Mercenary Crossbowmen	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Dismounted Armigeri	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Mercenary Crossbowmen	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0
 	unit Sienese Pavise Crossbowmen	exp 0 cost 650 replenish 0.16 - 0.2 max 1 initial 0
-	unit Sienese Handgunners	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Sienese Handgunners	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0
 	unit Condotta Handgunners	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0
-	unit Black Band Arquebusiers	exp 0 cost 1200 replenish 0.16 - 0.2 max 2 initial 0 start_year 1516
+;2026-12-13 trimmed (Paul): Black Band Arquebusiers	exp 0 cost 1200 replenish 0.16 - 0.2 max 2 initial 0 start_year 1516
 	unit galley	exp 0 cost 1180 replenish 0.16 - 0.2 max 1 initial 0
 
 pool Veneto_Romania
@@ -682,14 +683,14 @@ pool Veneto_Romania
 	unit Merc Italian Spear Militia	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
 	unit Sforzeschi Targonieri Spearmen	exp 0 cost 650 replenish 0.16 - 0.2 max 1 initial 0
 	unit Condotta Pikemen	exp 0 cost 900 replenish 0.16 - 0.2 max 1 initial 0 start_year 1460
-	unit Dismounted Armigeri	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0
-	unit Mercenary Crossbowmen	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Dismounted Armigeri	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Mercenary Crossbowmen	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0
 	unit Sienese Pavise Crossbowmen	exp 0 cost 650 replenish 0.16 - 0.2 max 1 initial 0
-	unit Sienese Handgunners	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Sienese Handgunners	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0
 	unit Condotta Handgunners	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0
-	unit Black Band Arquebusiers	exp 0 cost 1200 replenish 0.16 - 0.2 max 2 initial 0 start_year 1516
+;2026-12-13 trimmed (Paul): Black Band Arquebusiers	exp 0 cost 1200 replenish 0.16 - 0.2 max 2 initial 0 start_year 1516
 	unit galley	exp 0 cost 1180 replenish 0.16 - 0.2 max 1 initial 0
-	unit galley	exp 0 cost 420 replenish 0.72 - 2 max 1 initial 0 religions { catholic } crusading
+;2026-12-13 trimmed (Paul): galley (crusading)
 
 pool Toscana_Umbria
 	regions Perugia_Region Arezzo_Region Lucca_Region Pisa_Region Volterra_Region Piombino_Region Grosetto_Region Siena_Region Sarzano_Region Firenze_Region Pontremoli_Region Citta_di_Castello_Region
@@ -697,74 +698,74 @@ pool Toscana_Umbria
 	unit Merc Italian Spear Militia	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
 	unit Sforzeschi Targonieri Spearmen	exp 0 cost 650 replenish 0.16 - 0.2 max 1 initial 0
 	unit Condotta Pikemen	exp 0 cost 900 replenish 0.16 - 0.2 max 1 initial 0 start_year 1460
-	unit Dismounted Armigeri	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0
-	unit Mercenary Crossbowmen	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Dismounted Armigeri	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Mercenary Crossbowmen	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0
 	unit Sienese Pavise Crossbowmen	exp 0 cost 650 replenish 0.16 - 0.2 max 1 initial 0
 	unit Sienese Handgunners	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0
 	unit Condotta Handgunners	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0
-	unit Black Band Arquebusiers	exp 0 cost 1200 replenish 0.16 - 0.2 max 2 initial 0 start_year 1516
+;2026-12-13 trimmed (Paul): Black Band Arquebusiers	exp 0 cost 1200 replenish 0.16 - 0.2 max 2 initial 0 start_year 1516
 	unit galley	exp 0 cost 1180 replenish 0.16 - 0.2 max 1 initial 0
-	unit galley	exp 0 cost 420 replenish 0.72 - 2 max 1 initial 0 religions { catholic } crusading
+;2026-12-13 trimmed (Paul): galley (crusading)
 
 pool Ruthenia
 	regions Bratzlav_Region Kamianets_Region Kyiv_Region Bila_Tserkva_Region Pereyaslav_Region
 	unit Kishtim	exp 0 cost 220 replenish 0.16 - 0.2 max 2 initial 1
-	unit Tribal Skirmishers	exp 0 cost 405 replenish 0.16 - 0.2 max 2 initial 1
+;2026-12-13 trimmed (Paul): Tribal Skirmishers	exp 0 cost 405 replenish 0.16 - 0.2 max 2 initial 1
 	unit Kipchak Archers	exp 0 cost 250 replenish 0.16 - 0.2 max 2 initial 1
 	unit Alan Light Cavalry	exp 0 cost 550 replenish 0.16 - 0.2 max 2 initial 1
 	unit Rus Javelinmen	exp 0 cost 180 replenish 0.2 - 0.24 max 3 initial 1
-	unit Hajduks	exp 0 cost 550 replenish 0.16 - 0.2 max 1 initial 0 start_year 1465 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): Hajduks	exp 0 cost 550 replenish 0.16 - 0.2 max 1 initial 0 start_year 1465 religions { catholic hussite orthodox }
 	unit Tatar Foot Archers	exp 0 cost 300 replenish 0.16 - 0.2 max 2 initial 0 events { tatars_merc_turn }
 	unit Cossack Marauders	exp 0 cost 250 replenish 0.16 - 0.2 max 2 initial 0
-	unit Tatar Horse Archers Mercs	exp 0 cost 500 replenish 0.16 - 0.2 max 2 initial 0 events { tatars_merc_turn }
+;2026-12-13 trimmed (Paul): Tatar Horse Archers Mercs	exp 0 cost 500 replenish 0.16 - 0.2 max 2 initial 0 events { tatars_merc_turn }
 	unit Tatar Lancers	exp 0 cost 780 replenish 0.16 - 0.2 max 2 initial 0 events { tatars_merc_turn }
 
 pool Lithuania
 	regions Hotin_Region Soroca_Region Krzemieniec_Region Zhytomyr_Region Halicz_Region Kolomyia_Region
 	unit Kishtim	exp 0 cost 220 replenish 0.16 - 0.2 max 2 initial 1
-	unit Tribal Skirmishers	exp 0 cost 405 replenish 0.16 - 0.2 max 2 initial 1
+;2026-12-13 trimmed (Paul): Tribal Skirmishers	exp 0 cost 405 replenish 0.16 - 0.2 max 2 initial 1
 	unit Kipchak Archers	exp 0 cost 250 replenish 0.16 - 0.2 max 2 initial 1
 	unit Alan Light Cavalry	exp 0 cost 550 replenish 0.16 - 0.2 max 2 initial 1
 	unit Rus Javelinmen	exp 0 cost 180 replenish 0.2 - 0.24 max 3 initial 1
-	unit Hajduks	exp 0 cost 550 replenish 0.16 - 0.2 max 1 initial 0 start_year 1465 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): Hajduks	exp 0 cost 550 replenish 0.16 - 0.2 max 1 initial 0 start_year 1465 religions { catholic hussite orthodox }
 	unit Tatar Foot Archers	exp 0 cost 300 replenish 0.16 - 0.2 max 2 initial 0 events { tatars_merc_turn }
 	unit Cossack Marauders	exp 0 cost 250 replenish 0.16 - 0.2 max 2 initial 0
-	unit Tatar Horse Archers Mercs	exp 0 cost 500 replenish 0.16 - 0.2 max 2 initial 0 events { tatars_merc_turn }
-	unit Tatar Lancers	exp 0 cost 780 replenish 0.16 - 0.2 max 2 initial 0 events { tatars_merc_turn }
+;2026-12-13 trimmed (Paul): Tatar Horse Archers Mercs	exp 0 cost 500 replenish 0.16 - 0.2 max 2 initial 0 events { tatars_merc_turn }
+;2026-12-13 trimmed (Paul): Tatar Lancers	exp 0 cost 780 replenish 0.16 - 0.2 max 2 initial 0 events { tatars_merc_turn }
 	unit Ruthenian Spearmen	exp 0 cost 450 replenish 0.16 - 0.2 max 1 initial 0
 	unit Lithuanian Boyars	exp 0 cost 900 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
 
 pool Steppe
 	regions Oleski_Region Ozu-Cale_Region Cherkasy_Region Zvenyhorodka_Region Aidar_Region Inhul_Region Kalmius_Region Khopyor_Region Manych_Region Molochnaya_Region Poltava_Region Yegorlyk_Region Tylihul_Region Tavan_Region Sal_Region Kopa_Region Odesa_Region Chortyca_Region
 	unit Kishtim	exp 0 cost 220 replenish 0.16 - 0.2 max 2 initial 1
-	unit Tribal Skirmishers	exp 0 cost 405 replenish 0.16 - 0.2 max 2 initial 1
+;2026-12-13 trimmed (Paul): Tribal Skirmishers	exp 0 cost 405 replenish 0.16 - 0.2 max 2 initial 1
 	unit Kipchak Archers	exp 0 cost 250 replenish 0.16 - 0.2 max 2 initial 1
 	unit Alan Light Cavalry	exp 0 cost 550 replenish 0.16 - 0.2 max 2 initial 1
-	unit Vlach Warriors	exp 0 cost 500 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Vlach Warriors	exp 0 cost 500 replenish 0.16 - 0.2 max 1 initial 0
 	unit Rus Javelinmen	exp 0 cost 180 replenish 0.2 - 0.24 max 2 initial 1
 	unit Tatar Foot Archers	exp 0 cost 300 replenish 0.16 - 0.2 max 2 initial 0 events { tatars_merc_turn }
 	unit Tatar Horse Archers Mercs	exp 0 cost 500 replenish 0.16 - 0.2 max 2 initial 0 events { tatars_merc_turn }
 	unit Tatar Lancers	exp 0 cost 780 replenish 0.16 - 0.2 max 2 initial 0 events { tatars_merc_turn }
-	unit Vlach Horsemen	exp 0 cost 400 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Vlach Horsemen	exp 0 cost 400 replenish 0.16 - 0.2 max 1 initial 0
 	unit Cossack Marauders	exp 0 cost 250 replenish 0.16 - 0.2 max 2 initial 0
-	unit galley	exp 0 cost 1180 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): galley	exp 0 cost 1180 replenish 0.16 - 0.2 max 1 initial 0
 
 pool Rhodes
 	regions Rhodes_Region Lindos_Region Leros_Region
 	unit Martolos	exp 0 cost 350 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
 	unit Merc Italian Spear Militia	exp 0 cost 600 replenish 0.16 - 0.2 max 2 initial 0 religions { catholic hussite orthodox }
-	unit French Spearmen	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): French Spearmen	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
 	unit Rhodian Crossbowmen	exp 0 cost 300 replenish 0.16 - 0.2 max 2 initial 0
 	unit Latin Crossbowmen	exp 0 cost 540 replenish 0.16 - 0.2 max 2 initial 0 religions { catholic hussite orthodox }
-	unit Latin Handgunners	exp 0 cost 520 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): Latin Handgunners	exp 0 cost 520 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
 	unit Turcopoles	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
 	unit galley	exp 0 cost 1180 replenish 0.16 - 0.2 max 1 initial 0
-	unit galley	exp 0 cost 420 replenish 0.72 - 2 max 1 initial 0 religions { catholic } crusading
+;2026-12-13 trimmed (Paul): galley (crusading)
 	unit French Knights	exp 0 cost 1430 replenish 0.16 - 0.2 max 1 initial 0
-	unit English Men at Arms	exp 0 cost 850 replenish 0.08 - 0.12 max 1 initial 0 religions { catholic hussite orthodox }
-	unit English Longbowmen	exp 0 cost 700 replenish 0.12 - 0.16 max 1 initial 0 religions { catholic hussite orthodox }
-	unit Flemish Pikemen	exp 0 cost 810 replenish 0.16 - 0.2 max 1 initial 0
-	unit Burgundian Archers	exp 0 cost 650 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): English Men at Arms	exp 0 cost 850 replenish 0.08 - 0.12 max 1 initial 0 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): English Longbowmen	exp 0 cost 700 replenish 0.12 - 0.16 max 1 initial 0 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): Flemish Pikemen	exp 0 cost 810 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Burgundian Archers	exp 0 cost 650 replenish 0.16 - 0.2 max 1 initial 0
 
 pool Sicily
 	regions Palermo_Region Messina_Region Caltanissetta_Region Catania_Region Malta_Region
@@ -772,112 +773,112 @@ pool Sicily
 	unit Sicilian Javelineers	exp 0 cost 250 replenish 0.16 - 0.2 max 2 initial 0
 	unit Almogavars	exp 0 cost 600 replenish 0.16 - 0.2 max 2 initial 0 religions { catholic hussite orthodox }
 	unit Navarrese Infantry	exp 0 cost 750 replenish 0.16 - 0.2 max 2 initial 0 religions { catholic hussite orthodox }
-	unit Mercenary Crossbowmen	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Mercenary Crossbowmen	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0
 	unit Alforrats	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
 	unit galley	exp 0 cost 1180 replenish 0.16 - 0.2 max 1 initial 0
-	unit galley	exp 0 cost 420 replenish 0.72 - 2 max 1 initial 0 religions { catholic } crusading
+;2026-12-13 trimmed (Paul): galley (crusading)
 	unit Condotta Pikemen	exp 0 cost 900 replenish 0.16 - 0.2 max 1 initial 0 start_year 1460
-	unit Dismounted Armigeri	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0
-	unit Sienese Pavise Crossbowmen	exp 0 cost 650 replenish 0.16 - 0.2 max 1 initial 0
-	unit Condotta Handgunners	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0
-	unit Guastatori Marauders	exp 0 cost 300 replenish 0.16 - 0.2 max 2 initial 0
+;2026-12-13 trimmed (Paul): Dismounted Armigeri	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Sienese Pavise Crossbowmen	exp 0 cost 650 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Condotta Handgunners	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Guastatori Marauders	exp 0 cost 300 replenish 0.16 - 0.2 max 2 initial 0
 
 pool Slovenia
 	regions Cilli_Region Sankt_Veit_Region Laibach_Region
 	unit Bohemian Macemen	exp 0 cost 500 replenish 0.16 - 0.2 max 1 initial 0
-	unit German Polearm Militia	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): German Polearm Militia	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0
 	unit German Spearmen	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0
 	unit German Pikemen	exp 0 cost 800 replenish 0.16 - 0.2 max 1 initial 1 start_year 1460 religions { catholic hussite orthodox }
 	unit Hussite Halberdiers	exp 0 cost 750 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic orthodox heretic }
 	unit Hussite Pavise Crossbowmen	exp 0 cost 650 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic orthodox heretic }
 	unit Hussite Pavise Handgunners	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic orthodox heretic }
-	unit Mercenary Arquebusiers	exp 0 cost 520 replenish 0.16 - 0.2 max 1 initial 0 start_year 1471 religions { catholic hussite orthodox }
-	unit carrohus crew1	exp 0 cost 800 replenish 0.1 - 0.16 max 1 initial 0
+;2026-12-13 trimmed (Paul): Mercenary Arquebusiers	exp 0 cost 520 replenish 0.16 - 0.2 max 1 initial 0 start_year 1471 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): carrohus crew1	exp 0 cost 800 replenish 0.1 - 0.16 max 1 initial 0
 
 pool Transilvania 1
 	regions Beszterce_Region Gyulafehervar_Region
 	unit hungary Vlach Spearmen	exp 0 cost 500 replenish 0.16 - 0.2 max 2 initial 0
 	unit Hungarian Mercenary Swordsmen	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 events { hungary_merc_turn }
-	unit Hungarian Mercenary Halberdiers	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0 events { hungary_merc_turn }
-	unit Hungarian Mercenary Spearmen	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0 events { hungary_merc_turn }
+;2026-12-13 trimmed (Paul): Hungarian Mercenary Halberdiers	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0 events { hungary_merc_turn }
+;2026-12-13 trimmed (Paul): Hungarian Mercenary Spearmen	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0 events { hungary_merc_turn }
 	unit Hajduks	exp 0 cost 550 replenish 0.16 - 0.2 max 1 initial 0 start_year 1465 religions { catholic hussite orthodox }
-	unit Mercenary Crossbowmen	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0
-	unit Mercenary Arquebusiers	exp 0 cost 520 replenish 0.16 - 0.2 max 1 initial 0 start_year 1471 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): Mercenary Crossbowmen	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Mercenary Arquebusiers	exp 0 cost 520 replenish 0.16 - 0.2 max 1 initial 0 start_year 1471 religions { catholic hussite orthodox }
 	unit Szekely Lancers	exp 0 cost 720 replenish 0.16 - 0.2 max 2 initial 0
 	unit Szekely Archers	exp 0 cost 450 replenish 0.16 - 0.2 max 2 initial 0
 	unit Szekely Horse Archers	exp 0 cost 660 replenish 0.16 - 0.2 max 2 initial 0
-	unit Viteji Horse Archers	exp 0 cost 750 replenish 0.16 - 0.2 max 1 initial 0
-	unit wallachia Calarasi Horse Archers	exp 0 cost 900 replenish 0.16 - 0.2 max 1 initial 0
-	unit wallachia Curteni Light Cavalry	exp 0 cost 980 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Viteji Horse Archers	exp 0 cost 750 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): wallachia Calarasi Horse Archers	exp 0 cost 900 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): wallachia Curteni Light Cavalry	exp 0 cost 980 replenish 0.16 - 0.2 max 1 initial 0
 	unit Mosneni Archers	exp 0 cost 900 replenish 0.16 - 0.2 max 1 initial 0
 	unit Vlach Warriors	exp 0 cost 500 replenish 0.16 - 0.2 max 1 initial 0
-	unit Voinici Spearmen	exp 0 cost 1130 replenish 0.16 - 0.2 max 1 initial 0
-	unit Vlach Horsemen	exp 0 cost 400 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Voinici Spearmen	exp 0 cost 1130 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Vlach Horsemen	exp 0 cost 400 replenish 0.16 - 0.2 max 1 initial 0
 
 pool Transilvania 2
 	regions Sibiu_Region Fogaras_Region Kronstadt_Region
 	unit hungary Vlach Spearmen	exp 0 cost 500 replenish 0.16 - 0.2 max 2 initial 0
 	unit Hungarian Mercenary Swordsmen	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 events { hungary_merc_turn }
-	unit Hungarian Mercenary Halberdiers	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0 events { hungary_merc_turn }
-	unit Hungarian Mercenary Spearmen	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0 events { hungary_merc_turn }
+;2026-12-13 trimmed (Paul): Hungarian Mercenary Halberdiers	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0 events { hungary_merc_turn }
+;2026-12-13 trimmed (Paul): Hungarian Mercenary Spearmen	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0 events { hungary_merc_turn }
 	unit Hajduks	exp 0 cost 550 replenish 0.16 - 0.2 max 1 initial 0 start_year 1465 religions { catholic hussite orthodox }
-	unit Mercenary Crossbowmen	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0
-	unit Mercenary Arquebusiers	exp 0 cost 520 replenish 0.16 - 0.2 max 1 initial 0 start_year 1471 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): Mercenary Crossbowmen	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Mercenary Arquebusiers	exp 0 cost 520 replenish 0.16 - 0.2 max 1 initial 0 start_year 1471 religions { catholic hussite orthodox }
 	unit Szekely Lancers	exp 0 cost 720 replenish 0.16 - 0.2 max 2 initial 0
 	unit Szekely Archers	exp 0 cost 450 replenish 0.16 - 0.2 max 2 initial 0
 	unit Szekely Horse Archers	exp 0 cost 660 replenish 0.16 - 0.2 max 2 initial 0
-	unit Viteji Horse Archers	exp 0 cost 750 replenish 0.16 - 0.2 max 1 initial 0
-	unit wallachia Calarasi Horse Archers	exp 0 cost 900 replenish 0.16 - 0.2 max 1 initial 0
-	unit wallachia Curteni Light Cavalry	exp 0 cost 980 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Viteji Horse Archers	exp 0 cost 750 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): wallachia Calarasi Horse Archers	exp 0 cost 900 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): wallachia Curteni Light Cavalry	exp 0 cost 980 replenish 0.16 - 0.2 max 1 initial 0
 	unit Mosneni Archers	exp 0 cost 900 replenish 0.16 - 0.2 max 1 initial 0
 	unit Vlach Warriors	exp 0 cost 500 replenish 0.16 - 0.2 max 1 initial 0
-	unit Voinici Spearmen	exp 0 cost 1130 replenish 0.16 - 0.2 max 1 initial 0
-	unit Vlach Horsemen	exp 0 cost 400 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Voinici Spearmen	exp 0 cost 1130 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Vlach Horsemen	exp 0 cost 400 replenish 0.16 - 0.2 max 1 initial 0
 
 pool Moldova
 	regions Targu_Neamt_Region Bacau_Region Craciuna_Region
 	unit Kishtim	exp 0 cost 220 replenish 0.16 - 0.2 max 2 initial 1
-	unit Tribal Skirmishers	exp 0 cost 405 replenish 0.16 - 0.2 max 2 initial 1
+;2026-12-13 trimmed (Paul): Tribal Skirmishers	exp 0 cost 405 replenish 0.16 - 0.2 max 2 initial 1
 	unit Kipchak Archers	exp 0 cost 250 replenish 0.16 - 0.2 max 2 initial 1
 	unit Alan Light Cavalry	exp 0 cost 550 replenish 0.16 - 0.2 max 2 initial 1
 	unit hungary Vlach Spearmen	exp 0 cost 500 replenish 0.16 - 0.2 max 2 initial 0
 	unit Hungarian Mercenary Swordsmen	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 events { hungary_merc_turn }
-	unit Hungarian Mercenary Halberdiers	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0 events { hungary_merc_turn }
-	unit Hungarian Mercenary Spearmen	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0 events { hungary_merc_turn }
-	unit Hajduks	exp 0 cost 550 replenish 0.16 - 0.2 max 1 initial 0 start_year 1465 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): Hungarian Mercenary Halberdiers	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0 events { hungary_merc_turn }
+;2026-12-13 trimmed (Paul): Hungarian Mercenary Spearmen	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0 events { hungary_merc_turn }
+;2026-12-13 trimmed (Paul): Hajduks	exp 0 cost 550 replenish 0.16 - 0.2 max 1 initial 0 start_year 1465 religions { catholic hussite orthodox }
 	unit Szekely Lancers	exp 0 cost 720 replenish 0.16 - 0.2 max 1 initial 0
 	unit Szekely Archers	exp 0 cost 450 replenish 0.16 - 0.2 max 2 initial 0
-	unit Szekely Horse Archers	exp 0 cost 660 replenish 0.16 - 0.2 max 1 initial 0
-	unit Viteji Horse Archers	exp 0 cost 750 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Szekely Horse Archers	exp 0 cost 660 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Viteji Horse Archers	exp 0 cost 750 replenish 0.16 - 0.2 max 1 initial 0
 	unit wallachia Calarasi Horse Archers	exp 0 cost 900 replenish 0.16 - 0.2 max 1 initial 0
-	unit wallachia Curteni Light Cavalry	exp 0 cost 980 replenish 0.16 - 0.2 max 1 initial 0
-	unit Mosneni Archers	exp 0 cost 900 replenish 0.16 - 0.2 max 1 initial 0
-	unit Vlach Warriors	exp 0 cost 500 replenish 0.16 - 0.2 max 1 initial 0
-	unit Voinici Spearmen	exp 0 cost 1130 replenish 0.16 - 0.2 max 1 initial 0
-	unit Vlach Horsemen	exp 0 cost 400 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): wallachia Curteni Light Cavalry	exp 0 cost 980 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Mosneni Archers	exp 0 cost 900 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Vlach Warriors	exp 0 cost 500 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Voinici Spearmen	exp 0 cost 1130 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Vlach Horsemen	exp 0 cost 400 replenish 0.16 - 0.2 max 1 initial 0
 
 pool Wallachia
 	regions Arges_Region Targoviste_Region
 	unit Hungarian Mercenary Swordsmen	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 events { hungary_merc_turn }
-	unit Hungarian Mercenary Halberdiers	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0 events { hungary_merc_turn }
-	unit Hungarian Mercenary Spearmen	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0 events { hungary_merc_turn }
+;2026-12-13 trimmed (Paul): Hungarian Mercenary Halberdiers	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0 events { hungary_merc_turn }
+;2026-12-13 trimmed (Paul): Hungarian Mercenary Spearmen	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0 events { hungary_merc_turn }
 	unit Hajduks	exp 0 cost 550 replenish 0.16 - 0.2 max 1 initial 0 start_year 1465 religions { catholic hussite orthodox }
-	unit Mercenary Crossbowmen	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0
-	unit Mercenary Arquebusiers	exp 0 cost 520 replenish 0.16 - 0.2 max 1 initial 0 start_year 1471 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): Mercenary Crossbowmen	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Mercenary Arquebusiers	exp 0 cost 520 replenish 0.16 - 0.2 max 1 initial 0 start_year 1471 religions { catholic hussite orthodox }
 	unit Tatar Horse Archers Mercs	exp 0 cost 500 replenish 0.16 - 0.2 max 2 initial 0 events { tatars_merc_turn }
 	unit Tatar Lancers	exp 0 cost 780 replenish 0.16 - 0.2 max 2 initial 0 events { tatars_merc_turn }
 	unit Viteji Horse Archers	exp 0 cost 750 replenish 0.16 - 0.2 max 1 initial 0
-	unit wallachia Calarasi Horse Archers	exp 0 cost 900 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): wallachia Calarasi Horse Archers	exp 0 cost 900 replenish 0.16 - 0.2 max 1 initial 0
 	unit wallachia Curteni Light Cavalry	exp 0 cost 980 replenish 0.16 - 0.2 max 1 initial 0
-	unit Mosneni Archers	exp 0 cost 900 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Mosneni Archers	exp 0 cost 900 replenish 0.16 - 0.2 max 1 initial 0
 	unit Vlach Warriors	exp 0 cost 500 replenish 0.16 - 0.2 max 1 initial 0
 	unit Voinici Spearmen	exp 0 cost 1130 replenish 0.16 - 0.2 max 1 initial 0
-	unit Vlach Horsemen	exp 0 cost 400 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Vlach Horsemen	exp 0 cost 400 replenish 0.16 - 0.2 max 1 initial 0
 
 pool Wallachia 1
 	regions Giurgiu_Region Braila_Region Bucuresti_Region Turnu_Region
 	unit Kishtim	exp 0 cost 220 replenish 0.16 - 0.2 max 2 initial 1
-	unit Tribal Skirmishers	exp 0 cost 405 replenish 0.16 - 0.2 max 2 initial 1
+;2026-12-13 trimmed (Paul): Tribal Skirmishers	exp 0 cost 405 replenish 0.16 - 0.2 max 2 initial 1
 	unit Kipchak Archers	exp 0 cost 250 replenish 0.16 - 0.2 max 2 initial 1
 	unit Alan Light Cavalry	exp 0 cost 550 replenish 0.16 - 0.2 max 2 initial 1
 	unit Hajduks	exp 0 cost 550 replenish 0.16 - 0.2 max 1 initial 0 start_year 1465 religions { catholic hussite orthodox }
@@ -885,46 +886,46 @@ pool Wallachia 1
 	unit Tatar Horse Archers Mercs	exp 0 cost 500 replenish 0.16 - 0.2 max 2 initial 0 events { tatars_merc_turn }
 	unit Tatar Lancers	exp 0 cost 780 replenish 0.16 - 0.2 max 2 initial 0 events { tatars_merc_turn }
 	unit Viteji Horse Archers	exp 0 cost 750 replenish 0.16 - 0.2 max 1 initial 0
-	unit wallachia Calarasi Horse Archers	exp 0 cost 900 replenish 0.16 - 0.2 max 1 initial 0
-	unit wallachia Curteni Light Cavalry	exp 0 cost 980 replenish 0.16 - 0.2 max 1 initial 0
-	unit Mosneni Archers	exp 0 cost 900 replenish 0.16 - 0.2 max 1 initial 0
-	unit Vlach Warriors	exp 0 cost 500 replenish 0.16 - 0.2 max 1 initial 0
-	unit Voinici Spearmen	exp 0 cost 1130 replenish 0.16 - 0.2 max 1 initial 0
-	unit Vlach Horsemen	exp 0 cost 400 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): wallachia Calarasi Horse Archers	exp 0 cost 900 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): wallachia Curteni Light Cavalry	exp 0 cost 980 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Mosneni Archers	exp 0 cost 900 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Vlach Warriors	exp 0 cost 500 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Voinici Spearmen	exp 0 cost 1130 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Vlach Horsemen	exp 0 cost 400 replenish 0.16 - 0.2 max 1 initial 0
 
 pool Wallachia 2
 	regions Iasi_Region Orhei_Region Suceava_Region Tetina_Region Severin_Region Targu_Jiu_Region
 	unit Hungarian Mercenary Swordsmen	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 events { hungary_merc_turn }
-	unit Hungarian Mercenary Halberdiers	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0 events { hungary_merc_turn }
-	unit Hungarian Mercenary Spearmen	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0 events { hungary_merc_turn }
+;2026-12-13 trimmed (Paul): Hungarian Mercenary Halberdiers	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0 events { hungary_merc_turn }
+;2026-12-13 trimmed (Paul): Hungarian Mercenary Spearmen	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0 events { hungary_merc_turn }
 	unit Hajduks	exp 0 cost 550 replenish 0.16 - 0.2 max 1 initial 0 start_year 1465 religions { catholic hussite orthodox }
-	unit Mercenary Crossbowmen	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0
-	unit Mercenary Arquebusiers	exp 0 cost 520 replenish 0.16 - 0.2 max 1 initial 0 start_year 1471 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): Mercenary Crossbowmen	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Mercenary Arquebusiers	exp 0 cost 520 replenish 0.16 - 0.2 max 1 initial 0 start_year 1471 religions { catholic hussite orthodox }
 	unit Tatar Foot Archers	exp 0 cost 300 replenish 0.16 - 0.2 max 2 initial 0 events { tatars_merc_turn }
 	unit Tatar Horse Archers Mercs	exp 0 cost 500 replenish 0.16 - 0.2 max 2 initial 0 events { tatars_merc_turn }
 	unit Tatar Lancers	exp 0 cost 780 replenish 0.16 - 0.2 max 2 initial 0 events { tatars_merc_turn }
 	unit Viteji Horse Archers	exp 0 cost 750 replenish 0.16 - 0.2 max 1 initial 0
 	unit wallachia Calarasi Horse Archers	exp 0 cost 900 replenish 0.16 - 0.2 max 1 initial 0
-	unit wallachia Curteni Light Cavalry	exp 0 cost 980 replenish 0.16 - 0.2 max 1 initial 0
-	unit Mosneni Archers	exp 0 cost 900 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): wallachia Curteni Light Cavalry	exp 0 cost 980 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Mosneni Archers	exp 0 cost 900 replenish 0.16 - 0.2 max 1 initial 0
 	unit Vlach Warriors	exp 0 cost 500 replenish 0.16 - 0.2 max 1 initial 0
-	unit Voinici Spearmen	exp 0 cost 1130 replenish 0.16 - 0.2 max 1 initial 0
-	unit Vlach Horsemen	exp 0 cost 400 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Voinici Spearmen	exp 0 cost 1130 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Vlach Horsemen	exp 0 cost 400 replenish 0.16 - 0.2 max 1 initial 0
 
 pool Macedonia
 	regions Prizren_Region Skopje_Region Ohrid_Region Monastir_Region Stip_Region Velbazhd_Region Nevrokop_Region Giannitsa_Region
 	unit Hajduks	exp 0 cost 550 replenish 0.16 - 0.2 max 1 initial 0 start_year 1465 religions { catholic hussite orthodox }
-	unit Mercenary Crossbowmen	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0
-	unit Mercenary Arquebusiers	exp 0 cost 520 replenish 0.16 - 0.2 max 1 initial 0 start_year 1471 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): Mercenary Crossbowmen	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Mercenary Arquebusiers	exp 0 cost 520 replenish 0.16 - 0.2 max 1 initial 0 start_year 1471 religions { catholic hussite orthodox }
 	unit Serbian Gusars Mercs	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0 events { serbia_merc_turn } religions { catholic hussite orthodox }
 	unit Voynuk Auxiliaries	exp 0 cost 900 replenish 0.16 - 0.2 max 1 initial 0
 	unit Bulgarian Bowmen	exp 0 cost 450 replenish 0.16 - 0.2 max 1 initial 0
 	unit Vlach Warriors	exp 0 cost 500 replenish 0.16 - 0.2 max 1 initial 0
-	unit Dinaric Archers	exp 0 cost 350 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Dinaric Archers	exp 0 cost 350 replenish 0.16 - 0.2 max 1 initial 0
 	unit Serbian Knights	exp 0 cost 1350 replenish 0.16 - 0.2 max 1 initial 0
-	unit Vlach Horsemen	exp 0 cost 400 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Vlach Horsemen	exp 0 cost 400 replenish 0.16 - 0.2 max 1 initial 0
 	unit Krajisnici	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0
-	unit Bosnian Axemen	exp 0 cost 225 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Bosnian Axemen	exp 0 cost 225 replenish 0.16 - 0.2 max 1 initial 0
 
 pool Northern_Anatolia
 	regions Pegai_Region Balik_Hisar_Region Bursa_Region Iznikmid_Region Edincik_Region Bergama_Region
@@ -932,14 +933,14 @@ pool Northern_Anatolia
 	unit Martolos	exp 0 cost 350 replenish 0.16 - 0.2 max 2 initial 0 religions { islam }
 	unit Ghazi Infantry	exp 0 cost 400 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
 	unit Musellem Cavalry	exp 0 cost 400 replenish 0.16 - 0.2 max 1 initial 0
-	unit Faris Lancers	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Faris Lancers	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0
 	unit Turkmen Tribal Horsemen	exp 0 cost 560 replenish 0.16 - 0.2 max 2 initial 0
 	unit Turcopoles	exp 0 cost 600 replenish 0.16 - 0.2 max 2 initial 0 religions { catholic hussite orthodox }
 	unit galley	exp 0 cost 1180 replenish 0.16 - 0.2 max 1 initial 0
-	unit galley	exp 0 cost 420 replenish 0.72 - 2 max 1 initial 0 religions { catholic } crusading
-	unit Turkoman Medium Cavalry	exp 0 cost 550 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
-	unit Turkoman Lancers	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
-	unit Tatar Foot Archers	exp 0 cost 300 replenish 0.16 - 0.2 max 1 initial 0 events { tatars_merc_turn }
+;2026-12-13 trimmed (Paul): galley (crusading)
+;2026-12-13 trimmed (Paul): Turkoman Medium Cavalry	exp 0 cost 550 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
+;2026-12-13 trimmed (Paul): Turkoman Lancers	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
+;2026-12-13 trimmed (Paul): Tatar Foot Archers	exp 0 cost 300 replenish 0.16 - 0.2 max 1 initial 0 events { tatars_merc_turn }
 
 pool Northern_Anatolia 1
 	regions Iznik_Region Angora_Region Sivrihisar_Region Eskisehir_Region Kisehir_Region
@@ -947,14 +948,14 @@ pool Northern_Anatolia 1
 	unit Martolos	exp 0 cost 350 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
 	unit Ghazi Infantry	exp 0 cost 400 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
 	unit Musellem Cavalry	exp 0 cost 400 replenish 0.16 - 0.2 max 1 initial 0
-	unit Faris Lancers	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Faris Lancers	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0
 	unit Turkmen Tribal Horsemen	exp 0 cost 560 replenish 0.16 - 0.2 max 2 initial 0
 	unit Turcopoles	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
 	unit galley	exp 0 cost 1180 replenish 0.16 - 0.2 max 1 initial 0
-	unit galley	exp 0 cost 420 replenish 0.72 - 2 max 1 initial 0 religions { catholic } crusading
-	unit Turkoman Medium Cavalry	exp 0 cost 550 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
-	unit Turkoman Lancers	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
-	unit Tatar Foot Archers	exp 0 cost 300 replenish 0.16 - 0.2 max 1 initial 0 events { tatars_merc_turn }
+;2026-12-13 trimmed (Paul): galley (crusading)
+;2026-12-13 trimmed (Paul): Turkoman Medium Cavalry	exp 0 cost 550 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
+;2026-12-13 trimmed (Paul): Turkoman Lancers	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
+;2026-12-13 trimmed (Paul): Tatar Foot Archers	exp 0 cost 300 replenish 0.16 - 0.2 max 1 initial 0 events { tatars_merc_turn }
 
 pool Northern_Anatolia 2
 	regions Bolu_Region Amastri_Region Kara_Hissar_Region Corum_Region
@@ -962,14 +963,14 @@ pool Northern_Anatolia 2
 	unit Martolos	exp 0 cost 350 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
 	unit Ghazi Infantry	exp 0 cost 400 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
 	unit Musellem Cavalry	exp 0 cost 400 replenish 0.16 - 0.2 max 1 initial 0
-	unit Faris Lancers	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Faris Lancers	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0
 	unit Turkmen Tribal Horsemen	exp 0 cost 560 replenish 0.16 - 0.2 max 2 initial 0
 	unit Turcopoles	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
 	unit galley	exp 0 cost 1180 replenish 0.16 - 0.2 max 1 initial 0
-	unit galley	exp 0 cost 420 replenish 0.72 - 2 max 1 initial 0 religions { catholic } crusading
-	unit Turkoman Medium Cavalry	exp 0 cost 550 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
-	unit Turkoman Lancers	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
-	unit Tatar Foot Archers	exp 0 cost 300 replenish 0.16 - 0.2 max 1 initial 0 events { tatars_merc_turn }
+;2026-12-13 trimmed (Paul): galley (crusading)
+;2026-12-13 trimmed (Paul): Turkoman Medium Cavalry	exp 0 cost 550 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
+;2026-12-13 trimmed (Paul): Turkoman Lancers	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
+;2026-12-13 trimmed (Paul): Tatar Foot Archers	exp 0 cost 300 replenish 0.16 - 0.2 max 1 initial 0 events { tatars_merc_turn }
 
 pool Northwestern_Anatolia
 	regions Kangri_Region Kastamonu_Region Sinop_Region Boyabat_Region
@@ -981,11 +982,11 @@ pool Northwestern_Anatolia
 	unit Tatar Horse Archers Mercs	exp 0 cost 500 replenish 0.16 - 0.2 max 2 initial 0 events { tatars_merc_turn }
 	unit Tatar Lancers	exp 0 cost 780 replenish 0.16 - 0.2 max 2 initial 0 events { tatars_merc_turn }
 	unit Turcopoles	exp 0 cost 600 replenish 0.16 - 0.2 max 2 initial 0 religions { catholic hussite orthodox }
-	unit galley	exp 0 cost 1180 replenish 0.16 - 0.2 max 1 initial 0
-	unit galley	exp 0 cost 420 replenish 0.72 - 2 max 1 initial 0 religions { catholic } crusading
-	unit Turkoman Medium Cavalry	exp 0 cost 550 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
-	unit Turkoman Lancers	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
-	unit Martolos	exp 0 cost 350 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
+;2026-12-13 trimmed (Paul): galley	exp 0 cost 1180 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): galley	exp 0 cost 420 replenish 0.72 - 2 max 1 initial 0 religions { catholic } crusading
+;2026-12-13 trimmed (Paul): Turkoman Medium Cavalry	exp 0 cost 550 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
+;2026-12-13 trimmed (Paul): Turkoman Lancers	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
+;2026-12-13 trimmed (Paul): Martolos	exp 0 cost 350 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
 
 pool Western_Anatolia
 	regions Manisa_Region Kutahya_Region Smyrna_Region Ephesus_Region Edremit_Region Usak_Region Mangavat_Region
@@ -993,14 +994,14 @@ pool Western_Anatolia
 	unit Martolos	exp 0 cost 350 replenish 0.16 - 0.2 max 2 initial 0 religions { islam }
 	unit Ghazi Infantry	exp 0 cost 400 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
 	unit Musellem Cavalry	exp 0 cost 400 replenish 0.16 - 0.2 max 1 initial 0
-	unit Faris Lancers	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Faris Lancers	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0
 	unit Turkmen Tribal Horsemen	exp 0 cost 560 replenish 0.16 - 0.2 max 2 initial 0
 	unit Turcopoles	exp 0 cost 600 replenish 0.16 - 0.2 max 2 initial 0 religions { catholic hussite orthodox }
 	unit galley	exp 0 cost 1180 replenish 0.16 - 0.2 max 1 initial 0
-	unit galley	exp 0 cost 420 replenish 0.72 - 2 max 1 initial 0 religions { catholic } crusading
-	unit Turkoman Medium Cavalry	exp 0 cost 550 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
-	unit Turkoman Lancers	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
-	unit Tatar Foot Archers	exp 0 cost 300 replenish 0.16 - 0.2 max 1 initial 0 events { tatars_merc_turn }
+;2026-12-13 trimmed (Paul): galley (crusading)
+;2026-12-13 trimmed (Paul): Turkoman Medium Cavalry	exp 0 cost 550 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
+;2026-12-13 trimmed (Paul): Turkoman Lancers	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
+;2026-12-13 trimmed (Paul): Tatar Foot Archers	exp 0 cost 300 replenish 0.16 - 0.2 max 1 initial 0 events { tatars_merc_turn }
 
 pool Western_Anatolia 1
 	regions Guzelhisar_Region Ladik_Region Isparta_Region Uluborlu_Region Alasehir_Region
@@ -1008,26 +1009,26 @@ pool Western_Anatolia 1
 	unit Martolos	exp 0 cost 350 replenish 0.16 - 0.2 max 2 initial 0 religions { islam }
 	unit Ghazi Infantry	exp 0 cost 400 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
 	unit Musellem Cavalry	exp 0 cost 400 replenish 0.16 - 0.2 max 1 initial 0
-	unit Faris Lancers	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Faris Lancers	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0
 	unit Turkmen Tribal Horsemen	exp 0 cost 560 replenish 0.16 - 0.2 max 2 initial 0
 	unit Turcopoles	exp 0 cost 600 replenish 0.16 - 0.2 max 2 initial 0 religions { catholic hussite orthodox }
 	unit galley	exp 0 cost 1180 replenish 0.16 - 0.2 max 1 initial 0
-	unit galley	exp 0 cost 420 replenish 0.72 - 2 max 1 initial 0 religions { catholic } crusading
-	unit Turkoman Medium Cavalry	exp 0 cost 550 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
-	unit Turkoman Lancers	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
-	unit Tatar Foot Archers	exp 0 cost 300 replenish 0.16 - 0.2 max 1 initial 0 events { tatars_merc_turn }
+;2026-12-13 trimmed (Paul): galley (crusading)
+;2026-12-13 trimmed (Paul): Turkoman Medium Cavalry	exp 0 cost 550 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
+;2026-12-13 trimmed (Paul): Turkoman Lancers	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
+;2026-12-13 trimmed (Paul): Tatar Foot Archers	exp 0 cost 300 replenish 0.16 - 0.2 max 1 initial 0 events { tatars_merc_turn }
 
 pool Western_Anatolia 2
 	regions Petronium_Region Kos_Region Marmaris_Region Milas_Region Mugla_Region
 	unit Turkmen Axemen	exp 0 cost 200 replenish 0.16 - 0.2 max 2 initial 0
 	unit Martolos	exp 0 cost 350 replenish 0.16 - 0.2 max 2 initial 0 religions { islam }
 	unit Merc Italian Spear Militia	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
-	unit French Spearmen	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): French Spearmen	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
 	unit Latin Crossbowmen	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
-	unit Latin Handgunners	exp 0 cost 520 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): Latin Handgunners	exp 0 cost 520 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
 	unit Turcopoles	exp 0 cost 600 replenish 0.16 - 0.2 max 2 initial 0 religions { catholic hussite orthodox }
 	unit galley	exp 0 cost 1180 replenish 0.16 - 0.2 max 1 initial 0
-	unit galley	exp 0 cost 420 replenish 0.72 - 2 max 1 initial 0 religions { catholic } crusading
+;2026-12-13 trimmed (Paul): galley (crusading)
 
 pool Western_Anatolia 3
 	regions Beskaza_Region Adalia_Region Elmali_Region Finike_Region
@@ -1035,42 +1036,42 @@ pool Western_Anatolia 3
 	unit Martolos	exp 0 cost 350 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
 	unit Ghazi Infantry	exp 0 cost 400 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
 	unit Musellem Cavalry	exp 0 cost 400 replenish 0.16 - 0.2 max 2 initial 0
-	unit Faris Lancers	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Faris Lancers	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0
 	unit Turkmen Tribal Horsemen	exp 0 cost 560 replenish 0.16 - 0.2 max 3 initial 0
 	unit Turcopoles	exp 0 cost 600 replenish 0.16 - 0.2 max 2 initial 0 religions { catholic hussite orthodox }
 	unit galley	exp 0 cost 1180 replenish 0.16 - 0.2 max 1 initial 0
-	unit galley	exp 0 cost 420 replenish 0.72 - 2 max 1 initial 0 religions { catholic } crusading
-	unit Turkoman Medium Cavalry	exp 0 cost 550 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
-	unit Turkoman Lancers	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
-	unit Tatar Foot Archers	exp 0 cost 300 replenish 0.16 - 0.2 max 1 initial 0 events { tatars_merc_turn }
+;2026-12-13 trimmed (Paul): galley (crusading)
+;2026-12-13 trimmed (Paul): Turkoman Medium Cavalry	exp 0 cost 550 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
+;2026-12-13 trimmed (Paul): Turkoman Lancers	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
+;2026-12-13 trimmed (Paul): Tatar Foot Archers	exp 0 cost 300 replenish 0.16 - 0.2 max 1 initial 0 events { tatars_merc_turn }
 
 pool Southern_Anatolia
 	regions Konya_Region Alaiye_Region Karaman_Region Aksehir_Region Beysehir_Region Seydisehir_Region Aksaray_Region
 	unit Turkmen Axemen	exp 0 cost 200 replenish 0.16 - 0.2 max 2 initial 0
 	unit Ghazi Infantry	exp 0 cost 400 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
 	unit Syrian Axemen	exp 0 cost 650 replenish 0.16 - 0.2 max 2 initial 0 religions { islam }
-	unit Tatar Foot Archers	exp 0 cost 300 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Tatar Foot Archers	exp 0 cost 300 replenish 0.16 - 0.2 max 1 initial 0
 	unit Kurdish Javelinmen	exp 0 cost 400 replenish 0.16 - 0.2 max 2 initial 0
 	unit Armenian Spearmen	exp 0 cost 500 replenish 0.16 - 0.2 max 2 initial 0
-	unit Armenian Archers	exp 0 cost 550 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Armenian Archers	exp 0 cost 550 replenish 0.16 - 0.2 max 1 initial 0
 	unit Musellem Cavalry	exp 0 cost 400 replenish 0.16 - 0.2 max 1 initial 0
 	unit Turkmen Tribal Horsemen	exp 0 cost 560 replenish 0.16 - 0.2 max 2 initial 0
 	unit galley	exp 0 cost 1180 replenish 0.16 - 0.2 max 1 initial 0
-	unit Turkoman Medium Cavalry	exp 0 cost 550 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
-	unit Turkoman Lancers	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
-	unit Martolos	exp 0 cost 350 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
+;2026-12-13 trimmed (Paul): Turkoman Medium Cavalry	exp 0 cost 550 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
+;2026-12-13 trimmed (Paul): Turkoman Lancers	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
+;2026-12-13 trimmed (Paul): Martolos	exp 0 cost 350 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
 
 pool Coastline_Italy 1
 	regions Rome_Province Aquila_Region Spoleto_Region San_Severo_Region Gaeta_Region Benevento_Region Terni_Region Viterbo_Region Castello_Caetani_Region
 	unit Merc Italian Spear Militia	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
 	unit Condotta Pikemen	exp 0 cost 900 replenish 0.16 - 0.2 max 1 initial 0 start_year 1460
 	unit Dismounted Armigeri	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0
-	unit Mercenary Crossbowmen	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Mercenary Crossbowmen	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0
 	unit Sienese Pavise Crossbowmen	exp 0 cost 650 replenish 0.16 - 0.2 max 1 initial 0
-	unit Sienese Handgunners	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Sienese Handgunners	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0
 	unit Condotta Handgunners	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0
 	unit galley	exp 0 cost 1180 replenish 0.16 - 0.2 max 1 initial 0
-	unit Guastatori Marauders	exp 0 cost 300 replenish 0.16 - 0.2 max 2 initial 0
+;2026-12-13 trimmed (Paul): Guastatori Marauders	exp 0 cost 300 replenish 0.16 - 0.2 max 2 initial 0
 
 pool Coastline_Italy 2
 	regions Napoli_Region Salerno_Region Potenza_Region Campobasso_Region Termoli_Region
@@ -1078,13 +1079,13 @@ pool Coastline_Italy 2
 	unit Merc Italian Spear Militia	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
 	unit Condotta Pikemen	exp 0 cost 900 replenish 0.16 - 0.2 max 1 initial 0 start_year 1460
 	unit Navarrese Infantry	exp 0 cost 750 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
-	unit Dismounted Armigeri	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0
-	unit Mercenary Crossbowmen	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0
-	unit Condotta Handgunners	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Dismounted Armigeri	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Mercenary Crossbowmen	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Condotta Handgunners	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0
 	unit Alforrats	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
 	unit galley	exp 0 cost 1180 replenish 0.16 - 0.2 max 1 initial 0
-	unit Sienese Pavise Crossbowmen	exp 0 cost 650 replenish 0.16 - 0.2 max 1 initial 0
-	unit Guastatori Marauders	exp 0 cost 300 replenish 0.16 - 0.2 max 2 initial 0
+;2026-12-13 trimmed (Paul): Sienese Pavise Crossbowmen	exp 0 cost 650 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Guastatori Marauders	exp 0 cost 300 replenish 0.16 - 0.2 max 2 initial 0
 
 pool Coastline_Italy 3
 	regions Bonifacio_Region Cagliari_Region Bari_Region Bastia_Region Corte_Region Gallura_Region Sassari_Region Oristano_Region Elba_Region Menorca_Region
@@ -1092,105 +1093,105 @@ pool Coastline_Italy 3
 	unit Merc Italian Spear Militia	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
 	unit Condotta Pikemen	exp 0 cost 900 replenish 0.16 - 0.2 max 1 initial 0 start_year 1460
 	unit Navarrese Infantry	exp 0 cost 750 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
-	unit Dismounted Armigeri	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0
-	unit Mercenary Crossbowmen	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0
-	unit Condotta Handgunners	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Dismounted Armigeri	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Mercenary Crossbowmen	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Condotta Handgunners	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0
 	unit Alforrats	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
 	unit galley	exp 0 cost 1180 replenish 0.16 - 0.2 max 2 initial 0
-	unit Sienese Pavise Crossbowmen	exp 0 cost 650 replenish 0.16 - 0.2 max 1 initial 0
-	unit Guastatori Marauders	exp 0 cost 300 replenish 0.16 - 0.2 max 2 initial 0
+;2026-12-13 trimmed (Paul): Sienese Pavise Crossbowmen	exp 0 cost 650 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Guastatori Marauders	exp 0 cost 300 replenish 0.16 - 0.2 max 2 initial 0
 
 pool Albania 3
 	regions Cosenza_Region Taranto_Region Otranto_Region Lecce_Region Crotone_Region Reggio_Region
 	unit Almogavars	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
 	unit Merc Italian Spear Militia	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
-	unit Condotta Pikemen	exp 0 cost 900 replenish 0.16 - 0.2 max 1 initial 0 start_year 1460
-	unit Navarrese Infantry	exp 0 cost 750 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
-	unit Dismounted Armigeri	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Condotta Pikemen	exp 0 cost 900 replenish 0.16 - 0.2 max 1 initial 0 start_year 1460
+;2026-12-13 trimmed (Paul): Navarrese Infantry	exp 0 cost 750 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): Dismounted Armigeri	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0
 	unit Albanian Archers	exp 0 cost 400 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite }
 	unit Albanian Cavalry	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite }
-	unit Mercenary Crossbowmen	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0
-	unit Condotta Handgunners	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Mercenary Crossbowmen	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Condotta Handgunners	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0
 	unit galley	exp 0 cost 1180 replenish 0.16 - 0.2 max 1 initial 0
 	unit Albanian Horse Archers	exp 0 cost 560 replenish 0.16 - 0.2 max 1 initial 0 events { albania_merc_turn }
 	unit Arvanite Heavy Lancers	exp 0 cost 1130 replenish 0.16 - 0.2 max 1 initial 0
-	unit Sienese Pavise Crossbowmen	exp 0 cost 650 replenish 0.16 - 0.2 max 1 initial 0
-	unit Guastatori Marauders	exp 0 cost 300 replenish 0.16 - 0.2 max 2 initial 0
+;2026-12-13 trimmed (Paul): Sienese Pavise Crossbowmen	exp 0 cost 650 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Guastatori Marauders	exp 0 cost 300 replenish 0.16 - 0.2 max 2 initial 0
 
 pool Coastline_Adriatic
 	regions Pola_Region Skadar_Region Antivari_Region Mitterburg_Region Trieste_Region Cres_Region Krk_Region
 	unit Merc Italian Spear Militia	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
 	unit Hajduks	exp 0 cost 550 replenish 0.16 - 0.2 max 2 initial 0 start_year 1465 religions { catholic hussite orthodox }
 	unit Latin Crossbowmen	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0
-	unit Mercenary Arquebusiers	exp 0 cost 520 replenish 0.16 - 0.2 max 1 initial 0 start_year 1471 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): Mercenary Arquebusiers	exp 0 cost 520 replenish 0.16 - 0.2 max 1 initial 0 start_year 1471 religions { catholic hussite orthodox }
 	unit galley	exp 0 cost 1180 replenish 0.16 - 0.2 max 1 initial 0
-	unit galley	exp 0 cost 420 replenish 0.72 - 2 max 1 initial 0 religions { catholic } crusading
+;2026-12-13 trimmed (Paul): galley (crusading)
 	unit Uskok Arquebusiers	exp 0 cost 500 replenish 0.16 - 0.2 max 2 initial 0 start_year 1471
 	unit Dinaric Archers	exp 0 cost 350 replenish 0.16 - 0.2 max 1 initial 0
-	unit Vlach Warriors	exp 0 cost 500 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Vlach Warriors	exp 0 cost 500 replenish 0.16 - 0.2 max 1 initial 0
 
 pool Coastline_Greece
 	regions Corfu_Region Negroponte_Region
 	unit Merc Italian Spear Militia	exp 0 cost 600 replenish 0.16 - 0.2 max 2 initial 0 religions { catholic hussite orthodox }
 	unit Martolos	exp 0 cost 350 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
 	unit Latin Crossbowmen	exp 0 cost 540 replenish 0.16 - 0.2 max 2 initial 0 religions { catholic hussite orthodox }
-	unit Latin Handgunners	exp 0 cost 520 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): Latin Handgunners	exp 0 cost 520 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
 	unit galley	exp 0 cost 1180 replenish 0.16 - 0.2 max 1 initial 0
-	unit galley	exp 0 cost 420 replenish 0.72 - 2 max 1 initial 0 religions { catholic } crusading
+;2026-12-13 trimmed (Paul): galley (crusading)
 	unit Turcopoles	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
 	unit Cretan Archers	exp 0 cost 550 replenish 0.16 - 0.2 max 1 initial 0
-	unit Guastatori Marauders	exp 0 cost 300 replenish 0.16 - 0.2 max 2 initial 0
+;2026-12-13 trimmed (Paul): Guastatori Marauders	exp 0 cost 300 replenish 0.16 - 0.2 max 2 initial 0
 
 pool Coastline_Greece 2
 	regions Galata_Region Selymbria_Region
 	unit Martolos	exp 0 cost 350 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
 	unit Merc Italian Spear Militia	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
 	unit Latin Crossbowmen	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
-	unit Latin Handgunners	exp 0 cost 520 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): Latin Handgunners	exp 0 cost 520 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
 	unit galley	exp 0 cost 1180 replenish 0.16 - 0.2 max 1 initial 0
-	unit galley	exp 0 cost 420 replenish 0.72 - 2 max 1 initial 0 religions { catholic } crusading
+;2026-12-13 trimmed (Paul): galley (crusading)
 	unit Turcopoles	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
 	unit Cretan Archers	exp 0 cost 550 replenish 0.16 - 0.2 max 1 initial 0
-	unit Guastatori Marauders	exp 0 cost 300 replenish 0.16 - 0.2 max 2 initial 0
+;2026-12-13 trimmed (Paul): Guastatori Marauders	exp 0 cost 300 replenish 0.16 - 0.2 max 2 initial 0
 
 pool Coastline_Black_Sea
 	regions Chilia_Region Cetatea_Alba_Region Tighina_Region Konstanta_Region Harsova_Region
 	unit Kishtim	exp 0 cost 220 replenish 0.16 - 0.2 max 2 initial 1
-	unit Tribal Skirmishers	exp 0 cost 405 replenish 0.16 - 0.2 max 2 initial 1
+;2026-12-13 trimmed (Paul): Tribal Skirmishers	exp 0 cost 405 replenish 0.16 - 0.2 max 2 initial 1
 	unit Kipchak Archers	exp 0 cost 250 replenish 0.16 - 0.2 max 2 initial 1
 	unit Alan Light Cavalry	exp 0 cost 550 replenish 0.16 - 0.2 max 2 initial 1
 	unit Vlach Warriors	exp 0 cost 500 replenish 0.16 - 0.2 max 1 initial 0
 	unit Tatar Foot Archers	exp 0 cost 300 replenish 0.16 - 0.2 max 2 initial 0 events { tatars_merc_turn }
-	unit Bulgarian Bowmen	exp 0 cost 450 replenish 0.16 - 0.2 max 1 initial 0
-	unit Vlach Horsemen	exp 0 cost 400 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Bulgarian Bowmen	exp 0 cost 450 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Vlach Horsemen	exp 0 cost 400 replenish 0.16 - 0.2 max 1 initial 0
 	unit Tatar Horse Archers Mercs	exp 0 cost 500 replenish 0.16 - 0.2 max 2 initial 0 events { tatars_merc_turn }
 	unit Tatar Lancers	exp 0 cost 780 replenish 0.16 - 0.2 max 2 initial 0 events { tatars_merc_turn }
-	unit galley	exp 0 cost 1180 replenish 0.16 - 0.2 max 1 initial 0
-	unit galley	exp 0 cost 420 replenish 0.72 - 2 max 1 initial 0 religions { catholic } crusading
-	unit Viteji Horse Archers	exp 0 cost 750 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): galley	exp 0 cost 1180 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): galley	exp 0 cost 420 replenish 0.72 - 2 max 1 initial 0 religions { catholic } crusading
+;2026-12-13 trimmed (Paul): Viteji Horse Archers	exp 0 cost 750 replenish 0.16 - 0.2 max 1 initial 0
 	unit wallachia Calarasi Horse Archers	exp 0 cost 900 replenish 0.16 - 0.2 max 1 initial 0
-	unit wallachia Curteni Light Cavalry	exp 0 cost 980 replenish 0.16 - 0.2 max 1 initial 0
-	unit Mosneni Archers	exp 0 cost 900 replenish 0.16 - 0.2 max 1 initial 0
-	unit Voinici Spearmen	exp 0 cost 1130 replenish 0.16 - 0.2 max 1 initial 0
-	unit Voynuk Auxiliaries	exp 0 cost 900 replenish 0.16 - 0.2 max 1 initial 0
-	unit Hajduks	exp 0 cost 550 replenish 0.16 - 0.2 max 1 initial 0 start_year 1465 religions { catholic hussite orthodox }
-	unit Dinaric Archers	exp 0 cost 350 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): wallachia Curteni Light Cavalry	exp 0 cost 980 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Mosneni Archers	exp 0 cost 900 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Voinici Spearmen	exp 0 cost 1130 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Voynuk Auxiliaries	exp 0 cost 900 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Hajduks	exp 0 cost 550 replenish 0.16 - 0.2 max 1 initial 0 start_year 1465 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): Dinaric Archers	exp 0 cost 350 replenish 0.16 - 0.2 max 1 initial 0
 
 pool Islands
 	regions Mytilene_Region Chio_Region Andros_Region Milos_Region Paros_Region Nasso_Region Santorini_Region Skyros_Region Ikaria_Region Samos_Region Imbros_Region Samothrace_Region Thasos_Region Molyvos_Region Carpathos_Region Kythira_Region Ainos_Region Phocea_Region
 	unit Martolos	exp 0 cost 350 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
 	unit Merc Italian Spear Militia	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
 	unit Latin Crossbowmen	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
-	unit Latin Handgunners	exp 0 cost 520 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): Latin Handgunners	exp 0 cost 520 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
 	unit Turcopoles	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
 	unit galley	exp 0 cost 1180 replenish 0.16 - 0.2 max 1 initial 0
-	unit galley	exp 0 cost 420 replenish 0.72 - 2 max 1 initial 0 religions { catholic } crusading
-	unit French Knights	exp 0 cost 1430 replenish 0.16 - 0.2 max 1 initial 0
-	unit English Men at Arms	exp 0 cost 850 replenish 0.08 - 0.12 max 1 initial 0 religions { catholic hussite orthodox }
-	unit English Longbowmen	exp 0 cost 700 replenish 0.12 - 0.16 max 1 initial 0 religions { catholic hussite orthodox }
-	unit Flemish Pikemen	exp 0 cost 810 replenish 0.16 - 0.2 max 1 initial 0
-	unit Burgundian Archers	exp 0 cost 650 replenish 0.16 - 0.2 max 1 initial 0
-	unit French Spearmen	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): galley (crusading)
+;2026-12-13 trimmed (Paul): French Knights	exp 0 cost 1430 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): English Men at Arms	exp 0 cost 850 replenish 0.08 - 0.12 max 1 initial 0 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): English Longbowmen	exp 0 cost 700 replenish 0.12 - 0.16 max 1 initial 0 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): Flemish Pikemen	exp 0 cost 810 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Burgundian Archers	exp 0 cost 650 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): French Spearmen	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0
 
 pool Cyprus
 	regions Nicosie_Region Famagusta_Region Paphos_Region Kolossi_Region
@@ -1199,17 +1200,17 @@ pool Cyprus
 	unit Armenian Spearmen	exp 0 cost 500 replenish 0.16 - 0.2 max 1 initial 0
 	unit Armenian Archers	exp 0 cost 550 replenish 0.16 - 0.2 max 1 initial 0
 	unit Latin Crossbowmen	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
-	unit Latin Handgunners	exp 0 cost 520 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): Latin Handgunners	exp 0 cost 520 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
 	unit Turcopoles	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
 	unit galley	exp 0 cost 1180 replenish 0.16 - 0.2 max 1 initial 0
 	unit French Knights	exp 0 cost 1430 replenish 0.16 - 0.2 max 1 initial 0
-	unit English Men at Arms	exp 0 cost 850 replenish 0.08 - 0.12 max 1 initial 0 religions { catholic hussite orthodox }
-	unit English Longbowmen	exp 0 cost 700 replenish 0.12 - 0.16 max 1 initial 0 religions { catholic hussite orthodox }
-	unit Flemish Pikemen	exp 0 cost 810 replenish 0.16 - 0.2 max 1 initial 0
-	unit Burgundian Archers	exp 0 cost 650 replenish 0.16 - 0.2 max 1 initial 0
-	unit French Spearmen	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0
-	unit Cretan Archers	exp 0 cost 550 replenish 0.16 - 0.2 max 1 initial 0
-	unit Guastatori Marauders	exp 0 cost 300 replenish 0.16 - 0.2 max 2 initial 0
+;2026-12-13 trimmed (Paul): English Men at Arms	exp 0 cost 850 replenish 0.08 - 0.12 max 1 initial 0 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): English Longbowmen	exp 0 cost 700 replenish 0.12 - 0.16 max 1 initial 0 religions { catholic hussite orthodox }
+;2026-12-13 trimmed (Paul): Flemish Pikemen	exp 0 cost 810 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Burgundian Archers	exp 0 cost 650 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): French Spearmen	exp 0 cost 700 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Cretan Archers	exp 0 cost 550 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Guastatori Marauders	exp 0 cost 300 replenish 0.16 - 0.2 max 2 initial 0
 
 ; 2026-12-12 mercenary pool survey (stage 2): new pools for the remaining uncovered macro-areas
 ; (France, Savoy, Egypt, Arabia, the Levant, the Jazira, Cilicia, Armenia, the Caucasus,
@@ -1235,7 +1236,7 @@ pool France_South
 	unit Swiss Mercenary Pikemen	exp 0 cost 700 replenish 0.12 - 0.16 max 2 initial 0 religions { catholic hussite orthodox }
 	unit Gendarmes	exp 0 cost 1000 replenish 0.08 - 0.12 max 1 initial 0 religions { catholic hussite orthodox }
 	unit galley	exp 0 cost 1180 replenish 0.16 - 0.2 max 1 initial 0
-	unit galley	exp 0 cost 420 replenish 0.72 - 2 max 1 initial 0 religions { catholic } crusading
+;2026-12-13 trimmed (Paul): galley (crusading)
 
 pool Savoy_Piedmont
 	regions Torino_Region Saluzzo_Region Cuneo_Region Pinerolo_Region Aosta_Region Suza_Region
@@ -1245,7 +1246,7 @@ pool Savoy_Piedmont
 	unit Gendarmes	exp 0 cost 1000 replenish 0.08 - 0.12 max 1 initial 0 religions { catholic hussite orthodox }
 
 pool Egypt
-	regions Cairo_Region Alexandria_Region Al_Fayyum_Region Damanhur_Region Dumyat_Region Rashid_Region Atfih_Region Bilbeis_Region Manuf_Region Al_Bahnasa_Region El_Mahallah_Region Wadi_al_Natrun_Region Fawwah_Region Al_Bataih_Region
+	regions Cairo_Region Alexandria_Region Al_Fayyum_Region Damanhur_Region Dumyat_Region Rashid_Region Atfih_Region Bilbeis_Region Manuf_Region Al_Bahnasa_Region El_Mahallah_Region Wadi_al_Natrun_Region Fawwah_Region Wasit_Region
 	unit Halqa Infantry	exp 0 cost 400 replenish 0.16 - 0.2 max 2 initial 0 religions { islam }
 	unit Nubian Archers	exp 0 cost 300 replenish 0.16 - 0.2 max 2 initial 0 religions { islam }
 	unit Arab Auxiliaries	exp 0 cost 350 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
@@ -1255,14 +1256,14 @@ pool Egypt
 	unit Khassakiyya	exp 0 cost 1250 replenish 0.04 - 0.08 max 1 initial 0 religions { islam }
 
 pool Arabia
-	regions At_Tur_Region Jabal_al_Halal_Region Al_Muwaileh_Region Tabuk_Region Maan_Region Aqaba_Region Azraq_Region Al_Salt_Region Hail_Region Wadi_Feiran_Region Tayyma_Region Ula_Region Jawf_Region Linah_Region
+	regions At_Tur_Region Jabal_al_Halal_Region Al_Muwaileh_Region Tabuk_Region Maan_Region Aqaba_Region Azraq_Region Al_Salt_Region Hail_Region Wadi_Feiran_Region Tayyma_Region Ula_Region Jawf_Region Linah_Region Kazima_Region ;2026-12-14 east pools pass: +Kazima (was uncovered); Jazair goes to Khuzistan (shia marshes) instead
 	unit Arab Auxiliaries	exp 0 cost 350 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
 	unit Bedouin Cavalry	exp 0 cost 400 replenish 0.16 - 0.2 max 2 initial 0 religions { islam }
 	unit Arab Cavalry	exp 0 cost 500 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
 	unit Turkoman Bowmen	exp 0 cost 450 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
 
 pool Levant
-	regions Jerusalem_Region Ramla_Region Gaza_Region Nablus_Region Safad_Region Al_Karak_Region Al_Taff_Region Majdal_Region Beirut_Region Baalbek_Region Tripolis_Region Damascus_Region Homs_Region Hama_Region Aleppo_Region Latakia_Region Al_Bira_Region Bosra_Region Hauran_Region Maarat_al_Numan_Region Krak_Des_Chevaliers_Region Margat_Castle_Region Baghras_Region Ajloun_Region Tiberias_Region Daranda_Region Qatya_Region Tadmur_Region
+	regions Jerusalem_Region Ramla_Region Gaza_Region Nablus_Region Safad_Region Al_Karak_Region Najaf_Region Majdal_Region Beirut_Region Baalbek_Region Tripolis_Region Damascus_Region Homs_Region Hama_Region Aleppo_Region Latakia_Region Al_Bira_Region Bosra_Region Hauran_Region Maarat_al_Numan_Region Krak_Des_Chevaliers_Region Margat_Castle_Region Baghras_Region Ajloun_Region Tiberias_Region Daranda_Region Qatya_Region Tadmur_Region
 	unit Arab Auxiliaries	exp 0 cost 350 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
 	unit Ghazi Infantry	exp 0 cost 400 replenish 0.16 - 0.2 max 2 initial 0 religions { islam }
 	unit Turkoman Bowmen	exp 0 cost 450 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
@@ -1272,7 +1273,7 @@ pool Levant
 	unit Turcopoles	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
 
 pool Jazira
-	regions Urfa_Region Ayntab_Region Siverek_Region Ceyanpinar_Region Nusaybin_Region Mardin_Region Siirt_Region Mus_Region Bitlis_Region Erbil_Region Kirkuk_Region Mosul_Region Tikrit_Region Sinjar_Region Raqqa_Region Samarra_Region Anah_Region Hit_Region Kut_Region Hillah_Region Baghdad_Region Qasr_Rahba_Region Badiyat_al_Iraq_Region Shithatha_Region Hasankeyf_Region Cizre_Region Kigi_Region Rumkale_Region Van_Region Hakkari_Region Mustair_Region Gammouda_Plain_Region
+	regions Urfa_Region Ayntab_Region Siverek_Region Ceyanpinar_Region Nusaybin_Region Mardin_Region Siirt_Region Mus_Region Bitlis_Region Erbil_Region Kirkuk_Region Mosul_Region Tikrit_Region Sinjar_Region Raqqa_Region Samarra_Region Anah_Region Hit_Region Kut_Region Hillah_Region Karbala_Region Baghdad_Region Baquba_Region Qasr_Rahba_Region Haditha_Region Shithatha_Region Hasankeyf_Region Cizre_Region Kigi_Region Rumkale_Region Van_Region Hakkari_Region Mustair_Region Gammouda_Plain_Region Shahrizur_Region Baneh_Region ;2026-12-14 east pools pass: +Shahrizur (was uncovered, Kurdish SE, adjacent to Erbil/Kirkuk)
 	unit Ghazi Infantry	exp 0 cost 400 replenish 0.16 - 0.2 max 2 initial 0 religions { islam }
 	unit Kurdish Javelinmen	exp 0 cost 400 replenish 0.16 - 0.2 max 2 initial 0
 	unit Turkoman Bowmen	exp 0 cost 450 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
@@ -1285,14 +1286,14 @@ pool Cilicia
 	unit Armenian Spearmen	exp 0 cost 500 replenish 0.16 - 0.2 max 2 initial 0
 	unit Armenian Archers	exp 0 cost 550 replenish 0.16 - 0.2 max 1 initial 0
 	unit Ghazi Infantry	exp 0 cost 400 replenish 0.16 - 0.2 max 2 initial 0 religions { islam }
-	unit Turkoman Bowmen	exp 0 cost 450 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
+;2026-12-13 trimmed (Paul): Turkoman Bowmen	exp 0 cost 450 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
 	unit Turkoman Medium Cavalry	exp 0 cost 550 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
 	unit Karamanlu Lancers	exp 0 cost 650 replenish 0.12 - 0.16 max 1 initial 0 religions { islam }
 	unit Turkmen Tribal Horsemen	exp 0 cost 560 replenish 0.16 - 0.2 max 1 initial 0
 	unit Turkoman Lancers	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
-	unit Martolos	exp 0 cost 350 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
-	unit Tatar Foot Archers	exp 0 cost 300 replenish 0.16 - 0.2 max 1 initial 0 events { tatars_merc_turn }
-	unit Tatar Lancers	exp 0 cost 780 replenish 0.16 - 0.2 max 2 initial 0 events { tatars_merc_turn }
+;2026-12-13 trimmed (Paul): Martolos	exp 0 cost 350 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
+	;2026-12-13 cyprus pass: Tatar Foot Archers removed from Cilicia (Paul)
+	;2026-12-13 cyprus pass: Tatar Lancers removed from Cilicia (Paul) - tatars do not muster there
 
 pool Armenia
 	regions Kars_Region Dariali_Region Akhaltsike_Region Ganja_Region Erevan_Region Nakhichivan_Region Khoy_Region Salmas_Region Urmia_Region Tabriz_Region Maragha_Region Kapan_Region
@@ -1312,9 +1313,9 @@ pool Caucasus
 	unit Dismounted Druzhina	exp 0 cost 500 replenish 0.16 - 0.2 max 1 initial 0
 	unit Khass Noker	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0
 	unit Georgian Royal Guard	exp 0 cost 900 replenish 0.08 - 0.12 max 1 initial 0
-	unit Armenian Spearmen	exp 0 cost 500 replenish 0.16 - 0.2 max 1 initial 0
-	unit Armenian Archers	exp 0 cost 550 replenish 0.16 - 0.2 max 1 initial 0
-	unit Tatar Lancers	exp 0 cost 780 replenish 0.16 - 0.2 max 2 initial 0 events { tatars_merc_turn }
+;2026-12-13 trimmed (Paul): Armenian Spearmen	exp 0 cost 500 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Armenian Archers	exp 0 cost 550 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Tatar Lancers	exp 0 cost 780 replenish 0.16 - 0.2 max 2 initial 0 events { tatars_merc_turn }
 
 pool Ifriqiya
 	regions Tunis_Region Bizerte_Region Kairouan_Region Sousse_Region Sfax_Region Mahdiyyah_Region Kerkenah_Region Jirba_Region Zarzis_Region Gabes_Region Gafsa_Region Tozeur_Region Biskra_Region El_Kantara_Region Constantine_Region El_Kef_Region Tebessa_Region Setif_Region Msila_Region Annaba_Region Bejaia_Region Tiffeh_Region Gharyan_Region Nalout_Region Misrata_Region Tarabulis_Region Qasr_Ibn_Maymun_Region Adjabiya_Region Barqa_Region Derna_Region Tobruk_Region Jebel_Akhdar_Region Jefara_Pastures_Region Surte_Region
@@ -1325,7 +1326,7 @@ pool Ifriqiya
 	unit Arab Cavalry	exp 0 cost 500 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
 	unit Hafsid Royal Guard	exp 0 cost 900 replenish 0.08 - 0.12 max 1 initial 0 religions { islam }
 	unit galley	exp 0 cost 1180 replenish 0.16 - 0.2 max 1 initial 0
-	unit galley	exp 0 cost 420 replenish 0.72 - 2 max 1 initial 0 religions { catholic } crusading
+;2026-12-13 trimmed (Paul): galley (crusading)
 
 pool Sahara
 	regions Siwa_Oasis_Region Bahariya_Oasis_Region Al_Farafra_Oasis_Region Ghadamis_Region Ouargala_Region Touggourt_Region Awjilah_Region Souf_Region Taourirt_Region Zalla_Region Waddan_Region Dirj_Region Chott_el_Hodna_Region Chott_el_Jerid_Region Chott_Melrhir_Region
@@ -1335,7 +1336,7 @@ pool Sahara
 	unit Arab Cavalry	exp 0 cost 500 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
 
 pool Volga
-	regions Astrakhan_Region Sarai_Berke_Region Saray_Region Kizlyar_Region
+	regions Astrakhan_Region Sarai_Berke_Region Saray_Region Kizlyar_Region Kara_Nogai_Region Saraychik_Region Surluq_Region ;2026-12-14 east pools pass: +Kara_Nogai +Saraychik +Saturiq (horde tiles, were uncovered)
 	unit Kishtim	exp 0 cost 220 replenish 0.10 - 0.16 max 2 initial 1
 	unit Tatar Light Spearmen	exp 0 cost 255 replenish 0.10 - 0.16 max 2 initial 1
 	unit Tatar Foot Archers	exp 0 cost 260 replenish 0.12 - 0.20 max 2 initial 1
@@ -1346,13 +1347,72 @@ pool Volga
 pool Trebizond
 	regions Trebizond_Region Pontoheraklea_Region Kerausos_Region Rize_Region Samsun_Region
 	unit Toxotai	exp 0 cost 400 replenish 0.16 - 0.2 max 1 initial 0
-	unit Turkoman Bowmen	exp 0 cost 450 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
+;2026-12-13 trimmed (Paul): Turkoman Bowmen	exp 0 cost 450 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
 	unit Latin Crossbowmen	exp 0 cost 540 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
 	unit Turcopoles	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 religions { catholic hussite orthodox }
 	unit galley	exp 0 cost 1180 replenish 0.16 - 0.2 max 1 initial 0
-	unit galley	exp 0 cost 420 replenish 0.72 - 2 max 1 initial 0 religions { catholic } crusading
+;2026-12-13 trimmed (Paul): galley (crusading)
+	unit Turkmen Tribal Horsemen	exp 0 cost 560 replenish 0.16 - 0.2 max 1 initial 0
+;2026-12-13 trimmed (Paul): Turkoman Medium Cavalry	exp 0 cost 550 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
+	unit Turkoman Lancers	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
+;2026-12-13 trimmed (Paul): Martolos	exp 0 cost 350 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
+;2026-12-13 trimmed (Paul): Tatar Foot Archers	exp 0 cost 300 replenish 0.16 - 0.2 max 1 initial 0 events { tatars_merc_turn }
+;2026-12-14 east pools pass (Vibe): Phase 1 of _design/aor_rework.md; Paul rulings 2026-12-14: verify gate passed,
+waste tiles get 2 bedouin/tatar units each, Qazvin/Sultaniyya -> Azerbaijan, Germany_1 keeps Stuttgart/Strassburg.
+
+pool Persia
+	regions Isfahan_Region Qom_Region Saveh_Region Kashan_Region Rey_Region Farahan_Region Dargazin_Region Golpayegan_Region Hamadan_Region Nahavand_Region Borujerd_Region Kermanshah_Region Gavrud_Region Khorramabad_Region Pusht_e_Kuh_Region Bakhtiari_Region Palangan_Region Mukriyan_Region Surluq_Region Kazerun_Region Lirav_Region Ramhormoz_Region Behbahan_Region
+	unit Kurdish Javelinmen	exp 0 cost 400 replenish 0.16 - 0.2 max 2 initial 0
+	unit Ghazi Infantry	exp 0 cost 400 replenish 0.16 - 0.2 max 2 initial 0 religions { islam }
+	unit Kipchak Archers	exp 0 cost 250 replenish 0.16 - 0.2 max 2 initial 0
+	unit Turkoman Bowmen	exp 0 cost 450 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
 	unit Turkmen Tribal Horsemen	exp 0 cost 560 replenish 0.16 - 0.2 max 1 initial 0
 	unit Turkoman Medium Cavalry	exp 0 cost 550 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
-	unit Turkoman Lancers	exp 0 cost 600 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
-	unit Martolos	exp 0 cost 350 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
-	unit Tatar Foot Archers	exp 0 cost 300 replenish 0.16 - 0.2 max 1 initial 0 events { tatars_merc_turn }
+	unit Lur Retainers	exp 0 cost 500 replenish 0.12 - 0.16 max 1 initial 0 religions { islam } ;2026-12-13 band unit, first merc pool home
+	unit Tatar Lancers	exp 0 cost 780 replenish 0.16 - 0.2 max 2 initial 0 events { tatars_merc_turn }
+
+pool Khuzistan
+	regions Ahvaz_Region Shushtar_Region Dezful_Region Hoveyzeh_Region Basra_Region Ramahiyya_Region Jazair_Region
+	unit Ghazi Infantry	exp 0 cost 400 replenish 0.16 - 0.2 max 2 initial 0 religions { islam }
+	unit Arab Auxiliaries	exp 0 cost 350 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
+	unit Turkoman Bowmen	exp 0 cost 450 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
+	unit Arab Cavalry	exp 0 cost 500 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
+
+pool Gilan
+	regions Lahijan_Region Rasht_Region Fuman_Region Shamiran_Region Astara_Region
+	unit Talish Skirmishers	exp 0 cost 300 replenish 0.16 - 0.2 max 2 initial 0 religions { islam } ;2026-12-13 band unit
+	unit Gilani Forest Warriors	exp 0 cost 500 replenish 0.12 - 0.16 max 1 initial 0 religions { islam } ;2026-12-13 band unit
+	unit Turkoman Bowmen	exp 0 cost 450 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
+	unit Agac-eri Foresters	exp 0 cost 450 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
+
+pool Shirvan
+	regions Shamakhi_Region Baku_Region Derbent_Region Shaki_Region Mahmudabad_Region Qabala_Region Shabran_Region Barda_Region Qara_Aghaj_Region Chalpert_Region Ghazi_Kumukh_Region Mughan_Region Tarki_Region
+	unit Kipchak Archers	exp 0 cost 250 replenish 0.16 - 0.2 max 2 initial 0
+	unit Talish Skirmishers	exp 0 cost 300 replenish 0.16 - 0.2 max 2 initial 0 religions { islam }
+	unit Tatar Horse Archers Mercs	exp 0 cost 380 replenish 0.12 - 0.2 max 2 initial 0
+	unit Armenian Archers	exp 0 cost 550 replenish 0.16 - 0.2 max 1 initial 0
+	unit Alan Light Cavalry	exp 0 cost 550 replenish 0.16 - 0.2 max 2 initial 0
+	unit Zirihgaran Highlanders	exp 0 cost 550 replenish 0.12 - 0.16 max 1 initial 0 ;2026-12-13 band unit
+	unit Shirvan Mail Cavalry	exp 0 cost 650 replenish 0.12 - 0.16 max 1 initial 0 religions { islam } ;2026-12-13 band unit
+
+pool Azerbaijan
+	regions Ardabil_Region Sarab_Region Khalkhal_Region Mianeh_Region Ujan_Region Meshkin_Region Qahqaheh_Region Zanjan_Region Abhar_Region Alinja_Region Ahar_Region Qazvin_Region Sultaniyya_Region
+	unit Ghazi Infantry	exp 0 cost 400 replenish 0.16 - 0.2 max 2 initial 0 religions { islam }
+	unit Yaya Spearmen	exp 0 cost 400 replenish 0.16 - 0.2 max 2 initial 0 religions { islam }
+	unit Kipchak Archers	exp 0 cost 250 replenish 0.16 - 0.2 max 2 initial 0
+	unit Turkoman Bowmen	exp 0 cost 450 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
+	unit Turkmen Tribal Horsemen	exp 0 cost 560 replenish 0.16 - 0.2 max 1 initial 0
+	unit Duharlu Border Horse	exp 0 cost 500 replenish 0.16 - 0.2 max 1 initial 0 religions { islam } ;qara qoyunlu tribal horse
+	unit Turkoman Medium Cavalry	exp 0 cost 550 replenish 0.16 - 0.2 max 1 initial 0 religions { islam }
+	unit Turkoman Lancers	exp 0 cost 600 replenish 0.12 - 0.16 max 1 initial 0 religions { islam }
+	unit Karamanlu Lancers	exp 0 cost 650 replenish 0.12 - 0.16 max 1 initial 0 religions { islam }
+
+pool Desert_Waste
+	regions Desert_waste_Region
+	unit Bedouin Cavalry	exp 0 cost 400 replenish 0.16 - 0.2 max 2 initial 0 religions { islam } ;Paul 2026-12-14: 2 bedouin units for the desert waste
+	unit Zanata Horsemen	exp 0 cost 450 replenish 0.16 - 0.2 max 2 initial 0 religions { islam }
+
+pool Steppe_Waste
+	regions Steppe_waste_Region
+	unit Tatar Foot Archers	exp 0 cost 260 replenish 0.12 - 0.2 max 2 initial 0
+	unit Tatar Horse Archers Mercs	exp 0 cost 380 replenish 0.12 - 0.2 max 2 initial 0

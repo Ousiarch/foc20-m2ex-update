@@ -83,7 +83,7 @@ local PENDING = "hcw_pending_"        // pending asks: hcw_pending_<key>
 local ASKTURN = "hcw_askturn_"        // the turn an ask was raised at
 local POPUPS_OFF = "scripted_events_disabled"
 local PATIENCE = 3                    // turns an unanswered ask waits before its default fires
-local STAGE = "hcw_kosovo_stage"     // 0 none, 1 popup raised, 2 armies engaged, 3 ransom pending
+local STAGE = "hcw_kosovo_stage"     // 0 none, 1 popup raised, 2 armies engaged, 3 ransom pending, 4 quiet-resolve retry
 
 local REGENT_NAME = "Regent Janos Hunyadi"
 local KING_NAME = "King Matyas Hunyadi"
@@ -1290,6 +1290,91 @@ local function jiskraAbsorption(c, turn) {
 // Ported from the BATTLE OF KOSOVO monitors of campaign_script.txt. The popup and
 // the engage are the old MessageClosed dance; the outcomes are the old PostBattle
 // branches. Third parties get the turn-2 notice from historical_heroes.nut.
+//
+// HOTSEAT RULING (Paul, 2026-12-16): "remove the Kosovo script from the hotseat
+// and start with the historical result." In a hotseat the opening beat is theatre
+// nobody asked for - a camera pan, hidden UI, a message to click and a scripted
+// battle re-enacted at every campaign start, and in an all-AI hotseat a popup
+// standing open on a seat the relay has to nurse. When the campaign is a hotseat,
+// kosovoStart resolves the beat AT ONCE to the historical October 1448 result
+// instead: the crusading host is destroyed on the field, Murad stands victorious,
+// the regent falls (ottoman-local: remade as Janos_Hunyadi2, the old PostBattle
+// branch; hungary-local: captivity, then the ransom's own historical default).
+// No camera, no popup, no engage, no UI hide - and no dependence on module load
+// order vs the ai_bridge seat flip.
+
+local function hotseatCampaign() {
+    try { return (::game.options.hotseatMode() != 0) } catch (_e) { return false }
+}
+
+local function kosovoHistorical(c, ln, turn) {
+    // destroy a labelled character's stack - the crusading host dies on the
+    // field; the Army.unitCount write destroys units from the tail through the
+    // same path Unit.kill uses - then hand the character back for his fate
+    local function crushStack(label) {
+        local rec = null
+        try { rec = c.findCharacterByLabel(label) } catch (_e) { return null }
+        if (rec == null || !rec.valid || rec.deathType != 0) return null
+        local ch = null
+        try { ch = rec.character } catch (_e) { return null }
+        if (ch == null || !ch.valid) return null
+        local a = null
+        try { a = ch.army } catch (_e) {}
+        if (a != null && a.valid && a.unitCount > 0) {
+            try { a.unitCount = 0 } catch (_e) { log("kosovo: hotseat - stack crush refused for " + label) }
+        }
+        return ch
+    }
+
+    c.setEventCounter("BATTLE_OF_KOSOVO", 1)
+    c.setEventCounter(PREFIX + "kosovo", 1)
+
+    if (ln == "ottoman") {
+        // the regent must leave his tile BEFORE the respawn: his starting
+        // stack stands exactly where Janos_Hunyadi2 appears (descr_strat
+        // x 253 y 292), and spawnArmy refuses a tile that still holds a
+        // second army object. Off-map frees the tile at once (the module's
+        // own parking mechanism); the kill after it frees the record at
+        // the sweep, exactly as the old PostBattle flow did.
+        if (crushStack("Janos_Hunyadi1") != null && condHolds("I_CharacterExists Janos_Hunyadi1")) {
+            cmd(c, "send_character_off_map", "Janos_Hunyadi1")
+            cmd(c, "kill_character", "DET_NATURAL Janos_Hunyadi1")
+        }
+        local rec2 = null
+        try { rec2 = c.findCharacterByLabel("Janos_Hunyadi2") } catch (_e) {}
+        if (rec2 == null || !rec2.valid) {
+            if (spawnArmy(c, HUNYADI_RESPAWN) == null) return false   // refused: caller defers a retry
+            foreach (anc in HUNYADI_ANCS) giveAnc("Janos_Hunyadi2", anc)
+        }
+        log("kosovo: hotseat - resolved to the historical result at once (Hunyadi remade as Janos_Hunyadi2)")
+        c.setEventCounter(STAGE, 0)
+    }
+    else {
+        if (condHolds("I_CharacterExists Murad_II1")) {
+            cmd(c, "send_character_off_map", "Murad_II1")
+            if (spawnArmy(c, MURAD_RESPAWN) == null) return false     // refused: caller defers a retry
+        }
+        if (crushStack("Janos_Hunyadi1") != null && condHolds("I_CharacterExists Janos_Hunyadi1")) {
+            cmd(c, "send_character_off_map", "Janos_Hunyadi1")
+            local st = cw()
+            st.hunyadi = "captive"
+            st.authority = st.authority - 5
+            // The ransom OFFER stays - it is the hungary player's decision, not
+            // theatre (Paul, 2026-12-16). A human hungary answers the
+            // Brankovic event; an AI hungary resolves it by the ask's own
+            // historical default (ransomed) once its patience runs out.
+            ask(c, "hunyadi_captive", "Hunyadi Captured",
+                "After the disaster on the field of Kosovo, Janos Hunyadi has fallen into the hands of Djuradj Brankovic. The despot of Serbia offers to release the regent for a ransom of 8000 florins.",
+                ["hungary"], turn)
+            c.setEventCounter(STAGE, 3)
+            log("kosovo: hotseat - the historical result at once (host destroyed, regent captive, ransom offered)")
+            return true                                   // stage 3 pending: resolvePending owns it from here
+        }
+        else log("kosovo: hotseat - Hunyadi not found, the beat is marked done")
+        c.setEventCounter(STAGE, 0)
+    }
+    return true
+}
 
 local function kosovoStart(c, f, turn) {
     if (f.id != ::game.localFactionId()) return
@@ -1302,6 +1387,17 @@ local function kosovoStart(c, f, turn) {
     // latched this by terminating at the campaign's first local turn whenever
     // ottoman/hungary stood AI; here the latch is temporal instead.
     if (turn > 2) return
+
+    // the hotseat ruling above: no theatre, the historical result at once
+    if (hotseatCampaign()) {
+        if (kosovoHistorical(c, ln, turn)) return
+        // a spawn was refused (a tile still occupied): the resolve retries at
+        // the next faction turn starts through kosovoQuietResolve
+        c.setEventCounter(STAGE, 4)
+        c.setEventCounter("hcw_kosovo_tries", 0)
+        log("kosovo: hotseat - a spawn was refused, the resolve is deferred to the next turns")
+        return
+    }
 
     con("move_character", "Murad_II1 257, 289")
     con("move_character", "Janos_Hunyadi1 253, 292")
@@ -1330,6 +1426,28 @@ local function kosovoStart(c, f, turn) {
         c.setEventCounter(STAGE, 2)
     }
     log("kosovo: opening beat staged for the " + ln + " campaign (turn " + turn + ")")
+}
+
+// stage 4: a hotseat quiet resolve whose spawn was refused (the tile still
+// held another army object) retries here at each faction turn start. The
+// engine sweep may clear the blocker, or the local hand may have changed -
+// after a few tries the beat is abandoned rather than looping forever.
+local function kosovoQuietResolve(c, turn) {
+    if (counter(c, STAGE) != 4) return
+    local ln = localName()
+    if (ln != "ottoman" && ln != "hungary") {
+        log("kosovo: hotseat quiet resolve - the local hand changed, abandoned")
+        c.setEventCounter(STAGE, 0)
+        return
+    }
+    local tries = counter(c, "hcw_kosovo_tries") + 1
+    c.setEventCounter("hcw_kosovo_tries", tries)
+    if (kosovoHistorical(c, ln, turn)) return          // resolved: the stage is now 0 or 3
+    if (tries >= 12) {
+        log("kosovo: hotseat quiet resolve gave up after " + tries + " tries")
+        c.setEventCounter(STAGE, 0)
+    }
+    else log("kosovo: hotseat - spawn refused again, retrying")
 }
 
 local function kosovoWatchdog(c, turn) {
@@ -1911,6 +2029,7 @@ local function blackArmyTurn(c, f, turn) {
 
         resolvePending(c, turn)      // last turn's answers first
         kosovoWatchdog(c, turn)
+        kosovoQuietResolve(c, turn)
         hussiteRising(c, turn)
         jiskraAbsorption(c, turn)
         cilliWatch(c, turn)
@@ -1952,6 +2071,14 @@ local function blackArmyTurn(c, f, turn) {
 // a new leader takes the stamp at once
 ::events.on("BecomesFactionLeader", function(ev) {
     try {
+        // 2026-12-14 phase guard: restarting a campaign from the menu re-enters DataBuild
+        // while this handler (registered in the previous campaign's script world) stays
+        // live, and the trigger fires ~70x during the descr_strat parse, before persistent
+        // exists again - each hit raised the out-of-phase guard ("?.hungarianCivilWar",
+        // 3 log lines apiece). rawin reads the CLEARED game table through the stock
+        // table delegate, silently, where any normal member read (or `in`) would raise.
+        // Initial leaders are covered by the campaignMapLoaded restamp; skip.
+        if (!::game.rawin("campaign")) return
         if (campaign != null) stampHungary(campaign)
     }
     catch (err) {

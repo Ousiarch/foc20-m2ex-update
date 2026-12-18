@@ -2887,6 +2887,25 @@ local ENTRIES = [
             { op = "cmd", cmd = "siege_settlement", via = "script", args = "Simon_Orlandi1, Pisa, maintain" },
         ],
     },
+    // mamluk rework (2026-12-13): 'Abid al-Bunduqiyya raised 1496, paid off 1498 (PDF D1-10)
+    {
+        key = "abid_al_bunduqiyya_raised",
+        turn = 192,
+        conds = ["I_SettlementOwner Cairo = mamluks"],
+        ops = [
+            { op = "event", name = "ABID_AL_BUNDUQIYYA", title = "The 'Abid al-Bunduqiyya", body = "Slave arquebusiers have been enrolled in the citadel of Cairo.", choice = false, factions = ["mamluks"] },
+            { op = "unit", args = "Cairo, Abid al-Bunduqiyya, num 2, exp 0, arm 0, wep 0" },
+        ],
+    },
+    {
+        key = "abid_al_bunduqiyya_disbanded",
+        turn = 200,
+        conds = ["I_SettlementOwner Cairo = mamluks"],
+        ops = [
+            { op = "event", name = "ABID_DISBANDED", title = "The 'Abid al-Bunduqiyya paid off", body = "The corps of slave arquebusiers is dismissed and its arms returned to the armoury.", choice = false, factions = ["mamluks"] },
+            { op = "console", cmd = "remove_units", args = "Cairo \"Abid al-Bunduqiyya\" 2" },
+        ],
+    },
 ]
 // ---- machinery ----------------------------------------------------------------------------------------
 

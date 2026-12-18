@@ -7,10 +7,25 @@
 // bankrolled; in 1468 the Senate resolves to marry the new king to a Venetian; 1472 James II
 // weds Caterina Cornaro; 1473 the king dies and the queen rules under the Signoria's
 // protection; 1489 Caterina lays down her crown and the island passes to Venice outright.
-// At four turns a year: 1472 is turn 96, 1489 is turn 164.
+// At four turns a year: 1460 is turn 48, 1472 is turn 96, 1489 is turn 164.
 //
-// The module carries the two beats that matter on the map. The civil war is not scripted:
-// the roster has no Charlotte, and the island's garrisons can fight their own battles.
+// The module carries the three beats that matter on the map. The civil war IS scripted now
+// (2026-12-14, Paul): the roster still has no Charlotte - the sides are courts and stances,
+// not shadow factions, and the island's garrisons still fight their own battles.
+//
+//   THE BASTARD'S WAR (from 1460). The old king is dead and the crown is contested: James the
+//   bastard, the archbishop of Nicosia, against his sister Queen Charlotte - Cairo's fleet
+//   behind him, the West's gold behind her. A played Cyprus is asked whose crown it crowns
+//   (default: the bastard, the 1460 way); a played Venice is asked to back the queen with
+//   troops; a played Mamluks to back the bastard with the Sultan's fleet. The bastard's win
+//   is history: the tribute stands, and the two beats below follow as written. The queen's
+//   win turns the island west (2026-12-14, Paul): the Cairo tribute is repudiated - the war
+//   comes on the next Cyprus turn, the mamluk_tribute machinery - and where the Signoria
+//   backed her the kingdom becomes a VENETIAN CLIENT at once, the Lion's crown decades early;
+//   the Sultan's expedition lands to punish it (a scripted mini-invasion, skipped for a played
+//   Cairo), the Lion's expedition lands to hold it, and the Cornaro match never comes (the
+//   House of Savoy keeps its queen). A Venice that backed a queen who lost lands its
+//   expedition as an enemy: the Signoria will not have Cairo's bastard on the island throne.
 //
 //   THE VENETIAN BRIDE (from 1472). Gates: Cyprus and Venice alive, at peace, Cyprus no
 //   one's client. Then the dowry is paid, 6000 florins from the Signoria to the king, the
@@ -22,9 +37,11 @@
 //   A player Cyprus is asked, accept the default; a player Venice is asked, decline the
 //   default, the dowry is real gold; a refused match never re-offers.
 //
-//   THE QUEEN DEPARTS (from 1489). Gates: the kingdom still stands, still under the Lion's
-//   protection, and is not a played hand. Caterina Cornaro abdicates: the three island
-//   regions (Nicosie, Paphos, Corycos) pass to the Signoria with the hcw handover order
+//   THE QUEEN DEPARTS (from 1489, or whenever the line runs out of heirs - 2026-12-14, Paul:
+//   the takeover is heir-conditional). Gates: the kingdom still stands, still under the Lion's
+//   protection, and is not a played hand. Caterina Cornaro abdicates: every island region the
+//   house still holds (Nicosie, Paphos, Corycos, and Kolossi or Famagusta when the house won
+//   them - 2026-12-14) passes to the Signoria with the hcw handover order
 //   (residents read first, then the town, then the garrison takes the new colours); any
 //   conquests beyond the island stay with the house, so a Cyprus that grew keeps what it
 //   won. A player Venice is asked before the crown is accepted. A player Cyprus is never
@@ -42,16 +59,24 @@ const POPUPS_OFF = "scripted_events_disabled"
 const DOWRY = 15000                      // the Cornaro dowry, paid from the Signoria to the king (2026-12-09: 6000 read as far too cheap)
 const BRIDE_YEAR = 1472                 // James II weds Caterina Cornaro at Famagusta
 const CROWN_YEAR = 1489                 // the queen abdicates and the island passes outright
+const CIVIL_WAR_YEAR = 1460            // the bastard lands: the crown contested, Cairo against the West
+const TRIBUTE = "cyprus_tribute_active" // mamluk_tribute's own counter: 0 = repudiated, and the war comes
 const PATIENCE = 3                       // turns an unanswered ask waits before its default fires
 
 local CYPRUS = "cyprus"
 local VENICE = "venice"
 
-// the island kingdom, the regions that pass with the crown
-local ISLANDS = ["Nicosie", "Paphos", "Corycos"]
+// the island kingdom, the regions that pass with the crown: the whole island, conquests on it
+// included. 2026-12-14: Kolossi and Famagusta added - a Cyprus that took Kolossi from the Order
+// kept it at the crown and survived as a one-town faction; the beat only hands what the house
+// still holds, so a Genoese Famagusta or a Hospitaller Kolossi are untouched by it.
+local ISLANDS = ["Nicosie", "Paphos", "Corycos", "Kolossi", "Famagusta"]
 
-// the asks: the match has two audiences, the crown has one
+// the asks: the war has three audiences, the match two, the crown one
 local ASKS = [
+    { key = "war_cyprus",  name = "CYPRUS_BASTARD",   def = true },    // asked of a player Cyprus: accept = the bastard, Cairo's man; decline = Queen Charlotte, the West's
+    { key = "war_venice",  name = "VENICE_CHARLOTTE", def = true },    // asked of a player Venice: back the queen with troops
+    { key = "war_mamluks", name = "MAMLUKS_BASTARD",  def = true },    // asked of a player Mamluks: back the bastard with the Sultan's fleet
     { key = "bride_cyprus", name = "CYPRUS_BRIDE",  def = true },    // asked of a player Cyprus: wed
     { key = "bride_venice", name = "VENICE_DOWRY",  def = false },   // asked of a player Venice: pay
     { key = "crown_venice", name = "CYPRUS_CROWN",  def = true },    // asked of a player Venice: take
@@ -246,6 +271,161 @@ local function applyCrown(c, accepted) {
     log("crown: " + moved + " island regions passed to the Signoria")
 }
 
+// ---- the bastard's war (2026-12-14) -----------------------------------------------------------------
+
+// the answer a settled ask left behind, by its event name: true accepted, false declined, null none
+local function answerOf(c, name) {
+    if (counter(c, name + "_accepted") > 0) return true
+    if (counter(c, name + "_declined") > 0) return false
+    return null
+}
+
+// an island town the house still holds: the war is fought over the island itself
+local function islandSeatOf(c) {
+    foreach (n in ISLANDS) {
+        local s = settlementOf(c, n)
+        if (s != null && ownerName(s) == CYPRUS) return s
+    }
+    return null
+}
+
+// the rings around a town, the client_ruler way: findValidTileNear can answer a sea tile
+local function landTileNear(s) {
+    for (local r = 1; r <= 3; r++)
+        for (local dx = -r; dx <= r; dx++)
+            for (local dy = -r; dy <= r; dy++) {
+                if (dx != r && dx != -r && dy != r && dy != -r)
+                    continue
+                local tl = null
+                try { tl = ::stratMap.tile(s.tileX + dx, s.tileY + dy) } catch (_e) {}
+                if (tl == null || !tl.isLand || tl.isImpassable)
+                    continue
+                local t = null
+                try { t = ::stratMap.findValidTileNear(s.tileX + dx, s.tileY + dy, ::Enum.CharacterType.namedCharacter) } catch (_e) {}
+                if (t == null)
+                    continue
+                local tt = null
+                try { tt = ::stratMap.tile(t.x, t.y) } catch (_e) {}
+                if (tt != null && tt.isLand)
+                    return t
+            }
+    return null
+}
+
+// an expedition lands: the commander with his bodyguard, then the rest of the stack
+local function expedition(c, owner, first, last, label, bodyguard, extras, near) {
+    local f = faction(c, owner)
+    if (f == null) {
+        log("war: " + owner + " is gone, the expedition stays home")
+        return false
+    }
+    local t = landTileNear(near)
+    if (t == null) {
+        log("war: no free land tile near " + near.name + ", " + owner + "'s expedition stays home")
+        return false
+    }
+    local ui = -1
+    try { ui = ::units.indexOf(bodyguard) } catch (_e) {}
+    if (ui < 0) {
+        log("war: " + bodyguard + " unknown to the EDU, " + owner + "'s expedition stays home")
+        return false
+    }
+    local army = null
+    try { army = f.spawnArmy(first, last, ::Enum.CharacterType.namedCharacter, label, "", t.x, t.y, 35, false, -1, ui, 1, 0, 0, -1) } catch (_e) {}
+    if (army == null) {
+        log("war: spawnArmy refused for " + first + " near " + near.name)
+        return false
+    }
+    foreach (u in extras) {
+        local made = null
+        try { made = army.createUnit(u, 1, 0, 0, -1) } catch (_e) {}
+        if (made == null)
+            log("war: " + u + " refused for the " + owner + " expedition")
+    }
+    log("war: the " + owner + " expedition landed near " + near.name)
+    return true
+}
+
+// the fork settles: whose crown the island crowns, and what the great powers do about it
+local function settleWar(c) {
+    c.setEventCounter(PREFIX + "war", 1)
+    local seat = islandSeatOf(c)
+    if (seat == null) {
+        log("war: the island slipped the house's hold, no crown to take")
+        return
+    }
+    local cy = faction(c, CYPRUS)
+    local ven = faction(c, VENICE)
+    local venBacked = counter(c, PREFIX + "war_asked_ve") > 0 && answerOf(c, "VENICE_CHARLOTTE") == true
+    local mamPlayed = counter(c, PREFIX + "war_asked_ma") > 0
+
+    // the crown's own court decides first: a played Cyprus answers for its throne.
+    // An unplayed court falls to whoever's candidate came with troops: the queen wins only
+    // where the Signoria actively backed her; every other road is the bastard's, history's.
+    local side = "james"
+    if (counter(c, PREFIX + "war_asked_cy") > 0) {
+        if (answerOf(c, "CYPRUS_BASTARD") == false)
+            side = "charlotte"
+    }
+    else if (venBacked)
+        side = "charlotte"
+
+    if (side == "james") {
+        c.setEventCounter(PREFIX + "war_side", 1)
+        // a Signoria that backed a queen who lost will not have Cairo's bastard on the throne:
+        // the West's expedition lands as an enemy, the Lion's own war
+        if (venBacked && ven != null) {
+            local ok = false
+            try { ok = c.setStance(R.war, ven, cy) } catch (_e) {}
+            if (ok)
+                expedition(c, VENICE, "Nicolo", "Contarini", PREFIX + "war_venice", "Excusati Guard",
+                    ["Italian Spear Militia", "Italian Spear Militia", "Italian Spear Militia", "Stradiots", "Stradiots"], seat)
+            else
+                log("war: the Signoria's war declaration refused")
+        }
+        raise(c, {
+            name = "CYPRUS_BASTARD_WON",
+            title = "The Bastard is King",
+            body = "James the bastard has taken his sister's crown and crowned himself James II: Cairo's man still, the tribute still flowing to the Sultan as it always has. The queen's party is broken or fled and the West looked away, and the island waits for the bride the Signoria will send when the bastard asks for one.",
+            choice = false,
+            factions = [CYPRUS, VENICE, "mamluks", "papal_states"],
+        })
+        log("war: the bastard is king (venice backed: " + (venBacked ? "yes" : "no") + ")")
+    }
+    else {
+        c.setEventCounter(PREFIX + "war_side", 2)
+        // the House of Savoy keeps its queen: the Cornaro match never comes
+        c.setEventCounter(PREFIX + "bride", 1)
+        // where the Signoria backed her, the kingdom becomes the Lion's client at once
+        if (venBacked && ven != null) {
+            local ok = false
+            try { ok = c.setStance(R.suzerain, cy, ven) } catch (_e) {}
+            if (ok && isClientOf(c, cy, ven)) {
+                try { cy.setStandingTowards(ven, 0.5) } catch (_e) {}
+                try { ven.setStandingTowards(cy, 0.4) } catch (_e) {}
+                expedition(c, VENICE, "Nicolo", "Contarini", PREFIX + "war_venice", "Excusati Guard",
+                    ["Italian Spear Militia", "Italian Spear Militia", "Italian Spear Militia", "Stradiots", "Stradiots"], seat)
+            }
+            else
+                log("war: the suzerain stance refused (the client slot may be taken)")
+        }
+        // the tribute repudiated: Cairo's war comes on the next Cyprus turn (mamluk_tribute's own machinery)
+        c.setEventCounter(TRIBUTE, 0)
+        // the Sultan's punishment lands: a scripted mini-invasion, never forced on a played Cairo
+        if (!mamPlayed)
+            expedition(c, "mamluks", "Janim", "ibn Inal", PREFIX + "war_mamluks", "Khassakiyya",
+                ["Amiri Mamluks", "Amiri Mamluks", "Askar al-Sham", "Askar al-Sham", "Askar al-Sham"], seat)
+        raise(c, {
+            name = "CYPRUS_CHARLOTTE_WON",
+            title = "The Queen Holds",
+            body = "Queen Charlotte holds her father's crown: the bastard's party is broken, and the island turns west. The tribute to Cairo is repudiated - liberation is bought with a war, and the Sultan's fleet will come for it - and where the Signoria backed her, the Lion's protection stands over the kingdom. The Cornaro match will never come now: the House of Savoy keeps its queen.",
+            choice = false,
+            factions = [CYPRUS, VENICE, "mamluks", "papal_states", "rhodes"],
+        })
+        log("war: the queen holds (venice backed: " + (venBacked ? "yes" : "no") + ", the tribute repudiated)")
+    }
+}
+
 local function applyAsk(c, key, accepted) {
     if (key == "bride_cyprus" || key == "bride_venice")
         applyBride(c, accepted)
@@ -340,11 +520,15 @@ local function brideWatch(c, turn) {
 
 local function crownWatch(c, turn) {
     if (counter(c, PREFIX + "crown") > 0) return
+    local cy = faction(c, CYPRUS)
     local year = 0
     try { year = ::game.campaign().year } catch (_e) {}
-    if (year < CROWN_YEAR) return
+    // 2026-12-14 Paul: the takeover is heir-conditional as well as dated - a Lusignan line with
+    // no heir left to inherit abdicates to the Lion whenever the line ends, not only in 1489
+    local heirsGone = false
+    try { heirsGone = cy != null && cy.heir == null } catch (_e) {}
+    if (year < CROWN_YEAR && !heirsGone) return
 
-    local cy = faction(c, CYPRUS)
     local ven = faction(c, VENICE)
     // the kingdom gone: no crown to take, the question closes without a word
     if (cy == null || cy.status != 0 || cy.settlementCount == 0) {
@@ -373,13 +557,64 @@ local function crownWatch(c, turn) {
     // a played Signoria is asked before the crown is accepted
     if (isHuman(ven)) {
         ask(c, "crown_venice", "The Queen departs",
-            "Caterina Cornaro, widow and queen, has asked to lay down her crown and go home to Venice. The Signoria can accept the island kingdom into its own hands: Nicosie, Paphos and Corycos pass to the Republic, the queen pensioned for life. The last Lusignan crown goes home with its queen.",
+            "Caterina Cornaro, widow and queen, has asked to lay down her crown and go home to Venice. The Signoria can accept the island kingdom into its own hands: every town the house holds on Cyprus passes to the Republic, the queen pensioned for life. The last Lusignan crown goes home with its queen.",
             [VENICE], turn)
         c.setEventCounter(PREFIX + "crown", 1)
         return
     }
     // AI to AI
     applyCrown(c, true)
+}
+
+local function warWatch(c, turn) {
+    if (counter(c, PREFIX + "war") > 0) return
+    local year = 0
+    try { year = ::game.campaign().year } catch (_e) {}
+    if (year < CIVIL_WAR_YEAR) return
+
+    local cy = faction(c, CYPRUS)
+    // the kingdom gone, or the island not the house's: no crown worth a war
+    if (cy == null || cy.status != 0 || cy.settlementCount == 0 || islandSeatOf(c) == null) {
+        c.setEventCounter(PREFIX + "war", 1)
+        log("war: the island is not the house's to fight over, the question closed")
+        return
+    }
+
+    if (counter(c, PREFIX + "war_fired") == 0) {
+        // the asks go out once, to whichever of the three thrones is played
+        if (isHuman(cy)) {
+            ask(c, "war_cyprus", "The Bastard's War",
+                "The old king is dead and his bastards do not wait: James the bastard, the archbishop of Nicosia, claims the crown his sister Charlotte was born to wear, and Cairo's fleet can carry him to it as Cairo's gold has carried the tribute away. The queen's party looks west: Savoy's duke, the Pope's gold, Venice's ships. Accept, and the island weds itself to Cairo; decline, and the queen turns it west, tribute and all.",
+                [CYPRUS], turn)
+            c.setEventCounter(PREFIX + "war_asked_cy", 1)
+        }
+        local ven = faction(c, VENICE)
+        if (isHuman(ven)) {
+            ask(c, "war_venice", "The Queen's Cause",
+                "Cyprus has its civil war: the bastard James against Queen Charlotte, Cairo's fleet against the West's gold. The Signoria can back the queen with troops - galleys, Italian spears, Stradiots - and win an island's friendship for the Republic, a client crown at Cairo's doorstep. Accept, and the Lion's men sail for Charlotte; decline, and the West looks away as it always has.",
+                [VENICE], turn)
+            c.setEventCounter(PREFIX + "war_asked_ve", 1)
+        }
+        local mam = faction(c, "mamluks")
+        if (isHuman(mam)) {
+            ask(c, "war_mamluks", "The Bastard's Claim",
+                "James the bastard claims his sister's crown, and he asks the Sultan for what his party cannot raise: ships, swords and Cairo's blessing - the 1460 way, thrones delivered as tribute is owed. Accept, and the Sultan's expedition carries the bastard to the tributary island's throne; decline, and the crown falls to whoever's party is stronger on the ground.",
+                ["mamluks"], turn)
+            c.setEventCounter(PREFIX + "war_asked_ma", 1)
+        }
+        c.setEventCounter(PREFIX + "war_fired", 1)
+        // three AI courts: history takes its course at once, the bastard is king
+        if (counter(c, PREFIX + "war_asked_cy") == 0 && counter(c, PREFIX + "war_asked_ve") == 0 && counter(c, PREFIX + "war_asked_ma") == 0)
+            settleWar(c)
+        return
+    }
+    // asks are out: settle when every fired one is consumed (answered, or defaulted by PATIENCE)
+    local done = true
+    if (counter(c, PREFIX + "war_asked_cy") > 0 && counter(c, PREFIX + "asked_war_cyprus") > 0) done = false
+    if (counter(c, PREFIX + "war_asked_ve") > 0 && counter(c, PREFIX + "asked_war_venice") > 0) done = false
+    if (counter(c, PREFIX + "war_asked_ma") > 0 && counter(c, PREFIX + "asked_war_mamluks") > 0) done = false
+    if (done)
+        settleWar(c)
 }
 
 // ---- the wire --------------------------------------------------------------------------------------
@@ -395,9 +630,10 @@ local function crownWatch(c, turn) {
         // the asks are resolved on every faction's turn, the turcoman rule
         resolvePending(c, turn)
 
-        if (f.name == CYPRUS || f.name == VENICE) {
+        if (f.name == CYPRUS || f.name == VENICE || f.name == "mamluks") {
             brideWatch(c, turn)
             crownWatch(c, turn)
+            warWatch(c, turn)
         }
     }
     catch (err) {
@@ -405,4 +641,4 @@ local function crownWatch(c, turn) {
     }
 })
 
-println("cyprus fate: ready (the Cornaro match from " + BRIDE_YEAR + ", the Queen departs from " + CROWN_YEAR + ")")
+println("cyprus fate: ready (the Bastard's War from " + CIVIL_WAR_YEAR + ", the Cornaro match from " + BRIDE_YEAR + ", the Queen departs from " + CROWN_YEAR + " or the line's end)")

@@ -656,6 +656,72 @@ strat_model		tur_general
 battle_model	turk_general
 battle_equip	gladius, chainmail shirt helmet and rectangular shield
 
+faction			shirvanshah
+dictionary		2
+strat_model		tur_general
+strat_model		tur_heir					          ; heir
+strat_model		tur_leader					          ; leader
+strat_model		tur_general
+strat_model		tur_general
+strat_model		tur_general
+strat_model		tur_general
+strat_model		tur_general
+battle_model	turk_general
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+faction			timurids
+dictionary		2
+strat_model		tur_general
+strat_model		tur_heir					          ; heir
+strat_model		tur_leader					          ; leader
+strat_model		tur_general
+strat_model		tur_general
+strat_model		tur_general
+strat_model		tur_general
+strat_model		tur_general
+battle_model	turk_general
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+faction			safavid
+dictionary		2
+strat_model		tur_general
+strat_model		tur_heir					          ; heir
+strat_model		tur_leader					          ; leader
+strat_model		tur_general
+strat_model		tur_general
+strat_model		tur_general
+strat_model		tur_general
+strat_model		tur_general
+battle_model	turk_general
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+;2026-12-14 mushasha + gilan (Vibe): models = safavid, per _design roster docs
+faction			mushasha
+dictionary		2
+strat_model		tur_general
+strat_model		tur_heir					          ; heir
+strat_model		tur_leader					          ; leader
+strat_model		tur_general
+strat_model		tur_general
+strat_model		tur_general
+strat_model		tur_general
+strat_model		tur_general
+battle_model	turk_general
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+faction			gilan
+dictionary		2
+strat_model		tur_general
+strat_model		tur_heir					          ; heir
+strat_model		tur_leader					          ; leader
+strat_model		tur_general
+strat_model		tur_general
+strat_model		tur_general
+strat_model		tur_general
+strat_model		tur_general
+battle_model	turk_general
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
 faction			tatars
 dictionary		2
 strat_model		tat_general
@@ -1326,6 +1392,36 @@ strat_model		kar_captain
 battle_model	tur_captain
 battle_equip	gladius, chainmail shirt helmet and rectangular shield
 
+faction			shirvanshah
+dictionary		2
+strat_model		kar_captain
+battle_model	tur_captain
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+faction			timurids
+dictionary		2
+strat_model		kar_captain
+battle_model	tur_captain
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+faction			safavid
+dictionary		2
+strat_model		kar_captain
+battle_model	tur_captain
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+faction			mushasha
+dictionary		2
+strat_model		kar_captain
+battle_model	tur_captain
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
+faction			gilan
+dictionary		2
+strat_model		kar_captain
+battle_model	tur_captain
+battle_equip	gladius, chainmail shirt helmet and rectangular shield
+
 faction			tatars
 dictionary		2
 strat_model		tat_captain
@@ -1672,6 +1768,26 @@ faction			qara_qoyunlu
 dictionary		2
 strat_model		anatolia_mus_spy
 
+faction			shirvanshah
+dictionary		2
+strat_model		anatolia_mus_spy
+
+faction			timurids
+dictionary		2
+strat_model		anatolia_mus_spy
+
+faction			safavid
+dictionary		2
+strat_model		anatolia_mus_spy
+
+faction			mushasha
+dictionary		2
+strat_model		anatolia_mus_spy
+
+faction			gilan
+dictionary		2
+strat_model		anatolia_mus_spy
+
 faction			tatars
 dictionary		2
 strat_model		rusichi_nom_spy
@@ -1957,6 +2073,26 @@ strat_model		anatolia_mus_assassin
 
 
 faction			qara_qoyunlu
+dictionary		2
+strat_model		anatolia_mus_assassin
+
+faction			shirvanshah
+dictionary		2
+strat_model		anatolia_mus_assassin
+
+faction			timurids
+dictionary		2
+strat_model		anatolia_mus_assassin
+
+faction			safavid
+dictionary		2
+strat_model		anatolia_mus_assassin
+
+faction			mushasha
+dictionary		2
+strat_model		anatolia_mus_assassin
+
+faction			gilan
 dictionary		2
 strat_model		anatolia_mus_assassin
 
@@ -2248,6 +2384,26 @@ faction			qara_qoyunlu
 dictionary		2
 strat_model		anatolia_mus_diplomat
 
+faction			shirvanshah
+dictionary		2
+strat_model		anatolia_mus_diplomat
+
+faction			timurids
+dictionary		2
+strat_model		anatolia_mus_diplomat
+
+faction			safavid
+dictionary		2
+strat_model		anatolia_mus_diplomat
+
+faction			mushasha
+dictionary		2
+strat_model		anatolia_mus_diplomat
+
+faction			gilan
+dictionary		2
+strat_model		anatolia_mus_diplomat
+
 faction			tatars
 dictionary		2
 strat_model		anatolia_mongol_diplomat
@@ -2534,6 +2690,26 @@ strat_model		carthage_admiral
 
 
 faction			qara_qoyunlu
+dictionary		2
+strat_model		carthage_admiral
+
+faction			shirvanshah
+dictionary		2
+strat_model		carthage_admiral
+
+faction			timurids
+dictionary		2
+strat_model		carthage_admiral
+
+faction			safavid
+dictionary		2
+strat_model		carthage_admiral
+
+faction			mushasha
+dictionary		2
+strat_model		carthage_admiral
+
+faction			gilan
 dictionary		2
 strat_model		carthage_admiral
 
@@ -3106,6 +3282,61 @@ strat_model		islamic_princess
 strat_model		islamic_princess
 strat_model		islamic_princess
 
+faction			shirvanshah
+dictionary		2
+strat_model		islamic_princess
+strat_model		islamic_princess
+strat_model		islamic_princess
+strat_model		islamic_princess
+strat_model		islamic_princess
+strat_model		islamic_princess
+strat_model		islamic_princess
+strat_model		islamic_princess
+
+faction			timurids
+dictionary		2
+strat_model		islamic_princess
+strat_model		islamic_princess
+strat_model		islamic_princess
+strat_model		islamic_princess
+strat_model		islamic_princess
+strat_model		islamic_princess
+strat_model		islamic_princess
+strat_model		islamic_princess
+
+faction			safavid
+dictionary		2
+strat_model		islamic_princess
+strat_model		islamic_princess
+strat_model		islamic_princess
+strat_model		islamic_princess
+strat_model		islamic_princess
+strat_model		islamic_princess
+strat_model		islamic_princess
+strat_model		islamic_princess
+
+faction			mushasha
+dictionary		2
+strat_model		islamic_princess
+strat_model		islamic_princess
+strat_model		islamic_princess
+strat_model		islamic_princess
+strat_model		islamic_princess
+strat_model		islamic_princess
+strat_model		islamic_princess
+strat_model		islamic_princess
+
+faction			gilan
+dictionary		2
+strat_model		islamic_princess
+strat_model		islamic_princess
+strat_model		islamic_princess
+strat_model		islamic_princess
+strat_model		islamic_princess
+strat_model		islamic_princess
+strat_model		islamic_princess
+strat_model		islamic_princess
+
 faction			tatars
 dictionary		2
 strat_model		rusichi_nom_princess
@@ -3592,6 +3823,26 @@ faction			qara_qoyunlu
 dictionary		2
 strat_model		islamic_merchant
 
+faction			shirvanshah
+dictionary		2
+strat_model		islamic_merchant
+
+faction			timurids
+dictionary		2
+strat_model		islamic_merchant
+
+faction			safavid
+dictionary		2
+strat_model		islamic_merchant
+
+faction			mushasha
+dictionary		2
+strat_model		islamic_merchant
+
+faction			gilan
+dictionary		2
+strat_model		islamic_merchant
+
 faction			tatars
 dictionary		2
 strat_model		islamic_merchant
@@ -3957,6 +4208,36 @@ strat_model		anatolia_mus_ulem						; advanced priest
 
 
 faction			qara_qoyunlu
+dictionary		2
+strat_model		anatolia_mus_ulem						; default model
+strat_model		anatolia_mus_ulem						; medium level priest
+strat_model		anatolia_mus_ulem						; advanced priest
+
+faction			shirvanshah
+dictionary		2
+strat_model		anatolia_mus_ulem						; default model
+strat_model		anatolia_mus_ulem						; medium level priest
+strat_model		anatolia_mus_ulem						; advanced priest
+
+faction			timurids
+dictionary		2
+strat_model		anatolia_mus_ulem						; default model
+strat_model		anatolia_mus_ulem						; medium level priest
+strat_model		anatolia_mus_ulem						; advanced priest
+
+faction			safavid
+dictionary		2
+strat_model		anatolia_mus_ulem						; default model
+strat_model		anatolia_mus_ulem						; medium level priest
+strat_model		anatolia_mus_ulem						; advanced priest
+
+faction			mushasha
+dictionary		2
+strat_model		anatolia_mus_ulem						; default model
+strat_model		anatolia_mus_ulem						; medium level priest
+strat_model		anatolia_mus_ulem						; advanced priest
+
+faction			gilan
 dictionary		2
 strat_model		anatolia_mus_ulem						; default model
 strat_model		anatolia_mus_ulem						; medium level priest

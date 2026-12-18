@@ -29,6 +29,8 @@ symbols				banners/symbols11.tga
 symbols				banners/symbols12.tga
 symbols				banners/symbols13.tga
 symbols				banners/symbols16.tga		; 52 dabbab, 53 awlad_sulaym, 54 touggourt, 55 hawwara
+symbols				banners/symbols17.tga		; 56 sava, 57 zeta, 58 alaiye, 59 samtskhe
+symbols				banners/symbols18.tga		; 60 shirvanshah, 61 safavid, 62 mushasha, 63 gilan
 rebels_factions
 symbols				banners/symbols14.tga
 symbols				banners/symbols15.tga

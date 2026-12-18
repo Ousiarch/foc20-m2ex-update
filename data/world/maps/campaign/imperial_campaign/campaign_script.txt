@@ -24720,37 +24720,55 @@ end_monitor
 ;;=====================================================================;;
 
 declare_counter constantinople_lost
+declare_counter constantinople_ai_local
+
+; 2026-12-16 Paul: in the AI-bridge hotseat the picked seats (bosnia, ottoman,
+; poland, cyprus) are flipped to the engine AI mid-campaign. When the LOCAL
+; slot is AI-controlled nobody is playing it - skip the historic popup, the
+; tile reveal and the camera zoom (they jerked the spectated view on turns no
+; human plays). Human-controlled seats still get the full show. The
+; constantinople_lost counter always updates, so the state machine is unaffected.
 
 monitor_event PreFactionTurnStart FactionIsLocal
+        set_counter constantinople_ai_local 0
+        if I_LocalFaction bosnia
+            and I_IsFactionAIControlled bosnia
+            set_counter constantinople_ai_local 1
+        end_if
+        if I_LocalFaction ottoman
+            and I_IsFactionAIControlled ottoman
+            set_counter constantinople_ai_local 1
+        end_if
+        if I_LocalFaction poland
+            and I_IsFactionAIControlled poland
+            set_counter constantinople_ai_local 1
+        end_if
+        if I_LocalFaction cyprus
+            and I_IsFactionAIControlled cyprus
+            set_counter constantinople_ai_local 1
+        end_if
         if not I_LocalFaction byzantium
             if I_SettlementOwner Constantinople = byzantium
                 if I_CompareCounter constantinople_lost = 1
-;                    add_events
-;                        event historic    Constantinople_Reclaimed
-;                        date 0
-;                        position 309, 141
-;                    end_add_events
-                    reveal_tile 309, 141
-                    campaign_wait 200.0
-                    hide_all_revealed_tiles
+                    if I_CompareCounter constantinople_ai_local = 0
+                        reveal_tile 309, 141
+                        campaign_wait 200.0
+                        hide_all_revealed_tiles
+                    end_if
                     set_counter constantinople_lost 0
                 end_if
             end_if
             if not I_SettlementOwner Constantinople = byzantium
                 and I_CompareCounter constantinople_lost = 0
+                if I_CompareCounter constantinople_ai_local = 0
 				historic_event CONSTANTINOPLE_FALL
-                ;add_events
-                ;    event historic    CONSTANTINOPLE_FALL
-                ;    date 0
-                ;    position 309, 141
-                ;end_add_events
-
-                reveal_tile 309, 141
+                    reveal_tile 309, 141
 
 				move_strat_camera 309, 149
 				zoom_strat_camera 0
-                campaign_wait 200.0
-                hide_all_revealed_tiles
+                    campaign_wait 200.0
+                    hide_all_revealed_tiles
+                end_if
                 set_counter constantinople_lost 1
             end_if
         end_if

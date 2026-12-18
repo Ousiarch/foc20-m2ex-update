@@ -118,7 +118,7 @@ Knin_Region
 	croatia
 	Croatian_Rebels
 	28 54 92
-	core_croatia, core_hungary, coastal, regional_capital
+	core_croatia, core_hungary, coastal, regional_capital, tolls
 	5
 	1
 	religions { catholic 93 krstjani 4 heretic 3 }
@@ -127,7 +127,7 @@ Senj_Region
 	frankopans
 	Dalmatian_Rebels
 	76 147 208
-	core_croatia, core_hungary, coastal, aor_dalmatia, core_venice, core_frankopans, naval_adriatic
+	core_croatia, core_hungary, coastal, aor_dalmatia, core_venice, core_frankopans, naval_adriatic, tolls
 	5
 	3
 	religions { catholic 96 orthodox 3 heretic 1 }
@@ -301,7 +301,7 @@ Nis_Region
 	serbia
 	Serbian_Rebels
 	21 48 105
-	core_serbia, no_pirates
+	core_serbia, no_pirates, tolls
 	5
 	2
 	religions { catholic 3 orthodox 80 islam 15 judaism 2 }
@@ -310,7 +310,7 @@ Skopje_Region
 	ottoman
 	Serbian_Rebels
 	171 209 79
-	core_serbia, mines, regional_capital, saxon_quarter, core_turkish, no_pirates
+	core_serbia, mines, regional_capital, saxon_quarter, core_turkish, no_pirates, tolls
 	5
 	4
 	religions { catholic 5 orthodox 78 islam 15 judaism 2 }
@@ -337,7 +337,7 @@ Bdin_Region
 	ottoman
 	Tsardom_of_Bdin_Rebels
 	114 175 181
-	core_bulgaria, regional_capital, river_trade, no_pirates, mines, saxon_quarter, core_turkish
+	core_bulgaria, regional_capital, river_trade, no_pirates, mines, saxon_quarter, core_turkish, tolls
 	5
 	1
 	religions { catholic 8 orthodox 65 islam 18 sufi 5 heretic 4 }
@@ -346,7 +346,7 @@ Sredets_Region
 	ottoman
 	Bulgarian_Rebels
 	81 128 244
-	core_bulgaria, mines, core_turkish, no_pirates
+	core_bulgaria, mines, core_turkish, no_pirates, tolls
 	5
 	2
 	religions { catholic 3 orthodox 68 islam 18 sufi 6 judaism 3 heretic 2 }
@@ -355,7 +355,7 @@ Plovdiv_Region
 	ottoman
 	Bulgarian_Rebels
 	62 0 0
-	core_bulgaria, core_turkish, no_pirates
+	core_bulgaria, core_turkish, no_pirates, tolls
 	5
 	3
 	religions { orthodox 60 islam 20 sufi 10 judaism 6 catholic 4 }
@@ -436,7 +436,7 @@ Adrianople_Region
 	ottoman
 	Greek_Rebels
 	117 193 73
-	core_byzantine, core_turkish, regional_capital, no_pirates
+	core_byzantine, core_turkish, regional_capital, no_pirates, tolls
 	5
 	12
 	religions { orthodox 52 islam 24 sufi 8 judaism 8 catholic 4 armenian 4 }
@@ -598,7 +598,7 @@ Larissa_Region
 	ottoman
 	Greek_Rebels
 	254 255 149
-	core_byzantine, coastal, core_turkish, core_athens
+	core_byzantine, coastal, core_turkish, core_athens, tolls
 	5
 	2
 	religions { catholic 5 orthodox 82 islam 13 }
@@ -814,7 +814,7 @@ Beszterce_Region
 	hungary
 	Transylvanian_Rebels
 	20 50 234
-	core_hungary, core_romania, aor_transylvania, mines, saxon_quarter, no_pirates
+	core_hungary, core_romania, aor_transylvania, mines, saxon_quarter, no_pirates, tolls
 	5
 	3
 	religions { catholic 62 orthodox 33 judaism 5 }
@@ -832,7 +832,7 @@ Sibiu_Region
 	hungary
 	Saxon_Rebels
 	201 174 140
-	core_romania, core_hungary, aor_transylvania, hospitaller_knights_chapter_house, saxon_quarter, mines, no_pirates
+	core_romania, core_hungary, aor_transylvania, hospitaller_knights_chapter_house, saxon_quarter, mines, no_pirates, tolls
 	5
 	1
 	religions { orthodox 55 catholic 42 heretic 3 }
@@ -850,7 +850,7 @@ Kronstadt_Region
 	hungary
 	Saxon_Rebels
 	120 63 123
-	core_hungary, core_romania, aor_transylvania, mines, teutonic_knights_chapter_house, saxon_quarter, no_pirates
+	core_hungary, core_romania, aor_transylvania, mines, teutonic_knights_chapter_house, saxon_quarter, no_pirates, tolls
 	5
 	1
 	religions { catholic 62 orthodox 33 judaism 5 }
@@ -913,7 +913,7 @@ Chilia_Region
 	moldova
 	Bessarabian_Rebels
 	114 0 255
-	core_romania, core_tatar, coastal, core_moldova, naval_riverine
+	core_romania, core_tatar, coastal, core_moldova, naval_riverine, tolls
 	5
 	1
 	religions { catholic 8 orthodox 70 islam 10 judaism 8 heretic 4 }
@@ -2246,7 +2246,7 @@ Nicosie_Region
 	cyprus
 	Kingdom_of_Cyprus_Rebels
 	198 193 238
-	core_byzantine, regional_capital, coastal, maritime_colony, mines, teutonic_knights_chapter_house, hospitaller_knights_chapter_house, core_frankish, warm_winter, naval_greek
+	core_byzantine, regional_capital, coastal, maritime_colony, mines, teutonic_knights_chapter_house, hospitaller_knights_chapter_house, core_frankish, warm_winter		;2026-12-13 cyprus pass: warship access removed (Paul) - Famagusta is the island yard
 	5
 	3
 	religions { catholic 14 orthodox 75 armenian 8 islam 1 judaism 2 }	
@@ -2264,7 +2264,7 @@ Paphos_Region
 	cyprus
 	Kingdom_of_Cyprus_Rebels
 	240 0 90
-	core_byzantine, regional_capital, coastal, maritime_colony, mines, teutonic_knights_chapter_house, hospitaller_knights_chapter_house, core_frankish, warm_winter, naval_greek
+	core_byzantine, regional_capital, coastal, maritime_colony, mines, teutonic_knights_chapter_house, hospitaller_knights_chapter_house, core_frankish, warm_winter		;2026-12-13 cyprus pass: warship access removed (Paul) - Famagusta is the island yard
 	5
 	1
 	religions { orthodox 76 catholic 10 armenian 8 islam 4 judaism 2 }	
@@ -2399,7 +2399,7 @@ Trebizond_Region
 	trebizond
 	Pontic_Rebels
 	180 210 210
-	coastal, core_trebizond, aor_pontus, core_byzantine, naval_greek
+	coastal, core_trebizond, aor_pontus, core_byzantine, naval_greek, tolls
 	5
 	2
 	religions { orthodox 68 armenian 5 islam 20 sufi 5 judaism 2 }
@@ -2444,7 +2444,7 @@ Erzincan_Region
 	qara_qoyunlu
 	Armenian_Highland_Rebels
 	210 30 240
-	aor_caucasus, core_turkmen, no_pirates
+	aor_caucasus, core_turkmen, no_pirates, aor_pontus		;2026-12-13 turcoman port: gates Erzincan Militia AoR pool, tolls
 	5
 	7
 	religions { orthodox 4 armenian 14 islam 52 sufi 26 judaism 4 }
@@ -2462,7 +2462,7 @@ Kayseri_Region
 	dulkadirs
 	Beylik_of_Ladik_Rebels
 	120 0 30
-	core_dulkadirs, core_turkmen, no_pirates, aor_anatolia, steppe_pastures
+	core_dulkadirs, core_turkmen, no_pirates, aor_anatolia, steppe_pastures, tolls
 	5
 	4
 	religions { orthodox 11 islam 66 sufi 22 judaism 1 }
@@ -2498,7 +2498,7 @@ Tarsus_Region
 	ramadanids
 	Beylik_of_Ladik_Rebels
 	60 0 210
-	coastal, core_ramadanids, core_turkmen, aor_cilicia, steppe_pastures, warm_winter, naval_islamic
+	coastal, core_ramadanids, core_turkmen, aor_cilicia, steppe_pastures, warm_winter, naval_islamic, tolls
 	5
 	5
 	religions { armenian 20 islam 78 judaism 2 }
@@ -2516,7 +2516,7 @@ Sis_Region
 	mamluks
 	Beylik_of_Ladik_Rebels
 	0 150 0
-	no_pirates, aor_cilicia
+	no_pirates, aor_cilicia, tolls
 	5
 	2
 	religions { armenian 20 islam 78 judaism 2 }
@@ -2552,7 +2552,7 @@ Erzurum_Region
 	qara_qoyunlu
 	Armenian_Highland_Rebels
 	180 0 0
-	core_qara_qoyunlu, aor_caucasus, core_turkmen, no_pirates, steppe_pastures
+	core_qara_qoyunlu, aor_caucasus, core_turkmen, no_pirates, steppe_pastures, tolls
 	5
 	9
 	religions { orthodox 4 armenian 16 islam 66 sufi 10 judaism 4 }
@@ -2561,7 +2561,7 @@ Malatya_Region
 	mamluks
 	Kurdish_Rebels
 	180 210 0
-	no_pirates
+	no_pirates, tolls
 	5
 	4
 	religions { orthodox 4 armenian 14 islam 70 sufi 10 judaism 2 }
@@ -2570,7 +2570,7 @@ Amida_Region
 	aq_qoyunlu
 	Beylik_of_Ladik_Rebels
 	210 0 60
-	core_aq_qoyunlu, core_turkmen, no_pirates, steppe_pastures, warm_winter, silkroad
+	core_aq_qoyunlu, core_turkmen, no_pirates, steppe_pastures, warm_winter, silkroad, tolls
 	5
 	8
 	religions { armenian 5 jacobite 18 oriental 4 islam 68 judaism 5 }
@@ -2606,7 +2606,7 @@ Aleppo_Region
 	mamluks
 	Syrian_Rebels
 	240 60 240
-	core_mamluks, aor_syria, no_pirates, mines		;2026-12-10 mines HR added (mines package)
+	core_mamluks, aor_syria, no_pirates, mines		;2026-12-10 mines HR added (mines package), tolls
 	5
 	34
 	religions { armenian 3 melkite 7 jacobite 5 islam 72 sufi 5 judaism 8 }
@@ -2624,7 +2624,7 @@ Homs_Region
 	mamluks
 	Syrian_Rebels
 	0 150 30
-	core_mamluks, aor_syria, no_pirates
+	core_mamluks, aor_syria, no_pirates, tolls
 	5
 	10
 	religions { melkite 6 jacobite 3 islam 83 judaism 8 }
@@ -2687,7 +2687,7 @@ Mosul_Region
 	qara_qoyunlu
 	Iraqi_Rebels
 	240 60 210
-	core_qara_qoyunlu, aor_mesopotamia, core_turkmen, no_pirates, warm_winter
+	core_qara_qoyunlu, aor_mesopotamia, core_turkmen, no_pirates, warm_winter, tolls
 	5
 	6
 	religions { jacobite 8 oriental 4 islam 55 shia 20 sufi 5 judaism 8 }
@@ -2723,7 +2723,7 @@ Baghdad_Region
 	qara_qoyunlu
 	Iraqi_Rebels
 	60 0 180
-	core_qara_qoyunlu, aor_mesopotamia, core_turkmen, no_pirates, warm_winter
+	core_qara_qoyunlu, aor_mesopotamia, core_turkmen, no_pirates, warm_winter, aor_baghdad		;2026-12-13 turcoman port: gates Baghdad Sipahis AoR pool
 	5
 	11
 	religions { jacobite 5 oriental 3 islam 52 shia 28 sufi 4 judaism 8 }
@@ -2741,7 +2741,7 @@ Tabriz_Region
 	qara_qoyunlu
 	Azerbaijan_Rebels
 	180 240 180
-	core_qara_qoyunlu, aor_caspian, core_turkmen, no_pirates
+	core_qara_qoyunlu, aor_caspian, core_turkmen, no_pirates, tolls
 	5
 	32
 	religions { armenian 22 oriental 3 islam 12 shia 15 sufi 38 judaism 10 }
@@ -2792,10 +2792,10 @@ Shanjir_Region
 	religions { orthodox 28 islam 22 judaism 2 old_faith 48 }
 Kalmius_Region
 	Kalmius
-	horde
+	tatars	;2026-12-16 starting tatar provinces pass: Kalmius to the Crimean khanate (Paul); was horde
 	Tatar_Rebels
 	120 30 0
-	coastal, steppe_pastures, no_roads, naval_riverine
+	core_tatar, coastal, steppe_pastures, no_roads, naval_riverine
 	5
 	1
 	religions { orthodox 25 islam 20 judaism 2 old_faith 53 }
@@ -2813,7 +2813,7 @@ Damascus_Region
 	mamluks
 	Syrian_Rebels
 	150 210 0
-	core_mamluks, aor_syria, no_pirates
+	core_mamluks, aor_syria, no_pirates, tolls
 	5
 	42
 	religions { melkite 10 jacobite 5 islam 64 sufi 8 druze 5 judaism 8 }
@@ -2849,7 +2849,7 @@ Baalbek_Region
 	mamluks
 	Syrian_Rebels
 	120 30 30
-	aor_syria, no_pirates
+	aor_syria, no_pirates, tolls
 	5
 	3
 	religions { melkite 5 islam 55 shia 28 sufi 8 judaism 4 }
@@ -2894,7 +2894,7 @@ Bitlis_Region
 	bitlis
 	Kurdish_Rebels
 	240 150 0
-	core_bitlis, aor_zagros, no_pirates
+	core_bitlis, aor_zagros, no_pirates, tolls
 	5
 	3
 	religions { orthodox 7 armenian 19 islam 62 sufi 10 judaism 2 }
@@ -2966,7 +2966,7 @@ Kutaisi_Region
 	georgia
 	Georgian_Rebels
 	210 240 120
-	core_georgia, aor_caucasus, no_pirates
+	core_georgia, aor_caucasus, no_pirates, tolls
 	5
 	6
 	religions { georgian 65 islam 25 judaism 2 old_faith 8 }
@@ -2993,7 +2993,7 @@ Tbilisi_Region
 	georgia
 	Georgian_Rebels
 	60 90 0
-	core_georgia, aor_caucasus, no_pirates
+	core_georgia, aor_caucasus, no_pirates, tolls
 	5
 	6
 	religions { georgian 65 islam 23 judaism 4 old_faith 8 }
@@ -3020,7 +3020,7 @@ Kars_Region
 	qara_qoyunlu
 	Armenian_Highland_Rebels
 	90 150 240
-	core_qara_qoyunlu, aor_caucasus, core_turkmen, no_pirates, steppe_pastures
+	core_qara_qoyunlu, aor_caucasus, core_turkmen, no_pirates, steppe_pastures, tolls
 	5
 	4
 	religions { orthodox 4 armenian 28 islam 52 sufi 12 judaism 4 }
@@ -3155,7 +3155,7 @@ Ganja_Region
 	qara_qoyunlu
 	Azerbaijan_Rebels
 	0 210 150
-	core_qara_qoyunlu, aor_caspian, core_turkmen, no_pirates, steppe_pastures
+	core_qara_qoyunlu, aor_caspian, core_turkmen, no_pirates, steppe_pastures, tolls
 	5
 	6
 	religions { armenian 18 islam 20 shia 18 sufi 38 judaism 6 }
@@ -3300,7 +3300,7 @@ Molochnaya_Region
 	tatars
 	Tatar_Rebels
 	180 90 0
-	coastal, steppe_pastures, no_roads, naval_riverine
+	core_tatar, coastal, steppe_pastures, no_roads, naval_riverine
 	5
 	1
 	religions { orthodox 18 islam 62 judaism 2 old_faith 18 }
@@ -3889,7 +3889,7 @@ Trentsen_Region
 	hungary
 	Slovak_Rebels
 	0 240 90
-	core_hungary, river_trade, no_pirates
+	core_hungary, river_trade, no_pirates, tolls
 	5
 	2
 	religions { catholic 74 hussite 16 taborite 6 judaism 3 heretic 1 }
@@ -3925,7 +3925,7 @@ Huszt_Region
 	hungary
 	Ruthenian_Rebels
 	90 180 240
-	core_hungary, river_trade, no_pirates, mines
+	core_hungary, river_trade, no_pirates, mines, tolls
 	5
 	2
 	religions { catholic 88 hussite 5 orthodox 5 judaism 2 }
@@ -3961,7 +3961,7 @@ Munkacs_Region
 	hungary
 	Ruthenian_Rebels
 	180 150 0
-	core_hungary, river_trade, no_pirates
+	core_hungary, river_trade, no_pirates, tolls
 	5
 	3
 	religions { catholic 85 hussite 5 orthodox 8 judaism 2 }
@@ -3997,7 +3997,7 @@ Hunyavarad_Region
 	hungary
 	Transylvanian_Rebels
 	180 210 150
-	core_hungary, river_trade, no_pirates, mines
+	core_hungary, river_trade, no_pirates, mines, tolls
 	5
 	2
 	religions { catholic 56 orthodox 34 hussite 6 judaism 4 }
@@ -4033,7 +4033,7 @@ Udvarhely_Region
 	hungary
 	Transylvanian_Rebels
 	0 90 120
-	core_hungary, river_trade, no_pirates
+	core_hungary, river_trade, no_pirates, tolls
 	5
 	4
 	religions { catholic 62 hussite 5 orthodox 28 judaism 5 }
@@ -4042,7 +4042,7 @@ Severin_Region
 	hungary
 	Banate_of_Severin_Rebels
 	150 0 60
-	core_hungary, river_trade, no_pirates
+	core_hungary, river_trade, no_pirates, tolls
 	5
 	2
 	religions { catholic 52 orthodox 40 hussite 4 judaism 4 }
@@ -4060,7 +4060,7 @@ Orsova_Region
 	hungary
 	Banate_of_Severin_Rebels
 	240 150 150
-	core_hungary, river_trade, no_pirates, mines
+	core_hungary, river_trade, no_pirates, mines, tolls
 	5
 	1
 	religions { catholic 50 orthodox 44 hussite 4 judaism 2 }
@@ -4132,7 +4132,7 @@ Ruse_Region
 	ottoman
 	Bulgarian_Rebels
 	180 180 30
-	core_bulgaria, core_turkish, no_pirates
+	core_bulgaria, core_turkish, no_pirates, tolls
 	5
 	2
 	religions { catholic 5 orthodox 68 islam 20 judaism 7 }
@@ -5430,7 +5430,7 @@ Gaza_Region
 	mamluks
 	Levantine_Rebels
 	120 90 60
-	coastal, core_mamluks, aor_levant, warm_winter, naval_islamic
+	coastal, core_mamluks, aor_levant, warm_winter, naval_islamic, tolls
 	5
 	5
 	religions { melkite 8 islam 82 sufi 3 judaism 7 }
@@ -5439,7 +5439,7 @@ Alexandria_Region
 	mamluks
 	Egyptian_Rebels
 	150 180 150
-	coastal, core_mamluks, aor_egypt, warm_winter, mines		, naval_islamic, shipbuilding ;2026-12-10 mines HR added (mines package)
+	coastal, core_mamluks, aor_egypt, warm_winter, qaytbay_garrison, mines		, naval_islamic, shipbuilding ;2026-12-10 mines HR added (mines package) ; 2026-12-13 qaytbay_garrison: Fort Qaytbay garrison gate (mamluk rework)
 	5
 	14
 	religions { orthodox 4 coptic 19 islam 69 judaism 8 }
@@ -5457,7 +5457,7 @@ Rashid_Region
 	mamluks
 	Egyptian_Rebels
 	60 180 30
-	coastal, core_mamluks, aor_egypt, warm_winter, naval_islamic
+	coastal, core_mamluks, aor_egypt, warm_winter, qaytbay_garrison, naval_islamic ;2026-12-13 Fort Qaytbay garrison gate (mamluk rework)
 	5
 	14
 	religions { coptic 12 islam 80 judaism 8 }
@@ -5484,7 +5484,7 @@ Nablus_Region
 	mamluks
 	Levantine_Rebels
 	30 90 120
-	coastal, aor_levant, warm_winter
+	coastal, aor_levant, warm_winter, tolls
 	5
 	5
 	religions { melkite 8 islam 82 sufi 3 judaism 7 }
@@ -5993,7 +5993,7 @@ Ajloun_Region
 	mamluks
 	Levantine_Rebels
 	90 210 120
-	aor_levant, no_pirates, warm_winter
+	aor_levant, no_pirates, warm_winter, tolls
 	5
 	3
 	religions { melkite 5 islam 72 druze 18 judaism 5 }
@@ -6066,7 +6066,7 @@ Modrus_Region
 	frankopans
 	Croatian_Rebels
 	120 90 180
-	core_hungary, river_trade, no_pirates, core_frankopans, core_croatia
+	core_hungary, river_trade, no_pirates, core_frankopans, core_croatia, tolls
 	5
 	2
 	religions { catholic 76 orthodox 18 judaism 3 heretic 3 }
@@ -6339,15 +6339,15 @@ Tayyma_Region
 	religions { melkite 4 islam 72 druze 18 judaism 6 }
 Linah_Region
 	Linah
-	mamluks
+	al_mughamis	;2026-12-16 desert towns pass: the Linah oasis to the QQ-client Muntafiq house (Paul); was mamluks
 	Arab_Rebels
 	150 90 180
 	aor_bedouin, no_pirates, arid_pasture
 	5
 	3
 	religions { melkite 4 islam 72 druze 18 judaism 6 }
-Al_Taff_Region
-	Al_Taff
+Najaf_Region
+	Najaf
 	al_mughamis	;2026-12-11 was qara_qoyunlu (nomad camp fix: region creator follows owner)
 	Mushasha_Rebels
 	150 150 120
@@ -6355,8 +6355,8 @@ Al_Taff_Region
 	5
 	5
 	religions { jacobite 2 oriental 2 islam 55 shia 36 judaism 5 }
-Badiyat_al_Iraq_Region
-	Badiyat_al_Iraq
+Haditha_Region
+	Haditha
 	qara_qoyunlu
 	Iraqi_Rebels
 	90 150 150
@@ -6364,9 +6364,9 @@ Badiyat_al_Iraq_Region
 	5
 	3
 	religions { jacobite 3 oriental 2 islam 65 shia 23 judaism 7 }
-Al_Bataih_Region
-	Al_Bataih
-	al_mughamis	;2026-12-11 was qara_qoyunlu (nomad camp fix: region creator follows owner)
+Wasit_Region
+	Wasit
+	al_mughamis	;2026-12-15 client-state pass: Wasit held by the QQ-client Muntafiq house (Paul); was qara_qoyunlu
 	Mushasha_Rebels
 	150 90 120
 	river_trade, aor_mesopotamia, core_turkmen, no_pirates, warm_winter
@@ -6375,7 +6375,7 @@ Al_Bataih_Region
 	religions { jacobite 3 oriental 2 islam 55 shia 35 judaism 5 }
 Shithatha_Region
 	Shithatha
-	qara_qoyunlu
+	al_mughamis	;2026-12-16 desert towns pass: the Shithatha oasis to the QQ-client Muntafiq house (Paul); was qara_qoyunlu
 	Iraqi_Rebels
 	150 60 180
 	core_qara_qoyunlu, aor_mesopotamia, core_turkmen, no_pirates, arid_pasture, warm_winter
@@ -6383,6 +6383,627 @@ Shithatha_Region
 	3
 	religions { jacobite 2 oriental 2 islam 55 shia 36 judaism 5 }
 	
+;2026-12-13 east extension (map widened to 724 tiles): 15 test regions, all rebel-held
+;2026-12-14 default faction -> shirvanshah (Khalilullah I Shirvan: Shamakhi, Baku, Derbent)
+Shamakhi_Region
+	Shamakhi
+	shirvanshah
+	Azerbaijan_Rebels
+	120 180 240
+	core_turkmen, aor_caspian, no_pirates
+	5
+	7
+	religions { islam 45 shia 25 sufi 20 armenian 5 judaism 5 }
+Baku_Region
+	Baku
+	shirvanshah
+	Azerbaijan_Rebels
+	60 90 90
+	core_turkmen, aor_caspian, no_pirates
+	5
+	3
+	religions { islam 40 shia 35 sufi 20 judaism 5 }
+Derbent_Region
+	Derbent
+	shirvanshah
+	Azerbaijan_Rebels
+	240 30 30
+	core_turkmen, aor_caspian, no_pirates, tolls
+	5
+	5
+	religions { islam 50 shia 15 sufi 20 armenian 5 judaism 10 }
+;2026-12-14 default faction -> safavid (Safaviyya order state at Ardabil)
+Ardabil_Region
+	Ardabil
+	safavid
+	Azerbaijan_Rebels
+	90 30 60
+	core_turkmen, aor_caspian, no_pirates, steppe_pastures
+	5
+	6
+	religions { islam 25 shia 30 sufi 40 judaism 5 }
+Sultaniyya_Region
+	Sultaniyya
+	qara_qoyunlu
+	Azerbaijan_Rebels
+	180 240 240
+	core_turkmen, aor_caspian, no_pirates, steppe_pastures
+	5
+	6
+	religions { islam 40 shia 35 sufi 20 judaism 5 }
+Qazvin_Region
+	Qazvin
+	qara_qoyunlu
+	Iraqi_Rebels
+	120 90 150
+	core_turkmen, aor_caspian, no_pirates
+	5
+	7
+	religions { islam 50 shia 30 sufi 15 judaism 5 }
+Lahijan_Region
+	Lahijan
+	gilan
+	Azerbaijan_Rebels
+	30 90 180
+	aor_caspian, no_pirates
+	5
+	8
+	religions { islam 30 shia 60 sufi 5 judaism 5 }
+Qom_Region
+	Qom
+	timurids
+	Iraqi_Rebels
+	150 240 240
+	core_turkmen, no_pirates
+	5
+	5
+	religions { islam 15 shia 75 sufi 5 judaism 5 }
+Kashan_Region
+	Kashan
+	timurids
+	Iraqi_Rebels
+	210 150 60
+	core_turkmen, no_pirates
+	5
+	5
+	religions { islam 20 shia 70 sufi 5 judaism 5 }
+Isfahan_Region
+	Isfahan
+	timurids
+	Iraqi_Rebels
+	0 0 180
+	core_turkmen, no_pirates
+	5
+	9
+	religions { islam 55 shia 25 sufi 10 judaism 10 }
+Hamadan_Region
+	Hamadan
+	qara_qoyunlu
+	Iraqi_Rebels
+	90 210 150
+	core_turkmen, aor_zagros, no_pirates
+	5
+	8
+	religions { islam 45 shia 30 sufi 15 judaism 10 }
+Khorramabad_Region
+	Khorramabad
+	qara_qoyunlu
+	Iraqi_Rebels
+	120 180 180
+	aor_zagros, no_pirates, steppe_pastures
+	5
+	4
+	religions { islam 40 shia 45 sufi 10 judaism 5 }
+Hoveyzeh_Region
+	Hoveyzeh
+	mushasha
+	Mushasha_Rebels
+	240 180 60
+	aor_mesopotamia, no_pirates, warm_winter, arid_pasture
+	5
+	4
+	religions { islam 20 shia 75 judaism 5 }
+Shushtar_Region
+	Shushtar
+	timurids	;2026-12-15 was qara_qoyunlu (1448 map pass sync: region creator follows owner)
+	Mushasha_Rebels
+	180 210 30
+	core_turkmen, aor_mesopotamia, no_pirates, warm_winter
+	5
+	8
+	religions { islam 35 shia 50 sufi 5 judaism 5 oriental 5 }
+Basra_Region
+	Basra
+	al_mughamis	;2026-12-15 client-state pass: Basra to the Muntafiq house (Paul); was mushasha
+	Mushasha_Rebels
+	240 240 0
+	core_turkmen, aor_mesopotamia, river_trade, no_pirates, warm_winter
+	5
+	6
+	religions { islam 45 shia 45 oriental 3 judaism 7 }
+;2026-12-13 east extension, second pass: 12 regional towns, all rebel-held
+Shaki_Region
+	Shaki
+	qara_qoyunlu
+	Azerbaijan_Rebels
+	90 60 240
+	core_turkmen, aor_caspian, aor_shaki, no_pirates
+	5
+	6
+	religions { islam 45 sufi 15 shia 10 armenian 15 georgian 10 judaism 5 }
+Ghazi_Kumukh_Region
+	Ghazi_Kumukh
+	circassia
+	Circassian_Rebels
+	150 150 90
+	aor_caucasus, no_pirates, no_roads
+	5
+	3
+	religions { islam 85 old_faith 10 judaism 5 }
+Saraychik_Region
+	Saraychik
+	horde
+	Tatar_Rebels
+	150 30 0
+	river_trade, no_pirates, steppe_pastures, no_roads
+	5
+	2
+	religions { islam 65 old_faith 30 judaism 5 }
+Zanjan_Region
+	Zanjan
+	qara_qoyunlu
+	Azerbaijan_Rebels
+	150 150 240
+	core_turkmen, aor_caspian, no_pirates, steppe_pastures
+	5
+	6
+	religions { islam 45 shia 30 sufi 20 judaism 5 }
+Rasht_Region
+	Rasht
+	qara_qoyunlu
+	Azerbaijan_Rebels
+	120 180 150
+	aor_caspian, no_pirates
+	5
+	8
+	religions { islam 45 shia 45 sufi 5 judaism 5 }
+Rey_Region
+	Rey
+	timurids
+	Iraqi_Rebels
+	120 180 210
+	core_turkmen, no_pirates
+	5
+	6
+	religions { islam 35 shia 55 sufi 5 judaism 5 }
+Saveh_Region
+	Saveh
+	timurids
+	Iraqi_Rebels
+	90 150 0
+	core_turkmen, no_pirates
+	5
+	5
+	religions { islam 30 shia 60 sufi 5 judaism 5 }
+Borujerd_Region
+	Borujerd
+	timurids	;2026-12-15 was qara_qoyunlu (1448 map pass sync: region creator follows owner)
+	Iraqi_Rebels
+	30 240 30
+	aor_zagros, no_pirates
+	5
+	6
+	religions { islam 45 shia 40 sufi 10 judaism 5 }
+Kermanshah_Region
+	Kermanshah
+	qara_qoyunlu
+	Iraqi_Rebels
+	60 210 180
+	core_turkmen, aor_zagros, no_pirates, tolls
+	5
+	6
+	religions { islam 55 shia 30 sufi 10 judaism 5 }
+Dezful_Region
+	Dezful
+	timurids	;2026-12-15 was qara_qoyunlu (1448 map pass sync: region creator follows owner)
+	Mushasha_Rebels
+	180 150 60
+	aor_mesopotamia, no_pirates, warm_winter
+	5
+	7
+	religions { islam 30 shia 60 sufi 5 judaism 5 }
+Behbahan_Region
+	Behbahan
+	timurids	;2026-12-15 was qara_qoyunlu (1448 map pass sync: region creator follows owner)
+	Mushasha_Rebels
+	210 120 120
+	aor_zagros, no_pirates, warm_winter, arid_pasture
+	5
+	4
+	religions { islam 50 shia 40 sufi 5 judaism 5 }
+Kazerun_Region
+	Kazerun
+	timurids	;2026-12-15 was qara_qoyunlu (1448 map pass sync: region creator follows owner)
+	Iraqi_Rebels
+	90 120 30
+	no_pirates, warm_winter
+	5
+	5
+	religions { islam 60 shia 25 sufi 10 judaism 5 }
+;2026-12-13 east extension, third pass: 19 towns, 5 mountain forts, 5 pasture/marsh camps, all rebel-held
+Mianeh_Region
+	Mianeh
+	qara_qoyunlu
+	Azerbaijan_Rebels
+	120 240 90
+	core_turkmen, aor_caspian, no_pirates
+	5
+	5
+	religions { islam 35 shia 30 sufi 30 judaism 5 }
+Ahar_Region
+	Ahar
+	qara_qoyunlu
+	Azerbaijan_Rebels
+	60 210 60
+	core_turkmen, aor_caspian, no_pirates, mines
+	5
+	3
+	religions { islam 35 shia 30 sufi 30 judaism 5 }
+Sarab_Region
+	Sarab
+	qara_qoyunlu
+	Azerbaijan_Rebels
+	120 120 150
+	core_turkmen, aor_caspian, no_pirates, steppe_pastures
+	5
+	4
+	religions { islam 35 shia 30 sufi 30 judaism 5 }
+Astara_Region
+	Astara
+	qara_qoyunlu
+	Azerbaijan_Rebels
+	30 30 90
+	aor_caspian, no_pirates
+	5
+	5
+	religions { islam 35 shia 30 sufi 30 judaism 5 }
+Shabran_Region
+	Shabran
+	shirvanshah	;2026-12-15 was qara_qoyunlu (1448 map pass sync: region creator follows owner)
+	Azerbaijan_Rebels
+	210 60 60
+	aor_caspian, no_pirates
+	5
+	4
+	religions { islam 45 shia 30 sufi 15 armenian 5 judaism 5 }
+Qabala_Region
+	Qabala
+	shirvanshah	;2026-12-15 was qara_qoyunlu (1448 map pass sync: region creator follows owner)
+	Azerbaijan_Rebels
+	150 150 180
+	aor_caspian, no_pirates
+	5
+	5
+	religions { islam 45 shia 30 sufi 15 armenian 5 judaism 5 }
+Tarki_Region
+	Tarki
+	circassia
+	Circassian_Rebels
+	180 90 150
+	aor_caucasus, no_pirates, steppe_pastures
+	5
+	3
+	religions { islam 85 old_faith 10 judaism 5 }
+Nahavand_Region
+	Nahavand
+	timurids	;2026-12-15 was qara_qoyunlu (1448 map pass sync: region creator follows owner)
+	Iraqi_Rebels
+	30 150 60
+	core_turkmen, aor_zagros, no_pirates
+	5
+	6
+	religions { islam 35 shia 55 sufi 5 judaism 5 }
+Abhar_Region
+	Abhar
+	qara_qoyunlu
+	Iraqi_Rebels
+	30 30 180
+	core_turkmen, no_pirates
+	5
+	5
+	religions { islam 35 shia 55 sufi 5 judaism 5 }
+Golpayegan_Region
+	Golpayegan
+	timurids	;2026-12-15 was qara_qoyunlu (1448 map pass sync: region creator follows owner)
+	Iraqi_Rebels
+	0 180 240
+	core_turkmen, no_pirates
+	5
+	5
+	religions { islam 35 shia 55 sufi 5 judaism 5 }
+Ahvaz_Region
+	Ahvaz
+	mushasha	;2026-12-15 was qara_qoyunlu (1448 map pass sync: region creator follows owner)
+	Mushasha_Rebels
+	90 210 90
+	aor_mesopotamia, river_trade, no_pirates, warm_winter
+	5
+	6
+	religions { islam 30 shia 60 sufi 5 judaism 5 }
+Ramhormoz_Region
+	Ramhormoz
+	timurids	;2026-12-15 was qara_qoyunlu (1448 map pass sync: region creator follows owner)
+	Mushasha_Rebels
+	30 0 150
+	aor_mesopotamia, no_pirates, warm_winter
+	5
+	5
+	religions { islam 30 shia 60 sufi 5 judaism 5 }
+Jazair_Region
+	Jazair
+	mushasha	;2026-12-15 was al_mughamis (1448 map pass sync: region creator follows owner)
+	Arab_Rebels
+	210 30 210
+	aor_bedouin, no_pirates, warm_winter, arid_pasture
+	5
+	2
+	religions { islam 40 shia 55 judaism 5 }
+Palangan_Region
+	Palangan
+	qara_qoyunlu
+	Kurdish_Rebels
+	180 240 120
+	aor_zagros, no_pirates
+	5
+	2
+	religions { islam 70 shia 15 sufi 10 judaism 5 }
+Mughan_Region
+	Mughan
+	horde
+	Azerbaijan_Rebels
+	210 60 240
+	steppe_pastures, no_pirates, no_roads
+	5
+	2
+	religions { islam 40 shia 30 sufi 25 judaism 5 }
+Bakhtiari_Region
+	Bakhtiari
+	timurids	;2026-12-15 was horde (1448 map pass sync: region creator follows owner)
+	Kurdish_Rebels
+	240 90 180
+	steppe_pastures, aor_zagros, no_pirates, no_roads
+	5
+	2
+	religions { islam 40 shia 55 judaism 5 }
+Kazima_Region
+	Kazima
+	al_mughamis
+	Arab_Rebels
+	0 210 240
+	aor_bedouin, no_pirates, arid_pasture, warm_winter
+	5
+	1
+	religions { islam 85 shia 10 judaism 5 }
+Kara_Nogai_Region
+	Kara_Nogai
+	horde
+	Tatar_Rebels
+	150 90 60
+	steppe_pastures, no_pirates, no_roads
+	5
+	1
+	religions { islam 65 old_faith 30 judaism 5 }
+;2026-12-13 east extension, fourth pass: Saturiq and Ujarud Turkmen pasture camps, Garrus fort; Mukriyan carved from Erbil, Baneh from Kirkuk (Meshkin, Khalkhal removed)
+Surluq_Region
+	Surluq
+	qara_qoyunlu	;2026-12-15 was horde (1448 map pass sync: region creator follows owner)
+	Azerbaijan_Rebels
+	180 180 90
+	steppe_pastures, core_turkmen, no_pirates, no_roads
+	5
+	2
+	religions { islam 40 shia 30 sufi 25 judaism 5 }
+Gavrud_Region
+	Gavrud
+	qara_qoyunlu
+	Kurdish_Rebels
+	240 30 120
+	aor_zagros, no_pirates
+	5
+	3
+	religions { islam 70 shia 15 sufi 10 judaism 5 }
+Mukriyan_Region
+	Mukriyan
+	qara_qoyunlu
+	Kurdish_Rebels
+	120 0 150
+	aor_zagros, core_turkmen, no_pirates
+	5
+	3
+	religions { islam 75 shia 10 sufi 5 oriental 5 judaism 5 }
+;2026-12-13 east extension, fifth pass: seam gaps - Barda (Karabakh), Turkmen/Lur pasture camps (Qarabagh, Ujan, Kharaqan, Pusht-e Kuh); Shahrizur carved from Baghdad, Alinja fortress carved from Nakhichivan
+Barda_Region
+	Barda
+	qara_qoyunlu
+	Azerbaijan_Rebels
+	120 120 0
+	core_turkmen, aor_caspian, river_trade, no_pirates
+	5
+	6
+	religions { islam 40 shia 20 sufi 15 armenian 20 judaism 5 }
+Ujan_Region
+	Ujan
+	qara_qoyunlu	;2026-12-15 was horde (1448 map pass sync: region creator follows owner)
+	Azerbaijan_Rebels
+	180 180 180
+	steppe_pastures, core_turkmen, no_pirates, no_roads
+	5
+	2
+	religions { islam 40 shia 30 sufi 25 judaism 5 }
+Pusht_e_Kuh_Region
+	Pusht_e_Kuh
+	horde
+	Kurdish_Rebels
+	90 120 240
+	steppe_pastures, aor_zagros, no_pirates, no_roads, warm_winter
+	5
+	1
+	religions { islam 40 shia 55 judaism 5 }
+Shahrizur_Region
+	Shahrizur
+	qara_qoyunlu
+	Kurdish_Rebels
+	180 60 180
+	aor_zagros, core_turkmen, no_pirates
+	5
+	4
+	religions { islam 70 shia 15 sufi 10 judaism 5 }
+Alinja_Region
+	Alinja
+	qara_qoyunlu
+	Azerbaijan_Rebels
+	120 90 210
+	core_turkmen, aor_caspian, no_pirates
+	5
+	2
+	religions { armenian 45 islam 25 shia 10 sufi 15 judaism 5 }
+;2026-12-15 east redo: new regions (Mahmudabad, Qara_Aghaj, Meshkin, Qahqaheh, Shamiran, Farahan, Dargazin, Lirav, Chalpert, Ramahiyya)
+Mahmudabad_Region
+	Mahmudabad
+	shirvanshah	;2026-12-15 was qara_qoyunlu (1448 map pass sync: region creator follows owner)
+	Azerbaijan_Rebels
+	120 180 60
+	core_turkmen, aor_caspian, river_trade, no_pirates
+	5
+	5
+	religions { islam 45 shia 30 sufi 15 armenian 5 judaism 5 }
+Qara_Aghaj_Region
+	Qara_Aghaj
+	qara_qoyunlu	;2026-12-15 was horde (1448 map pass sync: region creator follows owner)
+	Azerbaijan_Rebels
+	180 60 30
+	steppe_pastures, core_turkmen, no_pirates, no_roads
+	5
+	2
+	religions { islam 40 shia 30 sufi 25 judaism 5 }
+Meshkin_Region
+	Meshkin
+	qara_qoyunlu
+	Azerbaijan_Rebels
+	60 0 90
+	core_turkmen, aor_caspian, no_pirates, steppe_pastures
+	5
+	4
+	religions { islam 35 shia 30 sufi 30 judaism 5 }
+Qahqaheh_Region
+	Qahqaheh
+	qara_qoyunlu
+	Azerbaijan_Rebels
+	60 30 90
+	core_turkmen, aor_caspian, no_pirates
+	5
+	2
+	religions { islam 35 shia 30 sufi 30 judaism 5 }
+Shamiran_Region
+	Shamiran
+	qara_qoyunlu
+	Azerbaijan_Rebels
+	240 60 90
+	core_turkmen, aor_caspian, no_pirates, mines
+	5
+	3
+	religions { islam 45 shia 30 sufi 20 judaism 5 }
+Farahan_Region
+	Farahan
+	timurids	;2026-12-15 was qara_qoyunlu (1448 map pass sync: region creator follows owner)
+	Iraqi_Rebels
+	0 90 60
+	core_turkmen, no_pirates
+	5
+	5
+	religions { islam 30 shia 60 sufi 5 judaism 5 }
+Dargazin_Region
+	Dargazin
+	qara_qoyunlu	;2026-12-15 was horde (1448 map pass sync: region creator follows owner)
+	Iraqi_Rebels
+	150 0 0
+	steppe_pastures, core_turkmen, no_pirates, no_roads
+	5
+	2
+	religions { islam 40 shia 30 sufi 25 judaism 5 }
+Lirav_Region
+	Lirav
+	qara_qoyunlu
+	Mushasha_Rebels
+	0 0 210
+	aor_zagros, no_pirates, warm_winter, arid_pasture
+	5
+	3
+	religions { islam 50 shia 40 sufi 5 judaism 5 }
+Chalpert_Region
+	Chalpert
+	qara_qoyunlu
+	Azerbaijan_Rebels
+	210 90 210
+	aor_caspian, core_turkmen, no_pirates
+	5
+	2
+	religions { armenian 70 islam 15 shia 8 sufi 5 judaism 2 }
+Ramahiyya_Region
+	Ramahiyya
+	mushasha	;2026-12-15 was qara_qoyunlu (1448 map pass sync: region creator follows owner)
+	Mushasha_Rebels
+	30 0 120
+	river_trade, aor_mesopotamia, core_turkmen, no_pirates, warm_winter
+	5
+	5
+	religions { jacobite 2 oriental 2 islam 46 shia 45 judaism 5 }
+;2026-12-15 east redo 2: new regions (Karbala, Baquba, Khalkhal, Fuman, Baneh)
+Karbala_Region
+	Karbala
+	qara_qoyunlu
+	Mushasha_Rebels
+	195 165 45
+	river_trade, aor_mesopotamia, core_turkmen, no_pirates, warm_winter
+	5
+	4
+	religions { islam 25 shia 70 judaism 5 }
+Baquba_Region
+	Baquba
+	qara_qoyunlu
+	Iraqi_Rebels
+	45 165 195
+	river_trade, aor_mesopotamia, core_turkmen, no_pirates, warm_winter
+	5
+	5
+	religions { jacobite 2 oriental 2 islam 55 shia 36 judaism 5 }
+Khalkhal_Region
+	Khalkhal
+	qara_qoyunlu
+	Azerbaijan_Rebels
+	165 45 195
+	core_turkmen, aor_caspian, no_pirates, steppe_pastures
+	5
+	3
+	religions { islam 35 shia 30 sufi 30 judaism 5 }
+Fuman_Region
+	Fuman
+	qara_qoyunlu
+	Azerbaijan_Rebels
+	45 195 105
+	aor_caspian, no_pirates
+	5
+	6
+	religions { islam 45 shia 45 sufi 5 judaism 5 }
+Baneh_Region
+	Baneh
+	qara_qoyunlu
+	Kurdish_Rebels
+	150 60 30
+	aor_zagros, no_pirates
+	5
+	2
+	religions { islam 80 sufi 15 judaism 5 }
 ;;;;;;;;;;;;;;;;;;;;;;;;;;; named sea and lake regions (M2EX: name, sea|lake, colour in map_regions.tga) ;;;;;;;;;;;;;;;;;;;;;;;;;;;
 Western_Mediterranean
 	sea
@@ -6495,3 +7116,6 @@ Lake_Chott_Melrhir
 Dead_Sea
 	lake
 	41 141 96
+Persian_Gulf
+	sea
+	41 140 54

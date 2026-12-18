@@ -957,6 +957,11 @@ texture				dulkadirs, models_strat/Agents/turks/textures/kar_general_5_leader.tg
 texture				ramadanids, models_strat/Agents/turks/textures/kar_general_5_leader.tga
 texture				aq_qoyunlu, models_strat/Agents/turks/textures/kar_general_5_leader.tga
 texture				qara_qoyunlu, models_strat/Agents/turks/textures/kar_general_5_leader.tga
+texture				shirvanshah, models_strat/Agents/turks/textures/kar_general_5_leader.tga
+texture				timurids, models_strat/Agents/turks/textures/kar_general_5_leader.tga
+texture				safavid, models_strat/Agents/turks/textures/kar_general_5_leader.tga
+texture				mushasha, models_strat/Agents/turks/textures/kar_general_5_leader.tga
+texture				gilan, models_strat/Agents/turks/textures/kar_general_5_leader.tga
 texture				bitlis, models_strat/Agents/turks/textures/kar_general_5_leader.tga
 texture				slave, models_strat/Agents/turks/textures/reb_general_5_leader.tga																			 
 model_flexi_m			models_strat/Agents/turks/tur_leader.cas, max
@@ -985,6 +990,11 @@ texture				dulkadirs, models_strat/Agents/turks/textures/kar_general_4_heir.tga
 texture				ramadanids, models_strat/Agents/turks/textures/kar_general_4_heir.tga
 texture				aq_qoyunlu, models_strat/Agents/turks/textures/kar_general_4_heir.tga
 texture				qara_qoyunlu, models_strat/Agents/turks/textures/kar_general_4_heir.tga
+texture				shirvanshah, models_strat/Agents/turks/textures/kar_general_4_heir.tga
+texture				timurids, models_strat/Agents/turks/textures/kar_general_4_heir.tga
+texture				safavid, models_strat/Agents/turks/textures/kar_general_4_heir.tga
+texture				mushasha, models_strat/Agents/turks/textures/kar_general_4_heir.tga
+texture				gilan, models_strat/Agents/turks/textures/kar_general_4_heir.tga
 texture				bitlis, models_strat/Agents/turks/textures/kar_general_4_heir.tga
 																		   
 model_flexi_m			models_strat/Agents/turks/tur_heir.cas, max
@@ -1013,6 +1023,11 @@ texture				dulkadirs, models_strat/Agents/turks/textures/kar_general_3_noble.tga
 texture				ramadanids, models_strat/Agents/turks/textures/kar_general_3_noble.tga
 texture				aq_qoyunlu, models_strat/Agents/turks/textures/kar_general_3_noble.tga
 texture				qara_qoyunlu, models_strat/Agents/turks/textures/kar_general_3_noble.tga
+texture				shirvanshah, models_strat/Agents/turks/textures/kar_general_3_noble.tga
+texture				timurids, models_strat/Agents/turks/textures/kar_general_3_noble.tga
+texture				safavid, models_strat/Agents/turks/textures/kar_general_3_noble.tga
+texture				mushasha, models_strat/Agents/turks/textures/kar_general_3_noble.tga
+texture				gilan, models_strat/Agents/turks/textures/kar_general_3_noble.tga
 texture				bitlis, models_strat/Agents/turks/textures/kar_general_3_noble.tga
 																			 
 texture				slave, models_strat/Agents/slave/textures/rebel_tur_general_3_noble.tga
@@ -1584,6 +1599,11 @@ texture				dulkadirs, models_strat/Agents/turks/textures/kar_captain.tga
 texture				ramadanids, models_strat/Agents/turks/textures/kar_captain.tga
 texture				aq_qoyunlu, models_strat/Agents/turks/textures/kar_captain.tga
 texture				qara_qoyunlu, models_strat/Agents/turks/textures/kar_captain.tga
+texture				shirvanshah, models_strat/Agents/turks/textures/kar_captain.tga
+texture				timurids, models_strat/Agents/turks/textures/kar_captain.tga
+texture				safavid, models_strat/Agents/turks/textures/kar_captain.tga
+texture				mushasha, models_strat/Agents/turks/textures/kar_captain.tga
+texture				gilan, models_strat/Agents/turks/textures/kar_captain.tga
 texture				bitlis, models_strat/Agents/turks/textures/kar_captain.tga
 texture				slave, models_strat/Agents/slave/textures/rebel_kar_captain.tga
 model_flexi_m			models_strat/Agents/turks/kar_captain.cas, max
@@ -1691,6 +1711,11 @@ texture				dulkadirs, models_strat/new_agents/textures/mus_diplomat_karaman.tga
 texture				ramadanids, models_strat/new_agents/textures/mus_diplomat_karaman.tga
 texture				aq_qoyunlu, models_strat/new_agents/textures/mus_diplomat_karaman.tga
 texture				qara_qoyunlu, models_strat/new_agents/textures/mus_diplomat_karaman.tga
+texture				shirvanshah, models_strat/new_agents/textures/mus_diplomat_karaman.tga
+texture				timurids, models_strat/new_agents/textures/mus_diplomat_karaman.tga
+texture				safavid, models_strat/new_agents/textures/mus_diplomat_karaman.tga
+texture				mushasha, models_strat/new_agents/textures/mus_diplomat_karaman.tga
+texture				gilan, models_strat/new_agents/textures/mus_diplomat_karaman.tga
 texture				bitlis, models_strat/new_agents/textures/mus_diplomat_karaman.tga
 model_flexi_m			models_strat/new_agents/mus_diplomat.CAS, max
 shadow_model_flexi		models_strat/shadow_scroll.CAS, max
@@ -1923,6 +1948,11 @@ texture				dulkadirs, models_strat/new_agents/textures/mus_spy_karaman.tga
 texture				ramadanids, models_strat/new_agents/textures/mus_spy_karaman.tga
 texture				aq_qoyunlu, models_strat/new_agents/textures/mus_spy_karaman.tga
 texture				qara_qoyunlu, models_strat/new_agents/textures/mus_spy_karaman.tga
+texture				shirvanshah, models_strat/new_agents/textures/mus_spy_karaman.tga
+texture				timurids, models_strat/new_agents/textures/mus_spy_karaman.tga
+texture				safavid, models_strat/new_agents/textures/mus_spy_karaman.tga
+texture				mushasha, models_strat/new_agents/textures/mus_spy_karaman.tga
+texture				gilan, models_strat/new_agents/textures/mus_spy_karaman.tga
 texture				bitlis, models_strat/new_agents/textures/mus_spy_karaman.tga
 model_flexi_m			models_strat/new_agents/mus_spy.cas, max
 shadow_model_flexi		models_strat/shadow_hand.CAS, max
@@ -2036,6 +2066,11 @@ texture				dulkadirs, models_strat/new_agents/textures/mus_assassin_karaman.tga
 texture				ramadanids, models_strat/new_agents/textures/mus_assassin_karaman.tga
 texture				aq_qoyunlu, models_strat/new_agents/textures/mus_assassin_karaman.tga
 texture				qara_qoyunlu, models_strat/new_agents/textures/mus_assassin_karaman.tga
+texture				shirvanshah, models_strat/new_agents/textures/mus_assassin_karaman.tga
+texture				timurids, models_strat/new_agents/textures/mus_assassin_karaman.tga
+texture				safavid, models_strat/new_agents/textures/mus_assassin_karaman.tga
+texture				mushasha, models_strat/new_agents/textures/mus_assassin_karaman.tga
+texture				gilan, models_strat/new_agents/textures/mus_assassin_karaman.tga
 texture				bitlis, models_strat/new_agents/textures/mus_assassin_karaman.tga
 model_flexi			models_strat/new_agents/mus_assassin.cas, max
 shadow_model_flexi		models_strat/shadow_hand.CAS, max
@@ -2076,6 +2111,11 @@ texture				dulkadirs, models_strat/agents/turks/textures/princess_karaman.tga
 texture				ramadanids, models_strat/agents/turks/textures/princess_karaman.tga
 texture				aq_qoyunlu, models_strat/agents/turks/textures/princess_karaman.tga
 texture				qara_qoyunlu, models_strat/agents/turks/textures/princess_karaman.tga
+texture				shirvanshah, models_strat/agents/turks/textures/princess_karaman.tga
+texture				timurids, models_strat/agents/turks/textures/princess_karaman.tga
+texture				safavid, models_strat/agents/turks/textures/princess_karaman.tga
+texture				mushasha, models_strat/agents/turks/textures/princess_karaman.tga
+texture				gilan, models_strat/agents/turks/textures/princess_karaman.tga
 texture				bitlis, models_strat/agents/turks/textures/princess_karaman.tga
 model_flexi_m			models_strat/agents/turks/islamic_princess.cas, max
 shadow_model_flexi		models_strat/shadow_model_princess_northern.cas, max
@@ -2258,6 +2298,11 @@ texture				dulkadirs, models_strat/textures/merchant_mongal.tga
 texture				ramadanids, models_strat/textures/merchant_mongal.tga
 texture				aq_qoyunlu, models_strat/textures/merchant_mongal.tga
 texture				qara_qoyunlu, models_strat/textures/merchant_mongal.tga
+texture				shirvanshah, models_strat/textures/merchant_mongal.tga
+texture				timurids, models_strat/textures/merchant_mongal.tga
+texture				safavid, models_strat/textures/merchant_mongal.tga
+texture				mushasha, models_strat/textures/merchant_mongal.tga
+texture				gilan, models_strat/textures/merchant_mongal.tga
 texture				bitlis, models_strat/textures/merchant_mongal.tga
 texture				tatars, models_strat/textures/merchant_mongal.tga
 texture				horde, models_strat/textures/merchant_mongal.tga
@@ -2526,6 +2571,11 @@ texture				dulkadirs, models_strat/new_agents/textures/mus_ulem_karaman.tga
 texture				ramadanids, models_strat/new_agents/textures/mus_ulem_karaman.tga
 texture				aq_qoyunlu, models_strat/new_agents/textures/mus_ulem_karaman.tga
 texture				qara_qoyunlu, models_strat/new_agents/textures/mus_ulem_karaman.tga
+texture				shirvanshah, models_strat/new_agents/textures/mus_ulem_karaman.tga
+texture				timurids, models_strat/new_agents/textures/mus_ulem_karaman.tga
+texture				safavid, models_strat/new_agents/textures/mus_ulem_karaman.tga
+texture				mushasha, models_strat/new_agents/textures/mus_ulem_karaman.tga
+texture				gilan, models_strat/new_agents/textures/mus_ulem_karaman.tga
 texture				bitlis, models_strat/new_agents/textures/mus_ulem_karaman.tga
 																	   
 texture				tatars, models_strat/new_agents/textures/mus_ulem_tatars.tga

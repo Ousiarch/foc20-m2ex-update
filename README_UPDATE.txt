@@ -1,4 +1,4 @@
-FALL OF CONSTANTINOPLE 2.0 - UPDATE (2026-12-13)
+FALL OF CONSTANTINOPLE 2.0 - UPDATE (2026-12-18)
 Requires: Fall_of_Constantinople_2.0 m2ex (already installed)
 
 IMPORTANT: start a NEW CAMPAIGN after installing this update.
@@ -8,8 +8,8 @@ will not work correctly with this version.
 INSTALLATION:
 1. Extract the whole archive into your existing
    mods\Fall_of_Constantinople_2.0 m2ex folder (overwrite when asked).
-2. Run _cleanup_update.bat once - it deletes 24 obsolete engine
-   files left over from 2.0 (see DELETE_THESE.txt).
+2. Run _cleanup_update.bat once - it deletes 25 obsolete files
+   left over from 2.0 and earlier updates (see DELETE_THESE.txt).
 3. Delete _cleanup_update.bat, DELETE_THESE.txt and this readme.
 
 WHAT'S NEW (summary):
@@ -55,5 +55,19 @@ WHAT'S NEW (summary):
   (government reform, historical heroes, mercenary camps and bands,
   regime choice, settlement names); previously missing text exports
   now included (ancillaries, historic events)
+- (14-18.12) Campaign map extended east: new regions, settlements and
+  start positions beyond the old map edge; all map TGAs and map.rwm
+  regenerated - the update now also ships the map roughness, fog,
+  trade routes, terrain, descr_events and radar map files that were
+  missing from earlier update packages; 8 new factions with full
+  symbol sets (menu buttons, faction symbols, loading screens):
+  Alaiye, Gilan, Horde, Mushasha, Safavid, Samtskhe, Shirvanshah,
+  Tatars; new script modules (ai_bridge with its lua IO sidecar,
+  capture_turmoil, colony_fate, strategist, wall_upkeep); fs_map.lua
+  updated (dossier work merged with the campaign-load fix); roster,
+  trait, building (EDB), unit (EDU), standards, settlement
+  mechanics, AI database, banner (symbols17) and text updates; the
+  obsolete desert_regions.tga is removed from the mod - the cleanup
+  step deletes it so the vanilla file applies
 - Fixed: the mod's Lazarus font files and HD interface font config are
   now included (previously missing from the update package)

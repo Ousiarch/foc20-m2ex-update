@@ -25,7 +25,7 @@ const CHAIN = "government"     // urban regime merged into the government chain 
 // misreported (0 on 3 of every 4 rounds; see winter_season.nut).
 local SPRING_TURN = 3
 local SEATS = {         // government-chain regime levels that carry a client ruler (the retain regimes)
-    lord_retain = 1, bey_retain = 1, march_retain = 1, prelate_retain = 1
+    lord_retain = 1, bey_retain = 1, march_retain = 1 // 2026-12-18 prelate_retain cut (Paul, Item 107)
 }
 
 // resource -> [name faction, bodyguard unit, ethnic trait ("" = none)]; first match wins, core before aor

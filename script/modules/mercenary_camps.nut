@@ -269,7 +269,8 @@ local BAND_GROUPS = {
     hungary   = ["black_army", "hussite", "border"],
     poland    = ["ruthenian", "boyar"],
     tatar     = ["tatar_horse", "steppe_raid"],
-    caucasus  = ["armenian"],
+    caucasus  = ["armenian", "shirvan"],
+    persian   = ["persian_foot", "persian_mount", "persian_forest"],   //2026-12-13 turcoman port
     colonies  = ["latin_band", "colonial_marines"],
 }
 
@@ -360,6 +361,12 @@ local BAND_UNITS = {
     },
     caucasus = {
         armenian = [["Armenian Spearmen", 2], ["Armenian Archers", 2], ["Tatar Lancers", 1]],
+        shirvan  = [["Shirvan Mail Cavalry", 2], ["Zirihgaran Highlanders", 2], ["Talish Skirmishers", 1]],   //2026-12-13 turcoman port
+    },
+    persian = {   //2026-12-13 turcoman port: persian corridor bands (map extension to Isfahan is a later installment)
+        persian_foot   = [["Isfahani Footmen", 2], ["Kamandaran Archers", 2], ["Bildaran Sappers", 1]],
+        persian_mount  = [["Lur Retainers", 2], ["Talish Skirmishers", 2], ["Kamandaran Archers", 1]],
+        persian_forest = [["Gilani Forest Warriors", 2], ["Talish Skirmishers", 2], ["Kamandaran Archers", 1]],
     },
     colonies = {
         latin_band        = [["Latin Crossbowmen", 2], ["Turcopoles", 2], ["Cretan Archers", 1]],
@@ -380,7 +387,8 @@ local BAND_DISPLAY = {
     black_army = "Black Army", hussite = "Hussite", border = "Border",
     ruthenian = "Ruthenian", boyar = "Boyar",
     tatar_horse = "Tatar Horse", steppe_raid = "Steppe Raid",
-    armenian = "Armenian",
+    armenian = "Armenian", shirvan = "Shirvan",
+    persian_foot = "Persian Foot", persian_mount = "Persian Mount", persian_forest = "Persian Forest",
     latin_band = "Latin Band", colonial_marines = "Colonial Marines",
 }
 local function bandDisplay(band) {
@@ -414,6 +422,7 @@ local GROUP_GATES = {
     poland   = [["aor_poland"]],
     tatar    = [["core_tatar"]],
     caucasus = [["aor_caucasus"]],
+    persian  = [["aor_caspian"], ["aor_mesopotamia"], ["aor_zagros"]],   //2026-12-13 turcoman port: deliberately no aor_caucasus, so Erevan/Nakhichivan stay caucasus
     colonies = [["maritime_colony", "coastal"]],
 }
 

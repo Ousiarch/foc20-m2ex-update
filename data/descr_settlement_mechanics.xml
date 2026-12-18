@@ -47,8 +47,8 @@
       <factor name="SPF_TAX_RATE_PENALTY">	;Taxes								1.5
          <pip_modifier value="0.0"/>
       </factor>
-      <factor name="SPF_SQUALOUR">		;1.0 is -0.5% per population of 1500				0.8
-         <pip_modifier value="7.0"/>
+      <factor name="SPF_SQUALOUR">		;1.0 is -0.5% per pop of 1500  2026-12-14: 7.0->1.0 vanilla, -7% growth all-squalor too brutal (Paul ruling)
+         <pip_modifier value="1.0"/>
 ;;;         <castle_modifier value="0.75"/>
          <pip_min value="0"/>
          <pip_max value="200"/>

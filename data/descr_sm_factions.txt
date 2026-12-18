@@ -621,7 +621,7 @@ rebel_symbol				models_strat/symbols/symbol_bosnia_rebels.cas
 primary_colour				red 134, green 154, blue 213
 secondary_colour			 red 11, green 19, blue 43
 loading_logo				loading_screen/symbols/symbol128_france.tga
-standard_index				4
+standard_index				56
 logo_index					FACTION_LOGO_SAVA
 small_logo_index			SMALL_FACTION_LOGO_SAVA
 triumph_value				5
@@ -723,6 +723,7 @@ has_family_tree				yes
 
 ;2026-12-13 ZETA (zeta) - non-playable Lordship of Zeta under Stefan Crnojević (Crnojević split from serbia); placeholder art = serbia
 ;2026-12-13 recolour: orange primary with dark brown border (Paul: too many red factions in the neighbourhood)
+;2026-12-18 standard_index 30->57: own zeta eagle in symbols17 top-right (Paul); serbia keeps 30
 faction						zeta
 culture						slavic
 religion					orthodox
@@ -731,7 +732,7 @@ rebel_symbol				models_strat/symbols/symbol_serbia_rebels.cas
 primary_colour				red 255, green 128, blue 0
 secondary_colour			red 50, green 30, blue 10
 loading_logo				loading_screen/symbols/symbol128_spain.tga
-standard_index				30
+standard_index				57
 logo_index					FACTION_LOGO_SERBIA
 small_logo_index			SMALL_FACTION_LOGO_SERBIA
 triumph_value				5
@@ -1072,6 +1073,7 @@ has_family_tree				yes
 ;15
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;44
+;2026-12-18 standard_index 39->58: own emblem in symbols17 bottom-left (Paul); mamluks keep 39
 faction						alaiye
 culture						middle_eastern
 religion					islam
@@ -1079,10 +1081,10 @@ symbol						models_strat/symbols/symbol_mamluks.cas
 rebel_symbol				models_strat/symbols/symbol_islamic_rebels.cas
 primary_colour				red 23, green 123, blue 180
 secondary_colour			red 10, green 7, blue 20
-loading_logo				loading_screen/symbols/symbol128_ottoman.tga
-standard_index				39
-logo_index					FACTION_LOGO_MAMLUKS
-small_logo_index			SMALL_FACTION_LOGO_MAMLUKS
+loading_logo				loading_screen/symbols/symbol128_alaiye.tga
+standard_index				58
+logo_index					FACTION_LOGO_ALAIYE
+small_logo_index			SMALL_FACTION_LOGO_ALAIYE
 triumph_value				5
 custom_battle_availability	no
 can_sap						yes
@@ -1141,12 +1143,13 @@ has_family_tree				yes
 ;;;; EASTERN TURKIC / PERSIANATE
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;48
+;2026-12-18 recolour: very deep grayish blue 40,50,65 (Paul); prev plum 80,25,90; avoids mushasha near-black clash
 faction						qara_qoyunlu
 culture						middle_eastern
 religion					islam
 symbol						models_strat/symbols/symbol_qara_qoyunlu.cas
 rebel_symbol				models_strat/symbols/symbol_islamic_rebels.cas
-primary_colour 				red 20, green 20, blue 20
+primary_colour 				red 40, green 50, blue 65
 secondary_colour 			red 30, green 60, blue 140
 loading_logo				loading_screen/symbols/symbol128_karaman.tga
 standard_index				36
@@ -1241,7 +1244,7 @@ symbol						models_strat/symbols/symbol_tatars.cas
 rebel_symbol				models_strat/symbols/symbol_islamic_rebels.cas
 primary_colour				red 0, green 200, blue 255
 secondary_colour			red 234, green 247, blue 207
-loading_logo				loading_screen/symbols/symbol128_france.tga
+loading_logo				loading_screen/symbols/symbol128_tatars.tga
 standard_index				10
 logo_index					FACTION_LOGO_TATARS
 small_logo_index			SMALL_FACTION_LOGO_TATARS
@@ -1263,10 +1266,10 @@ symbol						models_strat/symbols/symbol_tatars.cas
 rebel_symbol				models_strat/symbols/symbol_islamic_rebels.cas
 primary_colour				red 255, green 209, blue 81
 secondary_colour			red 115, green 171, blue 132
-loading_logo				loading_screen/symbols/symbol128_france.tga
+loading_logo				loading_screen/symbols/symbol128_horde.tga
 standard_index				50
-logo_index					FACTION_LOGO_TATARS
-small_logo_index			SMALL_FACTION_LOGO_TATARS
+logo_index					FACTION_LOGO_HORDE
+small_logo_index			SMALL_FACTION_LOGO_HORDE
 triumph_value				5
 custom_battle_availability	no
 can_sap						no
@@ -1542,21 +1545,146 @@ has_family_tree				yes
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;;; SAMTSKHE (samtskhe) - Jaqeli atabegs, Georgian vassal, non-playable; copy of georgia
+;2026-12-18 standard_index 43->59: own samtskhe standard in symbols17 bottom-right (Paul); georgia keeps 43
+;2026-12-18 recolour: pale green field of Paul's samtskhe emblem (RGB 220,238,151), paler on the map; secondary left dark rose for now
 faction						samtskhe
 culture						greek
 religion					georgian
 symbol						models_strat/symbols/symbol_georgia.cas
 rebel_symbol				models_strat/symbols/symbol_byzantium_rebels.cas
-primary_colour				red 230, green 85, blue 120
+primary_colour				red 227, green 241, blue 172
 secondary_colour			red 140, green 45, blue 75
-loading_logo				loading_screen/symbols/symbol128_byzantium.tga
-standard_index				43
+loading_logo				loading_screen/symbols/symbol128_samtskhe.tga
+standard_index				59
 logo_index					FACTION_LOGO_SAMTSKHE
 small_logo_index			SMALL_FACTION_LOGO_SAMTSKHE
 triumph_value				5
 custom_battle_availability	no
 can_sap						yes
 prefers_naval_invasions		yes
+can_have_princess			yes
+has_family_tree				yes
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;58
+;2026-12-14 SHIRVANSHAH (shirvanshah) - Khalilullah I: Shamakhi + Baku + Derbent (1448); placeholder art = qara_qoyunlu symbol/logo/standard, recolour: Caspian teal
+;2026-12-14 religion islam (sunni court); history per knowledge item 100: Shirvan allied aq_qoyunlu, hostile qara_qoyunlu
+;2026-12-18 recolour per 1448 artist brief: royal blue + gold (Khalilullah I, Gosha Gala palette; no 1745 stag at this start date)
+faction						shirvanshah
+culture						middle_eastern
+religion					islam
+symbol						models_strat/symbols/symbol_qara_qoyunlu.cas
+rebel_symbol			models_strat/symbols/symbol_islamic_rebels.cas
+primary_colour			red 25, green 55, blue 190
+secondary_colour		red 212, green 175, blue 55
+loading_logo				loading_screen/symbols/symbol128_shirvanshah.tga
+;2026-12-18 standard_index 36->60: own emblem in symbols18 top-left (shield pipeline)
+standard_index				60
+logo_index					FACTION_LOGO_SHIRVANSHAH
+small_logo_index		SMALL_FACTION_LOGO_SHIRVANSHAH
+triumph_value				5
+custom_battle_availability	no
+can_sap						yes
+prefers_naval_invasions	no
+can_have_princess			yes
+has_family_tree				yes
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;59
+;2026-12-14 SAFAVID (safavid) - Safaviyya order state at Ardabil under Shaykh Ja'afir (1448); placeholder art = qara_qoyunlu, recolour: Qizilbash crimson
+;2026-12-14 religion sufi; activates the 15 parked Safavid units (Ardabil Sufis, Murid Horsemen etc.); vassal-tone qara_qoyunlu, neutral shirvanshah in 1448
+;2026-12-18 recolour per 1448 artist brief: deep emerald green + white - Safi al-Din's green 'alam; Qizilbash crimson reserved for the 1470s M2EX swap
+faction						safavid
+culture						middle_eastern
+religion					sufi
+symbol						models_strat/symbols/symbol_qara_qoyunlu.cas
+rebel_symbol			models_strat/symbols/symbol_islamic_rebels.cas
+primary_colour			red 0, green 100, blue 50
+secondary_colour		red 245, green 245, blue 240
+loading_logo				loading_screen/symbols/symbol128_safavid.tga
+;2026-12-18 standard_index 36->61: own emblem in symbols18 top-right (shield pipeline)
+standard_index				61
+logo_index					FACTION_LOGO_SAFAVID
+small_logo_index		SMALL_FACTION_LOGO_SAFAVID
+triumph_value				5
+custom_battle_availability	no
+can_sap						yes
+prefers_naval_invasions	no
+can_have_princess			yes
+has_family_tree				yes
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;60
+;2026-12-14 MUSHASHA (mushasha) - Sayyid Muhammad ibn Falah's ghulat Shi'a theocracy at Hoveyzeh (1448); placeholder art = qara_qoyunlu, recolour: marsh-green + black
+;2026-12-14 religion shia (first shia faction; Hoveyzeh region mix is shia 75); AI-ONLY per Paul ruling 2026-12-14; per _design/mushasha_roster.md
+;2026-12-18 recolour per 1448 artist brief: stark black + white - apocalyptic a'lam-i sud; deep green reserved for the 1508 M2EX swap
+faction						mushasha
+culture						middle_eastern
+religion					shia
+symbol						models_strat/symbols/symbol_qara_qoyunlu.cas
+rebel_symbol				models_strat/symbols/symbol_islamic_rebels.cas
+primary_colour				red 0, green 0, blue 0
+secondary_colour			red 240, green 240, blue 235
+loading_logo				loading_screen/symbols/symbol128_mushasha.tga
+;2026-12-18 standard_index 36->62: own emblem in symbols18 bottom-left (shield pipeline)
+standard_index				62
+logo_index					FACTION_LOGO_MUSHASHA
+small_logo_index			SMALL_FACTION_LOGO_MUSHASHA
+triumph_value				5
+custom_battle_availability	no
+can_sap						yes
+prefers_naval_invasions	no
+can_have_princess			yes
+has_family_tree				yes
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;61
+;2026-12-14 GILAN (gilan) - Karkiya Sultan Muhammad II's Zaydi sayyid principality at Lahijan, Biya-Pish (1448); placeholder art = qara_qoyunlu, recolour: forest-green + gold (Karkiya pennon nod)
+;2026-12-14 religion shia (Zaydi; Lahijan region mix is shia 60); AI-ONLY per Paul ruling 2026-12-14; per _design/gilan_roster.md
+;2026-12-18 recolour per 1448 artist brief: rich crimson + gold (Karkiya Shahnameh aesthetic; no 12-Imam symbols at the 1448 start)
+faction						gilan
+culture						middle_eastern
+religion					shia
+symbol						models_strat/symbols/symbol_qara_qoyunlu.cas
+rebel_symbol				models_strat/symbols/symbol_islamic_rebels.cas
+primary_colour				red 195, green 15, blue 35
+secondary_colour			red 200, green 170, blue 40
+loading_logo				loading_screen/symbols/symbol128_gilan.tga
+;2026-12-18 standard_index 36->63: own emblem in symbols18 bottom-right (shield pipeline)
+standard_index				63
+logo_index					FACTION_LOGO_GILAN
+small_logo_index			SMALL_FACTION_LOGO_GILAN
+triumph_value				5
+custom_battle_availability	no
+can_sap						yes
+prefers_naval_invasions	no
+can_have_princess			yes
+has_family_tree				yes
+
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;62
+;2026-12-15 TIMURIDS (timurids) - Sultan Muhammad Mirza's Iraq-i Ajam sultanate: Qom/Saveh/Kashan/Isfahan/Rey (1448); placeholder art = qara_qoyunlu symbol/logo/standard, recolour: Timurid violet
+;2026-12-15 religion islam (sunni court); heir per Paul ruling: none at start, decide later via adoption; per _design/timurid_court.md
+faction						timurids
+culture						middle_eastern
+religion					islam
+symbol						models_strat/symbols/symbol_qara_qoyunlu.cas
+rebel_symbol					models_strat/symbols/symbol_islamic_rebels.cas
+primary_colour				red 100, green 40, blue 160
+secondary_colour			red 30, green 10, blue 50
+loading_logo				loading_screen/symbols/symbol128_karaman.tga
+standard_index				36
+logo_index				FACTION_LOGO_QARA_QOYUNLU
+small_logo_index			SMALL_FACTION_LOGO_QARA_QOYUNLU
+triumph_value				5
+custom_battle_availability	no
+can_sap						yes
+prefers_naval_invasions		no
 can_have_princess			yes
 has_family_tree				yes
 
