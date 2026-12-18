@@ -170,6 +170,14 @@ local function facAliveById(fi) {
     return rd(f, "settlementCount", 1) > 0
 }
 
+// a faction with no town left but still alive (Skanderbeg's League of Lezhe keeps its field army and
+// retakes towns): finishing it means hunting that army, not declaring it done
+local function facLandless(fname) {
+    local f = facByName(fname)
+    if (f == null || rd(f, "status", 0) != 0) return false
+    return rd(f, "settlementCount", 0) == 0 && rd(f, "armyCount", 0) > 0
+}
+
 // ---------------------------------------------------------------- static graph
 // G.nodes[regionId] = { id, rn, sn, x, y, nb = [{to, mc, cr}], sea = [{to, len}] } or null (sea/invalid)
 local G = { built = false, nodes = [], land = 0 }
@@ -801,11 +809,22 @@ local function analyse(fname) {
     if (!("finish" in planF)) planF.finish <- { owner = "", since = -1, region = -1, regs = 0, progress = -1 }
     local fin = planF.finish
     if (!("finCool" in planF)) planF.finCool <- {}
+    if (!("hunt" in fin)) fin.hunt <- false
     if (fin.owner != "") {
         local fAlive = (fin.owner in facRegs)
+        // v8 (2026-12-18 run: Albania lost its last town at turn 16, the lock said "done", the 55k
+        // army left for Constantinople and Albania's field army retook Ohrid, Stip and more - the
+        // Ottomans fell from 89 to 78 regions): a landless faction that still lives is HUNTED until dead
+        local wasHunt = fin.hunt
+        fin.hunt = (!fAlive && facLandless(fin.owner))
+        if (fin.hunt) {
+            fAlive = true
+            if (!wasHunt) { fin.progress = turn; slog("STRAT|FINISH|" + fname + "|hunt|" + fin.owner + "|landless") }
+        }
         local fReach = false
         foreach (cf0 in cands) if (cf0.owner == fin.owner && cf0.st >= 600) { fReach = true; break }
-        local fRegs = fAlive ? facRegs[fin.owner] : 0
+        local fRegs = (fin.owner in facRegs) ? facRegs[fin.owner] : 0
+        if (fin.hunt) fReach = true
         if (fAlive && fRegs < fin.regs) { fin.regs = fRegs; fin.progress = turn }
         local finWhy = ""
         if (!fAlive) finWhy = "done"
@@ -814,7 +833,7 @@ local function analyse(fname) {
         if (finWhy != "") {
             if (finWhy == "stalled") setPut(planF.finCool, fin.owner, turn)
             slog("STRAT|FINISH|" + fname + "|end|" + fin.owner + "|why=" + finWhy + "|turns=" + (turn - fin.since))
-            fin.owner = ""; fin.since = -1; fin.region = -1; fin.regs = 0; fin.progress = -1
+            fin.owner = ""; fin.since = -1; fin.region = -1; fin.regs = 0; fin.progress = -1; fin.hunt = false
         }
     }
     // v6 (2026-12-17 test: Albania, Athens and Epirus each sat on one town for 20+ turns): the
@@ -992,6 +1011,24 @@ local function analyse(fname) {
         newG.append(kept != null ? kept : { r = gk2, rad = guardR[gk2], until = turn + GUARD_HOLD })
     }
     plan.guards = newG                       // LLM directive guards are not remembered past their expiry
+    // v8: a hunted landless faction - a guard circle on our region nearest its biggest field army
+    if (fin.owner != "" && fin.hunt) {
+        local hbR = -1, hbS = 0
+        for (local hr = 0; hr < N; hr++) {
+            if (byFac[hr] == null || !(fin.owner in byFac[hr])) continue
+            if (byFac[hr][fin.owner] > hbS) { hbS = byFac[hr][fin.owner]; hbR = hr }
+        }
+        if (hbR >= 0 && own[hbR] != fid) {
+            local hbest = -1
+            foreach (e2 in G.nodes[hbR].nb) if (own[e2.to] == fid) { hbest = e2.to; break }
+            hbR = hbest
+        }
+        if (hbR >= 0 && !(hbR in guardR)) {
+            guard.insert(0, hbR)
+            guardR[hbR] <- GUARD_FRONT_R
+            slog("STRAT|FINISH|" + fname + "|hunt-guard|" + fin.owner + "|at=" + nodeName(hbR) + "|str=" + hbS)
+        }
+    }
     foreach (dgd in dv.guards) {
         if (dgd.r in guardR) continue
         guard.append(dgd.r)
@@ -1006,6 +1043,7 @@ local function analyse(fname) {
         killSet[nm] <- true
         kill.append(nm)
     }
+    if (fin.owner != "" && fin.hunt) addKill(fin.owner)          // v8: the hunted landless faction first
     foreach (zk in zones) if (zk < N) addKill(ownName[zk])
     foreach (ck in cands) { if (ck.st >= 600 && ck.score > 0) addKill(ck.owner) }   // live: wars we already fight
     foreach (ok in outlive) if (ok.alive) addKill(ok.name)
